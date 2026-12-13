@@ -595,6 +595,11 @@ button{min-height:40px}
 .gme.n5 em.md:nth-child(3){left:.46em;top:.02em}
 .gme.n5 em.md:nth-child(4){left:.72em;top:.22em;transform:rotate(14deg)}
 .gme.n5 em.md:nth-child(5){left:1em;top:.55em;transform:rotate(28deg)}
+.gmt .tkt:only-child{font-size:.68em;left:.05em;top:.3em;transform:rotate(-8deg)}
+#rlt .ri{position:relative;border-bottom:5px solid var(--rc)!important;background:linear-gradient(color-mix(in srgb,var(--rc) 45%,#2b3a8f),#1d2a70)!important;box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--rc) 60%,transparent)!important}
+#rlt .ri.lg{box-shadow:inset 0 0 0 2px var(--rc),0 0 14px var(--rc)!important}
+#rlt .ri .rlv{position:absolute;left:5px;top:4px;min-width:18px;height:18px;border-radius:9px;background:#080a26cc;border:1.5px solid var(--rc);color:#fff;font-size:.62rem;font-style:normal;font-weight:900;line-height:15px;text-align:center}
+#rlt .rr{background:var(--rc)!important;color:#080a26!important;text-shadow:none}
 .gmt{position:relative;display:inline-block;width:1.5em;height:1.2em;vertical-align:middle}
 .gmt .tkt{position:absolute;font-size:.75em;left:.25em;top:.42em;filter:drop-shadow(0 .05em .05em #0008)}
 .gmt .tkt i{color:#14205a;font-size:.8em}
@@ -720,23 +725,20 @@ const CSV=(()=>{const e=document.querySelector("#coin svg.cb");return e?e.outerH
 const RMAT={c:"Fer",r:"Saphir",e:"Améthyste",l:"Or"},rmc=r=>(T.find(t=>t[0]==RMAT[r])||T[0])[1];
 const gM=(r,bd="")=>`<span class="gmc ${r}" style="--m:${rmc(r)}">${CSV}${bd?`<span class="gmb">${bd}</span>`:""}</span>`;
 const BE=n=>`+${n}<em class="md"></em>`,BT='<span class="tkt" style="--c:linear-gradient(90deg,#ffd84a,#7ed3ff,#ff8a3d)"><i>?</i></span>',BT3='🎟️x3';
-const gTk=n=>`<span class="gmt">${(n==1?["linear-gradient(90deg,#ffd84a,#7ed3ff,#ff8a3d)"]:["#ffd84a","#7ed3ff","#ff8a3d"]).map((c,k)=>`<span class="tkt" style="--c:${c}"><i>${n==1?"?":["⚡","🧩","🔨"][k]}</i></span>`).join("")}</span>`;
+const TKD=[["fe","#ffd84a","⚡","Frappe"],["fu","#7ed3ff","🧩","Fusion"],["ff","#ff8a3d","🔨","Forge"]];
+const gTk=n=>`<span class="gmt">${(n===3?TKD:[TKD[+n]]).map(t=>`<span class="tkt" style="--c:${t[1]}"><i>${t[2]}</i></span>`).join("")}</span>`;
 const gEc=n=>`<span class="gme n${n}">${'<em class="md"></em>'.repeat(n)}</span>`;
-const GPOOL=[[gM("c"),"Poignée de pièces",22,()=>gCoins(500),gLbl(500),"c"],
-[gM("c"),"Sac de pièces",20,()=>gCoins(1000),gLbl(1000),"c"],
-[gM("c"),"Bourse de pièces",14,()=>gCoins(2000),gLbl(2000),"c"],
-[gM("r"),"Pluie de pièces",12,()=>gCoins(3000),gLbl(3000),"r"],
-[gM("r"),"Coffret de pièces",9,()=>gCoins(5000),gLbl(5000),"r"],
-[gM("r"),"Lingot d’or",7,()=>gCoins(10000),gLbl(10000),"r"],
-[gM("e"),"Jackpot",4,()=>gCoins(30000),gLbl(30000),"e"],
-[gM("l"),"Trésor royal",1.5,()=>gCoins(100000),gLbl(100000),"l"],
-[gM("l"),"Méga trésor",.5,()=>gCoins(300000),gLbl(300000),"l"],
-["🏺","Relique",4,()=>window.giveRelic(0),()=>"Relique","e"],
-[gTk(1),"Ticket de jeu",10,()=>"1 ticket "+addTickets("rnd"),()=>"1 ticket","r"],
-[gTk(3),"Pack de tickets",3,()=>{addTickets("fe");addTickets("fu");addTickets("ff");return "1 ticket de chaque jeu"},()=>"Pack x3","e"],
-[gEc(1),"+1 \u{1F48E}",4,()=>{S.g+=1;return "+1 \u{1F48E}"},()=>"+1 \u{1F48E}","r"],
-[gEc(3),"+3 \u{1F48E}",1.5,()=>{S.g+=3;return "+3 \u{1F48E}"},()=>"+3 \u{1F48E}","e"],
-[gEc(5),"+5 \u{1F48E}",.5,()=>{S.g+=5;return "+5 \u{1F48E}"},()=>"+5 \u{1F48E}","l"]];
+const GAM=[500,1000,2000,3000,5000,7500,10000,15000,20000,30000,50000,75000,100000,150000,200000,300000,500000,750000,1000000,2000000];
+const gMk=k=>`<span class="gmc ${k>=16?"l":""}" style="--m:${T[Math.min(k,T.length-1)][1]}">${CSV}</span>`;
+const WL=L=>+(22*.72**(L-1)).toFixed(3);
+const GPOOL=[...GAM.map((a,k)=>[gMk(k),"Pièces de "+T[Math.min(k,T.length-1)][0],WL(k+1),()=>gCoins(a),gLbl(a),k+1]),
+["🏺","Relique",WL(7),()=>window.giveRelic(0),()=>"Relique",7],
+...TKD.map((t,k)=>[gTk(k+""),"Ticket "+t[3],WL(4),()=>"1 ticket "+addTickets(t[0]),()=>"Ticket "+t[3],4]),
+[gTk(3),"Pack de tickets",WL(8),()=>{addTickets("fe");addTickets("fu");addTickets("ff");return "1 ticket de chaque jeu"},()=>"Pack x3",8],
+[gEc(1),"+1 \u{1F48E}",WL(6),()=>{S.g+=1;return "+1 \u{1F48E}"},()=>"+1 \u{1F48E}",6],
+[gEc(3),"+3 \u{1F48E}",WL(10),()=>{S.g+=3;return "+3 \u{1F48E}"},()=>"+3 \u{1F48E}",10],
+[gEc(5),"+5 \u{1F48E}",WL(14),()=>{S.g+=5;return "+5 \u{1F48E}"},()=>"+5 \u{1F48E}",14]];
+const LC=L=>T[Math.min(L-1,T.length-1)][1],LN=L=>T[Math.min(L-1,T.length-1)][0];
 const icn=r=>typeof r[0]=="function"?r[0]():r[0];
 const pick1=()=>{const tot=GPOOL.reduce((a,r)=>a+r[2],0);let x=Math.random()*tot;for(const r of GPOOL){x-=r[2];if(x<=0)return r}return GPOOL[0]};
 const RN={c:"Commun",r:"Rare",e:"Épique",l:"Légendaire"};
@@ -748,14 +750,14 @@ const ic=t=>String(t).replace(new RegExp("\u{1FA99}","gu"),'<em class="mc"></em>
 const IW=96,NI=56,WI=48;let items=[],state=0,dragX=null,dragD=0;
 const tick=()=>{try{const a=window.__ax&&window.__ax();if(!a||a.state!="running"||!S.snd)return;const t=a.currentTime,o=a.createOscillator(),g=a.createGain();o.type="square";o.frequency.setValueAtTime(1400,t);g.gain.setValueAtTime(.05,t);g.gain.exponentialRampToValueAtTime(.001,t+.04);o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+.05)}catch(e){}};
 const build=()=>{items=[];for(let k=0;k<NI;k++)items.push(pick1());
- strip.innerHTML=items.map(r=>`<div class="ri ${r[5]}"><b>${ic(icn(r))}</b><small>${ic(r[4]())}</small></div>`).join("");
+ strip.innerHTML=items.map(r=>`<div class="ri${r[5]>=16?" lg":""}" style="--rc:${LC(r[5])}"><i class="rlv">${r[5]}</i><b>${ic(icn(r))}</b><small>${ic(r[4]())}</small></div>`).join("");
  strip.style.transition="none";strip.style.transform="translateX(0px)"};
 const spin=()=>{if(state!==1)return;state=2;rgo.disabled=true;rgo.textContent="…";rsub.textContent="Bonne chance !";
  const W=win.clientWidth,jit=(Math.random()-.5)*(IW*.6),x=-(WI*IW+IW/2-W/2+jit);
  void strip.offsetWidth;strip.style.transition="transform 5.2s cubic-bezier(.06,.72,.14,1)";strip.style.transform=`translateX(${x}px)`;
  let last=-1;const loop=()=>{if(state!==2)return;const m=new DOMMatrixReadOnly(getComputedStyle(strip).transform),idx=Math.floor((W/2-m.m41)/IW);if(idx!==last){last=idx;tick();try{if(S.vib&&navigator.vibrate)navigator.vibrate(4)}catch(e){}}requestAnimationFrame(loop)};loop();
  setTimeout(()=>{state=3;const r=items[WI],el=strip.children[WI];el.classList.add("won");const res=r[3]();S.ch=(S.ch||0)+1;
-  rres.innerHTML=`<span class="rr ${r[5]}">${RN[r[5]]}</span> <b>${ic(r[1])}</b>${res&&res!==r[1]?"<br>"+ic(res):""}`;rsub.textContent="";rgo.disabled=false;rgo.textContent="Super !";try{sfx.win()}catch(e){}
+  rres.innerHTML=`<span class="rr" style="--rc:${LC(r[5])}">Niveau ${r[5]}/20 · ${LN(r[5])}</span> <b>${ic(r[1])}</b>${res&&res!==r[1]?"<br>"+ic(res):""}`;rsub.textContent="";rgo.disabled=false;rgo.textContent="Super !";try{sfx.win()}catch(e){}
   try{if(S.vib&&navigator.vibrate)navigator.vibrate([20,40,20])}catch(e){}draw();try{window.saveNow()}catch(e){}
   rgo.onclick=()=>{rl.hidden=true;try{window.bonusShow&&bonusShow(icn(r),r[1],res)}catch(_){}}},5350)};
 win.addEventListener("pointerdown",e=>{if(state!==1)return;dragX=e.clientX;dragD=0;try{win.setPointerCapture(e.pointerId)}catch(_){}});
@@ -1119,7 +1121,7 @@ const embers=(emo,n)=>{for(let i=0;i<n;i++)add(mk("fxe",`left:${Math.random()*10
 const lines=()=>{for(let i=0;i<14;i++)add(mk("fxl",`top:${8+Math.random()*84}%;width:${80+Math.random()*140}px;animation-delay:${Math.random()*.5}s`),1300)};
 const gems=(n,x,y)=>{const t=document.getElementById("gems").getBoundingClientRect(),tx=t.left+t.width/2,ty=t.top+t.height/2;for(let i=0;i<n*3;i++){const e=mk("fxg",`left:${x}px;top:${y}px;--dx:${tx-x+(Math.random()-.5)*30}px;--dy:${ty-y+(Math.random()-.5)*30}px;animation-delay:${i*.08}s`);e.append(icon("md"));e.firstChild.style.cssText="display:block;width:100%;height:100%";add(e,1800)}};
 window.fxPink=(name,x,y)=>{x=isFinite(x)?x:innerWidth/2;y=isFinite(y)?y:innerHeight*.4;const n=String(name);
- if(/Pluie|Sac de|Lingot|Poignée|Bourse|Coffret/.test(n)){burst(x,y,"✨",8,"#ffd84a");rain(/Lingot|Coffret/.test(n)?60:/Poignée/.test(n)?24:40);banner(n.replace(/ de pièces/,"")+" !","#ffd84a")}
+ if(/Pluie|Sac de|Lingot|Poignée|Bourse|Coffret|Pièces de/.test(n)){burst(x,y,"✨",8,"#ffd84a");rain(/Lingot|Coffret/.test(n)?60:/Poignée/.test(n)?24:40);banner(n.replace(/ de pièces/,"")+" !","#ffd84a")}
  else if(/Double/.test(n)){burst(x,y,"✨",10,"#ffd84a");banner(/ultime/.test(n)?"Gains x2 ULTIME":"Gains x2","#ffd84a")}
  else if(/Ruée/.test(n)){burst(x,y,"🔥",12,"#ff6a1f");embers("🔥",/ultime/.test(n)?30:16);banner(/ultime/.test(n)?"Ruée x7 ULTIME !":"Ruée x7 !","#ff6a1f")}
  else if(/Turbo/.test(n)){burst(x,y,"⚡",10,"#29d3ff");lines();banner(/ultime/.test(n)?"Turbo x3 ULTIME":"Turbo x3","#29d3ff")}
@@ -1459,7 +1461,7 @@ jackpot:a=>{const t=a.currentTime+.01;[523,659,784,1046,1318].forEach((f,k)=>{T(
 relique:a=>{const t=a.currentTime+.01;[432,648,864,1296].forEach((f,k)=>T(a,t+k*.12,f,f,1.8,.1,"sine"));N(a,t,300,4000,1.2,.07,4)},
 eclair:a=>{const t=a.currentTime+.01;T(a,t,2200,180,.28,.14,"square");T(a,t+.05,3000,300,.2,.08,"sawtooth");T(a,t+.3,1760,1760,.6,.1,"sine")},
 def:a=>{const t=a.currentTime+.01;T(a,t,880,1320,.3,.12)}};
-const kind=n=>/Pluie|Sac de|Lingot|Poignée|Bourse|Coffret/.test(n)?"pluie":/Double/.test(n)?"double":/Ruée/.test(n)?"ruee":/Turbo/.test(n)?"turbo":/Frénésie/.test(n)?"frenesie":/Jackpot|Trésor/.test(n)?"jackpot":/Relique/.test(n)?"relique":/\u{1F48E}|\+1|\+3|\+5/u.test(n)?"eclair":"def";
+const kind=n=>/Pluie|Sac de|Lingot|Poignée|Bourse|Coffret|Pièces de/.test(n)?"pluie":/Double/.test(n)?"double":/Ruée/.test(n)?"ruee":/Turbo/.test(n)?"turbo":/Frénésie/.test(n)?"frenesie":/Jackpot|Trésor/.test(n)?"jackpot":/Relique/.test(n)?"relique":/\u{1F48E}|\+1|\+3|\+5/u.test(n)?"eclair":"def";
 const COL={pluie:"#ffd84a",double:"#ffd84a",ruee:"#ff6a1f",turbo:"#29d3ff",frenesie:"#ff5cc0",jackpot:"#ff5cc0",relique:"#b06bff",eclair:"#ffd21f",def:"#ffd84a"};
 const DUR={double:[60,()=>end],ruee:[15,()=>lk],turbo:[30,()=>tb],frenesie:[20,()=>frz]};
 const flash=c=>{const e=document.createElement("div");e.id="fxflash";e.style.setProperty("--c",c);document.body.append(e);setTimeout(()=>e.remove(),1000)};
