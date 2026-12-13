@@ -16,7 +16,7 @@
 <meta name="claude:search" content="Un jeu clicker classique en pixel art. On touche la cuve pour gagner des pièces, on achète des améliorations et des robots, et on monte de niveau dans un décor d’usine en métal bleu.">
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@800;900&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:(env(safe-area-inset-bottom,0px) - var(--gap,0px))}
+:root{color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box}
 html,body{height:100%;margin:0}
 body{font-family:Nunito,system-ui,sans-serif;font-weight:900;color:#fff;text-shadow:0 2px #05080f;background:radial-gradient(circle at 50% 45%,#35507f,#101a30 75%);user-select:none;-webkit-user-select:none}
@@ -168,7 +168,7 @@ const f=c=>{if(c<1e3&&c!=Math.floor(c))return (+c.toFixed(c<10?2:1)).toLocaleStr
 const R=x=>{const p=10**Math.max(0,Math.floor(Math.log10(x))-1);return Math.round(x/p)*p};
 const RBv=[0,0,0,0,0,0,0,0],RB=i=>RBv[i];
 const price=i=>R(U[i][2]*GW[i]**S.o[i]*.97**S.o[24]*.97**S.gs[11]*(1-Math.min(.5,RB(3)))),G=[15e4,50e4,18e5,69e5,29e6,13e7,63e7,32e8,17e9,99e9,59e10,37e11,25e12,17e13,12e14,92e14,72e15,58e16,49e17],goal=()=>G[Math.min(S.p,G.length-1)];
-const gemAt=n=>Math.round(2e5*1.7**n),mult=()=>(Date.now()<end?2:1)*(1+.05*S.o[18])*(1+.1*S.o[21])*(1+.25*S.o[22])*2**S.p*(1+.02*S.a.length)*(1+.9*S.gs[0])*(1+RB(0))*(Date.now()<lk?7:1)*(Date.now()<tb?3:1),click=()=>2*(1+.1*S.o[0]+.5*S.o[1]+2*S.o[2]+10*S.o[3]+50*S.o[4])*mult()*(1+.9*S.gs[4])*(1+RB(1)),auto=()=>(.1*S.o[9]+.5*S.o[10]+2*S.o[11]+8*S.o[12]+30*S.o[13]+120*S.o[14]+500*S.o[15]+2000*S.o[16]+8000*S.o[17])*mult()*(1+.9*S.gs[5])*(1+RB(2))+(.5*S.o[5]+S.o[6]+2*S.o[7]+4*S.o[8])*click();
+const gemAt=n=>Math.round(2e5*1.7**n),mult=()=>(Date.now()<end?2:1)*(1+.05*S.o[18])*(1+.1*S.o[21])*(1+.25*S.o[22])*2**S.p*(1+.02*S.a.length)*(1+.9*S.gs[0])*(1+RB(0))*(Date.now()<lk?7:1)*(Date.now()<tb?3:1),click=()=>1*(1+.1*S.o[0]+.5*S.o[1]+2*S.o[2]+10*S.o[3]+50*S.o[4])*mult()*(1+.9*S.gs[4])*(1+RB(1)),auto=()=>(.1*S.o[9]+.5*S.o[10]+2*S.o[11]+8*S.o[12]+30*S.o[13]+120*S.o[14]+500*S.o[15]+2000*S.o[16]+8000*S.o[17])*mult()*(1+.9*S.gs[5])*(1+RB(2))+(.5*S.o[5]+S.o[6]+2*S.o[7]+4*S.o[8])*click();
 function gain(x){S.all+=x;S.c+=x;S.t+=x;S.gm=S.gm||0;while(S.all>=gemAt(S.gm)){S.gm++;S.g++;try{toast("Éclair capturé ! +1 \u{1F48E}")}catch(_){}}while(S.p<T.length-1&&S.t>=goal()){S.t-=goal();S.p++;S.g+=1+S.gs[12];try{const r=window.giveRelic(1);toast(r)}catch(_){}}}
 const cards=U.map((u,i)=>{const b=document.createElement("button");b.className="card";b.innerHTML=`<span>${u[0]}</span><i>${u[1]}</i><small>${u[3]}</small><b></b>`;b.onclick=()=>{const p=price(i);if(S.c>=p){S.c-=p;S.o[i]++;draw()}};$("shop").append(b);return b});
 function draw(){
@@ -1497,6 +1497,23 @@ const st=document.createElement("style");st.textContent=`
 .syn b{flex:1 0 100%;font-size:.9rem}.syn span{flex:1;font-size:.75rem;color:#aeb9ee}.syn em{font-style:normal;font-size:.8rem;color:#ffd84a}
 #vols .vr{display:flex;align-items:center;gap:10px}#vols .vr span{flex:0 0 38%}#vols input[type=range]{flex:1;accent-color:#ffd84a;min-height:30px}
 `;document.head.append(st);
+})()</script>
+
+<script>(()=>{
+let ref=null,ready=0,last=0,busy=0,lastAll=-1;
+const show=m=>{try{toast(m)}catch(e){}};
+(async()=>{try{
+ const [db,user]=await Promise.all([claude.use("db"),claude.use("user")]);if(!db||!user)return;
+ const id=await user.id();if(!id)return;ref=db.doc("data/users/"+id+"/save");
+ const snap=await ref.get(),d=snap.exists?snap.data():null;
+ if(!snap.exists&&snap.metadata&&snap.metadata.fromCache)return;
+ if(d&&d.json&&d.all>(S.all||0)){try{const x=JSON.parse(d.json);Object.keys(S).forEach(k=>{if(!(k in x))delete S[k]});Object.assign(S,x);if(window.relBonus)relBonus();try{localStorage.setItem(SK,JSON.stringify(S))}catch(e){}try{draw()}catch(e){}show("Partie restaurée depuis ton compte")}catch(e){}}
+ lastAll=Math.max(d?d.all:-1,-1);ready=1;if(!d||(S.all||0)>=d.all)push(true);
+}catch(e){}})();
+async function push(force){if(!ref||!ready||busy)return;const n=Date.now();if(!force&&n-last<8000)return;if((S.all||0)<lastAll)return;if(!force&&(S.all||0)==lastAll)return;
+ busy=1;try{await ref.set({json:JSON.stringify(S),all:S.all||0,ts:n});last=n;lastAll=S.all||0}catch(e){}busy=0}
+const sv=window.saveNow;window.saveNow=function(){const r=sv.apply(this,arguments);try{push(false)}catch(e){}return r};
+addEventListener("pagehide",()=>{try{push(true)}catch(e){}});document.addEventListener("visibilitychange",()=>{if(document.hidden){try{push(true)}catch(e){}}});
 })()</script>
 
 <script>(()=>{
