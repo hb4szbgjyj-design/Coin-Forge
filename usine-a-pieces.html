@@ -769,13 +769,37 @@ window.RLX={MR,RL,RN,RC,own,RT,RV,lv,SETS,setDone,setCnt,MAXL,NT,slots,eqd,SLOTU
  Object.entries(S.rd||{}).forEach(([i,c])=>{const n=mp(+i);rd[n]=(rd[n]||0)+c});
  if(S.es>0){const ks=Object.keys(rr);for(let k=Math.floor(S.es/10);k>0&&ks.length;k--){const n=ks[Math.floor(Math.random()*ks.length)];rd[n]=(rd[n]||0)+1}S.es=0}
  S.rl=Object.keys(rr).map(Number);S.rr=rr;S.rd=rd;S.re=[...new Set((S.re||[]).filter(i=>i<64).map(mp))];S.rv={};S.rm=2}}
-window.giveRelic=boost=>{const n=boost?2:1,o=own(),W=boost?[0,60,28,10,1.8,.2]:[68,23,6.5,2,.45,.05];let msg="";S.rd=S.rd||{};S.rr=S.rr||{};
+window.giveRelic=boost=>{const n=boost?2:1,o=own(),W=boost?[0,60,28,10,1.8,.2]:[68,23,6.5,2,.45,.05];let msg="";const ev=[];S.rd=S.rd||{};S.rr=S.rr||{};
  for(let k=0;k<n;k++){let x=Math.random()*W.reduce((a,b)=>a+b,0),r=0;for(;r<MR;r++){x-=W[r];if(x<=0)break}
   const i=Math.floor(Math.random()*RL.length),pre=msg?" + ":"";
-  if(!o.includes(i)){o.push(i);S.rr[i]=r;const e=eqd();let eq="";if(e.length<slots()){e.push(i);eq=" · équipée"}msg+=pre+"Relique "+RN[r]+" : "+RL[i][0]+" "+RL[i][1]+eq}
-  else if(r>rar(i)){S.rr[i]=r;msg+=pre+RL[i][0]+" "+RL[i][1]+" passe "+RN[r]+" !"}
-  else{S.rd[i]=(S.rd[i]||0)+1;msg+=pre+"Doublon : "+RL[i][0]+" "+RL[i][1]+" "+S.rd[i]+"/"+(rar(i)<MR?UPC[rar(i)]:"max")}}
- relBonus();return msg+" !"};
+  if(!o.includes(i)){o.push(i);S.rr[i]=r;const e=eqd();let eq="";if(e.length<slots()){e.push(i);eq=" · équipée"}msg+=pre+"Relique "+RN[r]+" : "+RL[i][0]+" "+RL[i][1]+eq;ev.push({i,r,k:"n",eq:!!eq})}
+  else if(r>rar(i)){const r0=rar(i);S.rr[i]=r;msg+=pre+RL[i][0]+" "+RL[i][1]+" passe "+RN[r]+" !";ev.push({i,r,k:"u",r0})}
+  else{S.rd[i]=(S.rd[i]||0)+1;msg+=pre+"Doublon : "+RL[i][0]+" "+RL[i][1]+" "+S.rd[i]+"/"+(rar(i)<MR?UPC[rar(i)]:"max");ev.push({i,r:rar(i),k:"d",c:S.rd[i]})}}
+ relBonus();try{relPop(ev)}catch(_){}return msg+" !"};
+const RPQ=[];let rpOn=0;
+const relPop=ev=>{RPQ.push(...ev);if(!rpOn)rpNext()};
+const rpNext=()=>{const e=RPQ.shift();if(!e){rpOn=0;return}rpOn=1;const c=RC[e.r]||"#ffd84a",R=RL[e.i];
+ const st=e.k=="n"?(e.eq?"Nouvelle relique · équipée !":"Nouvelle relique · en réserve"):e.k=="u"?"Amélioration : "+RN[e.r0]+" → "+RN[e.r]+" !":"Doublon"+(e.r<MR?" · "+e.c+"/"+UPC[e.r]+" pour la fusion":"");
+ const p=document.createElement("div");p.id="rpop";p.style.setProperty("--c",c);
+ p.innerHTML=`<div class="rpb"><div class="rpr"></div><small class="rpt">${e.k=="d"?"Relique en double":"Relique obtenue !"}</small><div class="rpi"><span>${R[0]}</span></div><div class="rpn">${R[1]}</div><div class="rpq">${RN[e.r]}</div><div class="rpe">+${RV[e.r]} % ${RT[e.i%NT]}</div><div class="rps">${st}</div><button>Super !</button></div>`;
+ document.body.append(p);try{window.hap&&hap(e.r>=3?"jackpot":"double")}catch(_){}
+ try{const a=window.__ax&&window.__ax();if(a&&a.state=="running"&&S.snd){const t=a.currentTime;[0,4,7,12,16].slice(0,3+Math.min(2,e.r)).forEach((n,k)=>{const o=a.createOscillator(),g=a.createGain();o.type="triangle";o.frequency.value=523*2**(n/12);g.gain.setValueAtTime(.0001,t+k*.09);g.gain.exponentialRampToValueAtTime(.14,t+k*.09+.02);g.gain.exponentialRampToValueAtTime(.001,t+k*.09+.45);o.connect(g);g.connect(a.destination);o.start(t+k*.09);o.stop(t+k*.09+.5)})}}catch(_){}
+ const close=()=>{p.classList.add("out");setTimeout(()=>{p.remove();rpNext()},250)};p.querySelector("button").onclick=close;p.addEventListener("click",ev=>{if(ev.target===p)close()})};
+{const st=document.createElement("style");st.textContent=`#rpop{position:fixed;inset:0;bottom:calc(0px - var(--gap,0px));z-index:9300;background:#05081ee0;display:flex;align-items:center;justify-content:center;padding:20px;transition:opacity .25s;font-family:Nunito,system-ui,sans-serif;font-weight:900}
+#rpop.out{opacity:0}
+#rpop .rpb{position:relative;width:min(100%,330px);text-align:center;background:linear-gradient(#2a2f86,#141a5c);border:3px solid var(--c);border-radius:26px;padding:22px 18px 18px;box-shadow:0 0 40px var(--c),0 8px 0 #05080f;color:#fff;text-shadow:none;overflow:hidden;animation:rpin .5s cubic-bezier(.2,1.5,.4,1)}
+@keyframes rpin{from{transform:scale(.4) rotate(-6deg);opacity:0}}
+#rpop .rpr{position:absolute;left:50%;top:118px;width:520px;height:520px;margin:-260px 0 0 -260px;background:repeating-conic-gradient(from 0deg,var(--c) 0 7deg,#0000 7deg 20deg);opacity:.22;-webkit-mask:radial-gradient(circle,#000 0,#0000 60%);mask:radial-gradient(circle,#000 0,#0000 60%);animation:irot 18s linear infinite;pointer-events:none}
+#rpop .rpt{position:relative;display:block;color:#c5d0ff;font-size:.85rem;letter-spacing:.08em;text-transform:uppercase}
+#rpop .rpi{position:relative;width:120px;height:120px;margin:12px auto 10px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 40% 35%,#ffffff40,#0000 60%),var(--c);border:5px solid #05080f;box-shadow:0 0 30px var(--c),inset 0 -8px 0 #0003;animation:rpic .7s .25s cubic-bezier(.2,1.6,.4,1) both}
+#rpop .rpi span{font-size:4rem;line-height:1;font-weight:400;animation:rpfl 2.4s ease-in-out infinite}
+@keyframes rpic{from{transform:scale(0) rotate(-180deg)}}
+@keyframes rpfl{50%{transform:translateY(-6px) rotate(4deg)}}
+#rpop .rpn{position:relative;font-size:1.6rem;line-height:1.1}
+#rpop .rpq{position:relative;display:inline-block;margin:8px 0 6px;padding:3px 14px;border-radius:12px;background:var(--c);color:#14205a;font-size:.9rem}
+#rpop .rpe{position:relative;color:#ffd84a;font-size:1.05rem}
+#rpop .rps{position:relative;color:#c5d0ff;font-size:.85rem;margin:6px 0 14px}
+#rpop button{position:relative;width:100%;min-height:50px;border:0;border-radius:16px;background:#2ec4b6;color:#062a30;font-size:1.15rem;box-shadow:0 4px #0a6b63;text-shadow:none}`;document.head.append(st)}
 const FN=T.map(t=>t[0]),frameCss=(k)=>{const c=T[k][1];return `border:6px solid ${c};box-shadow:0 0 ${Math.min(30,4+k*2)}px ${c}`};
 const av=(a,z)=>`<div class="av" style="width:${z}px;height:${z}px;font-size:${z*.52}px;background:${a.color};${frameCss(Math.min(a.frame||0,T.length-1))}">${a.photo?`<img src="${a.photo}" alt="">`:a.emoji}</div>`;
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
