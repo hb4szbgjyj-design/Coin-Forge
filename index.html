@@ -575,18 +575,14 @@ document.body.append(box);
 const row=box.querySelector(".crow"),msg=box.querySelector("p"),ttl=box.querySelector("h2"),ok=$("cok");
 let rw=[],done=false;
 const gRate=()=>Math.max(auto(),click()*3,1),gCoins=sec=>{const x=Math.max(200,gRate()*sec)*(1+.1*S.o[26]+RB(7));gain(x);return "+"+f(x)+" \u{1FA99}"},gBoost=(k,sec)=>{const n=Date.now(),v=Math.max(n,k=="end"?end:k=="lk"?lk:k=="tb"?tb:frz)+sec*1000;if(k=="end")end=v;else if(k=="lk")lk=v;else if(k=="tb")tb=v;else frz=v};
-const GPOOL=[["💰","Sac de pièces",22,()=>gCoins(180)],
-["🪙","Pluie de pièces",16,()=>gCoins(600)],
-["🧈","Lingot d’or",9,()=>gCoins(1200)],
-["🎰","Jackpot",4,()=>gCoins(3600)],
-["👑","Trésor royal",1,()=>gCoins(3*3600)],
-["⚡","Double gains ultime",10,()=>{gBoost("end",180);return "Gains x2 pendant 3 min"}],
-["🚀","Turbo ultime",8,()=>{gBoost("tb",120);return "Gains x3 pendant 2 min"}],
-["🔥","Ruée ultime",6,()=>{gBoost("lk",45);return "Gains x7 pendant 45 s"}],
-["👆","Frénésie ultime",6,()=>{gBoost("frz",45);return "Clics automatiques x10 pendant 45 s"}],
-["🏺","Relique",6,()=>window.giveRelic(0)],
-["💠","+1 \u{1F48E}",8,()=>{S.g+=1;return "+1 \u{1F48E}"}],
-["🌈","+3 \u{1F48E}",3,()=>{S.g+=3;return "+3 \u{1F48E}"}]];
+const GPOOL=[["💰","Sac de pièces",35,()=>gCoins(180)],
+["🪙","Pluie de pièces",25,()=>gCoins(600)],
+["🧈","Lingot d’or",15,()=>gCoins(1200)],
+["🎰","Jackpot",6,()=>gCoins(3600)],
+["👑","Trésor royal",2,()=>gCoins(3*3600)],
+["🏺","Relique",4,()=>window.giveRelic(0)],
+["💠","+1 \u{1F48E}",4,()=>{S.g+=1;return "+1 \u{1F48E}"}],
+["🌈","+3 \u{1F48E}",1,()=>{S.g+=3;return "+3 \u{1F48E}"}]];
 function draw3(P){const l=(P||POOL).slice(),out=[];while(out.length<3){const tot=l.reduce((a,r)=>a+r[2],0);let x=Math.random()*tot,k=0;for(;k<l.length-1;k++){x-=l[k][2];if(x<=0)break}out.push(l.splice(k,1)[0])}return out}
 window.openChest=(title)=>{rw=draw3(GPOOL);done=false;ttl.textContent=title||"Choisis un coffre !";msg.textContent="Touche un coffre pour l’ouvrir";ok.hidden=true;row.innerHTML="";
  rw.forEach((r,i)=>{const b=document.createElement("button");b.textContent="🎁";b.className="shk";b.style.animationDelay=i*.15+"s";b.onclick=()=>{if(done)return;done=true;S.ch=(S.ch||0)+1;
