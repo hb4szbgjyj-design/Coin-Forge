@@ -1,6 +1,6 @@
 // Coin Forge – service worker (jeu jouable hors ligne)
 // Change ce numéro à chaque mise à jour du jeu pour forcer le rafraîchissement.
-const CACHE = 'coin-forge-v1';
+const CACHE = 'coin-forge-v2';
 
 const FILES = [
   './',
