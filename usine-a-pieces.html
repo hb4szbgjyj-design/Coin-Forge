@@ -596,6 +596,7 @@ const POOL=[["💰","Pluie de pièces",3,()=>{const x=Math.max(50,auto()*60,clic
 ["👆","Frénésie · 20 s",2,()=>{frz=Date.now()+20000;return "Clics automatiques x10"}],
 ["🎰","Jackpot",1.2,()=>{const x=Math.max(500,auto()*300,click()*150)*(1+.1*S.o[26]+RB(7));gain(x);return "+"+f(x)+" \u{1FA99}"}],
 ["🏺","Relique",.4,()=>window.giveRelic(0)],
+["🎟️","Ticket de jeu",1.5,()=>{addTickets(1);return "1 ticket de mini-jeu"}],
 ["💠","+1 \u{1F48E}",.12,()=>{S.g+=1;return "+1 \u{1F48E}"}],
 ["🌈","+3 \u{1F48E}",.03,()=>{S.g+=3;return "+3 \u{1F48E}"}]];
 const box=document.createElement("div");box.id="chest";box.hidden=true;
@@ -621,6 +622,8 @@ const GPOOL=[["💵","Poignée de pièces",22,()=>gCoins(500),gLbl(500),"c"],
 ["👑","Trésor royal",1.5,()=>gCoins(100000),gLbl(100000),"l"],
 ["🏆","Méga trésor",.5,()=>gCoins(300000),gLbl(300000),"l"],
 ["🏺","Relique",4,()=>window.giveRelic(0),()=>"Relique","e"],
+["🎟️","Ticket de jeu",10,()=>{addTickets(1);return "1 ticket de mini-jeu"},()=>"1 ticket","r"],
+["🎫","Pack de tickets",3,()=>{addTickets(3);return "3 tickets de mini-jeu"},()=>"3 tickets","e"],
 ["💠","+1 \u{1F48E}",4,()=>{S.g+=1;return "+1 \u{1F48E}"},()=>"+1 \u{1F48E}","r"],
 ["🌈","+3 \u{1F48E}",1.5,()=>{S.g+=3;return "+3 \u{1F48E}"},()=>"+3 \u{1F48E}","e"],
 ["🌟","+5 \u{1F48E}",.5,()=>{S.g+=5;return "+5 \u{1F48E}"},()=>"+5 \u{1F48E}","l"]];
@@ -1421,7 +1424,7 @@ const TS=[{s:"#coin",t:"Touche la pièce",p:"Chaque touche te rapporte des pièc
 {s:"#bar",t:"Ta barre de matériau",p:"Remplis-la pour passer au matériau suivant : Charbon, Bois, Cuivre… Chaque nouveau matériau double tous tes gains !"},
 {s:"#themes",t:"Les améliorations",p:"👆 Frappe : clics plus forts · 🏭 Production : pièces automatiques · ⚡ Bonus et ✨ Spécial : multiplicateurs. Tu peux aussi glisser l’écran vers le haut."},
 {s:"#gift",t:"Le cadeau",p:"Un coffre t’attend toutes les heures. Le compteur t’indique quand revenir."},
-{s:"#fe",t:"Frappe éclair",p:"Toutes les 6 minutes, un mini-jeu de 20 secondes : touche les 💰 et ✨, évite les 💣. Gros gains à la clé !"},
+{s:"#gmb",t:"Les mini-jeux",p:"3 mini-jeux : Frappe éclair, Fusion de pièces et Forge parfaite. Chaque partie coûte 1 🎟️ ticket. Tu en regagnes 1 toutes les 8 min, et dans la roulette, la pièce rose ou en changeant de matériau !"},
 {s:"#bur",t:"Le menu ☰",p:"Prestige, Boutique, Reliques, Quêtes et ton profil se trouvent ici."},
 {s:null,t:"La pièce rose",p:"De temps en temps, une pièce rose traverse l’écran : attrape-la pour ouvrir un coffre bonus. À toi de jouer !",ic:"💖"}];
 function tut(){if(S.tut||document.getElementById("tutO"))return;let k=0,tc=0;const o=document.createElement("div");o.id="tutO";
@@ -1619,6 +1622,27 @@ function startFf(){if(document.getElementById("ffo"))return;
   r.innerHTML=r.innerHTML.replace(new RegExp("\u{1FA99}","gu"),'<em class="mc"></em>').replace(new RegExp("\u{1F48E}","gu"),'<em class="md"></em>');r.querySelector(".ubi2").style.setProperty("--m",M[1]);
   o.append(r);hp(stars>=3?"jackpot":"double");try{window.saveNow()}catch(e){}
   r.addEventListener("click",e=>{if(e.target.tagName=="BUTTON"){o.classList.add("out");setTimeout(()=>o.remove(),250);try{draw()}catch(_){}}})}}
+// --- tickets de mini-jeux
+const TKR=8*60000,TKM=5;if(S.tk==null){S.tk=3;S.tkt=Date.now()}
+const tkRegen=()=>{const n=Date.now();S.tkt=S.tkt||n;if(S.tk>=TKM){S.tkt=n;return}while(S.tk<TKM&&n-S.tkt>=TKR){S.tk++;S.tkt+=TKR}if(S.tk>=TKM)S.tkt=n};
+window.addTickets=k=>{S.tk=(S.tk||0)+k;try{gmUpd()}catch(e){}};
+["fe","fu","ffb"].forEach(id=>{const e=document.getElementById(id);if(e)e.style.display="none"});
+const gmb=document.createElement("button");gmb.id="gmb";document.getElementById("acts")?.append(gmb);
+const mmss2=l=>{const t=Math.max(0,Math.ceil(l/1000));return Math.floor(t/60)+":"+String(t%60).padStart(2,"0")};
+const GMS=[{k:"fe",ic:"⚡",n:"Frappe éclair",d:"Touche les pièces, évite les bombes. 20 secondes de folie !",rec:()=>S.feb,go:()=>startFe(),c:"#ffd84a"},
+{k:"fu",ic:"🧩",n:"Fusion de pièces",d:"Glisse pour fusionner les pièces et atteindre le meilleur matériau.",rec:()=>S.fub,go:()=>startFu(),c:"#7ed3ff"},
+{k:"ff",ic:"🔨",n:"Forge parfaite",d:"Frappe au bon moment. Vise le centre doré pour une frappe parfaite !",rec:()=>S.ffb,go:()=>startFf(),c:"#ff8a3d"}];
+const gp=document.createElement("div");gp.id="gmp";gp.hidden=true;document.body.append(gp);
+const gmUpd=()=>{tkRegen();const t="🎮 Jeux · 🎟️ "+S.tk;if(gmb.textContent!==t)gmb.textContent=t;gmb.classList.toggle("rd",S.tk>0);
+ if(!gp.hidden){const nx=gp.querySelector(".gnx");if(nx)nx.textContent=S.tk>=TKM?"Stock plein ("+TKM+" max en recharge)":"Prochain ticket dans "+mmss2(S.tkt+TKR-Date.now());const tc=gp.querySelector(".gtk b");if(tc)tc.textContent=S.tk;gp.querySelectorAll(".gpl").forEach(b=>b.disabled=S.tk<1)}};
+const gmOpen=()=>{tkRegen();gp.innerHTML=`<div class="gbx"><button class="gx">✕</button><h2>Mini-jeux</h2><div class="gtk">🎟️ <b>${S.tk}</b><span>tickets</span></div><small class="gnx"></small>
+ ${GMS.map((g,i)=>`<div class="gcd" style="--c:${g.c}"><i>${g.ic}</i><div><b>${g.n}</b><small>${g.d}</small><em>${g.rec()?"Record : "+g.rec()+" pts":"Pas encore joué"}</em></div><button class="gpl" data-i="${i}">Jouer<br><span>🎟️ 1</span></button></div>`).join("")}
+ <div class="gin"><b>Gagner des tickets</b><span>⏱️ +1 toutes les 8 min (jusqu’à ${TKM})</span><span>🎁 Roulette du cadeau</span><span>💖 Pièce rose</span><span>🏆 Nouveau matériau : +2</span></div></div>`;
+ gp.hidden=false;gmUpd();
+ gp.querySelector(".gx").onclick=()=>{gp.hidden=true};gp.onclick=e=>{if(e.target===gp)gp.hidden=true};
+ gp.querySelectorAll(".gpl").forEach(b=>b.onclick=()=>{if(S.tk<1){try{toast("Plus de tickets !")}catch(_){}return}S.tk--;if(S.tk<TKM&&S.tk==TKM-1)S.tkt=Date.now();gp.hidden=true;gmUpd();try{window.saveNow()}catch(_){}GMS[+b.dataset.i].go()})};
+gmb.onclick=gmOpen;setInterval(gmUpd,1000);gmUpd();
+{let lp=S.tkP==null?S.p:S.tkP;S.tkP=lp;setInterval(()=>{if(S.p>S.tkP){const d=S.p-S.tkP;S.tkP=S.p;addTickets(2*d);try{toast("Nouveau matériau : +"+2*d+" 🎟️ tickets de mini-jeu")}catch(_){}}else if(S.p<S.tkP)S.tkP=S.p},1500)}
 // --- réglages : volumes, tutoriel, installation
 let inst=null;addEventListener("beforeinstallprompt",e=>{e.preventDefault();inst=e});
 const P=document.getElementById("panel");new MutationObserver(()=>{if(view!=="r"||P.querySelector("#vols"))return;const hd=[...P.querySelectorAll("h3")].find(h=>/Sauvegarde/.test(h.textContent));if(!hd)return;
@@ -1916,6 +1940,28 @@ const st=document.createElement("style");st.textContent=`
 #ffo .fr button{width:100%;min-height:50px;margin-top:10px;border:0;border-radius:14px;background:#2ec4b6;color:#062a30;font-size:1.1rem;box-shadow:none;text-shadow:none}
 #ffo .fnx{display:block;margin-top:10px;color:#e0b8a8;font-size:.75rem}
 #ffo em.md{width:1em;height:.9em}
+#gmb{flex:1;min-height:44px;border-radius:14px;background:#26357f;color:#c5d0ff;border:0;box-shadow:none;text-shadow:none;font-size:.9rem;white-space:nowrap}
+#gmb.rd{background:linear-gradient(#c98bff,#7a3fe0);color:#fff;animation:qp 1.4s ease-in-out infinite}
+#gmp{position:fixed;inset:0;bottom:calc(0px - var(--gap,0px));z-index:70;background:#05081ee6;display:flex;align-items:center;justify-content:center;padding:14px;font-family:Nunito,system-ui,sans-serif;font-weight:900}
+#gmp[hidden]{display:none}
+#gmp .gbx{position:relative;width:100%;max-width:400px;max-height:100%;overflow-y:auto;text-align:center;background:linear-gradient(#2a2f86,#141a5c);border:3px solid #b06bff;border-radius:24px;padding:18px 14px 14px;box-shadow:0 0 30px #b06bff55,0 8px 0 #05080f;color:#fff;text-shadow:none;animation:frin .4s cubic-bezier(.2,1.4,.4,1)}
+#gmp .gx{position:absolute;right:10px;top:10px;width:36px;height:36px;min-height:0;padding:0;border:0;border-radius:50%;background:#26357f;color:#c5d0ff;box-shadow:none;text-shadow:none}
+#gmp h2{margin:0;font-size:1.7rem;text-transform:uppercase;background:linear-gradient(#fffbd0 10%,#ffd84a 50%,#ff8a1f 95%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 3px 0 #5a2a00)}
+#gmp .gtk{display:inline-flex;align-items:baseline;gap:6px;margin:8px 0 2px;padding:4px 16px;border-radius:16px;background:#080a26;font-size:1.5rem}
+#gmp .gtk b{font-size:2rem;color:#ffd84a}
+#gmp .gtk span{font-size:.85rem;color:#aeb9ee}
+#gmp .gnx{display:block;color:#aeb9ee;font-size:.8rem;margin-bottom:10px}
+#gmp .gcd{display:flex;align-items:center;gap:10px;margin:8px 0;padding:10px;border-radius:18px;background:#ffffff10;border-left:5px solid var(--c);text-align:left}
+#gmp .gcd>i{font-style:normal;font-size:2.2rem;width:52px;height:52px;flex:none;display:grid;place-items:center;border-radius:14px;background:#080a26;box-shadow:0 0 14px var(--c)}
+#gmp .gcd>div{flex:1;min-width:0}
+#gmp .gcd b{display:block;font-size:1.05rem;color:var(--c)}
+#gmp .gcd small{display:block;color:#c5d0ff;font-size:.72rem;line-height:1.25;margin:2px 0}
+#gmp .gcd em{font-style:normal;color:#8e9bd8;font-size:.7rem}
+#gmp .gpl{flex:none;min-width:70px;min-height:56px;border:0;border-radius:14px;background:linear-gradient(#3ee0d0,#0fa89c);color:#062a30;font-size:1rem;line-height:1.1;box-shadow:0 4px #05524b;text-shadow:none}
+#gmp .gpl span{font-size:.75rem}
+#gmp .gpl:disabled{background:#3b4789;color:#8e9bd8;box-shadow:none;filter:none}
+#gmp .gin{display:flex;flex-direction:column;gap:3px;margin-top:10px;padding:10px;border-radius:14px;background:#080a26aa;font-size:.78rem;color:#c5d0ff;text-align:left}
+#gmp .gin b{color:#fff;font-size:.85rem}
 .syn{display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px;background:#1c2766;border-radius:12px;padding:8px 10px;margin-bottom:6px;opacity:.6}.syn.ok{opacity:1;box-shadow:inset 0 0 0 2px #2ec4b6}
 .syn b{flex:1 0 100%;font-size:.9rem}.syn span{flex:1;font-size:.75rem;color:#aeb9ee}.syn em{font-style:normal;font-size:.8rem;color:#ffd84a}
 #vols .vr{display:flex;align-items:center;gap:10px}#vols .vr span{flex:0 0 38%}#vols input[type=range]{flex:1;accent-color:#ffd84a;min-height:30px}
