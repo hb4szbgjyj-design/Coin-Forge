@@ -463,7 +463,7 @@ else{const rem=Math.max(0,goal()-S.t),a=auto();etaEl.textContent=a>0?"→ "+T[S.
 qb.textContent="";const qt2=()=>qb.textContent="Achat "+QM[qm]+" · ⭐ conseillé";qt2();qb.onclick=()=>{qm=(qm+1)%3;qt2()};
 if(!S.k)setTimeout(()=>toast("Touchez la pièce pour gagner de l’argent !"),1200);
 let tk=0;setInterval(()=>{const n=Date.now();tk++;if(n-cl>800)cmb=Math.max(0,cmb-3);
-cmbEl.textContent=(n<lk?"🔥 Ruée x7 "+Math.ceil((lk-n)/1000)+" s  ":"")+(cmb>=2?"Combo x"+(1+cmb/50*(1+.25*S.gs[10])).toFixed(1):"");
+{if(!cmbEl.firstChild||!cmbEl.querySelector(".cbx"))cmbEl.innerHTML='<div class="cbx"><span class="cbl">COMBO</span><b class="cbv"></b><i class="cbb"><u></u></i></div>';const bx=cmbEl.querySelector(".cbx"),on=cmb>=2,mx=1+(1+.25*S.gs[10]),v=1+cmb/50*(1+.25*S.gs[10]),lv=cmb>=50?3:cmb>=30?2:cmb>=12?1:0;bx.classList.toggle("on",on);bx.dataset.l=lv;if(on){const t=cmb>=50?"x"+v.toFixed(1)+" MAX":"x"+v.toFixed(1),cv=bx.querySelector(".cbv");if(cv.textContent!==t){cv.textContent=t;cv.classList.remove("bp");void cv.offsetWidth;cv.classList.add("bp")}bx.querySelector("u").style.width=Math.min(100,cmb*2)+"%"}}
 S.pt=(S.pt||0)+.25;ensureDQ();
 A.forEach((a,i)=>{if(!S.a.includes(i)&&a[1]()){S.a.push(i);S.g++;toast("Succès : "+a[0]+" (+1 \u{1F48E})")}});
 if(S.gs[3]&&tk%Math.max(4,Math.round(40/S.gs[3]))==0){const i=best();if(i!==null&&S.c>=price(i)){S.c-=price(i);S.o[i]++;S.nb=(S.nb||0)+1}}
@@ -556,6 +556,32 @@ button{min-height:40px}
 #rlt .rgo{width:calc(100% - 28px);min-height:52px;margin:0 14px;border:0;border-radius:16px;background:linear-gradient(#ffe36b,#ff9f1c);color:#3a2300;font-size:1.2rem;text-shadow:none;box-shadow:0 4px #8a4a00}
 #rlt .rgo:disabled{filter:none;opacity:.6}
 #rlt em.md{width:1em;height:.9em}
+.gi{position:relative;display:inline-block;width:1.6em;height:1.4em;vertical-align:middle;font-style:normal}
+.gi em.mc,.gi em.md{position:absolute;margin:0}
+.gi .tkt{position:absolute;background:var(--c)}
+.gi .tkt i{font-size:.8em;color:#14205a}
+.gi em.fall{animation:gfall 1s ease-in infinite}
+@keyframes gfall{0%{transform:translateY(-.3em);opacity:0}30%{opacity:1}100%{transform:translateY(.4em);opacity:0}}
+.gi .gbar{position:absolute;left:.12em;top:.62em;width:1.3em;height:.45em;background:linear-gradient(#fff6b0,#ffd84a 45%,#c98a10);clip-path:polygon(12% 0,88% 0,100% 100%,0 100%);border-radius:2px;filter:drop-shadow(0 2px 0 #7a4a00)}
+.gi .gbar.b2{top:.22em;left:.32em;width:1em}
+.gi .gcr{position:absolute;left:.62em;top:-.5em;font-size:.6em;font-style:normal}
+#combo{bottom:4px!important;font-size:1rem!important;color:#fff!important;text-shadow:none!important}
+#combo .cbx{display:inline-flex;align-items:center;gap:8px;padding:4px 12px 4px 10px;border-radius:20px;background:#080a26cc;border:2px solid #ffd84a;box-shadow:0 0 12px #ffd84a66;opacity:0;transform:scale(.6) translateY(8px);transition:opacity .2s,transform .25s cubic-bezier(.2,1.6,.4,1),border-color .3s,box-shadow .3s}
+#combo .cbx.on{opacity:1;transform:none}
+#combo .cbl{font-size:.62rem;letter-spacing:.12em;color:#aeb9ee}
+#combo .cbv{font-size:1.15rem;min-width:3.2em;text-align:left;background:linear-gradient(#fffbd0,#ffd84a 55%,#ff9f1c);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 2px 0 #5a2a00)}
+#combo .cbv.bp{animation:cbp .22s ease-out}
+@keyframes cbp{50%{transform:scale(1.25)}}
+#combo .cbb{display:block;width:70px;height:7px;border-radius:5px;background:#ffffff1a;overflow:hidden}
+#combo .cbb u{display:block;height:100%;width:0;background:linear-gradient(90deg,#ffd84a,#ff9f1c);transition:width .25s}
+#combo .cbx[data-l="1"]{border-color:#ff9f1c;box-shadow:0 0 16px #ff9f1c88}
+#combo .cbx[data-l="2"]{border-color:#ff5a1f;box-shadow:0 0 20px #ff5a1faa}
+#combo .cbx[data-l="2"] .cbb u{background:linear-gradient(90deg,#ff9f1c,#ff3b5c)}
+#combo .cbx[data-l="3"]{border-color:#ff3b5c;box-shadow:0 0 26px #ff3b5c,0 0 50px #ff5cc088;animation:qp .5s ease-in-out infinite}
+#combo .cbx[data-l="3"] .cbb u{background:linear-gradient(90deg,#ff3b5c,#ff5cc0,#ffd84a)}
+#combo .cbx[data-l="3"] .cbl::before{content:"🔥 "}
+
+
 .shg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .st{background:#26357f;border-radius:16px;padding:14px 8px 10px;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center}
 .st i{font-style:normal;font-size:2.4rem;line-height:1}
@@ -610,21 +636,30 @@ window.openChest=(title)=>{rw=draw3();done=false;ttl.textContent=title||"Choisis
   msg.textContent=res||r[1];ok.hidden=false;sfx.win();if(S.vib&&navigator.vibrate)navigator.vibrate([20,40,20]);draw();setTimeout(()=>{if(box.hidden)return;box.hidden=true;try{window.bonusShow&&bonusShow(r[0],r[1],res)}catch(_){}},1100)};row.append(b)});
  box.hidden=false;sfx.chime()};
 ok.onclick=()=>{box.hidden=true};
-const GPOOL=[["💵","Poignée de pièces",22,()=>gCoins(500),gLbl(500),"c"],
-["💰","Sac de pièces",20,()=>gCoins(1000),gLbl(1000),"c"],
-["👛","Bourse de pièces",14,()=>gCoins(2000),gLbl(2000),"c"],
-["💸","Pluie de pièces",12,()=>gCoins(3000),gLbl(3000),"r"],
-["📦","Coffret de pièces",9,()=>gCoins(5000),gLbl(5000),"r"],
-["🧈","Lingot d’or",7,()=>gCoins(10000),gLbl(10000),"r"],
+const P=(x,y,sz)=>`left:${(x/sz).toFixed(2)}em;top:${(y/sz).toFixed(2)}em;font-size:${sz}em`;
+const gC=(pts,sz=.62)=>'<span class="gi">'+pts.map(([x,y])=>`<em class="mc" style="${P(x,y,sz)}"></em>`).join("")+'</span>';
+const gT=cs=>'<span class="gi">'+cs.map((c,k)=>`<span class="tkt" style="--c:${c};${P(.05+k*.25,.3+k*.1,.55)};transform:rotate(${cs.length>1?-14+k*14:-8}deg)"><i>${cs.length>1?["⚡","🧩","🔨"][k]:"?"}</i></span>`).join("")+'</span>';
+const gE=n=>{const L=n==1?[[.3,.12,1.1,0]]:n==3?[[0,.38,.75,-18],[.42,.08,.85,0],[.9,.38,.75,18]]:[[-.08,.55,.6,-28],[.25,.2,.66,-12],[.58,.02,.72,0],[.92,.2,.66,12],[1.22,.55,.6,28]];return '<span class="gi">'+L.map(([x,y,z,r])=>`<em class="md" style="${P(x,y,z)};transform:rotate(${r}deg)"></em>`).join("")+'</span>'};
+const GI={poi:gC([[.5,.3]],.8),sac:gC([[.2,.45],[.75,.3]],.65),bou:gC([[.1,.55],[.8,.55],[.45,.1]],.6),
+plu:'<span class="gi">'+[[.05,0],[.8,.12],[.4,.5],[1.05,.75],[.05,.85]].map(([x,y],k)=>`<em class="mc fall" style="${P(x,y,.45)};animation-delay:${k*.2}s"></em>`).join("")+'</span>',
+cof:gC([[0,.72],[.55,.72],[1.1,.72],[.27,.33],[.82,.33],[.55,-.05]],.52),lin:'<span class="gi"><i class="gbar"></i><i class="gbar b2"></i></span>',
+trs:'<span class="gi">'+[[0,.8],[.55,.8],[1.1,.8],[.27,.42],[.82,.42]].map(([x,y])=>`<em class="mc" style="${P(x,y,.52)}"></em>`).join("")+'<i class="gcr">👑</i></span>',
+tk1:gT(["linear-gradient(90deg,#ffd84a,#7ed3ff,#ff8a3d)"]),tk3:gT(["#ffd84a","#7ed3ff","#ff8a3d"])};
+const GPOOL=[[GI.poi,"Poignée de pièces",22,()=>gCoins(500),gLbl(500),"c"],
+[GI.sac,"Sac de pièces",20,()=>gCoins(1000),gLbl(1000),"c"],
+[GI.bou,"Bourse de pièces",14,()=>gCoins(2000),gLbl(2000),"c"],
+[GI.plu,"Pluie de pièces",12,()=>gCoins(3000),gLbl(3000),"r"],
+[GI.cof,"Coffret de pièces",9,()=>gCoins(5000),gLbl(5000),"r"],
+[GI.lin,"Lingot d’or",7,()=>gCoins(10000),gLbl(10000),"r"],
 ["🎰","Jackpot",4,()=>gCoins(30000),gLbl(30000),"e"],
 ["👑","Trésor royal",1.5,()=>gCoins(100000),gLbl(100000),"l"],
-["🏆","Méga trésor",.5,()=>gCoins(300000),gLbl(300000),"l"],
+[GI.trs,"Méga trésor",.5,()=>gCoins(300000),gLbl(300000),"l"],
 ["🏺","Relique",4,()=>window.giveRelic(0),()=>"Relique","e"],
-["🎟️","Ticket de jeu",10,()=>"1 ticket "+addTickets("rnd"),()=>"1 ticket","r"],
-["🎫","Pack de tickets",3,()=>{addTickets("fe");addTickets("fu");addTickets("ff");return "1 ticket de chaque jeu"},()=>"Pack x3","e"],
-["\u{1F48E}","+1 \u{1F48E}",4,()=>{S.g+=1;return "+1 \u{1F48E}"},()=>"+1 \u{1F48E}","r"],
-["\u{1F48E}","+3 \u{1F48E}",1.5,()=>{S.g+=3;return "+3 \u{1F48E}"},()=>"+3 \u{1F48E}","e"],
-["\u{1F48E}","+5 \u{1F48E}",.5,()=>{S.g+=5;return "+5 \u{1F48E}"},()=>"+5 \u{1F48E}","l"]];
+[GI.tk1,"Ticket de jeu",10,()=>"1 ticket "+addTickets("rnd"),()=>"1 ticket","r"],
+[GI.tk3,"Pack de tickets",3,()=>{addTickets("fe");addTickets("fu");addTickets("ff");return "1 ticket de chaque jeu"},()=>"Pack x3","e"],
+[gE(1),"+1 \u{1F48E}",4,()=>{S.g+=1;return "+1 \u{1F48E}"},()=>"+1 \u{1F48E}","r"],
+[gE(3),"+3 \u{1F48E}",1.5,()=>{S.g+=3;return "+3 \u{1F48E}"},()=>"+3 \u{1F48E}","e"],
+[gE(5),"+5 \u{1F48E}",.5,()=>{S.g+=5;return "+5 \u{1F48E}"},()=>"+5 \u{1F48E}","l"]];
 const pick1=()=>{const tot=GPOOL.reduce((a,r)=>a+r[2],0);let x=Math.random()*tot;for(const r of GPOOL){x-=r[2];if(x<=0)return r}return GPOOL[0]};
 const RN={c:"Commun",r:"Rare",e:"Épique",l:"Légendaire"};
 const rl=document.createElement("div");rl.id="rlt";rl.hidden=true;
@@ -748,10 +783,10 @@ body.pg #avtop{display:none}
 </style>
 <script>(()=>{
 const cur=()=>ACC.list.find(a=>a.id==ACC.cur);
-const RL=[["🧑‍🔧","Casque d’ouvrier",0],["🔨","Marteau",0],["⚙️","Engrenage",0],["🧾","Facture",0],["🛏️","Lit de camp",0],["🎀","Ruban rose",0],["🎯","Cible",0],["🗝️","Clé ancienne",0],
-["👑","Couronne",0],["🥊","Gant de forge",0],["🏭","Grande usine",0],["🏷️","Étiquette",0],["⏳","Sablier",0],["🦄","Licorne",0],["🗡️","Dague",0],["🐲","Dragon",0],
-["🎩","Haut-de-forme",0],["⚒️","Marteau de forge",0],["🚂","Locomotive",0],["🎟️","Coupon",0],["🌙","Lune d’argent",0],["🌸","Fleur de cerisier",0],["🎲","Dé pipé",0],["🧭","Boussole",0],
-["🌞","Soleil éternel",0],["🔱","Trident",0],["🌍","Monde",0],["📜","Parchemin",0],["🧞","Génie",0],["🌈","Arc-en-ciel",0],["🦂","Scorpion",0],["🔮","Boule de cristal",0]];
+const RL=[["💰","Sac d’or",0],["🔨","Marteau",0],["⚙️","Engrenage",0],["🧾","Facture",0],["🛏️","Lit de camp",0],["🎀","Ruban rose",0],["🎯","Cible",0],["🗝️","Clé ancienne",0],
+["👑","Couronne",0],["🧤","Gant de forge",0],["🏭","Grande usine",0],["🏷️","Étiquette",0],["⏳","Sablier",0],["🦄","Licorne",0],["🗡️","Dague",0],["🐲","Dragon",0],
+["🎩","Haut-de-forme",0],["⚒️","Marteau de forge",0],["🚂","Locomotive",0],["✂️","Coupon de réduction",0],["🌙","Lune d’argent",0],["🌸","Fleur de cerisier",0],["🎲","Dé pipé",0],["🧭","Boussole",0],
+["🏦","Banque royale",0],["💪","Bras d’acier",0],["🏗️","Grue géante",0],["🤝","Pacte du marchand",0],["⏰","Réveil enchanté",0],["🦩","Flamant rose",0],["💥","Coup fatal",0],["🗺️","Carte au trésor",0]];
 const RN=["Commune","Rare","Épique","Légendaire","Mythique","Divin"],RC=["#aeb9ee","#4da3ff","#b06bff","#ffc71f","#ff4d6d","#3df5e6"],MR=5;
 const own=()=>(S.rl=S.rl&&S.rl.length?S.rl:[0]);
 const RT=["Gains","Clic","Production","Remise","Hors ligne","Pièce rose","Critique","Trésor"],NT=8,RV=[4,10,20,40,70,110],MAXL=1,SLOTU=[0,2,4,7,10,14,18],SH=[],UPC=[1,1,1,1,1];
