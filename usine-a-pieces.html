@@ -1422,7 +1422,7 @@ const TS=[{s:"#coin",t:"Touche la pièce",p:"Chaque touche te rapporte des pièc
 {s:"#bar",t:"Ta barre de matériau",p:"Remplis-la pour passer au matériau suivant : Charbon, Bois, Cuivre… Chaque nouveau matériau double tous tes gains !"},
 {s:"#themes",t:"Les améliorations",p:"👆 Frappe : clics plus forts · 🏭 Production : pièces automatiques · ⚡ Bonus et ✨ Spécial : multiplicateurs. Tu peux aussi glisser l’écran vers le haut."},
 {s:"#gift",t:"Le cadeau",p:"Un coffre t’attend toutes les heures. Le compteur t’indique quand revenir."},
-{s:"#gmb",t:"Les mini-jeux",p:"3 mini-jeux, chacun avec son ticket : ⚡ Frappe, 🧩 Fusion, 🔨 Forge. Tu reçois 2 tickets au hasard toutes les 10 min, et la pièce rose et le cadeau en donnent aussi !"},
+{s:"#gmb",t:"Les mini-jeux",p:"3 mini-jeux, chacun avec son ticket : ⚡ Frappe, 🧩 Fusion, 🔨 Forge. Tu reçois 1 ticket au hasard toutes les 10 min, et la pièce rose et le cadeau en donnent aussi !"},
 {s:"#bur",t:"Le menu ☰",p:"Prestige, Boutique, Reliques, Quêtes et ton profil se trouvent ici."},
 {s:null,t:"La pièce rose",p:"Une pièce rose traverse souvent l’écran : attrape-la ! C’est la seule source de boosts (x2, x3, x7, Frénésie), et elle peut aussi donner un ticket ou une relique. À toi de jouer !",ic:"\u{1F496}"}];
 function tut(){if(S.tut||document.getElementById("tutO"))return;let k=0,tc=0;const o=document.createElement("div");o.id="tutO";
@@ -1626,8 +1626,8 @@ if(typeof S.tk!="object"||!S.tk){const n=typeof S.tk=="number"?S.tk:2;S.tk={fe:n
 const tkTot=()=>TK.reduce((a,t)=>a+(S.tk[t.k]||0),0),tkRnd=()=>TK[Math.floor(Math.random()*3)].k;
 const tkI=k=>{const t=TK.find(x=>x.k==k);return `<span class="tkt" style="--c:${t.c}"><i>${t.ic}</i></span>`};
 let tkNew=[];
-const tkRegen=()=>{const n=Date.now();S.tkt=S.tkt||n;if(tkTot()>=TKM){S.tkt=n;return}while(tkTot()<TKM&&n-S.tkt>=TKR){for(let j=0;j<2;j++){const k=tkRnd();S.tk[k]=(S.tk[k]||0)+1;tkNew.push(k)}S.tkt+=TKR}if(tkTot()>=TKM)S.tkt=n;
- if(tkNew.length){const c={};tkNew.forEach(k=>c[k]=(c[k]||0)+1);tkNew=[];try{toast("Nouveaux tickets : "+Object.keys(c).map(k=>"+"+c[k]+" "+TK.find(t=>t.k==k).n).join(", "))}catch(_){}}};
+const tkRegen=()=>{const n=Date.now();S.tkt=S.tkt||n;if(tkTot()>=TKM){S.tkt=n;return}while(tkTot()<TKM&&n-S.tkt>=TKR){{const k=tkRnd();S.tk[k]=(S.tk[k]||0)+1;tkNew.push(k)}S.tkt+=TKR}if(tkTot()>=TKM)S.tkt=n;
+ if(tkNew.length){const c={};tkNew.forEach(k=>c[k]=(c[k]||0)+1);tkNew=[];try{toast("Ticket offert : "+Object.keys(c).map(k=>"+"+c[k]+" "+TK.find(t=>t.k==k).n).join(", "))}catch(_){}}};
 window.addTickets=(k,q=1)=>{const kk=k=="rnd"?tkRnd():k;S.tk[kk]=(S.tk[kk]||0)+q;try{gmUpd()}catch(e){}return TK.find(t=>t.k==kk).n};
 ["fe","fu","ffb"].forEach(id=>{const e=document.getElementById(id);if(e)e.style.display="none"});
 const gmb=document.createElement("button");gmb.id="gmb";document.getElementById("acts")?.append(gmb);
@@ -1643,7 +1643,7 @@ const gmUpd=()=>{tkRegen();const sig=TK.map(t=>S.tk[t.k]||0).join(",");if(sig!==
 const gmOpen=()=>{tkRegen();gp.innerHTML=`<div class="gbx"><button class="gx">✕</button><h2>Mini-jeux</h2><small class="gsb">Chaque jeu a son propre ticket</small>
  ${GMS.map((g,i)=>`<div class="gcd" style="--c:${g.c}"><i>${g.ic}</i><div><b>${g.n}</b><small>${g.d}</small><em>${g.rec()?"Record : "+g.rec()+" pts":"Pas encore joué"}</em></div><button class="gpl" data-i="${i}">Jouer<br><span>${tkI(g.k)} <u>${S.tk[g.k]||0}</u></span></button></div>`).join("")}
  <div class="gin"><b>🎟️ Comment gagner des tickets ?</b>
- <div class="gw"><i class="gwi">⏱️</i><div><b>2 tickets offerts toutes les 10 min</b><small>Un jeu tiré au hasard pour chaque ticket · prochains dans <span class="gnx"></span></small></div></div>
+ <div class="gw"><i class="gwi">⏱️</i><div><b>1 ticket offert toutes les 10 min</b><small>Pour un jeu tiré au hasard · prochain dans <span class="gnx"></span></small></div></div>
  <div class="gw"><i class="gwi"><em class="pc"></em></i><div><b>La pièce rose</b><small>Surtout des boosts, mais parfois un ticket ou une relique</small></div></div>
  <div class="gw"><i class="gwi">🎁</i><div><b>Le cadeau</b><small>La roulette contient des tickets, et parfois un pack des 3</small></div></div></div></div>`;
  gp.hidden=false;gmUpd();
