@@ -611,9 +611,9 @@ let lastP=S.p;setInterval(()=>{if(S.p>lastP){toast("Nouveau matériau : "+T[S.p]
 })();
 </script>
 <script>(()=>{const m=document.getElementById("menu"),u=()=>document.documentElement.style.setProperty("--mh",m.offsetHeight+"px");u();addEventListener("resize",u);addEventListener("orientationchange",u);setInterval(u,1000);if(window.ResizeObserver)new ResizeObserver(u).observe(m)})()</script><style>
-#bur{position:fixed;left:10px;top:8px;z-index:45;width:44px;height:44px;min-height:0;padding:0;border-radius:12px;background:#26357f;border:0;color:#fff;font-size:1.5rem;line-height:1;box-shadow:0 3px #0f1a4d;text-shadow:none}
+#bur{position:fixed;left:10px;top:calc(8px + env(safe-area-inset-top,0px));z-index:45;width:44px;height:44px;min-height:0;padding:0;border-radius:12px;background:#26357f;border:0;color:#fff;font-size:1.5rem;line-height:1;box-shadow:0 3px #0f1a4d;text-shadow:none}
 #bur .dot{position:absolute;top:4px;right:4px;width:11px;height:11px;border-radius:50%;background:#ff4d6d;border:2px solid #26357f}
-#menu{position:fixed!important;left:10px!important;right:auto!important;top:58px!important;bottom:auto!important;z-index:44;display:none!important;flex-direction:column;gap:4px!important;width:200px;padding:8px!important;border-radius:16px;background:#0f1a4d;box-shadow:0 8px 24px #000a}
+#menu{position:fixed!important;left:10px!important;right:auto!important;top:calc(58px + env(safe-area-inset-top,0px))!important;bottom:auto!important;z-index:44;display:none!important;flex-direction:column;gap:4px!important;width:200px;padding:8px!important;border-radius:16px;background:#0f1a4d;box-shadow:0 8px 24px #000a}
 #menu.open{display:flex!important}
 #menu button{flex:none!important;display:flex;align-items:center;gap:8px;justify-content:flex-start;text-align:left;white-space:normal!important;min-height:46px!important;font-size:1rem!important;padding:6px 12px!important;color:#e4e9ff!important}
 #menu button.on{box-shadow:none!important}
@@ -624,9 +624,9 @@ body:not(.pg) main{padding-bottom:12px!important}
 b.onclick=e=>{e.stopPropagation();m.classList.toggle("open")};m.addEventListener("click",()=>setTimeout(()=>m.classList.remove("open"),0));document.addEventListener("click",e=>{if(!m.contains(e.target))m.classList.remove("open")});
 setInterval(()=>{const q=(m.children[2]||{}).textContent||"";dot.hidden=!window.nwB},500)})()</script>
 <style>
-#bur{left:12px!important;top:8px!important;width:46px!important;height:38px!important;border:3px solid #14205a!important;background:#2b3a8f!important;border-radius:14px!important;font-size:1.25rem!important;box-shadow:none!important}
+#bur{left:12px!important;top:calc(8px + env(safe-area-inset-top,0px))!important;width:46px!important;height:38px!important;border:3px solid #14205a!important;background:#2b3a8f!important;border-radius:14px!important;font-size:1.25rem!important;box-shadow:none!important}
 #bur .dot{top:-5px!important;right:-5px!important;border-color:#14205a!important}
-#menu{left:12px!important;top:52px!important;border:3px solid #14205a;background:#2b3a8f!important}
+#menu{left:12px!important;top:calc(52px + env(safe-area-inset-top,0px))!important;border:3px solid #14205a;background:#2b3a8f!important}
 #menu button.on{background:#14205a!important}
 #shop{display:none!important}
 body.up main>#shop{display:block!important;max-height:none!important;overflow:visible!important;flex:none!important;order:3}
@@ -669,7 +669,7 @@ body.acc main>#accpg{display:block!important}
 #accpg .fr{width:50px;height:50px;min-height:50px!important;padding:0!important;display:grid;place-items:center;background:#1c2766!important;border-radius:12px!important}#accpg .fr.on{outline:3px solid #ffd84a}
 #accBtn{order:-1;background:#14205a!important;margin-bottom:4px}
 #accBtn .nm{display:flex;flex-direction:column;align-items:flex-start;line-height:1.15}#accBtn small{font-size:.7rem;color:#aeb9ee}
-#avtop{position:fixed;right:12px;top:8px;z-index:45;width:38px;height:38px;min-height:0;padding:0;border-radius:50%;border:3px solid #14205a;background:none;box-shadow:none}
+#avtop{position:fixed;right:12px;top:calc(8px + env(safe-area-inset-top,0px));z-index:45;width:38px;height:38px;min-height:0;padding:0;border-radius:50%;border:3px solid #14205a;background:none;box-shadow:none}
 body.pg #avtop{display:none}
 </style>
 <script>(()=>{
@@ -841,7 +841,7 @@ const _pr=panel;panel=function(){_pr();const on=view=="rel";document.body.classL
 /* barre du haut -> simple croix, tout centré sur la colonne */
 #pghead{position:static!important;background:none!important;padding:12px 0 0!important;justify-content:center!important;border-radius:0!important;margin-bottom:8px}
 #pghead b{flex:none!important;margin:0!important;text-shadow:0 2px 0 #0004;font-size:1.3rem}
-#pghead button{position:fixed!important;top:8px;right:max(12px,calc(50vw - 218px));z-index:46;width:42px;height:42px;min-height:0!important;padding:0!important;border-radius:50%!important;background:#2b3a8f!important;border:3px solid #14205a!important;font-size:1.1rem;line-height:1;color:#fff}
+#pghead button{position:fixed!important;top:calc(8px + env(safe-area-inset-top,0px));right:max(12px,calc(50vw - 218px));z-index:46;width:42px;height:42px;min-height:0!important;padding:0!important;border-radius:50%!important;background:#2b3a8f!important;border:3px solid #14205a!important;font-size:1.1rem;line-height:1;color:#fff}
 #bur{left:max(12px,calc(50vw - 218px))!important}
 #avtop{right:max(12px,calc(50vw - 218px))!important}
 #menu{left:max(12px,calc(50vw - 218px))!important}
