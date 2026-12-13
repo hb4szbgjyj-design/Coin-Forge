@@ -16,7 +16,7 @@
 <meta name="claude:search" content="Un jeu clicker classique en pixel art. On touche la cuve pour gagner des pièces, on achète des améliorations et des robots, et on monte de niveau dans un décor d’usine en métal bleu.">
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@800;900&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root{color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:var(--sb,env(safe-area-inset-bottom,0px))}
 *{box-sizing:border-box}
 html,body{height:100%;margin:0}
 body{font-family:Nunito,system-ui,sans-serif;font-weight:900;color:#fff;text-shadow:0 2px #05080f;background:radial-gradient(circle at 50% 45%,#35507f,#101a30 75%);user-select:none;-webkit-user-select:none}
@@ -468,7 +468,7 @@ if(tk%4==0&&(view=="q"||view=="b"))panel()},250);
 </script>
 <style>
 /* === v4 : mise en page, coffre, sons === */
-body:not(.pg) main{height:100vh;height:calc(var(--fh,100dvh) - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));min-height:0;overflow:hidden;padding:8px 12px calc(var(--mh,76px) + 10px);gap:8px;max-width:460px}
+body:not(.pg) main{height:100vh;height:calc(var(--fh,100dvh) - env(safe-area-inset-top,0px) - var(--sb,env(safe-area-inset-bottom,0px)));min-height:0;overflow:hidden;padding:8px 12px calc(var(--mh,76px) + 10px);gap:8px;max-width:460px}
 body:not(.pg) header{flex:none;display:flex;flex-direction:column;align-items:center;gap:4px}
 h1#lvl{font-size:1.45rem;margin:0;padding:2px 22px;width:auto}
 #bar{width:100%;margin:0;height:26px}
@@ -1046,7 +1046,10 @@ body.pg #swh{display:block;animation:swh 2.4s ease-in-out 3}
 
 body:not(.pg) main{touch-action:none}
 html,body{overscroll-behavior:none}
-html{background:#080a26;min-height:100vh;min-height:100dvh}
+html{background:radial-gradient(ellipse at 50% 38%,#3b2a9c 0%,#1a1458 45%,#080a26 100%) fixed #080a26;min-height:100vh;min-height:100dvh}
+html body{background:none!important}
+:root{--sb:env(safe-area-inset-bottom,0px)}
+@media (display-mode:standalone){:root{--sb:max(6px,calc(env(safe-area-inset-bottom,0px) - 26px))}}
 @media (display-mode:standalone){html{height:100vh;height:var(--fh,100dvh)}}
 @keyframes slup{from{transform:translateY(60px);opacity:0}to{transform:none;opacity:1}}
 main.slup{animation:slup .28s ease-out}
