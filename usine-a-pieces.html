@@ -582,6 +582,25 @@ button{min-height:40px}
 .gbx .gbc .gbe{font-size:.62em;line-height:1}
 .gbx.l .gbc{animation:qp 1s ease-in-out infinite}
 #rlt .ri b .gbx{font-size:1.05em}
+.gme{position:relative;display:inline-block;width:1.5em;height:1.2em;vertical-align:middle}
+.gme em.md{position:absolute!important;margin:0!important;filter:drop-shadow(0 .05em .05em #0008) drop-shadow(0 0 .1em #ffd84a)}
+.gme.n1 em.md{left:.3em;top:.12em;width:.95em!important;height:.95em!important}
+.gme.n3 em.md{width:.7em!important;height:.7em!important}
+.gme.n3 em.md:nth-child(1){left:.02em;top:.4em;transform:rotate(-18deg)}
+.gme.n3 em.md:nth-child(2){left:.4em;top:.08em}
+.gme.n3 em.md:nth-child(3){left:.78em;top:.4em;transform:rotate(18deg)}
+.gme.n5 em.md{width:.58em!important;height:.58em!important}
+.gme.n5 em.md:nth-child(1){left:-.08em;top:.55em;transform:rotate(-28deg)}
+.gme.n5 em.md:nth-child(2){left:.2em;top:.22em;transform:rotate(-14deg)}
+.gme.n5 em.md:nth-child(3){left:.46em;top:.02em}
+.gme.n5 em.md:nth-child(4){left:.72em;top:.22em;transform:rotate(14deg)}
+.gme.n5 em.md:nth-child(5){left:1em;top:.55em;transform:rotate(28deg)}
+.gmt{position:relative;display:inline-block;width:1.5em;height:1.2em;vertical-align:middle}
+.gmt .tkt{position:absolute;font-size:.75em;left:.25em;top:.42em;filter:drop-shadow(0 .05em .05em #0008)}
+.gmt .tkt i{color:#14205a;font-size:.8em}
+.gmt .tkt:nth-child(1):not(:only-child){transform:rotate(-18deg);left:-.05em;top:.2em}
+.gmt .tkt:nth-child(2){left:.25em;top:.4em}
+.gmt .tkt:nth-child(3){transform:rotate(18deg);left:.55em;top:.6em}
 .gmc{position:relative;display:inline-block;width:1.2em;height:1.2em;vertical-align:middle;border-radius:50%;filter:drop-shadow(0 .06em .06em #0008) drop-shadow(0 0 .1em var(--m))}
 .gmc .gms{width:100%;height:100%;display:block;border-radius:50%;background:#05080f;border:.05em solid #05080f;box-sizing:border-box}
 .gmc.l{animation:gmsh 1.6s ease-in-out infinite}
@@ -701,6 +720,8 @@ const CSV=(()=>{const e=document.querySelector("#coin svg.cb");return e?e.outerH
 const RMAT={c:"Fer",r:"Saphir",e:"Améthyste",l:"Or"},rmc=r=>(T.find(t=>t[0]==RMAT[r])||T[0])[1];
 const gM=(r,bd="")=>`<span class="gmc ${r}" style="--m:${rmc(r)}">${CSV}${bd?`<span class="gmb">${bd}</span>`:""}</span>`;
 const BE=n=>`+${n}<em class="md"></em>`,BT='<span class="tkt" style="--c:linear-gradient(90deg,#ffd84a,#7ed3ff,#ff8a3d)"><i>?</i></span>',BT3='🎟️x3';
+const gTk=n=>`<span class="gmt">${(n==1?["linear-gradient(90deg,#ffd84a,#7ed3ff,#ff8a3d)"]:["#ffd84a","#7ed3ff","#ff8a3d"]).map((c,k)=>`<span class="tkt" style="--c:${c}"><i>${n==1?"?":["⚡","🧩","🔨"][k]}</i></span>`).join("")}</span>`;
+const gEc=n=>`<span class="gme n${n}">${'<em class="md"></em>'.repeat(n)}</span>`;
 const GPOOL=[[gM("c"),"Poignée de pièces",22,()=>gCoins(500),gLbl(500),"c"],
 [gM("c"),"Sac de pièces",20,()=>gCoins(1000),gLbl(1000),"c"],
 [gM("c"),"Bourse de pièces",14,()=>gCoins(2000),gLbl(2000),"c"],
@@ -710,12 +731,12 @@ const GPOOL=[[gM("c"),"Poignée de pièces",22,()=>gCoins(500),gLbl(500),"c"],
 [gM("e"),"Jackpot",4,()=>gCoins(30000),gLbl(30000),"e"],
 [gM("l"),"Trésor royal",1.5,()=>gCoins(100000),gLbl(100000),"l"],
 [gM("l"),"Méga trésor",.5,()=>gCoins(300000),gLbl(300000),"l"],
-[gM("e","🏺"),"Relique",4,()=>window.giveRelic(0),()=>"Relique","e"],
-[gM("r",BT),"Ticket de jeu",10,()=>"1 ticket "+addTickets("rnd"),()=>"1 ticket","r"],
-[gM("e",BT3),"Pack de tickets",3,()=>{addTickets("fe");addTickets("fu");addTickets("ff");return "1 ticket de chaque jeu"},()=>"Pack x3","e"],
-[gM("r",BE(1)),"+1 \u{1F48E}",4,()=>{S.g+=1;return "+1 \u{1F48E}"},()=>"+1 \u{1F48E}","r"],
-[gM("e",BE(3)),"+3 \u{1F48E}",1.5,()=>{S.g+=3;return "+3 \u{1F48E}"},()=>"+3 \u{1F48E}","e"],
-[gM("l",BE(5)),"+5 \u{1F48E}",.5,()=>{S.g+=5;return "+5 \u{1F48E}"},()=>"+5 \u{1F48E}","l"]];
+["🏺","Relique",4,()=>window.giveRelic(0),()=>"Relique","e"],
+[gTk(1),"Ticket de jeu",10,()=>"1 ticket "+addTickets("rnd"),()=>"1 ticket","r"],
+[gTk(3),"Pack de tickets",3,()=>{addTickets("fe");addTickets("fu");addTickets("ff");return "1 ticket de chaque jeu"},()=>"Pack x3","e"],
+[gEc(1),"+1 \u{1F48E}",4,()=>{S.g+=1;return "+1 \u{1F48E}"},()=>"+1 \u{1F48E}","r"],
+[gEc(3),"+3 \u{1F48E}",1.5,()=>{S.g+=3;return "+3 \u{1F48E}"},()=>"+3 \u{1F48E}","e"],
+[gEc(5),"+5 \u{1F48E}",.5,()=>{S.g+=5;return "+5 \u{1F48E}"},()=>"+5 \u{1F48E}","l"]];
 const icn=r=>typeof r[0]=="function"?r[0]():r[0];
 const pick1=()=>{const tot=GPOOL.reduce((a,r)=>a+r[2],0);let x=Math.random()*tot;for(const r of GPOOL){x-=r[2];if(x<=0)return r}return GPOOL[0]};
 const RN={c:"Commun",r:"Rare",e:"Épique",l:"Légendaire"};
