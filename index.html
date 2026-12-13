@@ -1644,7 +1644,7 @@ const gmOpen=()=>{tkRegen();gp.innerHTML=`<div class="gbx"><button class="gx">�
  ${GMS.map((g,i)=>`<div class="gcd" style="--c:${g.c}"><i>${g.ic}</i><div><b>${g.n}</b><small>${g.d}</small><em>${g.rec()?"Record : "+g.rec()+" pts":"Pas encore joué"}</em></div><button class="gpl" data-i="${i}">Jouer<br><span>${tkI(g.k)} <u>${S.tk[g.k]||0}</u></span></button></div>`).join("")}
  <div class="gin"><b>🎟️ Comment gagner des tickets ?</b>
  <div class="gw"><i class="gwi">⏱️</i><div><b>1 ticket offert toutes les 10 min</b><small>Pour un jeu tiré au hasard · prochain dans <span class="gnx"></span></small></div></div>
- <div class="gw"><i class="gwi"><em class="pc"></em></i><div><b>La pièce rose</b><small>Surtout des boosts, mais parfois un ticket ou une relique</small></div></div>
+ <div class="gw"><i class="gwi"><em class="pc"></em></i><div><b>La pièce rose</b><small>Attrape-la quand elle traverse l’écran : elle peut donner un ticket</small></div></div>
  <div class="gw"><i class="gwi">🎁</i><div><b>Le cadeau</b><small>La roulette contient des tickets, et parfois un pack des 3</small></div></div></div></div>`;
  gp.hidden=false;gmUpd();
  gp.querySelector(".gx").onclick=()=>{gp.hidden=true};gp.onclick=e=>{if(e.target===gp)gp.hidden=true};
