@@ -1428,7 +1428,7 @@ const feTick=()=>{const l=(S.fe||0)+CD-Date.now();fe.textContent=l>0?"⚡ Frappe
 fe.onclick=()=>{const l=(S.fe||0)+CD-Date.now();if(l>0){try{toast("Frappe éclair dans "+Math.ceil(l/1000)+" s")}catch(e){}return}startFe()};
 function startFe(){if(document.getElementById("fgm"))return;
  const src=document.querySelector("#coin svg.cb"),CS=src?src.outerHTML.replace(/<g clip-path[\s\S]*?<\/g>/,"").replace('class="cb"','class="fcs"'):"";
- const o=document.createElement("div");o.id="fgm";
+ const MC=(T[Math.min(S.p,T.length-1)]||[0,MC])[1],MN=(T[Math.min(S.p,T.length-1)]||["Or"])[0];const o=document.createElement("div");o.id="fgm";
  o.innerHTML='<div class="frays"></div><div class="frays b"></div><div class="fglow"></div>'+
   '<div class="fh"><div class="ftm"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="19" class="tb0"/><circle cx="22" cy="22" r="19" class="tb1"/></svg><span class="ft">20</span></div>'+
   '<div class="fsc"><span class="fs">0</span><small class="fbs"></small></div>'+
@@ -1437,9 +1437,9 @@ function startFe(){if(document.getElementById("fgm"))return;
   '<div class="fi2"><span><b class="lg c"></b>+1</span><span><b class="lg p"></b>+5</span><span>✨ +3</span><span>⏱️ +2 s</span><span>💣 −5</span></div>';
  document.body.append(o);
  const $q=q=>o.querySelector(q),fld=$q(".ff"),tE=$q(".ft"),sE=$q(".fs"),cE=$q(".fc2"),cm=$q(".fcm i"),ring=$q(".tb1"),cd=$q(".fcd");
- o.querySelectorAll(".lg").forEach(e=>{e.innerHTML=CS;e.style.setProperty("--m",e.classList.contains("p")?"#ff7ad9":"#ffc71f")});
+ o.querySelectorAll(".lg").forEach(e=>{e.innerHTML=CS;e.style.setProperty("--m",e.classList.contains("p")?"#ff7ad9":MC)});
  const DUR=20000,best=S.feb||0,RL=2*Math.PI*19;$q(".fbs").textContent=best?"Record "+best:"";ring.style.strokeDasharray=RL;
- let sc=0,shown=0,cb=0,bc=0,hits=0,miss=0,bombs=0,run=0,t0=0,end=0,fz=0;const T=new Set(),later=(fn,ms)=>{const id=setTimeout(()=>{T.delete(id);fn()},ms);T.add(id);return id};
+ let sc=0,shown=0,cb=0,bc=0,hits=0,miss=0,bombs=0,run=0,t0=0,end=0,fz=0;const TMS=new Set(),later=(fn,ms)=>{const id=setTimeout(()=>{TMS.delete(id);fn()},ms);TMS.add(id);return id};
  S.fe=Date.now();
  const mul=()=>Math.min(5,1+Math.floor(cb/5));
  const upd=()=>{const m=mul();cE.textContent="x"+m;cE.dataset.m=m;cm.style.width=(m>=5?100:(cb%5)*20)+"%";sE.classList.remove("bump");void sE.offsetWidth;sE.classList.add("bump")};
@@ -1457,12 +1457,12 @@ function startFe(){if(document.getElementById("fgm"))return;
    const life=ty=="b"?1700:ty=="e"?850:ty=="t"?1000:ty=="p"?750:Math.round(1350-lv*420);
    const e=document.createElement("button");e.className="tg "+ty;
    e.innerHTML=(ty=="c"||ty=="p"?CS:'<b class="ic">'+ICON[ty]+'</b>')+'<i class="rg" style="animation-duration:'+life+'ms"></i>';
-   if(ty=="c"||ty=="p")e.style.setProperty("--m",ty=="p"?"#ff7ad9":"#ffc71f");
+   if(ty=="c"||ty=="p")e.style.setProperty("--m",ty=="p"?"#ff7ad9":MC);
    const [x,y]=spot();e.style.left=x+"px";e.style.top=y+"px";
    if(lv>.45&&ty!="b"){const a=Math.random()*6.283,d=30+lv*40;e.style.transition="transform "+life+"ms linear";requestAnimationFrame(()=>requestAnimationFrame(()=>{if(!e.dataset.done)e.style.transform=`translate(${Math.cos(a)*d}px,${Math.sin(a)*d}px)`}))}
    fld.append(e);
    const kill=later(()=>{if(!e.isConnected||e.dataset.done)return;e.classList.add("gone");setTimeout(()=>e.remove(),220);if(ty=="c"||ty=="e"||ty=="p"){miss++;if(cb>=5)pop(x+6,y+20,"Combo perdu","bad");cb=0;upd()}},life);
-   e.onpointerdown=ev=>{ev.preventDefault();ev.stopPropagation();if(!run||e.dataset.done)return;e.dataset.done=1;clearTimeout(kill);T.delete(kill);const r0=e.getBoundingClientRect(),fr=fld.getBoundingClientRect(),cx=r0.left-fr.left+r0.width/2,cy=r0.top-fr.top+r0.height/2;
+   e.onpointerdown=ev=>{ev.preventDefault();ev.stopPropagation();if(!run||e.dataset.done)return;e.dataset.done=1;clearTimeout(kill);TMS.delete(kill);const r0=e.getBoundingClientRect(),fr=fld.getBoundingClientRect(),cx=r0.left-fr.left+r0.width/2,cy=r0.top-fr.top+r0.height/2;
     if(ty=="b"){bombs++;sc=Math.max(0,sc-5);cb=0;ping(160,50,.2,"sawtooth",.25);hp("bad");e.classList.add("hit");sparks(cx,cy,"#ff4d6d",12);pop(cx-14,cy-30,"−5","bad");o.classList.remove("sh");void o.offsetWidth;o.classList.add("sh")}
     else if(ty=="t"){hits++;end+=2000;sc+=1;ping(700,1400,.1,"triangle");hp("tap");e.classList.add("got");sparks(cx,cy,"#7ed3ff",10);pop(cx-22,cy-30,"+2 s","tm");flash("#7ed3ff33")}
     else{hits++;cb++;bc=Math.max(bc,cb);const m=mul()*(fz?2:1),g=(ty=="e"?3:ty=="p"?5:1)*m;sc+=g;ping(ty=="c"?1050+Math.min(cb,25)*25:1800,ty=="c"?1500+Math.min(cb,25)*25:2700,.11,ty=="c"?"square":"triangle");hp("tap");e.classList.add("got");
@@ -1477,13 +1477,13 @@ function startFe(){if(document.getElementById("fgm"))return;
   if(l<=0){run=0;fin();return}requestAnimationFrame(tick)};
  const go=()=>{cd.remove();run=1;t0=performance.now();end=t0+DUR;spawn();tick()};
  let c=3;const cnt=()=>{cd.textContent=c>0?c:"GO !";cd.classList.remove("in");void cd.offsetWidth;cd.classList.add("in");if(c>0){ping(600,600,.1,"square",.15);c--;later(cnt,650)}else{ping(900,1800,.15,"triangle",.3);later(go,450)}};later(cnt,250);
- function fin(){T.forEach(clearTimeout);T.clear();o.classList.remove("fz");fld.innerHTML="";ping(1200,300,.12,"triangle",.4);
+ function fin(){TMS.forEach(clearTimeout);TMS.clear();o.classList.remove("fz");fld.innerHTML="";ping(1200,300,.12,"triangle",.4);
   const base=Math.max(100,auto()*6,click()*8),v=base*sc,e10=10**Math.floor(Math.log10(Math.max(1,v))),m=v/e10,rw=sc?Math.max(100,e10*(m<1.5?1:m<3.5?2:m<7?5:10)):0,gm=sc>=120?1:0,rec=sc>best&&sc>0;
   if(rw)gain(rw);if(gm)S.g+=gm;let rl="";if(sc>=70&&Math.random()<.3){try{giveRelic(0);rl=" · <b>+1 relique</b>"}catch(e){}}if(rec)S.feb=sc;
   const st=sc>=120?3:sc>=70?2:sc>=30?1:0,acc=hits+miss+bombs?Math.round(100*hits/(hits+miss+bombs)):0;
   fld.innerHTML=`<div class="fr"><h2>${st==3?"Incroyable !":st==2?"Bien joué !":st==1?"Pas mal !":"Terminé"}</h2><div class="fst">${[1,2,3].map(k=>`<span class="${k<=st?"on":""}" style="animation-delay:${.2+k*.22}s">★</span>`).join("")}</div><div class="fx2">${sc}<small> pts</small></div>${rec?'<div class="frec">🏆 Nouveau record !</div>':best?`<div class="fbst">Record : ${best} pts</div>`:""}<div class="fsts"><div><b>${hits}</b><small>Touches</small></div><div><b>${acc} %</b><small>Précision</small></div><div><b>x${Math.min(5,1+Math.floor(bc/5))}</b><small>Combo max</small></div></div><div class="frw">Récompense<br><b>+${f(rw)} \u{1FA99}</b>${gm?" <b>+1 \u{1F48E}</b>":""}${rl}</div><button>Récupérer</button><small class="fnx">${st<3?"★ 30 · ★★ 70 · ★★★ 120 pts (+1 \u{1F48E})":"Prochaine partie dans 6 min"}</small></div>`;
   fld.innerHTML=fld.innerHTML.replace(new RegExp("\u{1FA99}","gu"),'<em class="mc"></em>').replace(new RegExp("\u{1F48E}","gu"),'<em class="md"></em>');hp(st>=3?"jackpot":"double");try{window.saveNow()}catch(e){}
-  if(st>=2){for(let k=0;k<(st==3?26:12);k++){const d=document.createElement("b");d.className="frain";d.innerHTML=CS;d.style.cssText=`left:${Math.random()*100}%;--m:#ffc71f;animation-delay:${Math.random()*1.2}s;animation-duration:${1.6+Math.random()*1.2}s`;fld.append(d);setTimeout(()=>d.remove(),4200)}}
+  if(st>=2){for(let k=0;k<(st==3?26:12);k++){const d=document.createElement("b");d.className="frain";d.innerHTML=CS;d.style.cssText=`left:${Math.random()*100}%;--m:${MC};animation-delay:${Math.random()*1.2}s;animation-duration:${1.6+Math.random()*1.2}s`;fld.append(d);setTimeout(()=>d.remove(),4200)}}
   fld.querySelector("button").onclick=()=>{o.classList.add("out");setTimeout(()=>o.remove(),250);try{draw()}catch(e){}}}}
 // --- réglages : volumes, tutoriel, installation
 let inst=null;addEventListener("beforeinstallprompt",e=>{e.preventDefault();inst=e});
