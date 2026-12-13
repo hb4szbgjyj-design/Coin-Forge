@@ -1574,5 +1574,14 @@ const pol=setInterval(()=>{if(!it.isConnected){clearInterval(pol);return}const a
 const unlock=()=>{const a=AX();if(a&&a.resume)a.resume()};document.addEventListener("pointerdown",unlock,{capture:true});document.addEventListener("touchend",unlock,{capture:true,passive:true});
 const first=()=>{AX()};document.addEventListener("pointerdown",first,{capture:true});document.addEventListener("touchstart",first,{capture:true,passive:true});
 })()</script>
+<script>
+// --- descriptions des améliorations : gain réel (avec tous les bonus actuels)
+(function(){try{
+const dl=(i,fn)=>{const a=fn();S.o[i]++;const b=fn();S.o[i]--;return b-a};
+const upd=()=>{cards.forEach((b,i)=>{if(i>17)return;const sm=b.querySelector("small");if(!sm)return;
+ const t=i<5?"+"+f(dl(i,click))+" par clic":"+"+f(dl(i,auto))+" par sec.";if(sm.textContent!==t)sm.textContent=t})};
+const _dd=draw;draw=function(){_dd();try{upd()}catch(e){}};upd();
+}catch(e){}})();
+</script>
 </body>
 </html>
