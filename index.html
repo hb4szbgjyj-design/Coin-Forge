@@ -582,6 +582,14 @@ button{min-height:40px}
 .gbx .gbc .gbe{font-size:.62em;line-height:1}
 .gbx.l .gbc{animation:qp 1s ease-in-out infinite}
 #rlt .ri b .gbx{font-size:1.05em}
+.gmc{position:relative;display:inline-block;width:1.2em;height:1.2em;vertical-align:middle;border-radius:50%;filter:drop-shadow(0 .06em .06em #0008) drop-shadow(0 0 .1em var(--m))}
+.gmc .gms{width:100%;height:100%;display:block;border-radius:50%;background:#05080f;border:.05em solid #05080f;box-sizing:border-box}
+.gmc.l{animation:gmsh 1.6s ease-in-out infinite}
+@keyframes gmsh{50%{filter:drop-shadow(0 .06em .06em #0008) drop-shadow(0 0 .32em var(--m)) brightness(1.12)}}
+.gmc .gmb{position:absolute;right:-.3em;bottom:-.12em;display:inline-flex;align-items:center;gap:.05em;padding:.04em .14em;border-radius:.3em;background:#080a26;border:.04em solid var(--m);font-size:.3em;font-weight:900;color:#fff;white-space:nowrap;line-height:1.2}
+.gmc .gmb em.md{width:.9em!important;height:.85em!important;margin:0!important}
+.gmc .gmb .tkt{font-size:.75em}
+.gmc .gmb .tkt i{color:#14205a}
 .tok{position:relative;display:inline-grid;place-items:center;width:1.3em;height:1.3em;vertical-align:middle;border-radius:50%;--rim:#9aa3b8;background:radial-gradient(circle at 35% 28%,#ffffff,#e8ecf6 45%,#b8c0d4 100%);border:.07em solid var(--rim);box-shadow:inset 0 0 0 .06em #fff9,inset 0 0 0 .12em #0002,0 .06em 0 #05080f;box-sizing:border-box}
 .tok::before{content:"";position:absolute;inset:.13em;border-radius:50%;border:.025em dashed #0003}
 .tok .tv{position:relative;font-size:.36em;font-weight:900;color:#2a3352;text-shadow:0 .06em 0 #fff;letter-spacing:-.02em}
@@ -689,25 +697,25 @@ plu:'<span class="gi">'+[[.05,0],[.8,.12],[.4,.5],[1.05,.75],[.05,.85]].map(([x,
 cof:gC([[0,.72],[.55,.72],[1.1,.72],[.27,.33],[.82,.33],[.55,-.05]],.52),lin:'<span class="gi"><i class="gbar"></i><i class="gbar b2"></i></span>',
 trs:'<span class="gi">'+[[0,.8],[.55,.8],[1.1,.8],[.27,.42],[.82,.42]].map(([x,y])=>`<em class="mc" style="${P(x,y,.52)}"></em>`).join("")+'<i class="gcr">👑</i></span>',
 tk1:gT(["linear-gradient(90deg,#ffd84a,#7ed3ff,#ff8a3d)"]),tk3:gT(["#ffd84a","#7ed3ff","#ff8a3d"])};
-const kf=v=>v>=1e6?(v/1e6)+"M":v>=1e3?(v/1e3)+"K":String(v);
-const tok=(r,txt,cl="")=>`<span class="tok ${r} ${cl}"><span class="tv">${txt}</span></span>`;
-const gTk=n=>`<span class="gmt">${(n==1?["linear-gradient(90deg,#ffd84a,#7ed3ff,#ff8a3d)"]:["#ffd84a","#7ed3ff","#ff8a3d"]).map((c,k)=>`<span class="tkt" style="--c:${c}"><i>${n==1?"?":["⚡","🧩","🔨"][k]}</i></span>`).join("")}</span>`;
-const GC=(b,r)=>[()=>tok(r,kf(gAmt(b))),"",0,()=>gCoins(b),gLbl(b),r];
-const GPOOL=[[()=>tok("c",kf(gAmt(500))),"Poignée de pièces",22,()=>gCoins(500),gLbl(500),"c"],
-[()=>tok("c",kf(gAmt(1000))),"Sac de pièces",20,()=>gCoins(1000),gLbl(1000),"c"],
-[()=>tok("c",kf(gAmt(2000))),"Bourse de pièces",14,()=>gCoins(2000),gLbl(2000),"c"],
-[()=>tok("r",kf(gAmt(3000))),"Pluie de pièces",12,()=>gCoins(3000),gLbl(3000),"r"],
-[()=>tok("r",kf(gAmt(5000))),"Coffret de pièces",9,()=>gCoins(5000),gLbl(5000),"r"],
-[()=>tok("r",kf(gAmt(10000))),"Lingot d’or",7,()=>gCoins(10000),gLbl(10000),"r"],
-[()=>tok("e",kf(gAmt(30000))),"Jackpot",4,()=>gCoins(30000),gLbl(30000),"e"],
-[()=>tok("l",kf(gAmt(100000))),"Trésor royal",1.5,()=>gCoins(100000),gLbl(100000),"l"],
-[()=>tok("l",kf(gAmt(300000))),"Méga trésor",.5,()=>gCoins(300000),gLbl(300000),"l"],
-["🏺","Relique",4,()=>window.giveRelic(0),()=>"Relique","e"],
-[gTk(1),"Ticket de jeu",10,()=>"1 ticket "+addTickets("rnd"),()=>"1 ticket","r"],
-[gTk(3),"Pack de tickets",3,()=>{addTickets("fe");addTickets("fu");addTickets("ff");return "1 ticket de chaque jeu"},()=>"Pack x3","e"],
-[tok("r","+1",'ec'),"+1 \u{1F48E}",4,()=>{S.g+=1;return "+1 \u{1F48E}"},()=>"+1 \u{1F48E}","r"],
-[tok("e","+3",'ec'),"+3 \u{1F48E}",1.5,()=>{S.g+=3;return "+3 \u{1F48E}"},()=>"+3 \u{1F48E}","e"],
-[tok("l","+5",'ec'),"+5 \u{1F48E}",.5,()=>{S.g+=5;return "+5 \u{1F48E}"},()=>"+5 \u{1F48E}","l"]];
+const CSV=(()=>{const e=document.querySelector("#coin svg.cb");return e?e.outerHTML.replace(/<g clip-path[\s\S]*?<\/g>/,"").replace('class="cb"','class="gms"'):""})();
+const RMAT={c:"Fer",r:"Saphir",e:"Améthyste",l:"Or"},rmc=r=>(T.find(t=>t[0]==RMAT[r])||T[0])[1];
+const gM=(r,bd="")=>`<span class="gmc ${r}" style="--m:${rmc(r)}">${CSV}${bd?`<span class="gmb">${bd}</span>`:""}</span>`;
+const BE=n=>`+${n}<em class="md"></em>`,BT='<span class="tkt" style="--c:linear-gradient(90deg,#ffd84a,#7ed3ff,#ff8a3d)"><i>?</i></span>',BT3='🎟️x3';
+const GPOOL=[[gM("c"),"Poignée de pièces",22,()=>gCoins(500),gLbl(500),"c"],
+[gM("c"),"Sac de pièces",20,()=>gCoins(1000),gLbl(1000),"c"],
+[gM("c"),"Bourse de pièces",14,()=>gCoins(2000),gLbl(2000),"c"],
+[gM("r"),"Pluie de pièces",12,()=>gCoins(3000),gLbl(3000),"r"],
+[gM("r"),"Coffret de pièces",9,()=>gCoins(5000),gLbl(5000),"r"],
+[gM("r"),"Lingot d’or",7,()=>gCoins(10000),gLbl(10000),"r"],
+[gM("e"),"Jackpot",4,()=>gCoins(30000),gLbl(30000),"e"],
+[gM("l"),"Trésor royal",1.5,()=>gCoins(100000),gLbl(100000),"l"],
+[gM("l"),"Méga trésor",.5,()=>gCoins(300000),gLbl(300000),"l"],
+[gM("e","🏺"),"Relique",4,()=>window.giveRelic(0),()=>"Relique","e"],
+[gM("r",BT),"Ticket de jeu",10,()=>"1 ticket "+addTickets("rnd"),()=>"1 ticket","r"],
+[gM("e",BT3),"Pack de tickets",3,()=>{addTickets("fe");addTickets("fu");addTickets("ff");return "1 ticket de chaque jeu"},()=>"Pack x3","e"],
+[gM("r",BE(1)),"+1 \u{1F48E}",4,()=>{S.g+=1;return "+1 \u{1F48E}"},()=>"+1 \u{1F48E}","r"],
+[gM("e",BE(3)),"+3 \u{1F48E}",1.5,()=>{S.g+=3;return "+3 \u{1F48E}"},()=>"+3 \u{1F48E}","e"],
+[gM("l",BE(5)),"+5 \u{1F48E}",.5,()=>{S.g+=5;return "+5 \u{1F48E}"},()=>"+5 \u{1F48E}","l"]];
 const icn=r=>typeof r[0]=="function"?r[0]():r[0];
 const pick1=()=>{const tot=GPOOL.reduce((a,r)=>a+r[2],0);let x=Math.random()*tot;for(const r of GPOOL){x-=r[2];if(x<=0)return r}return GPOOL[0]};
 const RN={c:"Commun",r:"Rare",e:"Épique",l:"Légendaire"};
