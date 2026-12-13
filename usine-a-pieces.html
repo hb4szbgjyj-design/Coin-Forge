@@ -582,6 +582,32 @@ button{min-height:40px}
 .gbx .gbc .gbe{font-size:.62em;line-height:1}
 .gbx.l .gbc{animation:qp 1s ease-in-out infinite}
 #rlt .ri b .gbx{font-size:1.05em}
+.tok{position:relative;display:inline-grid;place-items:center;width:1.3em;height:1.3em;vertical-align:middle;border-radius:50%;--rim:#9aa3b8;background:radial-gradient(circle at 35% 28%,#ffffff,#e8ecf6 45%,#b8c0d4 100%);border:.07em solid var(--rim);box-shadow:inset 0 0 0 .06em #fff9,inset 0 0 0 .12em #0002,0 .06em 0 #05080f;box-sizing:border-box}
+.tok::before{content:"";position:absolute;inset:.13em;border-radius:50%;border:.025em dashed #0003}
+.tok .tv{position:relative;font-size:.36em;font-weight:900;color:#2a3352;text-shadow:0 .06em 0 #fff;letter-spacing:-.02em}
+.tok.r{--rim:#29a8ff;border-width:.09em;box-shadow:inset 0 0 0 .06em #fff9,inset 0 0 0 .12em #0002,0 .06em 0 #05080f,0 0 .14em #29a8ff88}
+.tok.e{--rim:#b06bff;border-width:.11em;box-shadow:inset 0 0 0 .06em #fff9,inset 0 0 0 .12em #0002,0 .06em 0 #05080f,0 0 .2em #b06bffaa}
+.tok.l{--rim:#ffd84a;border-width:.13em;background:radial-gradient(circle at 35% 28%,#fffbe0,#ffe36b 45%,#e0a020 100%);box-shadow:inset 0 0 0 .06em #fff9,inset 0 0 0 .12em #0002,0 .06em 0 #05080f,0 0 .3em #ffd84a;animation:gmsh2 1.4s ease-in-out infinite}
+.tok.l .tv{color:#5a2a00}
+.tok.ec{background:radial-gradient(circle at 35% 28%,#fffbd0,#ffd84a 50%,#ff9f1c)}
+.tok.ec .tv{color:#5a2a00;font-size:.42em}
+.tok.ec .tv::after{content:"⚡";font-size:.8em;margin-left:.05em}
+@keyframes gmsh2{50%{box-shadow:inset 0 0 0 .06em #fff9,inset 0 0 0 .12em #0002,0 .06em 0 #05080f,0 0 .55em #ffd84a}}
+
+.gmc{display:inline-block;width:1.15em;height:1.15em;vertical-align:middle;border-radius:50%;filter:drop-shadow(0 .06em .06em #0008) drop-shadow(0 0 .12em var(--m))}
+.gmc .gms{width:100%;height:100%;display:block;border-radius:50%;background:#05080f;border:.05em solid #05080f;box-sizing:border-box}
+.gmc.sh{animation:gmsh 1.6s ease-in-out infinite}
+@keyframes gmsh{50%{filter:drop-shadow(0 .06em .06em #0008) drop-shadow(0 0 .3em var(--m)) brightness(1.15)}}
+.gme{display:inline-flex;align-items:center;justify-content:center;vertical-align:middle}
+.gme em.md{margin:0 -.12em!important;width:.7em!important;height:.65em!important}
+.gme em.md:only-child{width:1em!important;height:.95em!important}
+.gmt{position:relative;display:inline-block;width:1.4em;height:1em;vertical-align:middle}
+.gmt .tkt{position:absolute;left:.15em;top:.25em;font-size:.6em}
+.gmt .tkt i{color:#14205a}
+.gmt .tkt:nth-child(1):not(:only-child){transform:rotate(-16deg);left:0;top:.05em}
+.gmt .tkt:nth-child(2){transform:rotate(0);left:.25em;top:.25em}
+.gmt .tkt:nth-child(3){transform:rotate(16deg);left:.5em;top:.45em}
+
 
 #combo{bottom:4px!important;font-size:1rem!important;color:#fff!important;text-shadow:none!important}
 #combo .cbx{display:inline-flex;align-items:center;gap:8px;padding:4px 12px 4px 10px;border-radius:20px;background:#080a26cc;border:2px solid #ffd84a;box-shadow:0 0 12px #ffd84a66;opacity:0;transform:scale(.6) translateY(8px);transition:opacity .2s,transform .25s cubic-bezier(.2,1.6,.4,1),border-color .3s,box-shadow .3s}
@@ -663,23 +689,26 @@ plu:'<span class="gi">'+[[.05,0],[.8,.12],[.4,.5],[1.05,.75],[.05,.85]].map(([x,
 cof:gC([[0,.72],[.55,.72],[1.1,.72],[.27,.33],[.82,.33],[.55,-.05]],.52),lin:'<span class="gi"><i class="gbar"></i><i class="gbar b2"></i></span>',
 trs:'<span class="gi">'+[[0,.8],[.55,.8],[1.1,.8],[.27,.42],[.82,.42]].map(([x,y])=>`<em class="mc" style="${P(x,y,.52)}"></em>`).join("")+'<i class="gcr">👑</i></span>',
 tk1:gT(["linear-gradient(90deg,#ffd84a,#7ed3ff,#ff8a3d)"]),tk3:gT(["#ffd84a","#7ed3ff","#ff8a3d"])};
-const gB=(r,c)=>`<span class="gbx ${r}"><i class="gbw"><i></i><i></i></i><i class="gbl"></i><i class="gbb"></i><b class="gbc">${c}</b></span>`;
-const CM='<em class="mc"></em>',CE='<em class="md"></em>',CT='<span class="tkt" style="--c:linear-gradient(90deg,#ffd84a,#7ed3ff,#ff8a3d)"><i>🎟️</i></span>';
-const GPOOL=[[gB("c",CM),"Poignée de pièces",22,()=>gCoins(500),gLbl(500),"c"],
-[gB("c",CM),"Sac de pièces",20,()=>gCoins(1000),gLbl(1000),"c"],
-[gB("c",CM),"Bourse de pièces",14,()=>gCoins(2000),gLbl(2000),"c"],
-[gB("r",CM),"Pluie de pièces",12,()=>gCoins(3000),gLbl(3000),"r"],
-[gB("r",CM),"Coffret de pièces",9,()=>gCoins(5000),gLbl(5000),"r"],
-[gB("r",CM),"Lingot d’or",7,()=>gCoins(10000),gLbl(10000),"r"],
-[gB("e",CM),"Jackpot",4,()=>gCoins(30000),gLbl(30000),"e"],
-[gB("l",CM),"Trésor royal",1.5,()=>gCoins(100000),gLbl(100000),"l"],
-[gB("l",CM),"Méga trésor",.5,()=>gCoins(300000),gLbl(300000),"l"],
-[gB("e",'<span class="gbe">🏺</span>'),"Relique",4,()=>window.giveRelic(0),()=>"Relique","e"],
-[gB("r",CT),"Ticket de jeu",10,()=>"1 ticket "+addTickets("rnd"),()=>"1 ticket","r"],
-[gB("e",CT),"Pack de tickets",3,()=>{addTickets("fe");addTickets("fu");addTickets("ff");return "1 ticket de chaque jeu"},()=>"Pack x3","e"],
-[gB("r",CE),"+1 \u{1F48E}",4,()=>{S.g+=1;return "+1 \u{1F48E}"},()=>"+1 \u{1F48E}","r"],
-[gB("e",CE),"+3 \u{1F48E}",1.5,()=>{S.g+=3;return "+3 \u{1F48E}"},()=>"+3 \u{1F48E}","e"],
-[gB("l",CE),"+5 \u{1F48E}",.5,()=>{S.g+=5;return "+5 \u{1F48E}"},()=>"+5 \u{1F48E}","l"]];
+const kf=v=>v>=1e6?(v/1e6)+"M":v>=1e3?(v/1e3)+"K":String(v);
+const tok=(r,txt,cl="")=>`<span class="tok ${r} ${cl}"><span class="tv">${txt}</span></span>`;
+const gTk=n=>`<span class="gmt">${(n==1?["linear-gradient(90deg,#ffd84a,#7ed3ff,#ff8a3d)"]:["#ffd84a","#7ed3ff","#ff8a3d"]).map((c,k)=>`<span class="tkt" style="--c:${c}"><i>${n==1?"?":["⚡","🧩","🔨"][k]}</i></span>`).join("")}</span>`;
+const GC=(b,r)=>[()=>tok(r,kf(gAmt(b))),"",0,()=>gCoins(b),gLbl(b),r];
+const GPOOL=[[()=>tok("c",kf(gAmt(500))),"Poignée de pièces",22,()=>gCoins(500),gLbl(500),"c"],
+[()=>tok("c",kf(gAmt(1000))),"Sac de pièces",20,()=>gCoins(1000),gLbl(1000),"c"],
+[()=>tok("c",kf(gAmt(2000))),"Bourse de pièces",14,()=>gCoins(2000),gLbl(2000),"c"],
+[()=>tok("r",kf(gAmt(3000))),"Pluie de pièces",12,()=>gCoins(3000),gLbl(3000),"r"],
+[()=>tok("r",kf(gAmt(5000))),"Coffret de pièces",9,()=>gCoins(5000),gLbl(5000),"r"],
+[()=>tok("r",kf(gAmt(10000))),"Lingot d’or",7,()=>gCoins(10000),gLbl(10000),"r"],
+[()=>tok("e",kf(gAmt(30000))),"Jackpot",4,()=>gCoins(30000),gLbl(30000),"e"],
+[()=>tok("l",kf(gAmt(100000))),"Trésor royal",1.5,()=>gCoins(100000),gLbl(100000),"l"],
+[()=>tok("l",kf(gAmt(300000))),"Méga trésor",.5,()=>gCoins(300000),gLbl(300000),"l"],
+["🏺","Relique",4,()=>window.giveRelic(0),()=>"Relique","e"],
+[gTk(1),"Ticket de jeu",10,()=>"1 ticket "+addTickets("rnd"),()=>"1 ticket","r"],
+[gTk(3),"Pack de tickets",3,()=>{addTickets("fe");addTickets("fu");addTickets("ff");return "1 ticket de chaque jeu"},()=>"Pack x3","e"],
+[tok("r","+1",'ec'),"+1 \u{1F48E}",4,()=>{S.g+=1;return "+1 \u{1F48E}"},()=>"+1 \u{1F48E}","r"],
+[tok("e","+3",'ec'),"+3 \u{1F48E}",1.5,()=>{S.g+=3;return "+3 \u{1F48E}"},()=>"+3 \u{1F48E}","e"],
+[tok("l","+5",'ec'),"+5 \u{1F48E}",.5,()=>{S.g+=5;return "+5 \u{1F48E}"},()=>"+5 \u{1F48E}","l"]];
+const icn=r=>typeof r[0]=="function"?r[0]():r[0];
 const pick1=()=>{const tot=GPOOL.reduce((a,r)=>a+r[2],0);let x=Math.random()*tot;for(const r of GPOOL){x-=r[2];if(x<=0)return r}return GPOOL[0]};
 const RN={c:"Commun",r:"Rare",e:"Épique",l:"Légendaire"};
 const rl=document.createElement("div");rl.id="rlt";rl.hidden=true;
@@ -690,16 +719,16 @@ const ic=t=>String(t).replace(new RegExp("\u{1FA99}","gu"),'<em class="mc"></em>
 const IW=96,NI=56,WI=48;let items=[],state=0,dragX=null,dragD=0;
 const tick=()=>{try{const a=window.__ax&&window.__ax();if(!a||a.state!="running"||!S.snd)return;const t=a.currentTime,o=a.createOscillator(),g=a.createGain();o.type="square";o.frequency.setValueAtTime(1400,t);g.gain.setValueAtTime(.05,t);g.gain.exponentialRampToValueAtTime(.001,t+.04);o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+.05)}catch(e){}};
 const build=()=>{items=[];for(let k=0;k<NI;k++)items.push(pick1());
- strip.innerHTML=items.map(r=>`<div class="ri ${r[5]}"><b>${ic(r[0])}</b><small>${ic(r[4]())}</small></div>`).join("");
+ strip.innerHTML=items.map(r=>`<div class="ri ${r[5]}"><b>${ic(icn(r))}</b><small>${ic(r[4]())}</small></div>`).join("");
  strip.style.transition="none";strip.style.transform="translateX(0px)"};
 const spin=()=>{if(state!==1)return;state=2;rgo.disabled=true;rgo.textContent="…";rsub.textContent="Bonne chance !";
  const W=win.clientWidth,jit=(Math.random()-.5)*(IW*.6),x=-(WI*IW+IW/2-W/2+jit);
  void strip.offsetWidth;strip.style.transition="transform 5.2s cubic-bezier(.06,.72,.14,1)";strip.style.transform=`translateX(${x}px)`;
  let last=-1;const loop=()=>{if(state!==2)return;const m=new DOMMatrixReadOnly(getComputedStyle(strip).transform),idx=Math.floor((W/2-m.m41)/IW);if(idx!==last){last=idx;tick();try{if(S.vib&&navigator.vibrate)navigator.vibrate(4)}catch(e){}}requestAnimationFrame(loop)};loop();
  setTimeout(()=>{state=3;const r=items[WI],el=strip.children[WI];el.classList.add("won");const res=r[3]();S.ch=(S.ch||0)+1;
-  rres.innerHTML=`<span class="rr ${r[5]}">${RN[r[5]]}</span> ${ic(r[0])} <b>${ic(r[1])}</b>${res&&res!==r[1]?"<br>"+ic(res):""}`;rsub.textContent="";rgo.disabled=false;rgo.textContent="Super !";try{sfx.win()}catch(e){}
+  rres.innerHTML=`<span class="rr ${r[5]}">${RN[r[5]]}</span> <b>${ic(r[1])}</b>${res&&res!==r[1]?"<br>"+ic(res):""}`;rsub.textContent="";rgo.disabled=false;rgo.textContent="Super !";try{sfx.win()}catch(e){}
   try{if(S.vib&&navigator.vibrate)navigator.vibrate([20,40,20])}catch(e){}draw();try{window.saveNow()}catch(e){}
-  rgo.onclick=()=>{rl.hidden=true;try{window.bonusShow&&bonusShow(r[0],r[1],res)}catch(_){}}},5350)};
+  rgo.onclick=()=>{rl.hidden=true;try{window.bonusShow&&bonusShow(icn(r),r[1],res)}catch(_){}}},5350)};
 win.addEventListener("pointerdown",e=>{if(state!==1)return;dragX=e.clientX;dragD=0;try{win.setPointerCapture(e.pointerId)}catch(_){}});
 win.addEventListener("pointermove",e=>{if(dragX===null||state!==1)return;dragD=Math.min(0,e.clientX-dragX);strip.style.transform=`translateX(${dragD*.6}px)`});
 const up=()=>{if(dragX===null)return;dragX=null;if(state!==1)return;if(dragD<-25)spin();else{strip.style.transition="transform .2s";strip.style.transform="translateX(0px)";setTimeout(()=>{if(state==1)strip.style.transition="none"},220)}};
