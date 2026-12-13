@@ -597,6 +597,8 @@ button{min-height:40px}
 .gmt.pk .tk2:nth-child(3){left:.45em;top:.7em;transform:rotate(12deg)}
 #rlt .ri.nz{background:linear-gradient(#3d4fb8,#26357f)!important;border-bottom-color:#ffd84a!important;box-shadow:inset 0 0 0 2px #ffd84a55!important}
 #gmp .gpl .tk2{font-size:1.4rem}
+#rlt .ri.dv{animation:rdv 1.6s linear infinite}
+@keyframes rdv{50%{box-shadow:inset 0 0 0 2px #fff,0 0 22px var(--rc)}}
 .gmt{position:relative;display:inline-block;width:1.5em;height:1.2em;vertical-align:middle}
 .gmt .tkt{position:absolute;font-size:.75em;left:.25em;top:.42em;filter:drop-shadow(0 .05em .05em #0008)}
 .gmt .tkt i{color:#14205a;font-size:.8em}
@@ -728,8 +730,8 @@ const gTk=n=>`<span class="gmt${n===3?" pk":""}">${(n===3?TKD:[TKD[+n]]).map(t=>
 const gEc=n=>`<span class="gme n${n}">${'<em class="md"></em>'.repeat(n)}</span>`;
 const GAM=[500,1000,2000,3000,5000,7500,10000,15000,20000,30000,50000,75000,100000,150000,200000,300000,500000,750000,1000000,2000000];
 const gMk=k=>`<span class="gmc ${k>=16?"l":""}" style="--m:${T[Math.min(k,T.length-1)][1]}">${CSV}</span>`;
-const RRN=["Commun","Rare","Épique","Légendaire"],RRC=["#aeb9ee","#4da3ff","#b06bff","#ffc71f"],RRW=[60,28,10,2];
-const GP0=[...GAM.map((a,k)=>[gMk(k),"Pièces de "+T[Math.min(k,T.length-1)][0],0,()=>gCoins(a),gLbl(a),Math.floor(k/5)]),
+const RRN=["Commun","Rare","Épique","Légendaire","Mythique","Divin"],RRC=["#aeb9ee","#4da3ff","#b06bff","#ffc71f","#ff4d6d","#3df5e6"],RRW=[55,25,12,5,2.5,.5],RGK=k=>k<4?0:k<8?1:k<11?2:k<14?3:k<17?4:5;
+const GP0=[...GAM.map((a,k)=>[gMk(k),"Pièces de "+T[Math.min(k,T.length-1)][0],0,()=>gCoins(a),gLbl(a),RGK(k)]),
 ...TKD.map((t,k)=>[gTk(k+""),"Ticket "+t[3],0,()=>"1 ticket "+addTickets(t[0]),()=>"Ticket "+t[3],1]),
 [gEc(1),"+1 \u{1F48E}",0,()=>{S.g+=1;return "+1 \u{1F48E}"},()=>"+1 \u{1F48E}",1],
 [gTk(3),"Lot de tickets",0,()=>{addTickets("fe");addTickets("fu");addTickets("ff");return "1 ticket de chaque jeu"},()=>"1 de chaque",2],
@@ -747,7 +749,7 @@ const ic=t=>String(t).replace(new RegExp("\u{1FA99}","gu"),'<em class="mc"></em>
 const IW=96,NI=56,WI=48;let items=[],state=0,dragX=null,dragD=0;
 const tick=()=>{try{const a=window.__ax&&window.__ax();if(!a||a.state!="running"||!S.snd)return;const t=a.currentTime,o=a.createOscillator(),g=a.createGain();o.type="square";o.frequency.setValueAtTime(1400,t);g.gain.setValueAtTime(.05,t);g.gain.exponentialRampToValueAtTime(.001,t+.04);o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+.05)}catch(e){}};
 const build=()=>{items=[];for(let k=0;k<NI;k++)items.push(pick1());
- strip.innerHTML=items.map(r=>`<div class="ri${r[5]>=3?" lg":""}" style="--rc:${RRC[r[5]]}"><b>${ic(icn(r))}</b><small>${ic(r[4]())}</small></div>`).join("");
+ strip.innerHTML=items.map(r=>`<div class="ri${r[5]>=3?" lg":""}${r[5]>=5?" dv":""}" style="--rc:${RRC[r[5]]}"><b>${ic(icn(r))}</b><small>${ic(r[4]())}</small></div>`).join("");
  strip.style.transition="none";strip.style.transform="translateX(0px)"};
 const spin=()=>{if(state!==1)return;state=2;rgo.disabled=true;rgo.textContent="…";rsub.textContent="Bonne chance !";
  const W=win.clientWidth,jit=(Math.random()-.5)*(IW*.6),x=-(WI*IW+IW/2-W/2+jit);
