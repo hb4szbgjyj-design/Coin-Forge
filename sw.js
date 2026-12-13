@@ -1,14 +1,14 @@
 // Coin Forge – service worker (jeu jouable hors ligne)
 // Change ce numéro à chaque mise à jour du jeu pour forcer le rafraîchissement.
-const CACHE = 'coin-forge-v4';
+const CACHE = 'coin-forge-v5';
 
 const FILES = [
   './',
   './index.html',
   './manifest.webmanifest',
-  './icon-192.png',
-  './icon-512.png',
-  './icon-180.png'
+  './icon-192-v4.png',
+  './icon-512-v4.png',
+  './icon-180-v4.png'
 ];
 
 self.addEventListener('install', (e) => {
