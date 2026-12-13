@@ -467,7 +467,7 @@ if(tk%4==0&&(view=="q"||view=="b"))panel()},250);
 </script>
 <style>
 /* === v4 : mise en page, coffre, sons === */
-body:not(.pg) main{height:100vh;height:100dvh;min-height:0;overflow:hidden;padding:8px 12px calc(var(--mh,76px) + 10px);gap:8px;max-width:460px}
+body:not(.pg) main{height:100vh;height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));min-height:0;overflow:hidden;padding:8px 12px calc(var(--mh,76px) + 10px);gap:8px;max-width:460px}
 body:not(.pg) header{flex:none;display:flex;flex-direction:column;align-items:center;gap:4px}
 h1#lvl{font-size:1.45rem;margin:0;padding:2px 22px;width:auto}
 #bar{width:100%;margin:0;height:26px}
