@@ -1142,6 +1142,7 @@ body:not(.pg) main{touch-action:none}
 html,body{overscroll-behavior:none}
 html{background:radial-gradient(ellipse at 50% 38%,#3b2a9c 0%,#1a1458 45%,#080a26 100%) fixed #080a26;min-height:100vh;min-height:100dvh}
 html body{background:none!important}
+body:has(#fgm) #bgfx,body:has(#fum) #bgfx,body:has(#ffo) #bgfx,body:has(#intro:not(.out)) #bgfx{display:none}
 #bgfx .vg{display:none!important}
 :root{--sb:env(safe-area-inset-bottom,0px)}
 @media (display-mode:standalone){:root{--sb:max(6px,calc(env(safe-area-inset-bottom,0px) - 26px))}}
@@ -1191,7 +1192,7 @@ setInterval(run,300);run();
 const st=document.createElement("style");st.textContent=`body{background:radial-gradient(ellipse at 50% 38%,#3b2a9c 0%,#1a1458 45%,#080a26 100%) fixed!important}
 #avtop{display:none!important}
 #bgfx{position:fixed;inset:0;bottom:calc(0px - var(--gap,0px));z-index:-1;overflow:hidden;pointer-events:none}
-#bgfx .rays{position:absolute;left:50%;top:38%;width:140vmax;height:140vmax;margin:-70vmax 0 0 -70vmax;background:repeating-conic-gradient(from 0deg,#ffd84a33 0 6deg,#0000 6deg 18deg);-webkit-mask:radial-gradient(circle,#000 0,#0000 65%);mask:radial-gradient(circle,#000 0,#0000 65%);animation:bgrot 60s linear infinite;will-change:transform}
+#bgfx .rays{position:absolute;left:50%;top:38%;width:100vmax;height:100vmax;margin:-50vmax 0 0 -50vmax;background:repeating-conic-gradient(from 0deg,#ffd84a33 0 6deg,#0000 6deg 18deg);-webkit-mask:radial-gradient(circle,#000 0,#0000 90%);mask:radial-gradient(circle,#000 0,#0000 90%);animation:bgrot 60s linear infinite;will-change:transform}
 #bgfx .rays.b{background:repeating-conic-gradient(from 9deg,#5ab8ff2a 0 4deg,#0000 4deg 24deg);animation-duration:95s;animation-direction:reverse}
 #bgfx .vg{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,#0000 45%,#0009 100%)}
 #bgfx canvas{position:absolute;inset:0;width:100%;height:100%}
@@ -1752,7 +1753,7 @@ const st=document.createElement("style");st.textContent=`
 #fgm .fnx{display:block;margin-top:10px;color:#aeb9ee;font-size:.75rem}
 #fgm{background:radial-gradient(ellipse at 50% 42%,#3b2a9c 0%,#1a1458 48%,#080a26 100%)!important;overflow:hidden;transition:opacity .25s}
 #fgm.out{opacity:0}
-#fgm .frays{position:absolute;left:50%;top:45%;width:130vmax;height:130vmax;margin:-65vmax 0 0 -65vmax;background:repeating-conic-gradient(from 0deg,#ffd84a26 0 6deg,#0000 6deg 18deg);-webkit-mask:radial-gradient(circle,#000 0,#0000 62%);mask:radial-gradient(circle,#000 0,#0000 62%);animation:irot 50s linear infinite;pointer-events:none}
+#fgm .frays{position:absolute;left:50%;top:45%;width:100vmax;height:100vmax;margin:-50vmax 0 0 -50vmax;background:repeating-conic-gradient(from 0deg,#ffd84a26 0 6deg,#0000 6deg 18deg);-webkit-mask:radial-gradient(circle,#000 0,#0000 62%);mask:radial-gradient(circle,#000 0,#0000 62%);animation:irot 50s linear infinite;pointer-events:none}
 #fgm .frays.b{background:repeating-conic-gradient(from 9deg,#5ab8ff22 0 4deg,#0000 4deg 24deg);animation-duration:80s;animation-direction:reverse}
 #fgm .fglow{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,#0000 50%,#000a 100%);pointer-events:none}
 #fgm.fz .fglow{background:radial-gradient(ellipse at 50% 50%,#0000 40%,#ff6a1f55 100%);animation:fzp .5s ease-in-out infinite alternate}
@@ -1822,7 +1823,7 @@ const st=document.createElement("style");st.textContent=`
 #acts #fe,#acts #fu{min-width:0;padding-left:6px;padding-right:6px;white-space:nowrap}
 #fum{position:fixed;inset:0;bottom:calc(0px - var(--gap,0px));z-index:9200;background:radial-gradient(ellipse at 50% 42%,#1f4a9c 0%,#14205a 48%,#080a26 100%);display:flex;flex-direction:column;color:#fff;text-shadow:none;touch-action:none;user-select:none;-webkit-user-select:none;overflow:hidden;font-family:Nunito,system-ui,sans-serif;font-weight:900;transition:opacity .25s}
 #fum.out{opacity:0}
-#fum .frays{position:absolute;left:50%;top:50%;width:130vmax;height:130vmax;margin:-65vmax 0 0 -65vmax;background:repeating-conic-gradient(from 0deg,#7ed3ff1f 0 6deg,#0000 6deg 18deg);-webkit-mask:radial-gradient(circle,#000 0,#0000 62%);mask:radial-gradient(circle,#000 0,#0000 62%);animation:irot 60s linear infinite;pointer-events:none}
+#fum .frays{position:absolute;left:50%;top:50%;width:100vmax;height:100vmax;margin:-50vmax 0 0 -50vmax;background:repeating-conic-gradient(from 0deg,#7ed3ff1f 0 6deg,#0000 6deg 18deg);-webkit-mask:radial-gradient(circle,#000 0,#0000 62%);mask:radial-gradient(circle,#000 0,#0000 62%);animation:irot 60s linear infinite;pointer-events:none}
 #fum .frays.b{background:repeating-conic-gradient(from 9deg,#ffd84a1a 0 4deg,#0000 4deg 24deg);animation-duration:90s;animation-direction:reverse}
 #fum .uh{position:relative;display:grid;grid-template-columns:64px 1fr 92px;align-items:center;gap:8px;padding:calc(env(safe-area-inset-top,0px) + 10px) 14px 8px}
 #fum .ftm{position:relative;width:58px;height:58px}
@@ -1884,7 +1885,7 @@ const st=document.createElement("style");st.textContent=`
 #acts #ffb{min-width:0;padding-left:6px;padding-right:6px;white-space:nowrap}
 #ffo{position:fixed;inset:0;bottom:calc(0px - var(--gap,0px));z-index:9200;background:radial-gradient(ellipse at 50% 45%,#6a2a1a 0%,#2a1440 50%,#0a0618 100%);display:flex;flex-direction:column;color:#fff;text-shadow:none;touch-action:none;user-select:none;-webkit-user-select:none;overflow:hidden;font-family:Nunito,system-ui,sans-serif;font-weight:900;transition:opacity .25s}
 #ffo.out{opacity:0}
-#ffo .frays{position:absolute;left:50%;top:42%;width:130vmax;height:130vmax;margin:-65vmax 0 0 -65vmax;background:repeating-conic-gradient(from 0deg,#ff9f1c24 0 6deg,#0000 6deg 18deg);-webkit-mask:radial-gradient(circle,#000 0,#0000 62%);mask:radial-gradient(circle,#000 0,#0000 62%);animation:irot 50s linear infinite;pointer-events:none}
+#ffo .frays{position:absolute;left:50%;top:42%;width:100vmax;height:100vmax;margin:-50vmax 0 0 -50vmax;background:repeating-conic-gradient(from 0deg,#ff9f1c24 0 6deg,#0000 6deg 18deg);-webkit-mask:radial-gradient(circle,#000 0,#0000 62%);mask:radial-gradient(circle,#000 0,#0000 62%);animation:irot 50s linear infinite;pointer-events:none}
 #ffo .frays.b{background:repeating-conic-gradient(from 9deg,#ff5a1f1c 0 4deg,#0000 4deg 24deg);animation-duration:80s;animation-direction:reverse}
 #ffo .fheat{position:absolute;left:0;right:0;bottom:0;height:45%;background:radial-gradient(ellipse at 50% 100%,#ff6a1f55,#0000 70%);pointer-events:none;animation:fzp 1.2s ease-in-out infinite alternate}
 #ffo.fl::after{content:"";position:absolute;inset:0;background:#fff6a8;pointer-events:none;animation:fbad .3s forwards}
