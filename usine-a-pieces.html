@@ -575,15 +575,15 @@ document.body.append(box);
 const row=box.querySelector(".crow"),msg=box.querySelector("p"),ttl=box.querySelector("h2"),ok=$("cok");
 let rw=[],done=false;
 const gRate=()=>Math.max(auto(),click()*3,1),gCoins=sec=>{const x=Math.max(200,gRate()*sec)*(1+.1*S.o[26]+RB(7));gain(x);return "+"+f(x)+" \u{1FA99}"},gBoost=(k,sec)=>{const n=Date.now(),v=Math.max(n,k=="end"?end:k=="lk"?lk:k=="tb"?tb:frz)+sec*1000;if(k=="end")end=v;else if(k=="lk")lk=v;else if(k=="tb")tb=v;else frz=v};
-const GPOOL=[["💰","Sac de pièces",22,()=>gCoins(600)],
-["🪙","Pluie de pièces",16,()=>gCoins(1800)],
-["🧈","Lingot d’or",9,()=>gCoins(3600)],
-["🎰","Jackpot",4,()=>gCoins(3*3600)],
-["👑","Trésor royal",1,()=>gCoins(8*3600)],
-["⚡","Double gains ultime",10,()=>{gBoost("end",600);return "Gains x2 pendant 10 min"}],
-["🚀","Turbo ultime",8,()=>{gBoost("tb",300);return "Gains x3 pendant 5 min"}],
-["🔥","Ruée ultime",6,()=>{gBoost("lk",120);return "Gains x7 pendant 2 min"}],
-["👆","Frénésie ultime",6,()=>{gBoost("frz",120);return "Clics automatiques x10 pendant 2 min"}],
+const GPOOL=[["💰","Sac de pièces",22,()=>gCoins(180)],
+["🪙","Pluie de pièces",16,()=>gCoins(600)],
+["🧈","Lingot d’or",9,()=>gCoins(1200)],
+["🎰","Jackpot",4,()=>gCoins(3600)],
+["👑","Trésor royal",1,()=>gCoins(3*3600)],
+["⚡","Double gains ultime",10,()=>{gBoost("end",180);return "Gains x2 pendant 3 min"}],
+["🚀","Turbo ultime",8,()=>{gBoost("tb",120);return "Gains x3 pendant 2 min"}],
+["🔥","Ruée ultime",6,()=>{gBoost("lk",45);return "Gains x7 pendant 45 s"}],
+["👆","Frénésie ultime",6,()=>{gBoost("frz",45);return "Clics automatiques x10 pendant 45 s"}],
 ["🏺","Relique",6,()=>window.giveRelic(0)],
 ["💠","+1 \u{1F48E}",8,()=>{S.g+=1;return "+1 \u{1F48E}"}],
 ["🌈","+3 \u{1F48E}",3,()=>{S.g+=3;return "+3 \u{1F48E}"}]];
