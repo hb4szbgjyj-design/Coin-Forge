@@ -211,7 +211,7 @@ $("go").onclick=()=>{if(S.l<need())return;S.p++;S.c=0;S.t=0;S.l=1;S.o=U.map(()=>
 if(view=="s")P.innerHTML=A.map(a=>`<p>${a[1]()?"🏆":"🔒"} ${a[0]}</p>`).join("");
 if(view=="t")P.innerHTML=`<p>Clics : ${S.k}</p><p>Total gagné : \u{1FA99}${f(S.all)}</p><p>Par clic : \u{1FA99}${f(click())}</p><p>Par seconde : \u{1FA99}${f(auto())}</p><p>Bonus étoile : ${S.b}</p>`}
 [["p","Prestige"],["t","Stats"]].forEach(m=>{const b=document.createElement("button");b.textContent=m[1];b.onclick=()=>{view=view==m[0]?"":m[0];panel()};$("menu").append(b)});
-const star=()=>{const d=Math.min(300000,Math.max(1000,(1000+299000*Math.sqrt(Math.random()))/(1+.1*S.gs[1])/(1+RB(5))*.95**S.o[23]));setTimeout(function show(){if(document.body.classList.contains("pg")||view!==""||document.hidden){setTimeout(show,1500);return}const g=$("gold");g.style.left=10+Math.random()*70+"%";g.style.top=5+Math.random()*70+"%";g.hidden=false;try{window.starSnd&&starSnd()}catch(_){}setTimeout(()=>{g.hidden=true;star()},10000)},d)};star();
+const star=()=>{const d=Math.min(120000,Math.max(1000,(20000+70000*Math.random())/(1+.1*S.gs[1])/(1+RB(5))*.95**S.o[23]));setTimeout(function show(){if(document.body.classList.contains("pg")||view!==""||document.hidden){setTimeout(show,1500);return}const g=$("gold");g.style.left=10+Math.random()*70+"%";g.style.top=5+Math.random()*70+"%";g.hidden=false;try{window.starSnd&&starSnd()}catch(_){}setTimeout(()=>{g.hidden=true;star()},10000)},d)};star();
 $("gold").onclick=()=>{const r=Math.random();S.g+=1+S.o[26];S.b++;if(r<.45){const x=Math.max(50,auto()*60,click()*30)*(1+.5*S.gs[7]);gain(x);toast("Pluie de pièces : +\u{1FA99}"+f(x))}else if(r<.8){lk=Date.now()+15000;toast("Ruée vers l’or : gains x7 pendant 15 s")}else{S.g+=3;toast("Trésor : +4 \u{1F48E}")}$("gold").hidden=true;draw()};
 if(S.ts){const away=Math.min(7200*(1+S.gs[2]),(Date.now()-S.ts)/1000),x=auto()*away*(.5+.1*S.o[25]+.1*S.gs[8]+RB(4));if(away>60&&x>=1){gain(x);window.__away={x,away}}}
 $("coin").onclick=e=>{cmb=Math.min(50,cmb+1);cl=Date.now();if(cmb>=50)S.cm=1;const crit=Math.random()<1-.95**S.o[19]+RB(6),x=click()*(crit?5+S.o[20]:1)*(1+cmb/50*(1+.25*S.gs[10]));if(crit)S.cr=(S.cr||0)+1;S.k++;gain(x);const p=document.createElement("span"),r=(window.__tr&&performance.now()-window.__trt<800)?window.__tr:(window.__trt=performance.now(),window.__tr=$("tank").getBoundingClientRect());p.className="pop";p.textContent=(crit?"💥 ":"")+"+"+f(x);
@@ -276,6 +276,8 @@ main{height:auto;min-height:100%;padding-bottom:24px}
 em.mc{width:1.1em;height:1.1em;background:#fff;border:2px solid #05080f;box-shadow:inset 0 0 0 2px #cdd6e6;margin-right:.2em}
 em.mc::after{font-size:.6em}
 em.md{width:1.05em;height:.95em;margin-right:.2em}
+em.pc{display:inline-grid;place-items:center;width:1.2em;height:1.2em;border-radius:50%;background:#ff5cc0;border:2px solid #05080f;box-shadow:inset 0 0 0 2px #0003,inset 0 0 0 3px #fff6;vertical-align:middle;position:relative;top:-.06em;margin-right:.2em;font-style:normal;box-sizing:border-box}
+em.pc::before{content:"⚡";font-size:.62em;line-height:1;text-shadow:none}
 #shop .card.best{outline:3px solid #ffd84a;outline-offset:1px}
 #shop .card.best::before{content:"⭐";position:absolute;top:-8px;right:-4px;font-size:1rem}
 #shop .card{position:relative}
@@ -368,7 +370,7 @@ body.pg main>*:not(#menu):not(#pghead):not(#panel):not(#tiers):not(#prsum){displ
 #menu{margin:2px 0}
 </style>
 <script>
-const GS=[["Gains",0,10,"📈"],["Pièce rose",0,10,"💖"],["Durée hors ligne",0,10,"⏳"],[],["Valeur",0,10,"👆"],["Vitesse",0,10,"⚡"],[],[],["Gain hors ligne",0,10,"💤"],[],[],[],[]];
+const GS=[["Gains",0,10,"📈"],["Pièce rose",0,10,"\u{1F496}"],["Durée hors ligne",0,10,"⏳"],[],["Valeur",0,10,"👆"],["Vitesse",0,10,"⚡"],[],[],["Gain hors ligne",0,10,"💤"],[],[],[],[]];
 const COST=[8,10,13,16,20,25,32,40,50,64],gcost=(i,l)=>COST[l];
 const GX=[0,5,4,1],GO=[2,8];
 const BOO=[];
@@ -385,7 +387,7 @@ mkOB("⚡","revenu",()=>S.rc||0,nice5(100,45),n=>f(n)+" par sec."),
 mkOB("💪","meilleur clic",()=>S.mk||0,nice5(100,40),n=>"Clic à "+f(n)),
 mkOB("🏗️","niveaux",()=>S.o.reduce((a,b)=>a+b,0),Array.from({length:36},(_,k)=>80*(k+1)),n=>"Niveaux : "+f(n)),
 mkOB("🏅","matériau",()=>S.p,[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19],n=>"Atteindre "+T[n][0],[1,1,2,2,2,3,3,3,4,5,6,6,7,7,8,8,9,10,12]),
-mkOB("💖","pièces roses",()=>S.b,nice5(15,40),n=>n+" pièces roses"),
+mkOB("\u{1F496}","pièces roses",()=>S.b,nice5(15,40),n=>n+" pièces roses"),
 mkOB("💥","critiques",()=>S.cr||0,nice5(100,35),n=>n+" critiques"),
 mkOB("⏱️","jeu",()=>(S.pt||0)/3600,nice5(3,30),n=>n+" h de jeu"),
 mkOB("🔥","série",()=>S.st||0,[3,7,14,21,30,45,60,90,120,180,240,365],n=>n+" jours d’affilée"),
@@ -413,7 +415,7 @@ const m0=$("menu");m0.insertBefore(m0.children[2],m0.children[1]);m0.insertBefor
 const pgh=document.createElement("div");pgh.id="pghead";pgh.innerHTML="<button>← Jeu</button><b></b>";const pgT=pgh.querySelector("b");pgh.querySelector("button").onclick=()=>{view="";panel()};let lastV="";
 const _panel=panel;
 panel=function(){_panel();const P=$("panel");ensureDQ();const K=["p","b","q","t","r"],TT={p:"Prestige",b:"Boutique",q:"Quêtes",t:"Statistiques",r:"Réglages"};[...$("menu").children].forEach((b,i)=>b.classList.toggle("on",view==K[i]));const pg=K.includes(view);document.body.classList.toggle("pg",pg);pgT.textContent=TT[view]||"";if(pg&&lastV!==view)window.scrollTo(0,0);lastV=view;
-if(view=="t"){const pt=Math.floor(S.pt||0),ST=[["👆",S.k,"Clics"],["\u{1FA99}",f(S.all),"Total gagné"],["⚡",f(click()),"Par clic"],["⏱️",f(auto())+"/s","Par seconde"],["💖",S.b,"Pièces roses"],["🏅",f(S.rc||0)+"/s","Record"],["⌛",Math.floor(pt/3600)+" h "+Math.floor(pt%3600/60)+" min","Temps de jeu"],["🏆",S.a.length+" / "+A.length,"Succès"],["📊",f(auto()*3600)+"/h","Par heure"],["✖️","x"+f(mult()),"Multiplicateur"],["🏭",S.p,"Prestiges"],["🛒",f(S.nb||0),"Achats"],["📈",(S.gb||0),"Niveaux boutique"],["🎁",S.ch||0,"Coffres ouverts"],["⛏️",S.gm||0,"Éclairs capturés"],["🔥",(S.st||0)+" j","Jours de suite"],["🏺",(window.RLX?RLX.own().length:1)+" / "+(window.RLX?RLX.RL.length:64),"Reliques"],["🎯",S.qn||0,"Quêtes terminées"],["💥",f(S.cr||0),"Coups critiques"]];
+if(view=="t"){const pt=Math.floor(S.pt||0),ST=[["👆",S.k,"Clics"],["\u{1FA99}",f(S.all),"Total gagné"],["⚡",f(click()),"Par clic"],["⏱️",f(auto())+"/s","Par seconde"],["\u{1F496}",S.b,"Pièces roses"],["🏅",f(S.rc||0)+"/s","Record"],["⌛",Math.floor(pt/3600)+" h "+Math.floor(pt%3600/60)+" min","Temps de jeu"],["🏆",S.a.length+" / "+A.length,"Succès"],["📊",f(auto()*3600)+"/h","Par heure"],["✖️","x"+f(mult()),"Multiplicateur"],["🏭",S.p,"Prestiges"],["🛒",f(S.nb||0),"Achats"],["📈",(S.gb||0),"Niveaux boutique"],["🎁",S.ch||0,"Coffres ouverts"],["⛏️",S.gm||0,"Éclairs capturés"],["🔥",(S.st||0)+" j","Jours de suite"],["🏺",(window.RLX?RLX.own().length:1)+" / "+(window.RLX?RLX.RL.length:64),"Reliques"],["🎯",S.qn||0,"Quêtes terminées"],["💥",f(S.cr||0),"Coups critiques"]];
 P.innerHTML=`<div class="tiles">`+ST.map(x=>`<div class="tile"><i>${x[0]}</i><b>${x[1]}</b><small>${x[2]}</small></div>`).join("")+`</div><h3>Succès</h3><div class="badges">`+A.map((a,i)=>`<div class="bd ${S.a.includes(i)?"ok":""}"><i>${S.a.includes(i)?"🏆":"🔒"}</i><small>${a[0]}</small></div>`).join("")+`</div>`}
 if(view=="b"){P.hidden=false;$("tiers").hidden=true;P.classList.remove("map");const X=l=>String(+(1+.9*l).toFixed(1)).replace(".",","),Y=l=>(1+.1*l).toFixed(1).replace(".",","),INFO={0:l=>"Tous les gains x"+X(l),5:l=>"Production par sec. x"+X(l),4:l=>"Valeur du clic x"+X(l),1:l=>"Pièce rose x"+Y(l)+" plus souvent",2:l=>"Absence max "+(2+2*l)+" h",8:l=>"Gain hors ligne "+(50+10*l+10*S.o[25])+" %"};const tile=i=>{const g=GS[i],l=S.gs[i],mx=l>=g[2],c=mx?0:gcost(i,l);return `<div class="st"><i>${g[3]}</i><b>${g[0]}</b><div class="lvl">Niveau ${l} / ${g[2]}</div><small>${INFO[i](l)}</small><button class="go" data-g="${i}" ${mx||S.g<c?"disabled":""}>${mx?"Max":"\u{1F48E} "+c}</button></div>`};const st=window.shopTab||"o";const gm=S.gm||0,a0=gm?gemAt(gm-1):0,a1=gemAt(gm),pr=Math.max(0,Math.min(1,(S.all-a0)/(a1-a0)));P.innerHTML=`<div class="gemtop"><span class="gembig">\u{1F48E} ${S.g}</span></div><div class="mine"><small>⛏️ Mine d’éclairs · prochaine à ${f(a1)} \u{1FA99} gagnées</small><div class="qbar"><u style="width:${100*pr}%"></u></div></div><div class="seg"><button data-st="o" class="${st=="o"?"on":""}">⏳ Hors ligne</button><button data-st="b" class="${st=="b"?"on":""}">🚀 Boosts</button></div><div class="shg">${(st=="o"?GO:GX).map(tile).join("")}</div>`}
 if(view=="qOLD"){P.hidden=false;$("tiers").hidden=true;P.classList.remove("map");const nd=S.dq.done.filter(x=>x).length,no=OB.reduce((a,o,i)=>a+(S.qo[i]||0),0),nt=OB.reduce((a,o)=>a+o[3].length,0),ready=qReady();
@@ -445,7 +447,7 @@ U.forEach((u,i)=>{const c=cols[i<9?0:i<18?1:i<23?2:3];if(SUB[i]){const h=documen
 const TI=["👆","🏭","⚡","✨"],themes=document.createElement("div");themes.id="themes";
 const tabs=CN.map((n,k)=>{const b=document.createElement("button");b.onclick=()=>{const op=$("shop").classList.contains("closed")||!tabs[k].matches("[aria-selected=true]");cols.forEach((c,j)=>c.classList.toggle("sel",j==k));tabs.forEach((x,j)=>x.setAttribute("aria-selected",op&&j==k));$("shop").classList.toggle("closed",!op);draw()};themes.append(b);return b});
 cols.forEach(c=>c.classList.add("open"));qb.before(themes);tabs[0].onclick();tabs[0].onclick();
-const conv=n=>{if(n.nodeType==3){if(!/\u{1FA99}|\u{1F48E}/u.test(n.data))return;const fr=document.createDocumentFragment();n.data.split(/(\u{1FA99}|\u{1F48E})/u).forEach(p=>{if(p=="\u{1FA99}"||p=="\u{1F48E}"){const i=document.createElement("em");i.className=p=="\u{1FA99}"?"mc":"md";fr.append(i)}else if(p)fr.append(p)});n.replaceWith(fr)}else if(n.nodeType==1&&!["SCRIPT","STYLE","TEXTAREA"].includes(n.tagName))[...n.childNodes].forEach(conv)};
+const conv=n=>{if(n.nodeType==3){if(!/\u{1FA99}|\u{1F48E}|\u{1F496}/u.test(n.data))return;const fr=document.createDocumentFragment();n.data.split(/(\u{1FA99}|\u{1F48E}|\u{1F496})/u).forEach(p=>{if(p=="\u{1FA99}"||p=="\u{1F48E}"||p=="\u{1F496}"){const i=document.createElement("em");i.className=p=="\u{1FA99}"?"mc":p=="\u{1F496}"?"pc":"md";fr.append(i)}else if(p)fr.append(p)});n.replaceWith(fr)}else if(n.nodeType==1&&!["SCRIPT","STYLE","TEXTAREA"].includes(n.tagName))[...n.childNodes].forEach(conv)};
 new MutationObserver(ms=>ms.forEach(m=>{if(m.type=="characterData")conv(m.target);m.addedNodes.forEach(conv)})).observe(document.body,{childList:true,subtree:true,characterData:true});
 draw();conv(document.body);
 const etaEl=document.createElement("div");etaEl.id="eta";$("cps").after(etaEl);
@@ -596,7 +598,7 @@ const POOL=[["💰","Pluie de pièces",3,()=>{const x=Math.max(50,auto()*60,clic
 ["👆","Frénésie · 20 s",2,()=>{frz=Date.now()+20000;return "Clics automatiques x10"}],
 ["🎰","Jackpot",1.2,()=>{const x=Math.max(500,auto()*300,click()*150)*(1+.1*S.o[26]+RB(7));gain(x);return "+"+f(x)+" \u{1FA99}"}],
 ["🏺","Relique",.4,()=>window.giveRelic(0)],
-["🎟️","Ticket de jeu",1.5,()=>{addTickets(1);return "1 ticket de mini-jeu"}],
+["🎟️","Ticket de jeu",3,()=>"1 ticket "+addTickets("rnd")],
 ["💠","+1 \u{1F48E}",.12,()=>{S.g+=1;return "+1 \u{1F48E}"}],
 ["🌈","+3 \u{1F48E}",.03,()=>{S.g+=3;return "+3 \u{1F48E}"}]];
 const box=document.createElement("div");box.id="chest";box.hidden=true;
@@ -622,8 +624,8 @@ const GPOOL=[["💵","Poignée de pièces",22,()=>gCoins(500),gLbl(500),"c"],
 ["👑","Trésor royal",1.5,()=>gCoins(100000),gLbl(100000),"l"],
 ["🏆","Méga trésor",.5,()=>gCoins(300000),gLbl(300000),"l"],
 ["🏺","Relique",4,()=>window.giveRelic(0),()=>"Relique","e"],
-["🎟️","Ticket de jeu",10,()=>{addTickets(1);return "1 ticket de mini-jeu"},()=>"1 ticket","r"],
-["🎫","Pack de tickets",3,()=>{addTickets(3);return "3 tickets de mini-jeu"},()=>"3 tickets","e"],
+["🎟️","Ticket de jeu",10,()=>"1 ticket "+addTickets("rnd"),()=>"1 ticket","r"],
+["🎫","Pack de tickets",3,()=>{addTickets("fe");addTickets("fu");addTickets("ff");return "1 ticket de chaque jeu"},()=>"Pack x3","e"],
 ["💠","+1 \u{1F48E}",4,()=>{S.g+=1;return "+1 \u{1F48E}"},()=>"+1 \u{1F48E}","r"],
 ["🌈","+3 \u{1F48E}",1.5,()=>{S.g+=3;return "+3 \u{1F48E}"},()=>"+3 \u{1F48E}","e"],
 ["🌟","+5 \u{1F48E}",.5,()=>{S.g+=5;return "+5 \u{1F48E}"},()=>"+5 \u{1F48E}","l"]];
@@ -1011,7 +1013,7 @@ window.fxPink=(name,x,y)=>{x=isFinite(x)?x:innerWidth/2;y=isFinite(y)?y:innerHei
  else if(/Double/.test(n)){burst(x,y,"✨",10,"#ffd84a");banner(/ultime/.test(n)?"Gains x2 ULTIME":"Gains x2","#ffd84a")}
  else if(/Ruée/.test(n)){burst(x,y,"🔥",12,"#ff6a1f");embers("🔥",/ultime/.test(n)?30:16);banner(/ultime/.test(n)?"Ruée x7 ULTIME !":"Ruée x7 !","#ff6a1f")}
  else if(/Turbo/.test(n)){burst(x,y,"⚡",10,"#29d3ff");lines();banner(/ultime/.test(n)?"Turbo x3 ULTIME":"Turbo x3","#29d3ff")}
- else if(/Frénésie/.test(n)){burst(x,y,"💖",10,"#ff5cc0");banner(/ultime/.test(n)?"Frénésie ULTIME !":"Frénésie !","#ff5cc0");for(let i=0;i<4;i++)setTimeout(()=>{const c=document.getElementById("coin").getBoundingClientRect();add(mk("fxr",`left:${c.left+c.width/2}px;top:${c.top+c.height/2}px;width:${c.width*1.4}px;height:${c.width*1.4}px;border-color:#ff5cc0`),900)},i*350)}
+ else if(/Frénésie/.test(n)){burst(x,y,"\u{1F496}",10,"#ff5cc0");banner(/ultime/.test(n)?"Frénésie ULTIME !":"Frénésie !","#ff5cc0");for(let i=0;i<4;i++)setTimeout(()=>{const c=document.getElementById("coin").getBoundingClientRect();add(mk("fxr",`left:${c.left+c.width/2}px;top:${c.top+c.height/2}px;width:${c.width*1.4}px;height:${c.width*1.4}px;border-color:#ff5cc0`),900)},i*350)}
  else if(/Jackpot|Trésor/.test(n)){burst(x,y,"🎉",/Trésor/.test(n)?24:14,"#ffd84a");rain(/Méga/.test(n)?90:/Trésor/.test(n)?70:28);banner(/Méga/.test(n)?"MÉGA TRÉSOR !":/Trésor/.test(n)?"TRÉSOR ROYAL !":"JACKPOT !","#ff5cc0")}
  else if(/Relique/.test(n)){burst(x,y,"✨",12,"#b06bff");banner("Relique !","#b06bff")}
  else if(/\u{1F48E}|\+1|\+3/u.test(n)){burst(x,y,"✨",8,"#ffd21f");gems(/\+5/.test(n)?5:/\+3/.test(n)?3:1,x,y)}
@@ -1049,7 +1051,7 @@ setInterval(()=>{const n=Date.now();let v=null;if(n<lk)v="lk";else if(n<tb)v="tb
 <script>(()=>{
 const sumLv=()=>S.o.reduce((a,b)=>a+b,0);
 const CNT={k:()=>S.k,nb:()=>S.nb||0,pt:()=>(S.pt||0)/60,b:()=>S.b,cr:()=>S.cr||0,all:()=>S.all,lv:sumLv,gm:()=>S.gm||0};
-const TP={k:["👆",n=>"Faire "+f(n)+" clics",4000,40000],nb:["🛒",n=>"Acheter "+f(n)+" améliorations",120,900],pt:["⏱️",n=>"Jouer "+f(n)+" min",60,500],b:["💖",n=>"Attraper "+f(n)+" pièces roses",4,18],cr:["💥",n=>"Réussir "+f(n)+" critiques",120,900],all:["💰",n=>"Gagner "+f(n),0,0],lv:["🏗️",n=>"Gagner "+f(n)+" niveaux",30,200],gm:["⛏️",n=>"Extraire "+f(n)+" gemmes",0,3]};
+const TP={k:["👆",n=>"Faire "+f(n)+" clics",4000,40000],nb:["🛒",n=>"Acheter "+f(n)+" améliorations",120,900],pt:["⏱️",n=>"Jouer "+f(n)+" min",60,500],b:["\u{1F496}",n=>"Attraper "+f(n)+" pièces roses",4,18],cr:["💥",n=>"Réussir "+f(n)+" critiques",120,900],all:["💰",n=>"Gagner "+f(n),0,0],lv:["🏗️",n=>"Gagner "+f(n)+" niveaux",30,200],gm:["⛏️",n=>"Extraire "+f(n)+" gemmes",0,3]};
 const POOLD=["k","nb","pt","b","cr","all","lv"],POOLW=["k","nb","pt","b","cr","all","lv","gm"];
 const FAC=[.8,1.3,2.2],RD=[1,2.5,5],RW=[8,18,40],CD=10,CW=60;
 const hash=s=>{let h=0;for(const c of s)h=Math.imul(31,h)+c.charCodeAt(0)|0;return h};
@@ -1080,7 +1082,7 @@ const CH=[["k","👆","Clics",()=>S.k,[500,2e3,6e3,2e4,6e4,2e5,6e5,2e6,6e6,2e7],
 ["mk","💪","Meilleur clic",()=>S.mk||0,[10,100,1e3,1e4,1e5,1e6,1e8,1e10,1e12,1e14],n=>"Clic à "+f(n)],
 ["lv","🏗️","Niveaux d’amélioration",sumLv,[50,150,300,500,800,1200,1800,2500,3500,5000],n=>f(n)+" niveaux"],
 ["p","🏅","Matériaux",()=>S.p,[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19],n=>"Atteindre "+T[Math.min(n,T.length-1)][0]],
-["b","💖","Pièces roses",()=>S.b,[10,40,120,300,700,1500,3000,6000,12000,25000],n=>f(n)+" pièces roses"],
+["b","\u{1F496}","Pièces roses",()=>S.b,[10,40,120,300,700,1500,3000,6000,12000,25000],n=>f(n)+" pièces roses"],
 ["cr","💥","Critiques",()=>S.cr||0,[100,500,2000,8000,25000,8e4,2e5,5e5,1e6,3e6],n=>f(n)+" critiques"],
 ["h","⌛","Heures de jeu",()=>(S.pt||0)/3600,[1,3,6,12,24,48,72,100,150,250],n=>n+" h de jeu"],
 ["st","🔥","Jours de suite",()=>S.st||0,[3,7,14,30,60,100,150,200,300,365],n=>n+" jours"],
@@ -1424,9 +1426,9 @@ const TS=[{s:"#coin",t:"Touche la pièce",p:"Chaque touche te rapporte des pièc
 {s:"#bar",t:"Ta barre de matériau",p:"Remplis-la pour passer au matériau suivant : Charbon, Bois, Cuivre… Chaque nouveau matériau double tous tes gains !"},
 {s:"#themes",t:"Les améliorations",p:"👆 Frappe : clics plus forts · 🏭 Production : pièces automatiques · ⚡ Bonus et ✨ Spécial : multiplicateurs. Tu peux aussi glisser l’écran vers le haut."},
 {s:"#gift",t:"Le cadeau",p:"Un coffre t’attend toutes les heures. Le compteur t’indique quand revenir."},
-{s:"#gmb",t:"Les mini-jeux",p:"3 mini-jeux : Frappe éclair, Fusion de pièces et Forge parfaite. Chaque partie coûte 1 🎟️ ticket. Tu en regagnes 1 toutes les 8 min, et dans la roulette, la pièce rose ou en changeant de matériau !"},
+{s:"#gmb",t:"Les mini-jeux",p:"3 mini-jeux, chacun avec son ticket : ⚡ Frappe, 🧩 Fusion, 🔨 Forge. Tu reçois 2 tickets au hasard toutes les 10 min, et la pièce rose et le cadeau en donnent aussi !"},
 {s:"#bur",t:"Le menu ☰",p:"Prestige, Boutique, Reliques, Quêtes et ton profil se trouvent ici."},
-{s:null,t:"La pièce rose",p:"De temps en temps, une pièce rose traverse l’écran : attrape-la pour ouvrir un coffre bonus. À toi de jouer !",ic:"💖"}];
+{s:null,t:"La pièce rose",p:"De temps en temps, une pièce rose traverse l’écran : attrape-la pour ouvrir un coffre bonus. À toi de jouer !",ic:"\u{1F496}"}];
 function tut(){if(S.tut||document.getElementById("tutO"))return;let k=0,tc=0;const o=document.createElement("div");o.id="tutO";
  o.innerHTML='<div class="th"></div><div class="tf">👆</div><div class="tc"><div class="ttop"><span class="tdots"></span><button class="sk">Passer</button></div><div class="tic"></div><h3></h3><p></p><div class="tpr"><i></i></div><div class="tb"><button class="bk">←</button><button class="nx">Suivant</button></div></div>';document.body.append(o);
  const h=o.querySelector(".th"),c=o.querySelector(".tc"),fg=o.querySelector(".tf"),pr=o.querySelector(".tpr"),nx=o.querySelector(".nx"),bk=o.querySelector(".bk"),coin=document.getElementById("coin");
@@ -1437,7 +1439,7 @@ function tut(){if(S.tut||document.getElementById("tutO"))return;let k=0,tc=0;con
    if(s.tap){fg.style.left=(r.left+r.width*.62)+"px";fg.style.top=(r.top+r.height*.58)+"px";fg.hidden=false}else fg.hidden=true}
   else{h.style.cssText="left:50%;top:42%;width:0;height:0;border-radius:50%";c.style.top="auto";c.style.bottom="calc(env(safe-area-inset-bottom,0px) - var(--gap,0px) + 18px)";fg.hidden=true}};
  const show=()=>{const s=TS[k];o.querySelector(".tdots").innerHTML=TS.map((_,j)=>`<i class="${j<k?"d":j==k?"on":""}"></i>`).join("");
-  const ic=o.querySelector(".tic");ic.textContent=s.ic||"";ic.hidden=!s.ic;c.querySelector("h3").textContent=s.t;c.querySelector("p").textContent=s.p;
+  const ic=o.querySelector(".tic");ic.innerHTML=s.ic?'<em class="pc"></em>':"";ic.removeAttribute("hidden");ic.style.display=s.ic?"block":"none";c.querySelector("h3").textContent=s.t;c.querySelector("p").textContent=s.p;
   c.classList.remove("in");void c.offsetWidth;c.classList.add("in");bk.hidden=k==0;
   tc=0;o.classList.toggle("act",!!s.tap);pr.hidden=!s.tap;nx.disabled=!!s.tap;nx.textContent=s.tap?"0 / "+s.tap+" touches":k==TS.length-1?"C’est parti !":"Suivant";pr.firstChild.style.width="0%";
   place()};
@@ -1622,10 +1624,15 @@ function startFf(){if(document.getElementById("ffo"))return;
   r.innerHTML=r.innerHTML.replace(new RegExp("\u{1FA99}","gu"),'<em class="mc"></em>').replace(new RegExp("\u{1F48E}","gu"),'<em class="md"></em>');r.querySelector(".ubi2").style.setProperty("--m",M[1]);
   o.append(r);hp(stars>=3?"jackpot":"double");try{window.saveNow()}catch(e){}
   r.addEventListener("click",e=>{if(e.target.tagName=="BUTTON"){o.classList.add("out");setTimeout(()=>o.remove(),250);try{draw()}catch(_){}}})}}
-// --- tickets de mini-jeux
-const TKR=8*60000,TKM=5;if(S.tk==null){S.tk=3;S.tkt=Date.now()}
-const tkRegen=()=>{const n=Date.now();S.tkt=S.tkt||n;if(S.tk>=TKM){S.tkt=n;return}while(S.tk<TKM&&n-S.tkt>=TKR){S.tk++;S.tkt+=TKR}if(S.tk>=TKM)S.tkt=n};
-window.addTickets=k=>{S.tk=(S.tk||0)+k;try{gmUpd()}catch(e){}};
+// --- tickets de mini-jeux (un type par jeu)
+const TKR=10*60000,TKM=10,TK=[{k:"fe",ic:"⚡",n:"Frappe",c:"#ffd84a"},{k:"fu",ic:"🧩",n:"Fusion",c:"#7ed3ff"},{k:"ff",ic:"🔨",n:"Forge",c:"#ff8a3d"}];
+if(typeof S.tk!="object"||!S.tk){const n=typeof S.tk=="number"?S.tk:2;S.tk={fe:n,fu:n,ff:n};S.tkt=Date.now()}
+const tkTot=()=>TK.reduce((a,t)=>a+(S.tk[t.k]||0),0),tkRnd=()=>TK[Math.floor(Math.random()*3)].k;
+const tkI=k=>{const t=TK.find(x=>x.k==k);return `<span class="tkt" style="--c:${t.c}"><i>${t.ic}</i></span>`};
+let tkNew=[];
+const tkRegen=()=>{const n=Date.now();S.tkt=S.tkt||n;if(tkTot()>=TKM){S.tkt=n;return}while(tkTot()<TKM&&n-S.tkt>=TKR){for(let j=0;j<2;j++){const k=tkRnd();S.tk[k]=(S.tk[k]||0)+1;tkNew.push(k)}S.tkt+=TKR}if(tkTot()>=TKM)S.tkt=n;
+ if(tkNew.length){const c={};tkNew.forEach(k=>c[k]=(c[k]||0)+1);tkNew=[];try{toast("Nouveaux tickets : "+Object.keys(c).map(k=>"+"+c[k]+" "+TK.find(t=>t.k==k).n).join(", "))}catch(_){}}};
+window.addTickets=(k,q=1)=>{const kk=k=="rnd"?tkRnd():k;S.tk[kk]=(S.tk[kk]||0)+q;try{gmUpd()}catch(e){}return TK.find(t=>t.k==kk).n};
 ["fe","fu","ffb"].forEach(id=>{const e=document.getElementById(id);if(e)e.style.display="none"});
 const gmb=document.createElement("button");gmb.id="gmb";document.getElementById("acts")?.append(gmb);
 const mmss2=l=>{const t=Math.max(0,Math.ceil(l/1000));return Math.floor(t/60)+":"+String(t%60).padStart(2,"0")};
@@ -1633,16 +1640,20 @@ const GMS=[{k:"fe",ic:"⚡",n:"Frappe éclair",d:"Touche les pièces, évite les
 {k:"fu",ic:"🧩",n:"Fusion de pièces",d:"Glisse pour fusionner les pièces et atteindre le meilleur matériau.",rec:()=>S.fub,go:()=>startFu(),c:"#7ed3ff"},
 {k:"ff",ic:"🔨",n:"Forge parfaite",d:"Frappe au bon moment. Vise le centre doré pour une frappe parfaite !",rec:()=>S.ffb,go:()=>startFf(),c:"#ff8a3d"}];
 const gp=document.createElement("div");gp.id="gmp";gp.hidden=true;document.body.append(gp);
-const gmUpd=()=>{tkRegen();const t="🎮 Jeux · 🎟️ "+S.tk;if(gmb.textContent!==t)gmb.textContent=t;gmb.classList.toggle("rd",S.tk>0);
- if(!gp.hidden){const nx=gp.querySelector(".gnx");if(nx)nx.textContent=S.tk>=TKM?"Stock plein ("+TKM+" max en recharge)":"Prochain ticket dans "+mmss2(S.tkt+TKR-Date.now());const tc=gp.querySelector(".gtk b");if(tc)tc.textContent=S.tk;gp.querySelectorAll(".gpl").forEach(b=>b.disabled=S.tk<1)}};
-const gmOpen=()=>{tkRegen();gp.innerHTML=`<div class="gbx"><button class="gx">✕</button><h2>Mini-jeux</h2><div class="gtk">🎟️ <b>${S.tk}</b><span>tickets</span></div><small class="gnx"></small>
- ${GMS.map((g,i)=>`<div class="gcd" style="--c:${g.c}"><i>${g.ic}</i><div><b>${g.n}</b><small>${g.d}</small><em>${g.rec()?"Record : "+g.rec()+" pts":"Pas encore joué"}</em></div><button class="gpl" data-i="${i}">Jouer<br><span>🎟️ 1</span></button></div>`).join("")}
- <div class="gin"><b>Gagner des tickets</b><span>⏱️ +1 toutes les 8 min (jusqu’à ${TKM})</span><span>🎁 Roulette du cadeau</span><span>💖 Pièce rose</span><span>🏆 Nouveau matériau : +2</span></div></div>`;
+let gmSig="";
+const gmUpd=()=>{tkRegen();const sig=TK.map(t=>S.tk[t.k]||0).join(",");if(sig!==gmSig){gmSig=sig;gmb.innerHTML='<b>🎮 Jeux</b>'+TK.map(t=>`<span class="gtc" style="--c:${t.c}">${t.ic}${S.tk[t.k]||0}</span>`).join("")}gmb.classList.toggle("rd",tkTot()>0);
+ if(!gp.hidden){const nx=gp.querySelector(".gnx");if(nx)nx.textContent=tkTot()>=TKM?"Stock plein : la recharge reprend sous "+TKM+" tickets":mmss2(S.tkt+TKR-Date.now());
+  GMS.forEach((g,i)=>{const b=gp.querySelector(`.gpl[data-i="${i}"]`);if(b){b.disabled=(S.tk[g.k]||0)<1;const q=b.querySelector("u");if(q)q.textContent=S.tk[g.k]||0}})}};
+const gmOpen=()=>{tkRegen();gp.innerHTML=`<div class="gbx"><button class="gx">✕</button><h2>Mini-jeux</h2><small class="gsb">Chaque jeu a son propre ticket</small>
+ ${GMS.map((g,i)=>`<div class="gcd" style="--c:${g.c}"><i>${g.ic}</i><div><b>${g.n}</b><small>${g.d}</small><em>${g.rec()?"Record : "+g.rec()+" pts":"Pas encore joué"}</em></div><button class="gpl" data-i="${i}">Jouer<br><span>${tkI(g.k)} <u>${S.tk[g.k]||0}</u></span></button></div>`).join("")}
+ <div class="gin"><b>🎟️ Comment gagner des tickets ?</b>
+ <div class="gw"><i class="gwi">⏱️</i><div><b>2 tickets offerts toutes les 10 min</b><small>Un jeu tiré au hasard pour chaque ticket · prochains dans <span class="gnx"></span></small></div></div>
+ <div class="gw"><i class="gwi"><em class="pc"></em></i><div><b>La pièce rose</b><small>Attrape-la quand elle traverse l’écran : elle peut donner un ticket</small></div></div>
+ <div class="gw"><i class="gwi">🎁</i><div><b>Le cadeau</b><small>La roulette contient des tickets, et parfois un pack des 3</small></div></div></div></div>`;
  gp.hidden=false;gmUpd();
  gp.querySelector(".gx").onclick=()=>{gp.hidden=true};gp.onclick=e=>{if(e.target===gp)gp.hidden=true};
- gp.querySelectorAll(".gpl").forEach(b=>b.onclick=()=>{if(S.tk<1){try{toast("Plus de tickets !")}catch(_){}return}S.tk--;if(S.tk<TKM&&S.tk==TKM-1)S.tkt=Date.now();gp.hidden=true;gmUpd();try{window.saveNow()}catch(_){}GMS[+b.dataset.i].go()})};
+ gp.querySelectorAll(".gpl").forEach(b=>b.onclick=()=>{const g=GMS[+b.dataset.i];if((S.tk[g.k]||0)<1){try{toast("Plus de ticket "+g.n)}catch(_){}return}const full=tkTot()>=TKM;S.tk[g.k]--;if(full)S.tkt=Date.now();gp.hidden=true;gmUpd();try{window.saveNow()}catch(_){}g.go()})};
 gmb.onclick=gmOpen;setInterval(gmUpd,1000);gmUpd();
-{let lp=S.tkP==null?S.p:S.tkP;S.tkP=lp;setInterval(()=>{if(S.p>S.tkP){const d=S.p-S.tkP;S.tkP=S.p;addTickets(2*d);try{toast("Nouveau matériau : +"+2*d+" 🎟️ tickets de mini-jeu")}catch(_){}}else if(S.p<S.tkP)S.tkP=S.p},1500)}
 // --- réglages : volumes, tutoriel, installation
 let inst=null;addEventListener("beforeinstallprompt",e=>{e.preventDefault();inst=e});
 const P=document.getElementById("panel");new MutationObserver(()=>{if(view!=="r"||P.querySelector("#vols"))return;const hd=[...P.querySelectorAll("h3")].find(h=>/Sauvegarde/.test(h.textContent));if(!hd)return;
@@ -1962,6 +1973,21 @@ const st=document.createElement("style");st.textContent=`
 #gmp .gpl:disabled{background:#3b4789;color:#8e9bd8;box-shadow:none;filter:none}
 #gmp .gin{display:flex;flex-direction:column;gap:3px;margin-top:10px;padding:10px;border-radius:14px;background:#080a26aa;font-size:.78rem;color:#c5d0ff;text-align:left}
 #gmp .gin b{color:#fff;font-size:.85rem}
+#gmb{display:flex!important;align-items:center;justify-content:center;gap:6px}
+#gmb b{font-weight:900}
+#gmb .gtc{display:inline-flex;align-items:center;gap:1px;padding:1px 6px;border-radius:8px;background:#0006;border:2px solid var(--c);font-size:.8rem;color:#fff}
+.tkt{display:inline-grid;place-items:center;position:relative;width:2.1em;height:1.3em;vertical-align:middle;background:var(--c);border-radius:4px;-webkit-mask:radial-gradient(circle at 0 50%,#0000 .28em,#000 .3em) left/51% 100% no-repeat,radial-gradient(circle at 100% 50%,#0000 .28em,#000 .3em) right/51% 100% no-repeat;mask:radial-gradient(circle at 0 50%,#0000 .28em,#000 .3em) left/51% 100% no-repeat,radial-gradient(circle at 100% 50%,#0000 .28em,#000 .3em) right/51% 100% no-repeat}
+.tkt i{font-style:normal;font-size:.75em;line-height:1}
+#gmp .gsb{display:block;color:#aeb9ee;font-size:.8rem;margin:2px 0 8px}
+#gmp .gpl span{display:inline-flex;align-items:center;gap:4px}
+#gmp .gpl u{text-decoration:none;font-size:1rem}
+#gmp .gin{gap:8px!important}
+#gmp .gw{display:flex;align-items:center;gap:10px}
+#gmp .gwi{flex:none;width:40px;height:40px;display:grid;place-items:center;border-radius:12px;background:#ffffff12;font-style:normal;font-size:1.4rem}
+#gmp .gwi em.pc{font-size:1.4rem;margin:0}
+#gmp .gw b{display:block;font-size:.85rem;color:#fff}
+#gmp .gw small{display:block;font-size:.72rem;color:#aeb9ee;line-height:1.25}
+#gmp .gnx{color:#ffd84a}
 .syn{display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px;background:#1c2766;border-radius:12px;padding:8px 10px;margin-bottom:6px;opacity:.6}.syn.ok{opacity:1;box-shadow:inset 0 0 0 2px #2ec4b6}
 .syn b{flex:1 0 100%;font-size:.9rem}.syn span{flex:1;font-size:.75rem;color:#aeb9ee}.syn em{font-style:normal;font-size:.8rem;color:#ffd84a}
 #vols .vr{display:flex;align-items:center;gap:10px}#vols .vr span{flex:0 0 38%}#vols input[type=range]{flex:1;accent-color:#ffd84a;min-height:30px}
