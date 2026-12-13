@@ -574,19 +574,19 @@ box.innerHTML='<div class="cbox"><h2></h2><p></p><div class="crow"></div><button
 document.body.append(box);
 const row=box.querySelector(".crow"),msg=box.querySelector("p"),ttl=box.querySelector("h2"),ok=$("cok");
 let rw=[],done=false;
-const gRate=()=>Math.max(auto(),click()*3,1),gCoins=sec=>{const x=Math.max(200,gRate()*sec)*(1+.1*S.o[26]+RB(7));gain(x);return "+"+f(x)+" \u{1FA99}"},gBoost=(k,sec)=>{const n=Date.now(),v=Math.max(n,k=="end"?end:k=="lk"?lk:k=="tb"?tb:frz)+sec*1000;if(k=="end")end=v;else if(k=="lk")lk=v;else if(k=="tb")tb=v;else frz=v};
-const GPOOL=[["💰","Sac de pièces",35,()=>gCoins(180)],
-["🪙","Pluie de pièces",25,()=>gCoins(600)],
-["🧈","Lingot d’or",15,()=>gCoins(1200)],
-["🎰","Jackpot",6,()=>gCoins(3600)],
-["👑","Trésor royal",2,()=>gCoins(3*3600)],
+const gAmt=b=>{const v=b*goal()/15e4,e=10**Math.max(0,Math.floor(Math.log10(v))-1);return Math.round(v/e)*e},gCoins=b=>{const x=gAmt(b);gain(x);return "+"+f(x)+" \u{1FA99}"},gLbl=b=>()=>f(gAmt(b))+" \u{1FA99}";
+const GPOOL=[["💰","Sac de pièces",35,()=>gCoins(1000),gLbl(1000)],
+["🪙","Pluie de pièces",25,()=>gCoins(3000),gLbl(3000)],
+["🧈","Lingot d’or",15,()=>gCoins(10000),gLbl(10000)],
+["🎰","Jackpot",6,()=>gCoins(30000),gLbl(30000)],
+["👑","Trésor royal",2,()=>gCoins(100000),gLbl(100000)],
 ["🏺","Relique",4,()=>window.giveRelic(0)],
 ["💠","+1 \u{1F48E}",4,()=>{S.g+=1;return "+1 \u{1F48E}"}],
 ["🌈","+3 \u{1F48E}",1,()=>{S.g+=3;return "+3 \u{1F48E}"}]];
 function draw3(P){const l=(P||POOL).slice(),out=[];while(out.length<3){const tot=l.reduce((a,r)=>a+r[2],0);let x=Math.random()*tot,k=0;for(;k<l.length-1;k++){x-=l[k][2];if(x<=0)break}out.push(l.splice(k,1)[0])}return out}
 window.openChest=(title)=>{rw=draw3(GPOOL);done=false;ttl.textContent=title||"Choisis un coffre !";msg.textContent="Touche un coffre pour l’ouvrir";ok.hidden=true;row.innerHTML="";
  rw.forEach((r,i)=>{const b=document.createElement("button");b.textContent="🎁";b.className="shk";b.style.animationDelay=i*.15+"s";b.onclick=()=>{if(done)return;done=true;S.ch=(S.ch||0)+1;
-  const res=r[3]();[...row.children].forEach((c,j)=>{c.classList.remove("shk");c.classList.add(j==i?"win":"lose");c.disabled=true;c.innerHTML=rw[j][0]+"<small>"+rw[j][1]+"</small>"});
+  const res=r[3]();[...row.children].forEach((c,j)=>{c.classList.remove("shk");c.classList.add(j==i?"win":"lose");c.disabled=true;c.innerHTML=rw[j][0]+"<small>"+rw[j][1]+(rw[j][4]?"<br><b>"+rw[j][4]()+"</b>":"")+"</small>"});
   msg.textContent=res||r[1];ok.hidden=false;sfx.win();if(S.vib&&navigator.vibrate)navigator.vibrate([20,40,20]);draw();setTimeout(()=>{if(box.hidden)return;box.hidden=true;try{window.bonusShow&&bonusShow(r[0],r[1],res)}catch(_){}},1100)};row.append(b)});
  box.hidden=false;sfx.chime()};
 ok.onclick=()=>{box.hidden=true};
