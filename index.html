@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Coin Forge</title>
-<link rel="manifest" href="manifest.webmanifest?v=4">
+<link rel="manifest" href="manifest.webmanifest?v=5">
 <meta name="theme-color" content="#1a1458">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Coin Forge">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="icon" href="icon-192-v4.png">
-<link rel="apple-touch-icon" href="icon-180-v4.png">
+<link rel="icon" href="icon-192-v5.png">
+<link rel="apple-touch-icon" href="icon-180-v5.png">
 <meta name="claude:search" content="Un jeu clicker classique en pixel art. On touche la cuve pour gagner des pièces, on achète des améliorations et des robots, et on monte de niveau dans un décor d’usine en métal bleu.">
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@800;900&display=swap" rel="stylesheet">
 <style>
@@ -1087,7 +1087,7 @@ setInterval(run,300);run();
 const st=document.createElement("style");st.textContent=`body{background:radial-gradient(ellipse at 50% 38%,#3b2a9c 0%,#1a1458 45%,#080a26 100%) fixed!important}
 #avtop{display:none!important}
 #bgfx{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
-#bgfx .rays{position:absolute;left:50%;top:38%;width:170vmax;height:170vmax;margin:-85vmax 0 0 -85vmax;background:repeating-conic-gradient(from 0deg,#ffd84a26 0 6deg,#0000 6deg 18deg);-webkit-mask:radial-gradient(circle,#000 0,#0000 38%);mask:radial-gradient(circle,#000 0,#0000 38%);animation:bgrot 60s linear infinite;will-change:transform}
+#bgfx .rays{position:absolute;left:50%;top:38%;width:100vmax;height:100vmax;margin:-50vmax 0 0 -50vmax;background:repeating-conic-gradient(from 0deg,#ffd84a26 0 6deg,#0000 6deg 18deg);-webkit-mask:radial-gradient(circle,#000 0,#0000 65%);mask:radial-gradient(circle,#000 0,#0000 65%);animation:bgrot 60s linear infinite;will-change:transform}
 #bgfx .rays.b{background:repeating-conic-gradient(from 9deg,#5ab8ff22 0 4deg,#0000 4deg 24deg);animation-duration:95s;animation-direction:reverse}
 #bgfx .vg{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,#0000 45%,#0009 100%)}
 #bgfx canvas{position:absolute;inset:0;width:100%;height:100%}
@@ -1515,7 +1515,7 @@ const st=document.createElement("style");st.textContent=`#intro{position:fixed;i
 @keyframes ispr{from{letter-spacing:.7em;opacity:0;filter:blur(6px)}}
 @keyframes ipl2{50%{transform:scale(1.15);opacity:.6}}
 #ph2{background:radial-gradient(ellipse at 50% 38%,#3b2a9c 0%,#1a1458 45%,#080a26 100%);gap:0;justify-content:center}
-#ph2 .rays{position:absolute;left:50%;top:38%;width:240vmax;height:240vmax;margin:-120vmax 0 0 -120vmax;background:repeating-conic-gradient(from 0deg,#ffd84a33 0 6deg,#0000 6deg 18deg);-webkit-mask:radial-gradient(circle,#000 0,#0000 38%);mask:radial-gradient(circle,#000 0,#0000 38%);animation:irot 40s linear infinite}
+#ph2 .rays{position:absolute;left:50%;top:38%;width:140vmax;height:140vmax;margin:-70vmax 0 0 -70vmax;background:repeating-conic-gradient(from 0deg,#ffd84a33 0 6deg,#0000 6deg 18deg);-webkit-mask:radial-gradient(circle,#000 0,#0000 65%);mask:radial-gradient(circle,#000 0,#0000 65%);animation:irot 40s linear infinite}
 #ph2 .rays.b{background:repeating-conic-gradient(from 9deg,#5ab8ff2a 0 4deg,#0000 4deg 24deg);animation-duration:65s;animation-direction:reverse}
 #ph2 .vg{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,#0000 40%,#000b 100%);pointer-events:none}
 #ph2 .fl{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;animation:ifla 7s infinite}
