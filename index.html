@@ -2500,6 +2500,9 @@ const ctx=()=>{if(A)return A;try{A=new(window.AudioContext||window.webkitAudioCo
 const run=()=>A&&A.state=="running";
 const unlock=()=>{const a=ctx();if(a&&a.state!="running")a.resume()};
 ["pointerdown","touchend","keydown"].forEach(n=>document.addEventListener(n,unlock,{capture:true,passive:true}));
+// tentative de démarrage automatique (acceptée par certains navigateurs, refusée par Safari iPhone sans un toucher)
+try{setTimeout(()=>{const a=ctx();if(a&&a.state!="running")a.resume().catch(()=>{})},50)}catch(_){}
+["touchstart","mousedown","click","scroll","wheel"].forEach(n=>document.addEventListener(n,unlock,{capture:true,passive:true}));
 document.addEventListener("visibilitychange",()=>{if(!A)return;if(document.hidden)A.suspend();else A.resume()});
 const hz=m=>440*Math.pow(2,(m-69)/12);
 // ---------- briques sonores
