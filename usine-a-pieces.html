@@ -5494,5 +5494,14 @@ new MutationObserver(ms=>{for(const m of ms)for(const n of m.addedNodes){if(n.no
  if(n.classList&&n.classList.contains("fr")&&n.closest("#fgm")&&!n.querySelector(".g3who")){const box=n.querySelector("div")||n;box.insertAdjacentHTML("afterbegin",`<div class="g3who" style="display:flex;justify-content:center">${chr("lina","grin","cheer")}</div>`)}
 }}).observe(document.body,{childList:true,subtree:true});
 }catch(e){console.error(e)}})();
-</script></body>
+</script><style>
+/* cadeau et événement : alignés, même taille, même style */
+#gift,#evp{position:absolute!important;top:6px!important;height:44px!important;min-height:44px!important;box-sizing:border-box!important;border-radius:14px!important;margin:0!important;padding:0 12px 0 8px!important;display:flex!important;align-items:center!important;gap:6px!important;font:900 .74rem/1.1 Nunito,system-ui,sans-serif!important;z-index:6!important}
+#evp{left:10px!important;right:auto!important;max-width:calc(50% - 16px)!important}
+#gift{right:10px!important;left:auto!important;max-width:calc(50% - 16px)!important;min-width:0!important;
+ background:linear-gradient(color-mix(in srgb,var(--t1,#3a4aa0) 45%,#2a2f86),#1a1f60)!important;border:2px solid #ffd84a!important;color:#fff!important}
+#gift.wt{border-color:color-mix(in srgb,var(--t4,#5a6acf) 70%,#fff)!important;color:#c5d0ff!important;animation:none!important}
+#gift:not(.wt){animation:none!important;box-shadow:0 0 0 2px #ffd84a33,0 0 14px #ffd84a88,0 4px 10px #0008!important}
+#gift.hidden-lk,#gift[hidden]{display:none!important}
+</style></body>
 </html>
