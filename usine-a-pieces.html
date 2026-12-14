@@ -1075,7 +1075,7 @@ const dKey=()=>{const d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"
 const wKey=()=>{const d=new Date(),m=new Date(d.getFullYear(),d.getMonth(),d.getDate()-((d.getDay()+6)%7));return "w"+m.getFullYear()+"-"+(m.getMonth()+1)+"-"+m.getDate()};
 const nextD=()=>{const d=new Date();return new Date(d.getFullYear(),d.getMonth(),d.getDate()+1)-d};
 const nextW=()=>{const d=new Date(),n=((8-d.getDay())%7)||7;return new Date(d.getFullYear(),d.getMonth(),d.getDate()+n)-d};
-const nice=x=>x>=100?R(x):Math.max(1,Math.round(x));
+const nice=x=>{if(x<1)return 1;const e=10**Math.floor(Math.log10(x)),m=x/e,L=[1,1.5,2,2.5,3,4,5,6,8,10];let b=L[0];for(const l of L)if(Math.abs(l-m)<Math.abs(b-m))b=l;return Math.round(b*e)};
 const target=(k,weekly,fac)=>{const t=TP[k],sc=1+.5*S.p;let base;
  if(k=="all")base=Math.max(auto()*5400,click()*3600,6000)*(weekly?12:1);
  else if(k=="gm")base=3;
@@ -1101,8 +1101,8 @@ const CH=[["k","👆","Clics",()=>S.k,[500,2e3,6e3,2e4,6e4,2e5,6e5,2e6,6e6,2e7],
 ["cr","💥","Critiques",()=>S.cr||0,[100,500,2000,8000,25000,8e4,2e5,5e5,1e6,3e6],n=>f(n)+" critiques"],
 ["h","⌛","Heures de jeu",()=>(S.pt||0)/3600,[1,3,6,12,24,48,72,100,150,250],n=>n+" h de jeu"],
 ["st","🔥","Jours de suite",()=>S.st||0,[3,7,14,30,60,100,150,200,300,365],n=>n+" jours"],
-["rl","🏺","Reliques",()=>RLX.own().length,[1,3,6,10,14,18,23,28,30,32],n=>n+" reliques"],
-["gb","💠","Boutique",()=>S.gb||0,[1,3,6,10,15,20,28,36,48,60],n=>n+" niveaux en boutique"],
+["rl","🏺","Reliques",()=>RLX.own().length,[1,3,6,10,14,18,23,28,30,32],n=>n+" relique"+(n>1?"s":"")],
+["gb","💠","Boutique",()=>S.gb||0,[1,3,6,10,15,20,28,36,48,60],n=>n+" niveau"+(n>1?"x":"")+" en boutique"],
 ["qn","🎯","Quêtes terminées",()=>S.qn||0,[5,15,30,60,100,160,250,400,600,1000],n=>n+" quêtes"]];
 const RC2=[2,3,5,8,13,20,32,50,80,130];
 const cg=k=>(S.cg=S.cg||{})[k]||0;
@@ -1121,23 +1121,26 @@ const claim=its=>{let tot=0,rel=[];its.forEach(it=>{const r=doItem(it);if(r){tot
 let tab=window.qTab||"d";
 const cntTab={d:()=>items().filter(i=>(i[1]=="qd")).length,w:()=>items().filter(i=>i[1]=="qw").length,c:()=>items().filter(i=>i[0]=="h").length};
 const fmtT=ms=>{const m=Math.floor(ms/60000),h=Math.floor(m/60),d=Math.floor(h/24);return d>0?d+" j "+h%24+" h":h>0?h+" h "+String(m%60).padStart(2,"0")+" min":Math.max(1,m)+" min"};
-const qCard=(s,i)=>{const o=S[s],q=o.q[i],t=TP[q.k],r=(s=="qd"?RD:RW)[i],rd=val(q)>=q.tg;return `<div class="q2 ${q.d?"done":""}" data-pid="${s}:${i}"><i class="q2i">${t[0]}</i><div class="q2m"><b>${t[1](q.tg)}</b><div class="q2b"><u></u></div><div class="q2n"><span class="pv"></span><span>${["Facile","Moyen","Difficile"][i]}</span></div></div><div class="q2r">${q.d?"✓":rd?`<button data-q="q:${s}:${i}"><span class="rw" data-r="${r}"></span></button>`:`<span class="rw" data-r="${r}"></span>`}</div></div>`};
-const cCard=s=>{const o=S[s],all=o.q.every(q=>q.d),r=s=="qd"?CD:CW;return `<div class="q2 cst ${o.c?"done":""}" data-pid="c:${s}"><i class="q2i">🎁</i><div class="q2m"><b>${s=="qd"?"Coffre du jour":"Grand coffre"}</b><div class="q2n"><span>${o.q.filter(q=>q.d).length} / 3 quêtes · relique${s=="qw"?" rare+":""}</span></div></div><div class="q2r">${o.c?"✓":all?`<button data-q="c:${s}"><span class="rw" data-r="${r}"></span></button>`:`<span class="rw" data-r="${r}"></span>`}</div></div>`};
-const hCard=c=>{const I=chInfo(c),rl=(I.n==4||I.n==9)?" + 🏺":"";const pips=c[4].map((_,k)=>`<i class="${k<I.n?"on":k==I.n?"cur":""}"></i>`).join("");
- return `<div class="q2 ${I.done?"done":""}" data-pid="h:${c[0]}"><i class="q2i">${c[1]}</i><div class="q2m"><b>${c[2]}</b><div class="q2n" style="margin:2px 0 0"><span>${I.done?"Tous les paliers réussis":"Palier "+(I.n+1)+" · "+c[5](I.t)}</span></div>${I.done?"":`<div class="q2b"><u></u></div><div class="q2n"><span class="pv"></span><span>${RC2[Math.min(I.n,9)]?"":""}</span></div>`}<div class="pips">${pips}</div></div><div class="q2r">${I.done?"✓":I.ready?`<button data-q="h:${c[0]}"><span class="rw" data-r="${RC2[Math.min(I.n,9)]}"></span>${rl?"<small>"+rl+"</small>":""}</button>`:`<span class="rw" data-r="${RC2[Math.min(I.n,9)]}"></span>`}</div></div>`};
+const DIF=["Facile","Moyen","Difficile"];
+const RWS=r=>`<span class="rw" data-r="${r}"></span>`;
+const qR=(done,ready,dq,r,extra)=>done?`<span class="q3ok">✓<small>Fait</small></span>`:ready?`<button class="q3go" data-q="${dq}"><b>Récupérer</b>${RWS(r)}${extra||""}</button>`:`<span class="q3rw">${RWS(r)}${extra||""}</span>`;
+const qCard=(s,i)=>{const o=S[s],q=o.q[i],t=TP[q.k],r=(s=="qd"?RD:RW)[i],rd=!q.d&&val(q)>=q.tg;return `<div class="q3 ${q.d?"done":rd?"ready":""}" data-pid="${s}:${i}"><i class="q3i">${t[0]}</i><div class="q3m"><div class="q3t"><b>${t[1](q.tg)}</b><em class="q3d d${i}">${DIF[i]}</em></div><div class="q2b q3b"><u></u><span class="pv"></span></div></div>${qR(q.d,rd,"q:"+s+":"+i,r)}</div>`};
+const cCard=s=>{const o=S[s],n=o.q.filter(q=>q.d).length,all=n==3,r=s=="qd"?CD:CW;return `<div class="q3 cst ${o.c?"done":all?"ready":""}"><i class="q3i">🎁</i><div class="q3m"><div class="q3t"><b>${s=="qd"?"Coffre du jour":"Grand coffre"}</b></div><div class="q3s">Termine les 3 quêtes</div><div class="q3b"><u style="width:${100*n/3}%"></u><span>${n} / 3</span></div></div>${qR(o.c,all&&!o.c,"c:"+s,r,`<small class="q3x">+ relique${s=="qw"?" rare":""}</small>`)}</div>`};
+const hCard=c=>{const I=chInfo(c),rl=(I.n==4||I.n==9)?`<small class="q3x">+ relique</small>`:"";const r=RC2[Math.min(I.n,9)];
+ return `<div class="q3 ${I.done?"done":I.ready?"ready":""}" data-pid="h:${c[0]}"><i class="q3i">${c[1]}</i><div class="q3m"><div class="q3t"><b>${c[2]}</b><em class="q3d dp">${I.done?"Terminé":"Palier "+(I.n+1)+"/"+c[4].length}</em></div>${I.done?`<div class="q3s">Tous les paliers réussis</div>`:`<div class="q3s">Objectif : ${c[5](I.t)}</div><div class="q2b q3b"><u></u><span class="pv"></span></div>`}</div>${qR(I.done,I.ready,"h:"+c[0],r,rl)}</div>`};
 const P=()=>$("panel");
 const sigOf=()=>{ens();return tab+"|"+[S.qd,S.qw].map(o=>o.key+o.c+o.q.map(q=>(q.d?1:0)+(val(q)>=q.tg?"r":"")).join("")).join("|")+"|"+CH.map(c=>{const I=chInfo(c);return I.n+(I.ready?"r":"")}).join("")+"|"+items().length};
 let lastSig="";
 const build=()=>{ens();const its=items(),nd=S.qd.q.filter(q=>q.d).length;
  let body="";
- if(tab=="d")body=`<p class="qt">Nouvelles quêtes dans ${fmtT(nextD())}</p>`+[0,1,2].map(i=>qCard("qd",i)).join("")+cCard("qd");
- else if(tab=="w")body=`<p class="qt">Nouvelles quêtes dans ${fmtT(nextW())}</p>`+[0,1,2].map(i=>qCard("qw",i)).join("")+cCard("qw");
- else body=`<p class="qt">${CH.reduce((a,c)=>a+cg(c[0]),0)} / ${CH.reduce((a,c)=>a+c[4].length,0)} paliers réussis</p>`+CH.slice().sort((a,b)=>chInfo(b).ready-chInfo(a).ready||chInfo(a).done-chInfo(b).done).map(hCard).join("");
- const tt=(k,l)=>`<button data-tab="${k}" class="${tab==k?"on":""} ${cntTab[k]()?"dot":""}">${l}</button>`;
- return `<div class="qh"><div><b>🔥 ${S.st||1}</b><small>jours de suite</small></div><div><b>${nd} / 3</b><small>quêtes du jour</small></div><div><b>${S.qn||0}</b><small>quêtes terminées</small></div></div>${its.length?`<button class="qall" data-q="all">Tout récupérer · ${its.length}</button>`:""}<div class="qseg">${tt("d","Aujourd’hui")}${tt("w","Semaine")}${tt("c","Défis")}</div>${body}`};
+ if(tab=="d")body=`<p class="q3h"><span>🔥 ${S.st||1} jour${(S.st||1)>1?"s":""} de suite</span><span>⏳ ${fmtT(nextD())}</span></p>`+[0,1,2].map(i=>qCard("qd",i)).join("")+cCard("qd");
+ else if(tab=="w")body=`<p class="q3h"><span>📅 Quêtes de la semaine</span><span>⏳ ${fmtT(nextW())}</span></p>`+[0,1,2].map(i=>qCard("qw",i)).join("")+cCard("qw");
+ else body=`<p class="q3h"><span>🏆 ${CH.reduce((a,c)=>a+cg(c[0]),0)} / ${CH.reduce((a,c)=>a+c[4].length,0)} paliers réussis</span></p>`+CH.slice().sort((a,b)=>chInfo(b).ready-chInfo(a).ready||chInfo(a).done-chInfo(b).done).map(hCard).join("");
+ const tt=(k,l)=>{const n=cntTab[k]();return `<button data-tab="${k}" class="${tab==k?"on":""}">${l}${n?`<i>${n}</i>`:""}</button>`};
+ return `<div class="q3seg">${tt("d","Jour")}${tt("w","Semaine")}${tt("c","Défis")}</div>${its.length?`<button class="q3all" data-q="all">🎁 Tout récupérer (${its.length})</button>`:""}${body}`};
 const upd=()=>{const p=P();if(view!="q"||!p)return;p.querySelectorAll("[data-pid]").forEach(el=>{const [a,b,c]=el.dataset.pid.split(":");let v=0,t=1;
   if(a=="qd"||a=="qw"){const q=S[a].q[+b];v=val(q);t=q.tg}else if(a=="h"){const C=CH.find(x=>x[0]==b),I=chInfo(C);v=Math.min(I.v,I.t||1);t=I.t||1}else return;
-  const u=el.querySelector(".q2b u");if(u)u.style.width=Math.min(100,100*v/t)+"%";const pv=el.querySelector(".pv");if(pv)pv.textContent=f(v)+" / "+f(t)});
+  const u=el.querySelector(".q2b u");if(u)u.style.width=Math.min(100,100*v/t)+"%";const pv=el.querySelector(".pv");if(pv){const vv=v>=t?t:v<10&&v%1?(Math.floor(v*10)/10).toLocaleString("fr-FR"):f(Math.floor(v));pv.textContent=vv+" / "+f(t)}});
  p.querySelectorAll(".rw[data-r]").forEach(e=>{const t=f(coinReward(+e.dataset.r))+" \u{1FA99}";if(e.dataset.t!==t){e.dataset.t=t;e.textContent=t}})};
 const render=force=>{const p=P();if(view!="q")return;const sg=sigOf();if(!force&&sg===lastSig&&p.dataset.qq){upd();return}lastSig=sg;p.hidden=false;p.dataset.qq=1;p.innerHTML=build();upd();conv(p)};
 P().addEventListener("click",e=>{const b=e.target.closest("[data-tab],[data-q]");if(!b||view!="q")return;
@@ -2396,5 +2399,36 @@ setInterval(()=>{lab();if(S.abuy&&S.p>=UNL&&!document.hidden)smart(25)},1500);la
 window.smartBuy=smart;
 }catch(e){console.error(e)}})();
 </script>
+<style>
+/* --- Quêtes lisibles */
+#panel .q3seg{display:flex;gap:6px;padding:5px;margin:4px 0 10px;border-radius:16px;background:#0d1440}
+#panel .q3seg button{flex:1;position:relative;margin:0;padding:11px 4px;border:0;border-radius:12px;background:none;color:#b9c6ff;font:900 1rem Nunito,system-ui,sans-serif;text-shadow:none;box-shadow:none}
+#panel .q3seg button.on{background:linear-gradient(#ffd84a,#ff9f1c);color:#14205a;box-shadow:0 3px 0 #7a4a00}
+#panel .q3seg button i{position:absolute;top:-6px;right:-2px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:#ff4d6d;color:#fff;font:900 .72rem/20px Nunito,system-ui,sans-serif;font-style:normal;box-shadow:0 0 0 2px #0d1440}
+#panel .q3all{display:block;width:100%;margin:0 0 10px;padding:13px;border:0;border-radius:14px;background:#2ec4b6;color:#06241f;font:900 1.05rem Nunito,system-ui,sans-serif;text-shadow:none;box-shadow:0 4px 0 #0a5c55;animation:q3p 1.4s ease-in-out infinite}
+@keyframes q3p{50%{transform:scale(1.02)}}
+#panel .q3h{display:flex;justify-content:space-between;gap:8px;margin:0 2px 10px;font:800 .9rem Nunito,system-ui,sans-serif;color:#dfe6ff;text-shadow:none}
+#panel .q3{display:flex;align-items:center;gap:12px;margin:0 0 10px;padding:12px;border-radius:16px;background:#1f2c78;box-shadow:inset 0 -3px 0 #0006;text-align:left;color:#fff;text-shadow:none}
+#panel .q3.ready{background:linear-gradient(#24418f,#1d3478);box-shadow:0 0 0 2px #2ec4b6,inset 0 -3px 0 #0006}
+#panel .q3.done{opacity:.55}
+#panel .q3.cst{background:linear-gradient(#3a2a8f,#2a1f70)}
+#panel .q3i{flex:none;width:46px;height:46px;border-radius:14px;background:#0d1440;display:grid;place-items:center;font-size:1.6rem;font-style:normal}
+#panel .q3m{flex:1;min-width:0;display:flex;flex-direction:column;gap:5px}
+#panel .q3t{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+#panel .q3t b{font:900 1rem/1.2 Nunito,system-ui,sans-serif;color:#fff}
+#panel .q3d{font:900 .7rem Nunito,system-ui,sans-serif;font-style:normal;padding:2px 7px;border-radius:8px;color:#06241f}
+#panel .q3d.d0{background:#7ee8c0}#panel .q3d.d1{background:#ffc94a}#panel .q3d.d2{background:#ff7a8a}#panel .q3d.dp{background:#9fb0ff;color:#14205a}
+#panel .q3s{font:700 .82rem Nunito,system-ui,sans-serif;color:#c9d3ff}
+#panel .q3b{position:relative;height:20px;border-radius:10px;background:#0d1440;overflow:hidden;margin:0}
+#panel .q3b u{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:10px;background:linear-gradient(90deg,#2ec4b6,#7ee8c0);transition:width .3s}
+#panel .q3b span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:900 .78rem Nunito,system-ui,sans-serif;color:#fff;text-shadow:0 1px 2px #000,0 0 3px #000}
+#panel .q3rw,#panel .q3go,#panel .q3ok{flex:none;min-width:86px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:8px 6px;border-radius:12px;font:900 .95rem Nunito,system-ui,sans-serif;text-align:center}
+#panel .q3rw{background:#0d1440;color:#ffd84a}
+#panel .q3go{margin:0;border:0;background:#2ec4b6;color:#06241f;box-shadow:0 3px 0 #0a5c55;text-shadow:none}
+#panel .q3go b{font-size:.78rem;text-transform:uppercase;letter-spacing:.03em}
+#panel .q3ok{color:#7ee8c0;font-size:1.4rem}#panel .q3ok small{font-size:.7rem}
+#panel .q3x{font:800 .68rem Nunito,system-ui,sans-serif;color:inherit;opacity:.85}
+#panel .q3 .rw{white-space:nowrap}
+</style>
 </body>
 </html>
