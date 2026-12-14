@@ -171,7 +171,7 @@ const price=i=>R(U[i][2]*GW[i]**S.o[i]*.97**S.o[24]*.97**S.gs[11]*(1-Math.min(.5
 const gemAt=n=>Math.round(1e4*1.4**n),mult=()=>(Date.now()<end?2:1)*(1+.05*S.o[18])*(1+.1*S.o[21])*(1+.25*S.o[22])*2**S.p*(1+.02*S.a.length)*(1+.9*S.gs[0])*(1+RB(0))*(Date.now()<lk?7:1)*(Date.now()<tb?3:1),TF=()=>{const n=Date.now();return (n<end?2:1)*(n<lk?7:1)*(n<tb?3:1)},NR=v=>{if(!(v>0))return 0;const e=10**Math.floor(Math.log10(v)),m=v/e;return e*(m<1.414?1:m<3.162?2:m<7.071?5:10)},CV=[.2,1,5,20,100],AV=[.1,1,8,50,200,1000,8000,50000,200000],ACV=[.5,1,2,4],
 clickS=()=>{const M=mult()/TF()*(1+.9*S.gs[4])*(1+RB(1));let x=NR(M);for(let i=0;i<5;i++)x+=S.o[i]*NR(CV[i]*M);return x},click=()=>clickS()*TF(),
 autoS=()=>{const M=mult()/TF()*(1+.9*S.gs[5])*(1+RB(2)),c=clickS();let x=0;for(let i=0;i<9;i++)x+=S.o[9+i]*NR(AV[i]*M);for(let i=0;i<4;i++)x+=S.o[5+i]*NR(ACV[i]*c);return x},auto=()=>autoS()*TF();
-function gain(x){S.all+=x;S.c+=x;S.t+=x;S.gm=S.gm||0;let ng=0;while(S.all>=gemAt(S.gm)&&ng<500){S.gm++;S.g++;ng++}if(ng)try{toast("Éclair capturé ! +"+ng+" \u{1F48E}")}catch(_){}while(S.p<T.length-1&&S.t>=goal()){S.t-=goal();S.p++;S.g+=1+S.gs[12];try{const r=window.giveRelic(1);toast(r)}catch(_){}}}
+function gain(x){S.all+=x;S.c+=x;S.t+=x;S.gm=S.gm||0;let ng=0;while(S.all>=gemAt(S.gm)&&ng<500){S.gm++;S.g++;ng++}if(ng)try{toast("Éclair capturé ! +"+ng+" \u{1F48E}")}catch(_){}while(S.p<T.length-1&&S.t>=goal()){S.t-=goal();S.p++;S.g+=1+S.gs[12];try{window.lvUp&&lvUp(S.p)}catch(_){}try{window.giveRelic(1)}catch(_){}}}
 const cards=U.map((u,i)=>{const b=document.createElement("button");b.className="card";b.innerHTML=`<span>${u[0]}</span><i>${u[1]}</i><small>${u[3]}</small><b></b>`;b.onclick=()=>{const p=price(i);if(S.c>=p){S.c-=p;S.o[i]++;draw()}};$("shop").append(b);return b});
 function draw(){
 $("lvl").textContent=T[Math.min(S.p,T.length-1)][0];$("lvl").style.color=T[Math.min(S.p,T.length-1)][1];
@@ -396,7 +396,7 @@ mkOB("\u{1F48E}","boutique",()=>S.gb||0,nice5(1,25),n=>n+" achats en \u{1F48E}")
 U.forEach((u,i)=>{OB.push(mkOB(u[1],"niv"+i,()=>S.o[i],Array.from({length:70},(_,k)=>k<20?5*(k+1):100+(k-19)*10),n=>u[0]+" niveau "+n))});
 const obCur=i=>{const o=OB[i],k=S.qo[i]||0;return k>=o[3].length?null:{k,t:o[3][k],r:o[4][k],v:o[2]()}};
 const obReady=()=>{let g=0;OB.forEach((o,i)=>{let k=S.qo[i]||0;while(k<o[3].length&&o[2]()>=o[3][k]){g+=o[4][k];k++}});return g};
-const coinReward=r=>{const v=Math.max(100,Math.max(auto(),click()*5)*120*r),e=10**Math.floor(Math.log10(v)),m=v/e;return e*(m<1.5?1:m<3.5?2:m<7?5:10)};
+const coinReward=r=>{const v=Math.max(100,Math.max(autoS(),clickS()*5)*120*r),e=10**Math.floor(Math.log10(v)),m=v/e;return e*(m<1.5?1:m<3.5?2:m<7?5:10)};
 const qReady=()=>window.qReady2?window.qReady2():0;
 const day=d=>d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();
 const ensureDQ=()=>{const t=day(new Date());if(!S.dq||S.dq.d!==t)S.dq={d:t,k:S.k,nb:S.nb||0,b:S.b,pt:S.pt||0,done:[]};if(S.dq.pt===undefined)S.dq.pt=S.pt||0;while(S.dq.done.length<QD.length)S.dq.done.push(0)};
@@ -424,7 +424,7 @@ P.innerHTML=`<div class="gemtop"><span class="gembig">🔥 ${S.st||1} jour${(S.s
 if(view=="r"){P.hidden=false;$("tiers").hidden=true;P.classList.remove("map");P.innerHTML=`<div class="pr"><span>Son</span><button data-s="snd">${S.snd?"Oui":"Non"}</button></div><div class="pr"><span>Musique</span><button data-s="nomus">${S.nomus?"Non":"Oui"}</button></div><div class="pr"><span>Vibration</span><button data-s="vib">${S.vib?"Oui":"Non"}</button></div><h3>Sauvegarde</h3><textarea id="sv" rows="3" placeholder="Code de sauvegarde"></textarea><div class="pr"><button data-s="exp">Exporter</button><button data-s="imp">Importer</button></div><button data-s="rst" id="rst">Tout effacer</button>`}};
 $("panel").addEventListener("click",e=>{const t=e.target.closest("[data-g],[data-qc],[data-qo],[data-qa],[data-qx],[data-st],[data-s]");if(!t)return;const D=t.dataset;
 if(D.g!==undefined){const g=D.g;const bo=BOO.find(b=>b[0]==g);
-if(bo){if(S.g>=bo[4]){S.g-=bo[4];if(g=="f")frz=Date.now()+20000;else if(g=="d")end=Date.now()+60000;else if(g=="t")tb=Date.now()+60000;else if(g=="j")gain(Math.max(500,auto()*300,click()*150));else if(g=="h")gain(auto()*3600);else if(g=="H")gain(auto()*21600);S.bu=(S.bu||0)+1;S.gb=(S.gb||0)+1;toast(bo[2]+" activé")}}
+if(bo){if(S.g>=bo[4]){S.g-=bo[4];if(g=="f")frz=Date.now()+20000;else if(g=="d")end=Date.now()+60000;else if(g=="t")tb=Date.now()+60000;else if(g=="j")gain(Math.max(500,autoS()*300,clickS()*150));else if(g=="h")gain(autoS()*3600);else if(g=="H")gain(autoS()*21600);S.bu=(S.bu||0)+1;S.gb=(S.gb||0)+1;toast(bo[2]+" activé")}}
 else if(GS[+g]){const i=+g,l=S.gs[i],c=gcost(i,Math.min(l,9));if(l<GS[i][2]&&S.g>=c){S.g-=c;S.gs[i]++;S.gb=(S.gb||0)+1}}beep(520)}
 if(D.st!==undefined){window.shopTab=D.st}
 if(D.qx!==undefined){window.qAll=!window.qAll}
@@ -794,7 +794,7 @@ const blip=(f0,f1,d,v,type="sine",t0=0)=>{if(!S.snd)return;const a=ctx();if(!a)r
 window.coinSnd=()=>{blip(1568,1568,.05,.12,"square");blip(2093,2093,.16,.1,"square",.05)};
 window.pocSnd=()=>blip(300,80,.11,.35);
 document.addEventListener("pointerdown",e=>{const b=e.target.closest&&e.target.closest("#menu button,#themes button,.seg button");if(b)pocSnd()},true);
-let lastP=S.p;setInterval(()=>{if(S.p>lastP){toast("Nouveau matériau : "+T[S.p][0]+" !")}lastP=S.p},500);
+let lastP=S.p;setInterval(()=>{lastP=S.p},500);
 })();
 </script>
 <script>(()=>{const m=document.getElementById("menu"),u=()=>document.documentElement.style.setProperty("--mh",m.offsetHeight+"px");u();addEventListener("resize",u);addEventListener("orientationchange",u);setInterval(u,1000);if(window.ResizeObserver)new ResizeObserver(u).observe(m)})()</script><style>
@@ -894,7 +894,7 @@ window.giveRelic=boost=>{const n=boost?2:1,o=own(),W=boost?[0,60,28,10,1.8,.2]:[
  relBonus();try{relPop(ev)}catch(_){}return msg+" !"};
 const RPQ=[];let rpOn=0;
 const relPop=ev=>{RPQ.push(...ev);if(!rpOn)rpNext()};
-const rpNext=()=>{const e=RPQ.shift();if(!e){rpOn=0;return}rpOn=1;const c=RC[e.r]||"#ffd84a",R=RL[e.i];
+const rpNext=()=>{if(document.getElementById("lvu")){rpOn=1;setTimeout(rpNext,300);return}const e=RPQ.shift();if(!e){rpOn=0;return}rpOn=1;const c=RC[e.r]||"#ffd84a",R=RL[e.i];
  const st=e.k=="n"?(e.eq?"Nouvelle relique · équipée !":"Nouvelle relique · en réserve"):e.k=="u"?"Amélioration : "+RN[e.r0]+" → "+RN[e.r]+" !":"Doublon"+(e.r<MR?" · "+e.c+"/"+UPC[e.r]+" pour la fusion":"");
  const p=document.createElement("div");p.id="rpop";p.style.setProperty("--c",c);
  p.innerHTML=`<div class="rpb"><div class="rpr"></div><small class="rpt">${e.k=="d"?"Relique en double":"Relique obtenue !"}</small><div class="rpi"><span>${R[0]}</span></div><div class="rpn">${R[1]}</div><div class="rpq">${RN[e.r]}</div><div class="rpe">+${RV[e.r]} % ${RT[e.i%NT]}</div><div class="rps">${st}</div><button>Super !</button></div>`;
@@ -1621,7 +1621,7 @@ function startFe(){if(document.getElementById("fgm"))return;
  const go=()=>{cd.remove();run=1;t0=performance.now();end=t0+DUR;spawn();tick()};
  let c=3;const cnt=()=>{cd.textContent=c>0?c:"GO !";cd.classList.remove("in");void cd.offsetWidth;cd.classList.add("in");if(c>0){ping(600,600,.1,"square",.15);c--;later(cnt,650)}else{ping(900,1800,.15,"triangle",.3);later(go,450)}};later(cnt,250);
  function fin(){TMS.forEach(clearTimeout);TMS.clear();o.classList.remove("fz");fld.innerHTML="";ping(1200,300,.12,"triangle",.4);
-  const base=Math.max(100,auto()*6,click()*8),v=base*sc,e10=10**Math.floor(Math.log10(Math.max(1,v))),m=v/e10,rw=sc?Math.max(100,e10*(m<1.5?1:m<3.5?2:m<7?5:10)):0,gm=sc>=120?1:0,rec=sc>best&&sc>0;
+  const base=Math.max(100,autoS()*6,clickS()*8),v=base*sc,e10=10**Math.floor(Math.log10(Math.max(1,v))),m=v/e10,rw=sc?Math.max(100,e10*(m<1.5?1:m<3.5?2:m<7?5:10)):0,gm=sc>=120?1:0,rec=sc>best&&sc>0;
   if(rw)gain(rw);if(gm)S.g+=gm;let rl="";if(sc>=70&&Math.random()<.3){try{giveRelic(0);rl=" · <b>+1 relique</b>"}catch(e){}}if(rec)S.feb=sc;
   const st=sc>=120?3:sc>=70?2:sc>=30?1:0,acc=hits+miss+bombs?Math.round(100*hits/(hits+miss+bombs)):0;
   fld.innerHTML=`<div class="fr"><h2>${st==3?"Incroyable !":st==2?"Bien joué !":st==1?"Pas mal !":"Terminé"}</h2><div class="fst">${[1,2,3].map(k=>`<span class="${k<=st?"on":""}" style="animation-delay:${.2+k*.22}s">★</span>`).join("")}</div><div class="fx2">${sc}<small> pts</small></div>${rec?'<div class="frec">🏆 Nouveau record !</div>':best?`<div class="fbst">Record : ${best} pts</div>`:""}<div class="fsts"><div><b>${hits}</b><small>Touches</small></div><div><b>${acc} %</b><small>Précision</small></div><div><b>x${Math.min(5,1+Math.floor(bc/5))}</b><small>Combo max</small></div></div><div class="frw">Récompense<br><b>+${f(rw)} \u{1FA99}</b>${gm?" <b>+1 \u{1F48E}</b>":""}${rl}</div><button>Récupérer</button><small class="fnx">${st<3?"★ 30 · ★★ 70 · ★★★ 120 pts (+1 \u{1F48E})":"Prochaine partie dans 6 min"}</small></div>`;
@@ -1687,7 +1687,7 @@ function startFu(){if(document.getElementById("fum"))return;
  nxv=0;showNx();requestAnimationFrame(()=>{add();add();setHi(0);goals();updPw();tick()});
  const rz=()=>{g.flat().forEach(t=>t&&pos(t))};addEventListener("resize",rz);
  function fin(why){removeEventListener("keydown",kd);updPw();removeEventListener("resize",rz);o.classList.remove("lw");ping(1200,300,.12,"triangle",.4);
-  const base=Math.max(100,auto()*6,click()*8),v=base*sc/4,e10=10**Math.floor(Math.log10(Math.max(1,v))),m=v/e10,rw=sc?Math.max(100,e10*(m<1.5?1:m<3.5?2:m<7?5:10)):0,st=hi>=6?3:hi>=5?2:hi>=4?1:0,gm=st>=3?1:0,rec=sc>best&&sc>0;
+  const base=Math.max(100,autoS()*6,clickS()*8),v=base*sc/4,e10=10**Math.floor(Math.log10(Math.max(1,v))),m=v/e10,rw=sc?Math.max(100,e10*(m<1.5?1:m<3.5?2:m<7?5:10)):0,st=hi>=6?3:hi>=5?2:hi>=4?1:0,gm=st>=3?1:0,rec=sc>best&&sc>0;
   if(rw)gain(rw);if(gm)S.g+=gm;let rl="";if(hi>=5&&Math.random()<.3){try{giveRelic(0);rl=" · <b>+1 relique</b>"}catch(e){}}if(rec)S.fub=sc;
   const M=MAT(hi),cd=document.createElement("div");cd.className="ures";
   cd.innerHTML=`<div class="fr"><small class="uwhy">${why=="full"?"Plateau plein !":"Temps écoulé !"}</small><h2>${st==3?"Incroyable !":st==2?"Bien joué !":st==1?"Pas mal !":"Terminé"}</h2><div class="fst">${[1,2,3].map(k=>`<span class="${k<=st?"on":""}" style="animation-delay:${.2+k*.22}s">★</span>`).join("")}</div><div class="ubig"><b class="ubi2">${CS}</b><span>${M[0]}</span></div><div class="fx2">${sc}<small> pts</small></div>${rec?'<div class="frec">🏆 Nouveau record !</div>':best?`<div class="fbst">Record : ${best} pts</div>`:""}<div class="fsts"><div><b>${merges}</b><small>Fusions</small></div><div><b>${moves}</b><small>Coups</small></div><div><b>${Math.round((performance.now()-t0)/1000)} s</b><small>Durée</small></div></div><div class="frw">Récompense<br><b>+${f(rw)} \u{1FA99}</b>${gm?" <b>+1 \u{1F48E}</b>":""}${rl}</div><button>Récupérer</button><small class="fnx">${st<3?"★ Fer · ★★ Argent · ★★★ Or (+1 \u{1F48E})":"Prochaine partie dans 6 min"}</small></div>`;
@@ -1743,7 +1743,7 @@ function startFf(){if(document.getElementById("ffo"))return;
  o.addEventListener("pointerdown",e=>{if(e.target.closest(".ores"))return;e.preventDefault();strike()});
  let c=3;const cnt=()=>{cd.textContent=c>0?c:"FORGE !";cd.classList.remove("in");void cd.offsetWidth;cd.classList.add("in");if(c>0){ping(600,600,.1,"square",.15);c--;setTimeout(cnt,650)}else{ping(900,1800,.15,"triangle",.3);setTimeout(()=>{cd.remove();run=1;last=performance.now()},450)}};setTimeout(cnt,250);
  function fin(){ping(1200,300,.12,"triangle",.4);
-  const base=Math.max(100,auto()*6,click()*8),vv=base*sc/2,e10=10**Math.floor(Math.log10(Math.max(1,vv))),m=vv/e10,rw=sc?Math.max(100,e10*(m<1.5?1:m<3.5?2:m<7?5:10)):0,stars=sc>=50?3:sc>=30?2:sc>=15?1:0,gm=stars>=3?1:0,rec=sc>best&&sc>0;
+  const base=Math.max(100,autoS()*6,clickS()*8),vv=base*sc,e10=10**Math.floor(Math.log10(Math.max(1,vv))),m=vv/e10,rw=sc?Math.max(100,e10*(m<1.5?1:m<3.5?2:m<7?5:10)):0,stars=sc>=50?3:sc>=30?2:sc>=15?1:0,gm=stars>=3?1:0,rec=sc>best&&sc>0;
   if(rw)gain(rw);if(gm)S.g+=gm;let rl="";if(sc>=30&&Math.random()<.3){try{giveRelic(0);rl=" · <b>+1 relique</b>"}catch(e){}}if(rec)S.ffb=sc;
   const M=MAT(ml),r=document.createElement("div");r.className="ores";
   r.innerHTML=`<div class="fr"><small class="uwhy">Forge éteinte !</small><h2>${stars==3?"Maître forgeron !":stars==2?"Bien joué !":stars==1?"Pas mal !":"Terminé"}</h2><div class="fst">${[1,2,3].map(k=>`<span class="${k<=stars?"on":""}" style="animation-delay:${.2+k*.22}s">★</span>`).join("")}</div><div class="ubig"><b class="ubi2">${CS}</b><span>${M[0]}</span></div><div class="fx2">${sc}<small> pts</small></div>${rec?'<div class="frec">🏆 Nouveau record !</div>':best?`<div class="fbst">Record : ${best} pts</div>`:""}<div class="fsts"><div><b>${hits}</b><small>Frappes</small></div><div><b>${pf}</b><small>Parfaites</small></div><div><b>x${Math.min(5,1+Math.floor(bc/4))}</b><small>Combo max</small></div></div><div class="frw">Récompense<br><b>+${f(rw)} \u{1FA99}</b>${gm?" <b>+1 \u{1F48E}</b>":""}${rl}</div><button>Récupérer</button><small class="fnx">${stars<3?"★ 15 · ★★ 30 · ★★★ 50 pts (+1 \u{1F48E})":"Prochaine partie dans 6 min"}</small></div>`;
@@ -2356,6 +2356,23 @@ const upd=()=>{cards.forEach((b,i)=>{if(i>17)return;const sm=b.querySelector("sm
  const t=i<5?"+"+f(dl(i,clickS))+" par clic":"+"+f(dl(i,autoS))+" par sec.";if(sm.textContent!==t)sm.textContent=t})};
 const _dd=draw;draw=function(){_dd();try{upd()}catch(e){}};upd();
 }catch(e){}})();
+</script>
+<script>
+// --- célébration nouveau matériau
+(function(){const st=document.createElement("style");st.textContent=`#lvu{position:fixed;inset:0;z-index:9100;pointer-events:none;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:Nunito,system-ui,sans-serif;font-weight:900;text-align:center}
+#lvu::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 45%,color-mix(in srgb,var(--c) 45%,transparent),transparent 60%);animation:lvf 2.6s ease-out forwards}
+#lvu .lc{position:relative;width:120px;height:120px;border-radius:50%;filter:drop-shadow(0 0 30px var(--c));animation:lvc 2.6s cubic-bezier(.2,1.5,.4,1) forwards}
+#lvu .lc svg{width:100%;height:100%;display:block;border-radius:50%;background:#05080f;border:5px solid #05080f;box-sizing:border-box}
+#lvu small{position:relative;margin-top:14px;color:#fff;font-size:.95rem;letter-spacing:.2em;text-transform:uppercase;text-shadow:0 2px #05080f;animation:lvt 2.6s ease-out forwards}
+#lvu b{position:relative;font-size:3rem;line-height:1.05;color:#fff;text-shadow:0 4px 0 #05080f,0 0 24px var(--c),0 0 6px var(--c);animation:lvt 2.6s .05s ease-out both}
+#lvu span{position:relative;margin-top:6px;padding:4px 14px;border-radius:14px;background:#080a26cc;border:2px solid var(--c);color:#ffd84a;font-size:1.05rem;animation:lvt 2.6s .12s ease-out both}
+@keyframes lvf{0%{opacity:0}15%{opacity:1}75%{opacity:1}100%{opacity:0}}
+@keyframes lvc{0%{transform:scale(0) rotate(-200deg);opacity:0}25%{transform:scale(1.15) rotate(0);opacity:1}35%{transform:scale(1)}80%{transform:scale(1);opacity:1}100%{transform:scale(.6) translateY(-80px);opacity:0}}
+@keyframes lvt{0%,10%{transform:translateY(20px) scale(.8);opacity:0}25%{transform:none;opacity:1}80%{opacity:1}100%{opacity:0;transform:translateY(-20px)}}`;document.head.append(st);
+window.lvUp=p=>{const m=T[Math.min(p,T.length-1)];document.getElementById("lvu")?.remove();const o=document.createElement("div");o.id="lvu";o.style.setProperty("--c",m[1]);
+const cs=document.querySelector("#coin svg.cb");o.innerHTML=`<div class="lc" style="--m:${m[1]}">${cs?cs.outerHTML.replace(/<g clip-path[\s\S]*?<\/g>/,""):""}</div><small>Nouveau matériau</small><b>${m[0]} !</b><span>Tous tes gains x2</span>`;document.body.append(o);
+try{const a=window.__ax&&window.__ax();if(a&&a.state=="running"&&S.snd){const t=a.currentTime;[0,4,7,12,16,19].forEach((n,k)=>{const os=a.createOscillator(),g=a.createGain();os.type="triangle";os.frequency.value=392*2**(n/12);g.gain.setValueAtTime(.0001,t+k*.08);g.gain.exponentialRampToValueAtTime(.12,t+k*.08+.02);g.gain.exponentialRampToValueAtTime(.001,t+k*.08+.5);os.connect(g);g.connect(a.destination);os.start(t+k*.08);os.stop(t+k*.08+.55)})}}catch(_){}
+try{if(S.vib&&navigator.vibrate)navigator.vibrate([30,60,30,60,60])}catch(_){}setTimeout(()=>o.remove(),2700)};})();
 </script>
 </body>
 </html>
