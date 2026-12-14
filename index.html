@@ -3247,7 +3247,7 @@ const _pS=panel;panel=function(){if(view=="p"){view="";_pS.apply(this,arguments)
 let lastP=S.p;setInterval(()=>{if(S.p>lastP&&S.p<NS){const c=STORY[S.p];setTimeout(()=>{try{toast("Nouvelle usine : "+c.t+" ! Un chapitre t’attend dans Histoire")}catch(_){}},3200)}lastP=S.p},1000);
 mbt.onclick=e=>{e.stopPropagation();open()};
 const mb=()=>{if(root&&mode=="map"){const tp=root.querySelector(".top"),k=topCard();if(tp.dataset.k!==k){tp.dataset.k=k;tp.innerHTML=k}}const n=alerts();const t=n?n+" chapitre"+(n>1?"s":"")+" à lire ou terminer":T[S.p][0]+" · gains ×"+f(2**S.p)+" · histoire "+nd()+"/"+NS;const sm=mbt.querySelector("small");if(sm.textContent!==t)sm.textContent=t;mbt.classList.toggle("nd2",n>0);if(root&&mode=="map"){hdr();const u=root.querySelector(".nxp u"),x=root.querySelector(".nxt");if(u)u.style.width=Math.min(100,100*S.t/goal()).toFixed(1)+"%";if(x)x.textContent=storyGate()?f(S.t)+" / "+f(goal()):"🔒 Termine le chapitre "+(S.p+1)}};mb();
-window.storyOpen=open;
+window.storyOpen=open;window.storyTitle=i=>STORY[Math.min(i,NS-1)].t;window.storyOpenCh=i=>{open();setTimeout(()=>{try{openCh(Math.min(i,NS-1))}catch(_){}},80)};
 }catch(e){console.error(e)}})();
 
 </script>
@@ -3347,6 +3347,77 @@ const show=f=>{const o=document.createElement("div");o.id="utip";o.innerHTML=`<d
  o.querySelector("button").onclick=()=>{o.remove();try{window.pocSnd&&pocSnd()}catch(_){}}};
 setInterval(()=>{if(busy())return;const f=FEAT.find(f=>S.p>=f.p&&!S.unl[f.k]);if(!f)return;S.unl[f.k]=1;try{window.saveNow()}catch(_){}show(f)},1200);
 window.unlockPreview=k=>{const f=FEAT.find(x=>x.k==k)||FEAT[0];show(f)};
+}catch(e){console.error(e)}})();
+</script>
+<script>
+// ================= CINÉMATIQUE : NOUVELLE USINE =================
+(function(){try{
+const UNL={1:"Onglet Bonus · Reliques · Cadeau · Pièce rose",2:"Onglet Spécial · Mini-jeux · Quêtes",3:"Boutique · Frappe d’or · Pièces filantes",4:"Contrats express · Auto-achat"};
+const st=document.createElement("style");st.textContent=`#lvu.cin{position:fixed;inset:0;bottom:calc(0px - var(--gap,0px));z-index:9300;overflow:hidden;background:#04040c;font-family:Nunito,system-ui,sans-serif;font-weight:900;color:#fff;text-align:center;animation:cnIn .25s ease-out}
+@keyframes cnIn{from{opacity:0}}
+#lvu.cin .bars::before,#lvu.cin .bars::after{content:"";position:absolute;left:0;right:0;height:11vh;background:#000;z-index:20;animation:barIn .5s cubic-bezier(.2,.8,.2,1) both}
+#lvu.cin .bars::before{top:0;--y:-100%}#lvu.cin .bars::after{bottom:0;--y:100%}
+@keyframes barIn{from{transform:translateY(var(--y))}}
+#lvu.cin .fl{position:absolute;inset:0;background:#fff;z-index:30;pointer-events:none;opacity:0;animation:flA .7s ease-out .05s,flA .9s ease-out 1.25s}
+@keyframes flA{0%{opacity:.95}100%{opacity:0}}
+#lvu.cin .bg{position:absolute;inset:0;background:radial-gradient(circle at 50% 40%,color-mix(in srgb,var(--c) 45%,#000) 0,#05050f 62%);opacity:0;animation:fdI 1s ease-out 1.2s forwards}
+@keyframes fdI{to{opacity:1}}
+#lvu.cin .ry{position:absolute;left:50%;top:38%;width:560px;height:560px;margin:-280px 0 0 -280px;border-radius:50%;background:repeating-conic-gradient(from 0deg,color-mix(in srgb,var(--c) 70%,#fff) 0 6deg,#0000 6deg 20deg);-webkit-mask:radial-gradient(circle,#000 10%,#0000 70%);mask:radial-gradient(circle,#000 10%,#0000 70%);opacity:0;animation:fdI .8s ease-out 1.3s forwards,ryR 14s linear 1.3s infinite}
+@keyframes ryR{to{transform:rotate(360deg)}}
+#lvu.cin .old,#lvu.cin .nw{position:absolute;left:50%;top:38%;width:min(52vw,230px);aspect-ratio:1;transform:translate(-50%,-50%)}
+#lvu.cin .old{animation:oShk .9s ease-in .15s both,oOut .25s ease-in 1.05s forwards}
+@keyframes oShk{0%{transform:translate(-50%,-50%) scale(.6);opacity:0}20%{transform:translate(-50%,-50%) scale(1);opacity:1}40%{transform:translate(-48%,-51%) rotate(-3deg)}55%{transform:translate(-52%,-49%) rotate(4deg)}70%{transform:translate(-47%,-50%) rotate(-5deg)}85%{transform:translate(-53%,-50%) rotate(6deg) scale(1.05)}100%{transform:translate(-50%,-50%) scale(1.1)}}
+@keyframes oOut{to{transform:translate(-50%,-50%) scale(1.6);opacity:0;filter:brightness(3)}}
+#lvu.cin .old .ck{stroke:#fff;stroke-width:2.5;fill:none;stroke-dasharray:120;stroke-dashoffset:120;animation:ckD .5s ease-in .55s forwards}
+@keyframes ckD{to{stroke-dashoffset:0}}
+#lvu.cin .nw{opacity:0;animation:nIn 1.1s cubic-bezier(.2,1.2,.3,1) 1.35s forwards,nFl 3s ease-in-out 2.5s infinite}
+@keyframes nIn{0%{opacity:0;transform:translate(-50%,-180%) scale(.4) rotateY(0)}60%{opacity:1;transform:translate(-50%,-50%) scale(1.1) rotateY(540deg)}100%{opacity:1;transform:translate(-50%,-50%) scale(1) rotateY(720deg)}}
+@keyframes nFl{50%{transform:translate(-50%,-53%) scale(1)}}
+#lvu.cin .nw svg,#lvu.cin .old svg{width:100%;height:100%;filter:drop-shadow(0 0 30px var(--c)) drop-shadow(0 14px 20px #000c)}
+#lvu.cin .sh{position:absolute;left:50%;top:38%;width:16px;height:16px;margin:-8px;border-radius:3px;background:var(--o);opacity:0;animation:shF 1.1s cubic-bezier(.2,.7,.3,1) 1.1s forwards}
+@keyframes shF{0%{opacity:1;transform:translate(0,0) rotate(0)}100%{opacity:0;transform:translate(var(--x),var(--y)) rotate(var(--r))}}
+#lvu.cin .sp{position:absolute;left:var(--l);top:-20px;width:6px;height:6px;border-radius:50%;background:#ffe27a;box-shadow:0 0 8px #ffb02e;opacity:0;animation:spF var(--d) linear var(--w) infinite}
+@keyframes spF{0%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(110vh)}}
+#lvu.cin .tx{position:absolute;left:0;right:0;top:calc(38% + min(30vw,135px));z-index:10;display:flex;flex-direction:column;align-items:center;gap:6px}
+#lvu.cin .tx span.mu,#lvu.cin .tx small{position:static!important;}#lvu.cin .tx small{font-size:.8rem;letter-spacing:.4em;text-indent:.4em;color:#ffe9a8;opacity:0;animation:upI .6s ease-out 2.1s forwards}
+#lvu.cin .tx b{animation:none!important;opacity:1!important;transform:none!important;display:flex;gap:2px;font-size:clamp(2.2rem,11vw,3.4rem);line-height:1;letter-spacing:.04em}
+#lvu.cin .tx b i{font-style:normal;display:inline-block;color:#fff;text-shadow:0 4px 0 color-mix(in srgb,var(--c) 60%,#000),0 0 24px var(--c);opacity:0;animation:ltI .45s cubic-bezier(.2,1.6,.4,1) forwards}
+@keyframes ltI{0%{opacity:0;transform:translateY(-60px) scale(2.2)}100%{opacity:1;transform:none}}
+#lvu.cin .tx .mu{margin-top:4px;padding:6px 16px;border-radius:14px;background:linear-gradient(#ffd84a,#ff9f1c);color:#14205a;font-size:1.05rem;box-shadow:0 4px 0 #7a4a00,0 0 24px #ffd84a88;opacity:0;animation:pmI .5s cubic-bezier(.3,1.6,.5,1) 3.1s forwards}
+@keyframes pmI{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:none}}
+@keyframes upI{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+#lvu.cin .fac{position:absolute;left:0;right:0;bottom:11vh;height:22vh;z-index:5;opacity:0;animation:fcI 1s cubic-bezier(.2,.8,.2,1) 2.6s forwards}
+@keyframes fcI{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+#lvu.cin .fac svg{width:100%;height:100%}
+#lvu.cin .fac .wn{animation:wnL .3s ease-out forwards;opacity:.15}
+@keyframes wnL{to{opacity:1}}
+#lvu.cin .fac .sm{animation:smU 2.4s ease-out infinite;opacity:0}
+@keyframes smU{0%{opacity:.7;transform:translateY(0) scale(.6)}100%{opacity:0;transform:translateY(-60px) scale(1.6)}}
+#lvu.cin .inf{position:absolute;left:0;right:0;margin:0 auto;bottom:calc(11vh + 12px);z-index:12;width:min(90vw,380px);display:flex;flex-direction:column;gap:8px;opacity:0;animation:upI .6s ease-out 3.8s forwards}
+#lvu.cin .chp{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
+#lvu.cin .chp span{animation:none!important;opacity:1!important;transform:none!important;position:static!important;color:#fff!important;padding:5px 10px;border-radius:12px;background:#0d1440e6;box-shadow:0 0 0 1.5px #ffffff26;font-size:.78rem}
+#lvu.cin .bt{display:flex;gap:8px}#lvu.cin .bt button{flex:1;min-height:50px;border:0;border-radius:14px;font:900 1rem Nunito,system-ui,sans-serif;text-shadow:none}
+#lvu.cin .b1{background:#ffd84a;color:#14205a;box-shadow:0 4px 0 #7a4a00}#lvu.cin .b2{background:#2ec4b6;color:#062a30;box-shadow:0 4px 0 #0a5c55}
+#lvu.cin .skp{position:absolute;top:calc(11vh + 10px);right:14px;z-index:25;font-size:.72rem;color:#ffffff99;letter-spacing:.1em}
+#lvu.cin.end *{animation-delay:0s!important;animation-duration:.01s!important}#lvu.cin.end .ry{animation:none;opacity:1}#lvu.cin.end .sp{animation:spF var(--d) linear infinite!important}#lvu.cin.end .fac .sm{animation:smU 2.4s ease-out infinite!important}#lvu.cin.end .fl{display:none}`;document.head.append(st);
+const coinSvg=(c,crack)=>`<svg viewBox="-60 -60 120 120"><circle r="54" fill="${c}" stroke="#1d1a26" stroke-width="5"/><circle r="45" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="3"/><circle r="54" fill="url(#cnSh)"/><path d="M6,-32 L-16,4 L0,4 L-6,32 L16,-4 L0,-4Z" fill="#ffd84a" stroke="#1d1a26" stroke-width="3" stroke-linejoin="round"/>${crack?`<path class="ck" d="M-4,-54 L2,-30 L-8,-12 L6,6 L-2,26 L4,54"/><path class="ck" d="M-54,6 L-30,0 L-18,10 L-2,4"/><path class="ck" d="M54,-10 L32,-4 L22,-14 L8,-8"/>`:""}<defs><radialGradient id="cnSh" cx=".3" cy=".25" r=".9"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".4"/></radialGradient></defs></svg>`;
+const facSvg=c=>{let w="";let k=0;for(let r=0;r<2;r++)for(let i=0;i<9;i++){w+=`<rect class="wn" x="${40+i*36}" y="${70+r*22}" width="14" height="12" rx="2" fill="#ffe27a" style="animation-delay:${(2.9+k*.06).toFixed(2)}s"/>`;k++}
+ return `<svg viewBox="0 0 400 140" preserveAspectRatio="xMidYMax meet"><path d="M20,140 V60 L70,80 V60 L120,80 V60 L170,80 V60 L220,80 V30 H245 V80 L280,60 V20 H305 V60 L340,40 V140Z" fill="color-mix(in srgb,${c} 35%,#0b0b16)" stroke="#000" stroke-width="3"/>${w}<g><circle class="sm" cx="232" cy="20" r="14" fill="#fff" style="animation-delay:3s"/><circle class="sm" cx="292" cy="10" r="16" fill="#fff" style="animation-delay:3.6s"/><circle class="sm" cx="236" cy="10" r="12" fill="#fff" style="animation-delay:4.2s"/></g><rect y="136" width="400" height="4" fill="#000"/></svg>`};
+const playSfx=()=>{try{const S2=window.SFX;if(!S2)return;S2.fanfare&&setTimeout(()=>S2.fanfare(),1250);S2.chime&&setTimeout(()=>S2.chime([84,88,91,96,100,103],.09,.08),2200);S2.cascade&&setTimeout(()=>S2.cascade(9,79),3100)}catch(_){}};
+window.lvUp=p=>{const i=Math.min(p,T.length-1),m=T[i],o0=T[Math.max(0,i-1)];document.getElementById("lvu")?.remove();const o=document.createElement("div");o.id="lvu";o.className="cin";o.style.setProperty("--c",m[1]);
+ const name=m[0].toUpperCase();let letters="";[...name].forEach((ch,k)=>letters+=`<i style="animation-delay:${(2.3+k*.07).toFixed(2)}s">${ch}</i>`);
+ let shards="";for(let k=0;k<22;k++){const a=k/22*6.283+Math.random()*.3,d=140+Math.random()*180;shards+=`<i class="sh" style="--o:${o0[1]};--x:${(Math.cos(a)*d).toFixed(0)}px;--y:${(Math.sin(a)*d).toFixed(0)}px;--r:${(Math.random()*720-360).toFixed(0)}deg"></i>`}
+ let sparks="";for(let k=0;k<26;k++)sparks+=`<i class="sp" style="--l:${(Math.random()*100).toFixed(1)}%;--d:${(2.2+Math.random()*2).toFixed(2)}s;--w:${(1.4+Math.random()*2.5).toFixed(2)}s"></i>`;
+ const ttl=(window.storyTitle&&window.storyTitle(i))||"";const un=UNL[i];
+ o.innerHTML=`<div class="bg"></div><div class="ry"></div>${sparks}<div class="old">${coinSvg(o0[1],1)}</div>${shards}<div class="nw">${coinSvg(m[1],0)}</div><div class="fac">${facSvg(m[1])}</div>
+ <div class="tx"><small>USINE ${i+1} DÉBLOQUÉE</small><b>${letters}</b><span class="mu">Tous tes gains ×${f(2**i)}</span></div>
+ <div class="inf"><div class="chp">${ttl?`<span>📖 Chapitre ${i+1} : ${ttl}</span>`:""}${un?`<span>🔓 ${un}</span>`:""}<span>🏺 Nouvelle relique</span></div><div class="bt"><button class="b1">📖 Lire le chapitre</button><button class="b2">Continuer</button></div></div>
+ <div class="bars"></div><div class="fl"></div><span class="skp">TOUCHE POUR PASSER</span>`;
+ document.body.append(o);playSfx();try{if(S.vib&&navigator.vibrate)navigator.vibrate([60,80,40,40,120,60,200])}catch(_){}
+ let done=0;const fin=()=>{if(done)return;done=1;o.classList.add("end");const sk=o.querySelector(".skp");sk&&sk.remove()};setTimeout(fin,4400);
+ const close=fn=>{o.style.transition="opacity .35s";o.style.opacity=0;setTimeout(()=>{o.remove();fn&&fn()},350)};
+ o.addEventListener("click",e=>{const b=e.target.closest("button");if(!done&&!b){fin();return}if(b&&b.classList.contains("b1"))close(()=>window.storyOpenCh&&storyOpenCh(i));else if(b)close()});
+};
 }catch(e){console.error(e)}})();
 </script>
 </body>
