@@ -127,7 +127,7 @@ h1#lvl{text-shadow:-1px -1px #fff,1px -1px #fff,-1px 1px #fff,1px 1px #fff,0 3px
 </main>
 <script>
 const U=[["Maillet","🪵",8,"+0,05 par frappe"],["Marteau de forge","🔨",180,"+0,2 par frappe"],["Double marteau","⚒️",4500,"+1 par frappe"],["Presse à vis","🗜️",180000,"+5 par frappe"],["Marteau de foudre","🌩️",9000000,"+20 par frappe"],["Presse à levier","⚙️",120,"+0,5 frappe par sec."],["Presse à vapeur","♨️",6000,"+1 frappe par sec."],["Presse hydraulique","🛢️",360000,"+2 frappes par sec."],["Presse automatique","🤖",27000000,"+4 frappes par sec."],["Apprenti forgeron","🧑‍🎓",5,"+0,02 par sec."],["Fondeur","👷",35,"+0,2 par sec."],["Graveur","✒️",350,"+2 par sec."],["Maître forgeron","🧑‍🏭",4000,"+10 par sec."],["Atelier de frappe","🏚️",40000,"+50 par sec."],["Fonderie","🏭",500000,"+200 par sec."],["Hôtel de la Monnaie","🏛️",7000000,"+2 000 par sec."],["Banque centrale","🏦",100000000,"+10 000 par sec."],["Empire monétaire","🌐",1500000000,"+50 000 par sec."],["Alliage pur","⚗️",50000,"+5 % partout"],["Coup précis","🎯",20000,"chance de critique x5"],["Coup de maître","💥",800000,"critique +1"],["Alliage noble","🥇",500000,"+10 % partout"],["Alliage légendaire","👑",30000000,"+25 % partout"],["Porte-bonheur","🍀",300000,"bonus -5 % d’attente"],["Négociant","🤝",400000,"prix -3 %"],["Veilleur de nuit","🌙",200000,"+10 % de gains hors ligne"],["Coffre au trésor","🧰",600000,"bonus +10 % de pièces"]];
-const HDR={0:"Marteaux · à la main",5:"Marteaux · presses",9:"Ateliers · équipe",14:"Ateliers · bâtiments",18:"Alliages",23:"Alliages · atouts"};
+const HDR={0:"Forge · à la main",5:"Forge · presses",9:"Usine · équipe",14:"Usine · bâtiments",18:"Boosts",23:"Boosts · atouts"};
 const CAP={18:25,19:30,20:15,21:20,22:15};
 const GW=[1.07,1.07,1.07,1.07,1.07,1.08,1.08,1.08,1.08,1.07,1.07,1.07,1.07,1.07,1.07,1.07,1.07,1.07,1.7,1.7,1.7,1.7,1.7,1.7,1.7,1.7,1.7];
 const REQ={1:[0,5],2:[1,5],3:[2,5],4:[3,5],5:[0,10],6:[5,5],7:[6,5],8:[7,5],10:[9,5],11:[10,5],12:[11,5],13:[12,5],14:[13,5],15:[14,5],16:[15,5],17:[16,5],19:[18,1],20:[19,1],21:[20,1],22:[21,1],24:[23,1],25:[24,1],26:[25,1]};
@@ -369,10 +369,10 @@ if(S.ld!==tdy){S.st=S.ld===yst?(S.st||0)+1:1;S.ld=tdy;const gm=(S.st||1)>=7?2:1;
 ensureDQ();
 $("qty").before($("menu"));$("menu").after($("panel"));$("menu").after($("tiers"));$("menu").after(pgh);
 const SUB={0:"À la main",5:"Presses automatiques",9:"L’équipe",14:"Les bâtiments",18:"Alliages",23:"Atouts · usine 3"};
-const CN=["Marteaux","Ateliers","Alliages","Atouts"];
+const CN=["Forge","Usine","Boosts","Atouts"];
 const cols=CN.map(n=>{const c=document.createElement("div");c.className="col";const h=document.createElement("div");h.className="grp";h.textContent=n;c.append(h);$("shop").append(c);return c});
 U.forEach((u,i)=>{const c=cols[i<9?0:i<18?1:2];if(SUB[i]){const h=document.createElement("div");h.className="sub";h.textContent=SUB[i];c.append(h)}c.append(cards[i])});
-const TI=["🔨","🏭","⚗️","✨"],themes=document.createElement("div");themes.id="themes";
+const TI=["⚒️","🏭","🚀","✨"],themes=document.createElement("div");themes.id="themes";
 const tabs=CN.map((n,k)=>{const b=document.createElement("button");b.onclick=()=>{const op=$("shop").classList.contains("closed")||!tabs[k].matches("[aria-selected=true]");cols.forEach((c,j)=>c.classList.toggle("sel",j==k));tabs.forEach((x,j)=>x.setAttribute("aria-selected",op&&j==k));$("shop").classList.toggle("closed",!op);draw()};themes.append(b);return b});
 cols.forEach(c=>c.classList.add("open"));qb.before(themes);tabs[0].onclick();tabs[0].onclick();
 const conv=n=>{if(n.nodeType==3){if(!/\u{1FA99}|\u{1F48E}|\u{1F496}/u.test(n.data))return;const fr=document.createDocumentFragment();n.data.split(/(\u{1FA99}|\u{1F48E}|\u{1F496})/u).forEach(p=>{if(p=="\u{1FA99}"||p=="\u{1F48E}"||p=="\u{1F496}"){const i=document.createElement("em");i.className=p=="\u{1FA99}"?"mc":p=="\u{1F496}"?"pc":"md";fr.append(i)}else if(p)fr.append(p)});n.replaceWith(fr)}else if(n.nodeType==1&&!["SCRIPT","STYLE","TEXTAREA"].includes(n.tagName))[...n.childNodes].forEach(conv)};
@@ -2999,7 +2999,7 @@ const STORY=[
    {bg:"factory",c:[{w:N,x:130,f:"det",p:"point"},{w:"worker",x:300,f:"shock",p:"shock",flip:1}],say:[[0,"Je rachète l’usine. Et je vous réembauche tous !"],[1,"C’est vrai ?!"]]},
    {bg:"factory",fx:"lines",c:[{w:"worker",x:90,f:"grin",p:"cheer"},{w:N,x:200,f:"grin",p:"cheer"},{w:"worker",x:310,f:"grin",p:"cheer",flip:1}],say:[[1,"Les Forges de Ferbourg sont de retour !"]]}],
   o:{bg:"factory",c:[{w:N,x:200,f:"happy",p:"wave"}],pr:[["press",80,270],["press",330,270]],say:[[0,"Toute la ville refrappe enfin !"]],sfx:["CLANG!",200,110]}},
- {t:"La Banque d’Argent",bg:"office",m:["cr",40,"Réussis 40 coups critiques (Coup précis, onglet Alliages)"],
+ {t:"La Banque d’Argent",bg:"office",m:["cr",40,"Réussis 40 coups critiques (Coup précis, onglet Boosts)"],
   p:[{bg:"office",cap:"La Grande Banque veut des pièces d’argent.",c:[{w:"banker",x:290,f:"happy",p:"give",flip:1,hold:""},{w:N,x:110,f:"happy",p:"idle"}],pr:[["contract",200,210]],say:[[0,"Un contrat avec la Banque ?!"],[1,"Signez ici, jeune homme."]]},
    {bg:"night",cap:"Le soir même…",c:[{w:KR,x:130,f:"det",p:"give"},{w:"banker",x:290,f:"shock",p:"idle",flip:1}],pr:[["sack",210,280]],say:[[0,"Annulez ce contrat… et ce sac est à vous."]]},
    {bg:"office",c:[{w:N,x:150,f:"det",p:"hold",hold:PR.letter(0,0)}],say:[[0,"« Le banquier est acheté. Prouve que tes pièces sont parfaites. — NLK »"]]}],
@@ -3454,11 +3454,11 @@ const ts=document.createElement("style");ts.textContent=`#tutO .tc{width:min(92v
 #tutO .th{border-radius:18px}`;document.head.append(ts);
 // ---- verrous visibles
 const FEAT=[
- {k:"bonus",p:1,s:"#themes button:nth-child(3)",ic:"⚡",t:"Onglet Alliages",d:"Des multiplicateurs puissants : alliages, coups critiques… Ils augmentent tout ce que tu gagnes. Le bouton ⚡ Achat malin arrive aussi dans les améliorations."},
+ {k:"bonus",p:1,s:"#themes button:nth-child(3)",ic:"⚡",t:"Onglet Boosts",d:"Des multiplicateurs puissants : alliages, coups critiques… Ils augmentent tout ce que tu gagnes. Le bouton ⚡ Achat malin arrive aussi dans les améliorations."},
  {k:"rel",p:1,s:"#bur",ic:"🏺",t:"Les reliques",d:"Chaque nouvelle usine t’offre une relique. Équipe-les dans le menu ☰ › Reliques pour profiter de leurs bonus."},
  {k:"gift",p:1,s:"#gift",ic:"🎁",t:"Le cadeau",d:"Toutes les heures, fais tourner la roue du cadeau : pièces, éclairs, tickets…"},
  {k:"pink",p:1,s:null,ic:"\u{1F496}",t:"La pièce rose",d:"De temps en temps, une pièce rose apparaît sur l’écran : touche-la vite ! C’est la seule source de boosts. Et reviens chaque jour pour le bonus du jour."},
- {k:"spec",p:2,s:"#themes button:nth-child(3)",ic:"✨",t:"Les atouts",d:"Dans l’onglet Alliages : gains hors ligne, trésors, porte-bonheur…"},
+ {k:"spec",p:2,s:"#themes button:nth-child(3)",ic:"✨",t:"Les atouts",d:"Dans l’onglet Boosts : gains hors ligne, trésors, porte-bonheur…"},
  {k:"mg",p:2,s:"#gmb",ic:"🎮",t:"Les mini-jeux",d:"3 mini-jeux, chacun avec son ticket. Tu reçois 1 ticket au hasard toutes les heures."},
  {k:"quest",p:2,s:"#bur",ic:"🎯",t:"Les quêtes",d:"Quêtes du jour, de la semaine et défis : retrouve-les dans le menu ☰."},
  {k:"shop",p:3,s:"#bur",ic:"\u{1F48E}",t:"La boutique",d:"Dépense tes éclairs dans la boutique du menu ☰ : gains hors ligne, cadeaux plus fréquents…"},
@@ -3484,7 +3484,7 @@ const toastLk=(n,what)=>{try{toast("🔒 "+what+" : se débloque à l’usine "+
 // clics bloqués sur les éléments verrouillés
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest(".flk");if(!b)return;e.stopPropagation();e.preventDefault();toastLk(+b.dataset.lp,b.dataset.lw)},true);
 const lockEl=(el,on,p,what)=>{if(!el)return;el.classList.toggle("flk",on);if(on){el.dataset.lk="Usine "+(p+1);el.dataset.lp=p;el.dataset.lw=what}};
-const apply=()=>{const th=document.querySelectorAll("#themes button");lockEl(th[2],S.p<1,1,"Onglet Alliages");
+const apply=()=>{const th=document.querySelectorAll("#themes button");lockEl(th[2],S.p<1,1,"Onglet Boosts");
  lockEl($$("#gift"),S.p<1,1,"Le cadeau");lockEl($$("#gmb"),S.p<2,2,"Les mini-jeux");
  [["Reliques",1],["Quêtes",2],["Boutique",3]].forEach(([t,p])=>{const b=menuBtn(t);if(b)b.classList.toggle("hid-lk",S.p<p)});
  ["#smartb"].forEach(q=>{const e=$$(q);if(e)e.classList.toggle("hid-lk",S.p<1)});
@@ -3506,7 +3506,7 @@ window.unlockPreview=k=>{const f=FEAT.find(x=>x.k==k)||FEAT[0];show(f)};
 <script>
 // ================= CINÉMATIQUE : NOUVELLE USINE =================
 (function(){try{
-const UNL=window.UNLtxt={1:"Onglet Alliages · Reliques · Cadeau · Pièce rose",2:"Atouts · Mini-jeux · Tour de Krall · Quêtes",3:"Boutique · Frappe d’or · Pièces filantes",4:"Contrats express · Auto-achat"};
+const UNL=window.UNLtxt={1:"Onglet Boosts · Reliques · Cadeau · Pièce rose",2:"Atouts · Mini-jeux · Tour de Krall · Quêtes",3:"Boutique · Frappe d’or · Pièces filantes",4:"Contrats express · Auto-achat"};
 const st=document.createElement("style");st.textContent=`#lvu.cin{position:fixed;inset:0;bottom:calc(0px - var(--gap,0px));z-index:9300;overflow:hidden;background:#04040c;font-family:Nunito,system-ui,sans-serif;font-weight:900;color:#fff;text-align:center;animation:cnIn .25s ease-out}
 @keyframes cnIn{from{opacity:0}}
 #lvu.cin .bars::before,#lvu.cin .bars::after{content:"";position:absolute;left:0;right:0;height:11vh;background:#000;z-index:20;animation:barIn .5s cubic-bezier(.2,.8,.2,1) both}
@@ -3941,7 +3941,7 @@ const ls=document.createElement("style");ls.textContent=`
 #shop .card.lk3{filter:none!important;opacity:1!important;background:repeating-linear-gradient(135deg,#1a2060 0 9px,#151a52 9px 18px)!important;box-shadow:inset 0 0 0 2px #ffd84a55!important}
 #shop .card.lk3 i{filter:grayscale(1) brightness(.55) contrast(1.2);opacity:.8!important}
 #shop .card.lk3 span,#shop .card.lk3 small{opacity:.7!important}
-#shop .card.lk3 b{background:${LK} 8px 50%/13px no-repeat,#0000!important;color:#ffd84a!important;box-shadow:inset 0 0 0 1.5px #ffd84a!important;padding-left:24px!important}
+#shop .card.lk3 b{font-size:.68rem!important;line-height:1.15!important;max-width:44%;white-space:normal!important;text-align:left!important;padding-top:5px!important;padding-bottom:5px!important;background:${LK} 8px 50%/13px no-repeat,#0000!important;color:#ffd84a!important;box-shadow:inset 0 0 0 1.5px #ffd84a!important;padding-left:24px!important}
 #themes button:nth-child(4){display:none!important}#themes{grid-template-columns:repeat(3,1fr)!important}
 `;document.head.append(ls);
 try{if(typeof tabs!="undefined"&&tabs[3])tabs[3].onclick=()=>tabs[2].onclick()}catch(_){}
