@@ -2430,5 +2430,50 @@ window.smartBuy=smart;
 #panel .q3x{font:800 .68rem Nunito,system-ui,sans-serif;color:inherit;opacity:.85}
 #panel .q3 .rw{white-space:nowrap}
 </style>
+<script>
+// --- effets visuels : chiffres, étincelles, onde, inclinaison, critiques, achats
+(function(){try{
+const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const st=document.createElement("style");st.textContent=`#tank .pop{font:900 1.85rem/1 Nunito,system-ui,sans-serif!important;color:#fff7c2!important;-webkit-text-stroke:1.5px #6b3a00;paint-order:stroke fill;text-shadow:0 3px 0 #3a1d00,0 0 12px #ffb02e99!important;animation:popV .85s cubic-bezier(.2,.8,.3,1) forwards!important;z-index:6;white-space:nowrap}
+#tank .pop.cr{font-size:2.2rem!important;text-align:center;color:#ffe1e1!important;-webkit-text-stroke:2px #8a0018;text-shadow:0 3px 0 #4a000d,0 0 18px #ff3b5c!important;animation:popC 1s cubic-bezier(.2,.8,.3,1) forwards!important}
+#tank .pop.cr::before{content:"CRITIQUE";display:block;font-size:.72rem;letter-spacing:.12em;-webkit-text-stroke:0;color:#fff;text-shadow:0 1px 0 #4a000d,0 0 6px #ff3b5c;margin-bottom:2px}
+@keyframes popV{0%{transform:translate(0,0) scale(.5);opacity:0}12%{transform:translate(calc(var(--dx)*.2),-10px) scale(1.15);opacity:1}100%{transform:translate(var(--dx),-95px) scale(.85);opacity:0}}
+@keyframes popC{0%{transform:scale(.3) rotate(-12deg);opacity:0}15%{transform:scale(1.35) rotate(6deg);opacity:1}25%{transform:scale(1.1) rotate(-3deg)}100%{transform:translate(var(--dx),-120px) scale(1);opacity:0}}
+.fxs{position:fixed;left:0;top:0;width:8px;height:8px;margin:-4px;border-radius:50%;pointer-events:none;z-index:45;background:#ffe46b;box-shadow:0 0 8px #ffb02e;will-change:transform,opacity}
+.fxw{position:fixed;left:0;top:0;width:120px;height:120px;margin:-60px;border-radius:50%;pointer-events:none;z-index:44;border:3px solid #fff8;will-change:transform,opacity}
+#tank #coin.prs{transform:translate(-50%,-50%) perspective(700px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) scale(.94)!important}
+#coin.crt{animation:cShk .35s}@keyframes cShk{20%{margin-left:-7px}40%{margin-left:6px}60%{margin-left:-4px}80%{margin-left:2px}}
+#fxcr{position:fixed;inset:0;pointer-events:none;z-index:43;background:radial-gradient(circle at 50% 45%,#ff3b5c00 30%,#ff3b5c55 100%);opacity:0}
+#fxcr.on{animation:crF .45s ease-out}@keyframes crF{0%{opacity:1}100%{opacity:0}}
+#cash.bmp{animation:cBmp .25s ease-out}@keyframes cBmp{40%{transform:scale(1.08)}}
+#fill{overflow:hidden}#fill::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,#0000 35%,#fff9 50%,#0000 65%);background-size:250% 100%;animation:fShn 2.6s linear infinite}
+@keyframes fShn{from{background-position:150% 0}to{background-position:-100% 0}}
+#shop .card.bgt::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(100deg,#0000 30%,#ffffffaa 50%,#0000 70%);background-size:250% 100%;animation:bShn .5s ease-out forwards}
+@keyframes bShn{from{background-position:150% 0}to{background-position:-100% 0}}
+#shop .card.bgt{animation:bPop .3s ease-out}@keyframes bPop{40%{transform:scale(1.03)}}
+@media (prefers-reduced-motion: reduce){#fill::after{animation:none}}`;document.head.append(st);
+const cr=document.createElement("div");cr.id="fxcr";document.body.append(cr);
+// réserve d'étincelles
+const SP=[],WV=[];let si=0,wi=0;
+for(let k=0;k<30;k++){const e=document.createElement("i");e.className="fxs";e.style.opacity=0;document.body.append(e);SP.push(e)}
+for(let k=0;k<5;k++){const e=document.createElement("i");e.className="fxw";e.style.opacity=0;document.body.append(e);WV.push(e)}
+let lastFx=0;
+const burst=(x,y,n,col,big)=>{if(RM||!SP[0].animate)return;for(let k=0;k<n;k++){const e=SP[si++%SP.length],a=Math.random()*6.283,d=(big?70:40)+Math.random()*(big?70:40),s=.6+Math.random()*(big?1.2:.7);e.style.background=col||"#ffe46b";
+ e.animate([{transform:`translate(${x}px,${y}px) scale(${s})`,opacity:1},{transform:`translate(${x+Math.cos(a)*d}px,${y+Math.sin(a)*d+10}px) scale(0)`,opacity:0}],{duration:420+Math.random()*260,easing:"cubic-bezier(.2,.7,.3,1)",fill:"forwards"})}};
+const wave=(x,y,c)=>{if(RM||!WV[0].animate)return;const e=WV[wi++%WV.length];e.style.borderColor=c||"#fff8";e.animate([{transform:`translate(${x}px,${y}px) scale(.2)`,opacity:.9},{transform:`translate(${x}px,${y}px) scale(1.5)`,opacity:0}],{duration:450,easing:"ease-out",fill:"forwards"})};
+window.fxBurst=burst;window.fxWave=wave;
+const coin=document.getElementById("coin"),tank=document.getElementById("tank"),cash=document.getElementById("cash");
+const tilt=(x,y)=>{const r=coin.getBoundingClientRect(),dx=(x-(r.left+r.width/2))/(r.width/2),dy=(y-(r.top+r.height/2))/(r.height/2);coin.style.setProperty("--ry",(dx*14).toFixed(1)+"deg");coin.style.setProperty("--rx",(-dy*14).toFixed(1)+"deg")};
+coin.addEventListener("touchstart",e=>{const t=e.changedTouches[0];if(t)tilt(t.clientX,t.clientY)},{passive:true,capture:true});
+coin.addEventListener("pointerdown",e=>tilt(e.clientX,e.clientY),{capture:true});
+coin.addEventListener("click",e=>{const n=performance.now();if(!e.clientX&&!e.clientY)return;if(n-lastFx<35)return;lastFx=n;burst(e.clientX,e.clientY,5);wave(e.clientX,e.clientY)});
+// chiffres : dérive + critiques
+new MutationObserver(ms=>{for(const m of ms)for(const p of m.addedNodes){if(p.nodeType!=1||!p.classList||!p.classList.contains("pop"))continue;p.style.setProperty("--dx",(Math.random()*60-30).toFixed(0)+"px");
+ if((p.textContent||"").indexOf("💥")>=0){p.classList.add("cr");p.textContent=p.textContent.replace("💥 ","");const r=p.getBoundingClientRect();burst(r.left+40,r.top+20,10,"#ff5a76",1);coin.classList.remove("crt");void coin.offsetWidth;coin.classList.add("crt");cr.classList.remove("on");void cr.offsetWidth;cr.classList.add("on")}
+ if(cash){cash.classList.remove("bmp");void cash.offsetWidth;cash.classList.add("bmp")}}}).observe(tank,{childList:true});
+// achats
+document.addEventListener("click",e=>{const c=e.target.closest&&e.target.closest("#shop .card");if(!c||c.disabled)return;const i=cards.indexOf(c);if(i<0)return;const lv=S.o[i];setTimeout(()=>{if(S.o[i]>lv){c.classList.remove("bgt");void c.offsetWidth;c.classList.add("bgt");const r=c.getBoundingClientRect();burst(r.right-50,r.top+r.height/2,8,"#7ee8c0")}},0)},true);
+}catch(e){console.error(e)}})();
+</script>
 </body>
 </html>
