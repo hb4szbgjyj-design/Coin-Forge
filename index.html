@@ -124,8 +124,10 @@ const U=[["Clic","👆",8,"+0,05 par clic"],["Gros clic","👊",180,"+0,2 par cl
 const HDR={0:"Frappe · clic manuel",5:"Frappe · autoclic",9:"Production · équipe",14:"Production · entreprises",18:"Bonus",23:"Spécial"};
 const CAP={};
 const GW=[1.07,1.07,1.07,1.07,1.07,1.08,1.08,1.08,1.08,1.07,1.07,1.07,1.07,1.07,1.07,1.07,1.07,1.07,1.7,1.7,1.7,1.7,1.7,1.7,1.7,1.7,1.7];
-const REQ={};
-const locked=i=>REQ[i]!==undefined&&S.o[REQ[i]]<1;
+const REQ={1:[0,5],2:[1,5],3:[2,5],4:[3,5],5:[0,10],6:[5,5],7:[6,5],8:[7,5],10:[9,5],11:[10,5],12:[11,5],13:[12,5],14:[13,5],15:[14,5],16:[15,5],17:[16,5],19:[18,1],20:[19,1],21:[20,1],22:[21,1],24:[23,1],25:[24,1],26:[25,1]};
+const tabLk=i=>(i>=18&&i<23&&S.p<1)||(i>=23&&S.p<2);
+const locked=i=>tabLk(i)||(REQ[i]!==undefined&&S.o[REQ[i][0]]<REQ[i][1]);
+const lockTxt=i=>tabLk(i)?"Usine "+(i>=23?3:2):U[REQ[i][0]][0]+" niv. "+REQ[i][1];
 const T=[["Charbon","#3a3a40"],["Bois","#8a5a2b"],["Cuivre","#d26a3c"],["Bronze","#b0833a"],["Fer","#7d858f"],["Argent","#c3ccd6"],["Or","#ffc71f"],["Platine","#a9d6cf"],["Titane","#6c7fa8"],["Rubis","#e5314f"],["Émeraude","#1fae66"],["Diamant","#35d0e8"],["Saphir","#2f6bff"],["Améthyste","#a24dff"],["Opale","#ff9ee0"],["Obsidienne","#5a4a8f"],["Mithril","#8fe3ff"],["Orichalque","#ff8a3d"],["Adamantium","#ff3df0"],["Éther","#f4f0ff"]];
 const AK="usine_acc";let ACC;try{ACC=JSON.parse(localStorage.getItem(AK))}catch(e){}
 if(!ACC||!ACC.list||!ACC.list.length)ACC={cur:"main",list:[{id:"main",name:"Joueur",emoji:"🧑‍🔧",color:"#2ec4b6",photo:"",created:Date.now()}]};
@@ -154,7 +156,7 @@ $("gems").textContent="\u{1F48E} "+S.g;
 const left=Math.ceil((end-Date.now())/1000);
 $("boost").textContent=left>0?"x2 · "+left+" s":"x2 · 30 s · \u{1F48E} 5";
 $("boost").disabled=left<=0&&S.g<5;
-cards.forEach((b,i)=>{b.firstChild.textContent=U[i][0]+" · "+S.o[i];const mx=CAP[i]&&S.o[i]>=CAP[i],lk2=locked(i);b.lastChild.textContent=lk2?"🔒 "+U[REQ[i]][0]:mx?"Max":"\u{1FA99}"+f(price(i));b.disabled=lk2||mx||S.c<price(i)});
+cards.forEach((b,i)=>{b.firstChild.textContent=U[i][0]+" · "+S.o[i];const mx=CAP[i]&&S.o[i]>=CAP[i],lk2=locked(i);b.lastChild.textContent=lk2?"🔒 "+lockTxt(i):mx?"Max":"\u{1FA99}"+f(price(i));b.disabled=lk2||mx||S.c<price(i)});
 $("coin").style.setProperty("--m",T[Math.min(S.p,T.length-1)][1]);
 tiers.forEach((b,i)=>{const nx=i==S.p+1,h=`<i style="background:${T[i][1]}">⚡</i><span>${T[i][0]} x${2**i}</span><b>${i<S.p?"✓":i==S.p?"Actuelle":"\u{1FA99} "+f(G[i-1])}</b>`;if(b.dataset.h!==h){b.innerHTML=h;b.dataset.h=h}b.disabled=true})}
 const need=()=>6;
@@ -176,7 +178,7 @@ $("go").onclick=()=>{if(S.l<need())return;S.p++;S.c=0;S.t=0;S.l=1;S.o=U.map(()=>
 if(view=="s")P.innerHTML=A.map(a=>`<p>${a[1]()?"🏆":"🔒"} ${a[0]}</p>`).join("");
 if(view=="t")P.innerHTML=`<p>Clics : ${S.k}</p><p>Total gagné : \u{1FA99}${f(S.all)}</p><p>Par clic : \u{1FA99}${f(click())}</p><p>Par seconde : \u{1FA99}${f(auto())}</p><p>Bonus étoile : ${S.b}</p>`}
 [["p","Prestige"],["t","Stats"]].forEach(m=>{const b=document.createElement("button");b.textContent=m[1];b.onclick=()=>{view=view==m[0]?"":m[0];panel()};$("menu").append(b)});
-const star=()=>{const d=Math.min(120000,Math.max(1000,(20000+70000*Math.random())/(1+.1*S.gs[1])/(1+RB(5))*.95**S.o[23]));setTimeout(function show(){if(document.body.classList.contains("pg")||view!==""||document.hidden){setTimeout(show,1500);return}const g=$("gold");g.style.left=10+Math.random()*70+"%";g.style.top=5+Math.random()*70+"%";g.hidden=false;try{window.starSnd&&starSnd()}catch(_){}setTimeout(()=>{g.hidden=true;star()},10000)},d)};star();
+const star=()=>{const d=Math.min(120000,Math.max(1000,(20000+70000*Math.random())/(1+.1*S.gs[1])/(1+RB(5))*.95**S.o[23]));setTimeout(function show(){if(document.body.classList.contains("pg")||view!==""||document.hidden||S.p<1){setTimeout(show,1500);return}const g=$("gold");g.style.left=10+Math.random()*70+"%";g.style.top=5+Math.random()*70+"%";g.hidden=false;try{window.starSnd&&starSnd()}catch(_){}setTimeout(()=>{g.hidden=true;star()},10000)},d)};star();
 $("gold").onclick=()=>{const r=Math.random();S.g+=1+S.o[26];S.b++;if(r<.45){const x=Math.max(50,auto()*60,click()*30)*(1+.5*S.gs[7]);gain(x);toast("Pluie de pièces : +\u{1FA99}"+f(x))}else if(r<.8){lk=Date.now()+15000;toast("Ruée vers l’or : gains x7 pendant 15 s")}else{S.g+=3;toast("Trésor : +4 \u{1F48E}")}$("gold").hidden=true;draw()};
 if(S.ts){const away=Math.min(7200*(1+S.gs[2]),(Date.now()-S.ts)/1000),x=auto()*away*(.5+.1*S.o[25]+.1*S.gs[8]+RB(4));if(away>60&&x>=1){gain(x);window.__away={x,away}}}
 $("coin").onclick=e=>{cmb=Math.min(50,cmb+1);cl=Date.now();if(cmb>=50)S.cm=1;const crit=Math.random()<1-.95**S.o[19]+RB(6),x=click()*(crit?5+S.o[20]:1)*(1+cmb/50*(1+.25*S.gs[10]));if(crit)S.cr=(S.cr||0)+1;S.k++;gain(x);const p=document.createElement("span"),r=(window.__tr&&performance.now()-window.__trt<800)?window.__tr:(window.__trt=performance.now(),window.__tr=$("tank").getBoundingClientRect());p.className="pop";p.textContent=(crit?"💥 ":"")+"+"+f(x);
@@ -1441,13 +1443,13 @@ window.showAway=()=>away();function away(){const a=window.__away;if(!a)return;wi
  o.querySelector(".g1").onclick=close;
  o.querySelector(".g2").onclick=()=>{if(S.g<2)return;S.g-=2;gain(a.x);H("jackpot");try{toast("Gain doublé : +"+f(a.x)+" \u{1FA99}")}catch(e){}close()}}
 // --- tutoriel
-const TS=[{s:"#coin",t:"Touche la pièce",p:"Chaque touche te rapporte des pièces \u{1FA99}. Enchaîne vite pour faire grimper le combo !",tap:5,r:"50%"},
-{s:"#bar",t:"Ta barre de matériau",p:"Remplis-la et termine le chapitre de l’histoire de ton usine pour passer au matériau suivant. Chaque matériau double tous tes gains ! Touche la barre pour voir la carte."},
-{s:"#themes",t:"Les améliorations",p:"👆 Frappe : clics plus forts · 🏭 Production : pièces automatiques · ⚡ Bonus et ✨ Spécial : multiplicateurs. Tu peux aussi glisser l’écran vers le haut."},
-{s:"#gift",t:"Le cadeau",p:"Un coffre t’attend toutes les heures. Le compteur t’indique quand revenir."},
-{s:"#gmb",t:"Les mini-jeux",p:"3 mini-jeux, chacun avec son ticket : ⚡ Frappe, 🧩 Fusion, 🔨 Forge. Tu reçois 1 ticket au hasard toutes les heures, et la pièce rose et le cadeau en donnent aussi !"},
-{s:"#bur",t:"Le menu ☰",p:"Prestige, Boutique, Reliques, Quêtes et ton profil se trouvent ici."},
-{s:null,t:"La pièce rose",p:"Une pièce rose traverse souvent l’écran : attrape-la ! C’est la seule source de boosts (x2, x3, x7, Frénésie), et elle peut aussi donner un ticket ou une relique. À toi de jouer !",ic:"\u{1F496}"}];
+const TS=[{s:null,ic:"🏭",t:"Bienvenue, forgeron !",p:"Tu es Élias. Ton grand-père t’a laissé une vieille presse à pièces. À toi de faire renaître sa forge, pièce après pièce."},
+{s:"#coin",t:"Frappe ta première pièce",p:"Touche la pièce pour gagner des pièces. Tape vite : le combo augmente tes gains !",tap:5,r:"50%"},
+{s:"#top",t:"Ta fortune",p:"À gauche tes pièces, à droite tes éclairs (la monnaie rare). Juste dessous : ce que tu gagnes chaque seconde."},
+{s:"#bar",t:"Ta progression",p:"Remplis la barre pour passer au matériau suivant : chaque matériau double tous tes gains. Touche la barre pour voir la carte de ton aventure."},
+{s:"#themes",t:"Les améliorations",p:"Frappe : des touches plus fortes. Production : des pièces qui tombent toutes seules. Touche un onglet ou glisse l’écran vers le haut."},
+{s:"#bur",t:"Le menu",p:"Ton profil, l’Histoire et les réglages. De nouvelles fonctions s’ajouteront au fil de tes usines."},
+{s:null,ic:"🔓",t:"Tout se débloque en avançant",p:"Reliques, cadeaux, mini-jeux, boutique… chaque nouvelle usine t’apporte quelque chose. Commence par acheter ta première amélioration !"}];
 function tut(){if(S.tut||document.getElementById("tutO"))return;let k=0,tc=0;const o=document.createElement("div");o.id="tutO";
  o.innerHTML='<div class="th"></div><div class="tf">👆</div><div class="tc"><div class="ttop"><span class="tdots"></span><button class="sk">Passer</button></div><div class="tic"></div><h3></h3><p></p><div class="tpr"><i></i></div><div class="tb"><button class="bk">←</button><button class="nx">Suivant</button></div></div>';document.body.append(o);
  const h=o.querySelector(".th"),c=o.querySelector(".tc"),fg=o.querySelector(".tf"),pr=o.querySelector(".tpr"),nx=o.querySelector(".nx"),bk=o.querySelector(".bk"),coin=document.getElementById("coin");
@@ -1458,7 +1460,7 @@ function tut(){if(S.tut||document.getElementById("tutO"))return;let k=0,tc=0;con
    if(s.tap){fg.style.left=(r.left+r.width*.62)+"px";fg.style.top=(r.top+r.height*.58)+"px";fg.hidden=false}else fg.hidden=true}
   else{h.style.cssText="left:50%;top:42%;width:0;height:0;border-radius:50%";c.style.top="auto";c.style.bottom="calc(env(safe-area-inset-bottom,0px) - var(--gap,0px) + 18px)";fg.hidden=true}};
  const show=()=>{const s=TS[k];o.querySelector(".tdots").innerHTML=TS.map((_,j)=>`<i class="${j<k?"d":j==k?"on":""}"></i>`).join("");
-  const ic=o.querySelector(".tic");ic.innerHTML=s.ic?'<em class="pc"></em>':"";ic.removeAttribute("hidden");ic.style.display=s.ic?"block":"none";c.querySelector("h3").textContent=s.t;c.querySelector("p").textContent=s.p;
+  const ic=o.querySelector(".tic");ic.textContent=s.ic||"";ic.removeAttribute("hidden");ic.style.display=s.ic?"block":"none";c.querySelector("h3").textContent=s.t;c.querySelector("p").textContent=s.p;
   c.classList.remove("in");void c.offsetWidth;c.classList.add("in");bk.hidden=k==0;
   tc=0;o.classList.toggle("act",!!s.tap);pr.hidden=!s.tap;nx.disabled=!!s.tap;nx.textContent=s.tap?"0 / "+s.tap+" touches":k==TS.length-1?"C’est parti !":"Suivant";pr.firstChild.style.width="0%";
   place()};
@@ -2252,7 +2254,7 @@ const boom=(a,t,v)=>{const o=a.createOscillator(),g=a.createGain();o.frequency.s
 window.stinger=()=>{if(!S.snd||didS)return;const a=AX();if(!a||a.state!="running")return;didS=1;const t=a.currentTime+.03;boom(a,t+.15,.8);[880,1318.5,1760,2637,3520].forEach((f,k)=>bell(a,t+.25+k*.11,f,1.8,.14-k*.015));
  const n=a.createBufferSource();n.buffer=noise(a);const f=a.createBiquadFilter(),g=a.createGain();f.type="bandpass";f.Q.value=2;f.frequency.setValueAtTime(500,t);f.frequency.exponentialRampToValueAtTime(7000,t+.7);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.18,t+.6);g.gain.exponentialRampToValueAtTime(.001,t+1.1);n.connect(f);f.connect(g);g.connect(outG(a));n.start(t);n.stop(t+1.2)};
 window.impact=()=>{if(!S.snd||didI)return;const a=AX();if(!a||a.state!="running")return;didI=1;const t=a.currentTime+.02;boom(a,t,1);[440,880,1318.5].forEach((f,k)=>bell(a,t+.02,f,1.4,.12));const n=a.createBufferSource();n.buffer=noise(a);const f=a.createBiquadFilter(),g=a.createGain();f.type="highpass";f.frequency.value=3000;g.gain.setValueAtTime(.25,t);g.gain.exponentialRampToValueAtTime(.001,t+1);n.connect(f);f.connect(g);g.connect(outG(a));n.start(t);n.stop(t+1.1)};
-const sh=document.createElement("div");sh.className="snh";sh.textContent="🔊 Touche l’écran pour le son";it.append(sh);
+const sh=document.createElement("div");
 const stt=document.createElement("style");stt.textContent="#intro .snh{position:absolute;left:0;right:0;top:calc(22px + env(safe-area-inset-top));text-align:center;font-size:.8rem;letter-spacing:.12em;color:#b8c6ff;opacity:0;transition:opacity .4s;animation:ipl 1.4s ease-in-out infinite;pointer-events:none;z-index:2}#intro .snh.on{opacity:1}";document.head.append(stt);
 const pol=setInterval(()=>{if(!it.isConnected){clearInterval(pol);return}const a=AX();const run=a&&a.state=="running";sh.classList.toggle("on",!run&&!closed);if(run){if(phase==1)stinger();else impact()}},90);
 const unlock=()=>{const a=AX();if(a&&a.resume)a.resume()};document.addEventListener("pointerdown",unlock,{capture:true});document.addEventListener("touchend",unlock,{capture:true,passive:true});
@@ -2325,7 +2327,7 @@ const st=document.createElement("style");st.textContent=`#dly{position:fixed;ins
 #dly .dr{min-height:1.3em;margin-top:10px;color:#7ee8c0;font-size:.95rem}`;document.head.append(st);
 let shown=0;
 const busy=()=>{const i=document.getElementById("intro");if(i&&document.body.contains(i))return 1;return !S.tut||["awy","tutO","rpop","lvu","dly","rlt","chest","gmp"].some(id=>{const e=document.getElementById(id);return e&&e.isConnected&&!e.hidden&&getComputedStyle(e).display!="none"})||document.body.classList.contains("game")};
-const chk=()=>{if(shown)return;const t=day();S.dl=S.dl||{d:"",n:0};if(S.dl.d==t||busy())return;
+const chk=()=>{if(shown)return;const t=day();S.dl=S.dl||{d:"",n:0};if(S.dl.d==t||busy()||S.p<1)return;
  const y=new Date();y.setDate(y.getDate()-1);const n=S.dl.d==day(y)?S.dl.n%7+1:1;shown=1;
  const o=document.createElement("div");o.id="dly";
  o.innerHTML=`<div class="db"><h2>Bonus du jour</h2><p>${n>1?"Jour "+n+" de suite ! Reviens demain pour la suite.":"Connecte-toi chaque jour : les cadeaux grossissent jusqu’au jour 7."}</p><div class="dg">${DR.map((r,k)=>`<div class="dd${k+1<n?" dn":""}${k+1==n?" now":""}${k==6?" d7":""}"><b>Jour ${k+1}</b><i>${r.i}</i><span>${r.l()}</span></div>`).join("")}</div><div class="dr"></div><button class="dok">Récupérer</button></div>`;
@@ -2373,7 +2375,7 @@ const rain=()=>{on=1;const N=14,v=val(),vh=innerHeight;let got=0,sum=0;const b=d
   c.addEventListener("pointerdown",hit);c.addEventListener("animationend",()=>c.remove());document.body.append(c)},k*330);
  setTimeout(()=>{b.remove();on=0;if(got)try{toast("Pièces filantes : "+got+"/"+N+" attrapées · +"+f(sum)+" \u{1FA99}")}catch(_){}S.pfc=(S.pfc||0)+got},N*330+4400)};
 window.pfRain=rain;
-setInterval(()=>{if(on||Date.now()<next)return;if(busy()){next=Date.now()+15000;return}next=Date.now()+(6+Math.random()*6)*60000;rain()},2000);
+setInterval(()=>{if(on||Date.now()<next)return;if(busy()||S.p<3){next=Date.now()+15000;return}next=Date.now()+(6+Math.random()*6)*60000;rain()},2000);
 }catch(e){}})();
 </script>
 <script>
@@ -2706,7 +2708,7 @@ body.up #gring{top:calc(50% - 24px)}
 const R=48,C=2*Math.PI*R;tank.insertAdjacentHTML("beforeend",`<svg id="gring" viewBox="0 0 100 100"><circle class="bg" cx="50" cy="50" r="${R}"/><circle class="fg" cx="50" cy="50" r="${R}" stroke-dasharray="${C}" stroke-dashoffset="${C}"/></svg>`);
 const ring=document.getElementById("gring"),fg=ring.querySelector(".fg");
 const upd=()=>{const k=S.gk%100;fg.style.strokeDashoffset=(C*(1-k/100)).toFixed(1);ring.classList.toggle("rdy",k==99);ring.classList.toggle("vis",k>=80)};upd();
-coin.addEventListener("click",()=>{S.gk=(S.gk||0)+1;if(S.gk%100==0){const x=clickS()*9;gain(x);S.gkd=(S.gkd||0)+1;
+coin.addEventListener("click",()=>{if(S.p<3)return;S.gk=(S.gk||0)+1;if(S.gk%100==0){const x=clickS()*9;gain(x);S.gkd=(S.gkd||0)+1;
  const p=document.createElement("span"),r=tank.getBoundingClientRect();p.className="pop gd";p.textContent="+"+f(x+clickS());p.style.left=(r.width/2-60)+"px";p.style.top=(r.height/2-90)+"px";p.style.setProperty("--dx","0px");tank.append(p);setTimeout(()=>p.remove(),1100);
  coin.classList.remove("gold");void coin.offsetWidth;coin.classList.add("gold");try{const b=coin.getBoundingClientRect();window.fxBurst&&fxBurst(b.left+b.width/2,b.top+b.height/2,18,"#ffd84a",1);window.fxWave&&fxWave(b.left+b.width/2,b.top+b.height/2,"#ffd84aaa")}catch(_){}
  try{window.SFX&&SFX.chime([84,88,91,96,100],.05,.09)}catch(_){}try{window.hap&&hap("jackpot")}catch(_){}}upd()});
@@ -2756,7 +2758,7 @@ const offer=()=>{const t=TY[Math.floor(Math.random()*TY.length)],n=t.n();c={t,n,
  el.querySelector(".ok").onclick=e=>{e.stopPropagation();c.st=1;c.b=t.b();c.end=Date.now()+t.d*1000;el.innerHTML=`<span>🎯 <b class="cv">0/${t.k=="cmb"?1:n}</b></span><span class="bar"><u></u></span><span class="tm">${mm(t.d)}</span>`;try{window.hap&&hap("tap")}catch(_){}}};
 const reward=()=>{const x=Math.max(50,autoS()*150,clickS()*250);gain(x);S.g+=1;S.ctw=(S.ctw||0)+1;try{toast("Contrat réussi ! +"+f(x)+" \u{1FA99} +1 \u{1F48E}")}catch(_){}try{window.SFX&&SFX.cascade(8,84)}catch(_){}try{window.hap&&hap("jackpot")}catch(_){}};
 setInterval(()=>{const n=Date.now();
- if(!c){if(n>=next){if(busy()){next=n+20000;return}const want=window.storyWantsCtr&&storyWantsCtr();next=n+(want?(2.5+Math.random()*2):(10+Math.random()*8))*60000;offer()}else if(window.storyWantsCtr&&storyWantsCtr()&&next-n>5*60000)next=n+(1+Math.random())*60000;return}
+ if(!c){if(n>=next){if(busy()||S.p<4){next=n+20000;return}const want=window.storyWantsCtr&&storyWantsCtr();next=n+(want?(2.5+Math.random()*2):(10+Math.random()*8))*60000;offer()}else if(window.storyWantsCtr&&storyWantsCtr()&&next-n>5*60000)next=n+(1+Math.random())*60000;return}
  if(!c.st){if(n>c.exp)close();return}
  const v=Math.min(c.t.k=="cmb"?1:c.n,c.t.v(c)),tot=c.t.k=="cmb"?1:c.n,left=(c.end-n)/1000;
  if(el){const cv=el.querySelector(".cv"),u=el.querySelector(".bar u"),tm=el.querySelector(".tm");if(cv)cv.textContent=v+"/"+tot;if(u)u.style.width=(100*v/tot)+"%";if(tm)tm.textContent=mm(Math.max(0,left))}
@@ -3097,7 +3099,7 @@ const VAL={k:()=>S.k,nb:()=>S.nb||0,b:()=>S.b||0,cr:()=>S.cr||0,gk:()=>S.gkd||0,
 const st=()=>{S.sty=S.sty||{r:{},b:{},g:{},dn:{}};const y=S.sty;if(!y.dn){y.dn={};for(let i=0;i<(y.d||0);i++)y.dn[i]=1}return y};const nd=()=>Object.keys(st().dn).length;
 const goalOf=i=>{const c=STORY[i],y=st();if(c.m[0]=="all"){if(!y.g[i])y.g[i]=Math.round(c.m[1]*goal());return y.g[i]}return c.m[1]};
 const prog=i=>{const y=st(),c=STORY[i];if(y.b[i]==null)return 0;return Math.max(0,Math.min(goalOf(i),VAL[c.m[0]]()-y.b[i]))};
-const stateOf=i=>{const y=st();if(y.dn[i])return "done";if(S.p<i)return "mat";if(!y.r[i])return "new";return prog(i)>=goalOf(i)?"ready":"run"};
+const stateOf=i=>{const y=st();if(y.dn[i])return "done";if(S.p<i)return "mat";return "new"};
 const alerts=()=>{let n=0;for(let i=0;i<=Math.min(S.p,19);i++){const s=stateOf(i);if(s=="new"||s=="ready")n++}return n};window.storyAlert=()=>{try{return alerts()>0}catch(_){return false}};
 // bonus permanent : +3 % de gains par chapitre terminé
 const _rb=window.relBonus;if(_rb){window.relBonus=()=>{const b=_rb();b[0]+=.03*nd();RBv[0]=b[0];return b};try{relBonus()}catch(_){}}
@@ -3200,7 +3202,7 @@ const mapHtml=()=>{const H=top0+NS*SP+60;let d="",d2="";for(let i=0;i<NS;i++){co
  const hp=pos(Math.min(S.p,NS-1));h+=`<svg class="hero ${hp.x>50?"hl":""}" viewBox="-40 -180 80 190" style="left:${hp.x}%;top:${hp.y}px">${ch({w:"nolan",x:0,y:0,s:1.05,f:"happy",p:"wave"})}</svg><span class="here" style="left:${hp.x}%;top:${hp.y+40}px">Tu es ici</span></div>`;return h};
 // carte du chapitre actuel (en haut) + bouton de position
 const topCard=()=>{const i=Math.min(S.p,NS-1),c=STORY[i],s=stateOf(i),gt=storyGate();let line="",bar=0,btn="",act="";
- if(s=="new"){line="Un nouveau chapitre t’attend";btn="📖 Lire";act="read"}
+ if(s=="new"){line="Un nouveau chapitre t’attend · +3 % de gains";btn="📖 Lire";act="read"}
  else if(s=="run"){const v=prog(i),g=goalOf(i);line=c.m[2];bar=v/g;btn="Voir";act="read"}
  else if(s=="ready"){line="Mission accomplie !";bar=1;btn="✓ Terminer";act="read"}
  else{line=i>=NS-1?"Histoire terminée 🏆":"Prochaine usine : "+T[i+1][0];bar=i>=NS-1?1:Math.min(1,S.t/goal());btn="📍";act="loc"}
@@ -3216,22 +3218,19 @@ const pnl=(P,i,r)=>`<div class="bdw" style="--r:${r}deg">${bdPanel(P,T[i][1])}</
 const openCh=i=>{mode="ch";cur=i;root.classList.add("chm");const c=STORY[i],y=st(),s=stateOf(i),sb=root.querySelector(".sb");root.querySelector(".bk").textContent="←";sb.scrollTop=0;
  const head=`<div class="tt2"><small>Usine ${i+1} · ${T[i][0]}</small><b>${c.t}</b></div>`;
  if(s=="done"){sb.innerHTML=`<div class="bd">${head}${c.p.map((P,k)=>pnl(P,i,k%2?.6:-.6)).join("")}${pnl(c.o,i,.4)}${c.fin?pnl(c.fin,i,-.4):""}</div>`;return}
- if(!y.r[i]){shown=0;sb.innerHTML=`<div class="bd">${head}<div class="pl"></div><button class="nx">Lire ▸</button></div>`;const pl=sb.querySelector(".pl"),nx=sb.querySelector(".nx");
-  const step=()=>{if(shown<c.p.length){pl.insertAdjacentHTML("beforeend",pnl(c.p[shown],i,shown%2?.6:-.6));shown++;try{window.pocSnd&&pocSnd()}catch(_){}nx.textContent=shown<c.p.length?"Suite ▸":"Commencer la mission ▸";setTimeout(()=>{const l=pl.lastElementChild;l&&l.scrollIntoView({behavior:"smooth",block:"end"})},60)}else{y.r[i]=1;y.b[i]=VAL[c.m[0]]();goalOf(i);try{window.saveNow()}catch(_){}openCh(i)}};nx.onclick=step;step();return}
- // mission
- sb.innerHTML=`<div class="bd">${head}${c.p.map((P,k)=>pnl(P,i,k%2?.6:-.6)).join("")}<div class="ms run"><h4>🎯 Mission</h4><p>${c.m[2]}</p><div class="pb"><u></u><span></span></div><div class="rw">Récompense : ${2+i} éclairs · des pièces${(i+1)%5==0?" · une relique":""} · +3 % de gains pour toujours</div><button class="go2">Terminer le chapitre</button></div></div>`;
- setTimeout(()=>{const m=sb.querySelector(".ms");m&&m.scrollIntoView({block:"end"})},50);upd()};
+ const all=[...c.p,c.o].concat(c.fin?[c.fin]:[]);shown=0;sb.innerHTML=`<div class="bd">${head}<div class="pl"></div><button class="nx">Lire ▸</button></div>`;const pl=sb.querySelector(".pl"),nx=sb.querySelector(".nx");
+ const step=()=>{if(shown<all.length){pl.insertAdjacentHTML("beforeend",pnl(all[shown],i,shown%2?.6:-.6));shown++;try{window.pocSnd&&pocSnd()}catch(_){}nx.textContent=shown<all.length?"Suite ▸":"Terminer le chapitre ✓";setTimeout(()=>{const l=pl.lastElementChild;l&&l.scrollIntoView({behavior:"smooth",block:"end"})},60)}else finish(i)};nx.onclick=step;step()};
 const fmtV=(k,v)=>k=="all"?f(v):f(Math.floor(v));
 const upd=()=>{if(!root||mode!="ch")return;const sb=root.querySelector(".sb"),m=sb.querySelector(".ms.run");if(!m)return;const c=STORY[cur],g=goalOf(cur),v=prog(cur);m.querySelector("u").style.width=(100*v/g)+"%";m.querySelector(".pb span").textContent=fmtV(c.m[0],v)+" / "+fmtV(c.m[0],g);const b=m.querySelector(".go2");b.disabled=v<g;b.textContent=v<g?"Mission en cours…":"Terminer le chapitre ✓";
  b.onclick=()=>{if(prog(cur)<goalOf(cur))return;finish(cur)}};
-let finish=i=>{const y=st(),c=STORY[i];if(y.dn[i])return;y.dn[i]=1;S.g+=2+i;const x=Math.max(100,.08*goal());gain(x);let rel="";if((i+1)%5==0){try{rel=window.giveRelic(1)}catch(_){}}try{relBonus()}catch(_){}try{window.saveNow()}catch(_){}
+let finish=i=>{const y=st();if(y.dn[i])return;y.dn[i]=1;S.g+=2+i;const x=Math.max(100,.08*goal());gain(x);if((i+1)%5==0){try{window.giveRelic(1)}catch(_){}}try{relBonus()}catch(_){}try{window.saveNow()}catch(_){}
  try{window.SFX&&SFX.fanfare()}catch(_){}try{window.hap&&hap("jackpot")}catch(_){}
- const sb=root.querySelector(".sb");sb.querySelector(".ms.run").outerHTML=`${pnl(c.o,i,.4)}${c.fin?pnl(c.fin,i,-.4):""}<div class="ms"><h4>🏆 Chapitre terminé</h4><p>+${2+i} \u{1F48E} · +${f(x)} \u{1FA99} · +3 % de gains</p><button class="go2">Retour à la carte ▸</button></div>`;try{conv(sb)}catch(_){}
- const b=sb.querySelector(".ms .go2");b.onclick=()=>showMap();setTimeout(()=>{const o=sb.querySelectorAll(".bdw");o[o.length-1].scrollIntoView({behavior:"smooth",block:"start"})},80);try{toast("Chapitre "+(i+1)+" terminé ! +3 % de gains")}catch(_){}};
+ const sb=root.querySelector(".sb"),nx=sb.querySelector(".nx");if(nx)nx.remove();sb.querySelector(".bd").insertAdjacentHTML("beforeend",`<div class="ms"><h4>🏆 Chapitre terminé</h4><p>+${2+i} \u{1F48E} · +${f(x)} \u{1FA99} · +3 % de gains pour toujours</p><button class="go2">Retour à la carte ▸</button></div>`);try{conv(sb)}catch(_){}
+ sb.querySelector(".ms .go2").onclick=()=>showMap();setTimeout(()=>{const m=sb.querySelector(".ms");m&&m.scrollIntoView({behavior:"smooth",block:"end"})},80);try{toast("Chapitre "+(i+1)+" terminé ! +3 % de gains")}catch(_){}};
 
 // ---------- l'histoire commande la progression : finir le chapitre de l'usine pour passer au matériau suivant
-window.storyWantsCtr=()=>{try{const i=Math.min(S.p,NS-1);return STORY[i].m[0]=="ct"&&stateOf(i)=="run"}catch(_){return false}};
-window.storyGate=()=>{try{return S.p>=NS-1||!!st().dn[S.p]}catch(_){return true}};
+window.storyWantsCtr=()=>false;
+window.storyGate=()=>true;
 const gs=document.createElement("style");gs.textContent=`#bar,#lvl{cursor:pointer}#bar:active{filter:brightness(1.15)}#bar.gate{cursor:pointer;animation:gtP 1.4s ease-in-out infinite}#bar.gate #xp{font-size:0!important}#bar.gate #xp::after{content:attr(data-g);font-size:.78rem;font-weight:900;color:#14205a;text-shadow:none}@keyframes gtP{50%{box-shadow:0 0 0 3px #ffd84a,0 0 18px #ffd84a}}`;document.head.append(gs);
 const bar=document.getElementById("bar"),xp=document.getElementById("xp");let gTold=-1;
 bar.addEventListener("click",e=>{e.stopPropagation();if(bar.classList.contains("gate")){open();setTimeout(()=>{try{openCh(S.p)}catch(_){}},60)}else open()});
@@ -3290,5 +3289,65 @@ svg.tk2.tk3{display:inline-block;width:2.5em;height:1.25em;overflow:visible;back
 #intro #ph2{transition:opacity .9s ease .45s}
 #intro #ph1{transition:opacity .5s ease .2s}
 </style>
+<script>
+// ================= TUTORIEL REFAIT + DÉBLOCAGE PROGRESSIF =================
+(function(){try{
+// ---- tutoriel de départ
+const ts=document.createElement("style");ts.textContent=`#tutO .tc{width:min(92vw,380px)!important;padding:16px 18px 16px!important;border-radius:22px!important;box-shadow:0 12px 40px #000c}
+#tutO .tc h3{font-size:1.3rem!important;margin:4px 0 6px!important;text-align:center}
+#tutO .tc p{font-size:1rem!important;line-height:1.45!important;text-align:center;margin-bottom:14px!important}
+#tutO .tb button{min-height:50px!important;font-size:1.05rem!important;font-weight:900}
+#tutO .th{border-radius:18px}`;document.head.append(ts);
+// ---- verrous visibles
+const FEAT=[
+ {k:"bonus",p:1,s:"#themes button:nth-child(3)",ic:"⚡",t:"Onglet Bonus",d:"Des multiplicateurs puissants : Valeur, Critique… Ils augmentent tout ce que tu gagnes. Le bouton ⚡ Achat malin arrive aussi dans les améliorations."},
+ {k:"rel",p:1,s:"#bur",ic:"🏺",t:"Les reliques",d:"Chaque nouvelle usine t’offre une relique. Équipe-les dans le menu ☰ › Reliques pour profiter de leurs bonus."},
+ {k:"gift",p:1,s:"#gift",ic:"🎁",t:"Le cadeau",d:"Toutes les heures, fais tourner la roue du cadeau : pièces, éclairs, tickets…"},
+ {k:"pink",p:1,s:null,ic:"\u{1F496}",t:"La pièce rose",d:"De temps en temps, une pièce rose apparaît sur l’écran : touche-la vite ! C’est la seule source de boosts. Et reviens chaque jour pour le bonus du jour."},
+ {k:"spec",p:2,s:"#themes button:nth-child(4)",ic:"✨",t:"Onglet Spécial",d:"Gains hors ligne, trésors, chance… des améliorations à part."},
+ {k:"mg",p:2,s:"#gmb",ic:"🎮",t:"Les mini-jeux",d:"3 mini-jeux, chacun avec son ticket. Tu reçois 1 ticket au hasard toutes les heures."},
+ {k:"quest",p:2,s:"#bur",ic:"🎯",t:"Les quêtes",d:"Quêtes du jour, de la semaine et défis : retrouve-les dans le menu ☰."},
+ {k:"shop",p:3,s:"#bur",ic:"\u{1F48E}",t:"La boutique",d:"Dépense tes éclairs dans la boutique du menu ☰ : gains hors ligne, cadeaux plus fréquents…"},
+ {k:"gold",p:3,s:"#coin",ic:"🌟",t:"Frappe d’or et pièces filantes",d:"Toutes les 100 touches, ta frappe vaut ×10 (l’anneau doré te prévient). Et parfois, des pièces filantes tombent : attrape-les !"},
+ {k:"ctr",p:4,s:"#tank",ic:"🎯",t:"Contrats express",d:"De petits défis chronométrés apparaissent en haut de l’écran. Réussis-les pour gagner des pièces et des éclairs. Et 🤖 Auto-achat est maintenant disponible !"}];
+S.unl=S.unl||null;if(!S.unl){S.unl={};if(S.tut)FEAT.forEach(f=>{if(S.p>=f.p)S.unl[f.k]=1})}
+const st=document.createElement("style");st.textContent=`.flk{position:relative;filter:grayscale(.85) brightness(.75)}
+.flk::after{content:"🔒 " attr(data-lk);position:absolute;inset:0;display:flex;align-items:center;justify-content:center;border-radius:inherit;background:#141c55e8;color:#c5d0ff;font:900 .78rem Nunito,system-ui,sans-serif;text-shadow:none;pointer-events:none}
+#themes button.flk::after{font-size:.62rem;flex-direction:column}
+.hid-lk{display:none!important}
+#shop .card.hd2{display:none!important}
+#shop .card.lk3{filter:grayscale(.6);opacity:.75}
+#utip{position:fixed;inset:0;bottom:calc(0px - var(--gap,0px));z-index:9400;animation:dlyIn .3s}
+#utip .uh{position:fixed;box-shadow:0 0 0 200vmax #05081ed0,0 0 0 4px #ffd84a,0 0 26px 6px #ffd84a;border-radius:18px;pointer-events:none;transition:all .3s}
+#utip .uh.none{box-shadow:0 0 0 200vmax #05081ed0;width:0;height:0;left:50%;top:40%}
+#utip .uc{position:fixed;left:50%;transform:translateX(-50%);width:min(90vw,370px);padding:16px 18px;border-radius:22px;background:linear-gradient(#2a2f86,#141a5c);border:3px solid #ffd84a;color:#fff;text-align:center;font-family:Nunito,system-ui,sans-serif;box-shadow:0 12px 40px #000c;animation:wPop .4s cubic-bezier(.3,1.4,.5,1)}
+#utip .ub2{display:inline-block;padding:3px 10px;border-radius:10px;background:#ffd84a;color:#14205a;font-weight:900;font-size:.72rem;letter-spacing:.1em}
+#utip .ui{font-size:2.6rem;line-height:1.2;margin:6px 0 2px}#utip h3{margin:0 0 6px;font-size:1.3rem;color:#ffd84a}#utip p{margin:0 0 14px;font-size:1rem;line-height:1.45;color:#e4e9ff;font-weight:700}
+#utip button{width:100%;min-height:50px;border:0;border-radius:14px;background:#2ec4b6;color:#062a30;font:900 1.05rem Nunito,system-ui,sans-serif;box-shadow:0 4px 0 #0a5c55}`;document.head.append(st);
+const $$=q=>document.querySelector(q);
+const menuBtn=txt=>[...document.querySelectorAll("#menu>button")].find(b=>(b.querySelector("b")||b).textContent.trim().startsWith(txt));
+const toastLk=(n,what)=>{try{toast("🔒 "+what+" : se débloque à l’usine "+(n+1)+" ("+T[n][0]+")")}catch(_){}};
+// clics bloqués sur les éléments verrouillés
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest(".flk");if(!b)return;e.stopPropagation();e.preventDefault();toastLk(+b.dataset.lp,b.dataset.lw)},true);
+const lockEl=(el,on,p,what)=>{if(!el)return;el.classList.toggle("flk",on);if(on){el.dataset.lk="Usine "+(p+1);el.dataset.lp=p;el.dataset.lw=what}};
+const apply=()=>{const th=document.querySelectorAll("#themes button");lockEl(th[2],S.p<1,1,"Onglet Bonus");lockEl(th[3],S.p<2,2,"Onglet Spécial");
+ lockEl($$("#gift"),S.p<1,1,"Le cadeau");lockEl($$("#gmb"),S.p<2,2,"Les mini-jeux");
+ [["Reliques",1],["Quêtes",2],["Boutique",3]].forEach(([t,p])=>{const b=menuBtn(t);if(b)b.classList.toggle("hid-lk",S.p<p)});
+ ["#smartb"].forEach(q=>{const e=$$(q);if(e)e.classList.toggle("hid-lk",S.p<1)});
+ const ab=$$("#autob");if(ab)ab.classList.toggle("hid-lk",S.p<1);
+ // améliorations : on ne montre que la prochaine à débloquer
+ if(typeof cards!="undefined")cards.forEach((c,i)=>{const lk=locked(i);let hide=false;if(lk){if(tabLk(i))hide=true;else{const r=REQ[i];hide=locked(r[0])||S.o[r[0]]<1}}c.classList.toggle("hd2",hide);c.classList.toggle("lk3",lk&&!hide)})};
+setInterval(apply,400);apply();
+// ---- annonces de déblocage
+const busy=()=>{const i=$$("#intro");if(i&&i.isConnected)return 1;return !S.tut||["tutO","rpop","lvu","dly","story","utip","gmp","rlt","awy","chest","fum","fgm","ffo"].some(id=>{const e=document.getElementById(id);return e&&e.isConnected&&!e.hidden&&getComputedStyle(e).display!="none"})};
+const show=f=>{const o=document.createElement("div");o.id="utip";o.innerHTML=`<div class="uh"></div><div class="uc"><span class="ub2">🔓 NOUVEAU</span><div class="ui">${f.ic}</div><h3>${f.t}</h3><p>${f.d}</p><button>Compris !</button></div>`;document.body.append(o);
+ const h=o.querySelector(".uh"),c=o.querySelector(".uc"),el=f.s&&$$(f.s),r=el&&el.getBoundingClientRect();
+ if(r&&r.width){const pd=8;h.style.cssText=`left:${r.left-pd}px;top:${r.top-pd}px;width:${r.width+pd*2}px;height:${r.height+pd*2}px`;const low=r.top+r.height/2>innerHeight/2;c.style.top=low?"calc(env(safe-area-inset-top,0px) + 70px)":"auto";c.style.bottom=low?"auto":"calc(env(safe-area-inset-bottom,0px) + 40px)"}else{h.classList.add("none");c.style.top="50%";c.style.transform="translate(-50%,-50%)"}
+ try{window.SFX&&SFX.chime([72,76,79,84],.08,.07)}catch(_){}
+ o.querySelector("button").onclick=()=>{o.remove();try{window.pocSnd&&pocSnd()}catch(_){}}};
+setInterval(()=>{if(busy())return;const f=FEAT.find(f=>S.p>=f.p&&!S.unl[f.k]);if(!f)return;S.unl[f.k]=1;try{window.saveNow()}catch(_){}show(f)},1200);
+window.unlockPreview=k=>{const f=FEAT.find(x=>x.k==k)||FEAT[0];show(f)};
+}catch(e){console.error(e)}})();
+</script>
 </body>
 </html>
