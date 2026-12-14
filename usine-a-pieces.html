@@ -1686,9 +1686,9 @@ window.addTickets=(k,q=1)=>{const kk=k=="rnd"?tkRnd():k;S.tk[kk]=(S.tk[kk]||0)+q
 ["fe","fu","ffb"].forEach(id=>{const e=document.getElementById(id);if(e)e.style.display="none"});
 const gmb=document.createElement("button");gmb.id="gmb";document.getElementById("acts")?.append(gmb);
 const mmss2=l=>{const t=Math.max(0,Math.ceil(l/1000));return Math.floor(t/60)+":"+String(t%60).padStart(2,"0")};
-const GMS=[{k:"fe",ic:"⚡",n:"Frappe éclair",d:"⚡ Seul moyen de gagner des éclairs. Touche les pièces, évite les bombes !",rec:()=>S.feb,go:()=>startFe(),c:"#ffd84a"},
-{k:"fu",ic:"🧩",n:"Fusion de pièces",d:"🪙 Gagne beaucoup de pièces. Aligne 3 pièces identiques et débloque les plus précieuses !",rec:()=>S.fub,go:()=>(window.startFu||startFu)(),c:"#7ed3ff"},
-{k:"ff",ic:"🏺",n:"Forge des reliques",d:"🏺 Seul moyen de gagner des reliques. Retourne les cartes et trouve les paires !",rec:()=>S.ffb,go:()=>(window.startFf||startFf)(),c:"#ff8a3d"},{k:"tw",ic:"🗼",n:"Tour de Krall",d:"🧰 Seul moyen de gagner des outils. Affronte un champion par étage dans l’arène !",rec:()=>S.tw?"Étage "+S.tw:0,go:()=>window.towerFight(S.tw+1),c:"#ff5a6e"}];
+const GMS=[{k:"fe",ic:"⚡",n:"Frappe éclair",d:"⚡ Seule source d’éclairs. Touche les éclairs, évite les orages !",rec:()=>S.feb,go:()=>startFe(),c:"#ffd84a"},
+{k:"fu",ic:"🧩",n:"Fusion de pièces",d:"🪙 Rapporte beaucoup de pièces. Aligne 3 pièces identiques !",rec:()=>S.fub,go:()=>(window.startFu||startFu)(),c:"#7ed3ff"},
+{k:"ff",ic:"🏺",n:"Forge des reliques",d:"🏺 Seule source de reliques. Trouve les paires de cartes !",rec:()=>S.ffb,go:()=>(window.startFf||startFf)(),c:"#ff8a3d"},{k:"tw",ic:"🗼",n:"Tour de Krall",d:"🧰 Seule source d’outils. Bats le Baron Krall, étage après étage !",rec:()=>S.tw?"Étage "+S.tw:0,go:()=>window.towerFight(S.tw+1),c:"#ff5a6e"}];
 const gp=document.createElement("div");gp.id="gmp";gp.hidden=true;document.body.append(gp);
 let gmSig="";
 const gmUpd=()=>{tkRegen();const sig=TK.map(t=>S.tk[t.k]||0).join(",");if(sig!==gmSig){gmSig=sig;gmb.innerHTML='<b>🎮 Jeux</b>'+`<span class="gtc ${tkTot()?"":"z"}">${tkH((TK.find(t=>S.tk[t.k])||TK[0]).k)}<i>${tkTot()}</i></span>`}gmb.classList.toggle("rd",tkTot()>0);
@@ -3529,7 +3529,7 @@ const st=document.createElement("style");st.textContent=`.flk{position:relative;
 #utip{position:fixed;inset:0;bottom:calc(0px - var(--gap,0px));z-index:9400;animation:dlyIn .3s}
 #utip .uh{position:fixed;box-shadow:0 0 0 200vmax #05081ed0,0 0 0 4px #ffd84a,0 0 26px 6px #ffd84a;border-radius:18px;pointer-events:none;transition:all .3s}
 #utip .uh.none{box-shadow:0 0 0 200vmax #05081ed0;width:0;height:0;left:50%;top:40%}
-#utip .uc{position:fixed;left:50%;transform:translateX(-50%);width:min(90vw,370px);padding:16px 18px;border-radius:22px;background:linear-gradient(#2a2f86,#141a5c);border:3px solid #ffd84a;color:#fff;text-align:center;font-family:Nunito,system-ui,sans-serif;box-shadow:0 12px 40px #000c;animation:wPop .4s cubic-bezier(.3,1.4,.5,1)}
+#utip .uc{position:fixed;left:50%;translate:-50% 0;width:min(90vw,370px);padding:16px 18px;border-radius:22px;background:linear-gradient(#2a2f86,#141a5c);border:3px solid #ffd84a;color:#fff;text-align:center;font-family:Nunito,system-ui,sans-serif;box-shadow:0 12px 40px #000c;animation:wPop .4s cubic-bezier(.3,1.4,.5,1)}
 #utip .ub2{display:inline-block;padding:3px 10px;border-radius:10px;background:#ffd84a;color:#14205a;font-weight:900;font-size:.72rem;letter-spacing:.1em}
 #utip .ui{font-size:2.6rem;line-height:1.2;margin:6px 0 2px}#utip h3{margin:0 0 6px;font-size:1.3rem;color:#ffd84a}#utip p{margin:0 0 14px;font-size:1rem;line-height:1.45;color:#e4e9ff;font-weight:700}
 #utip button{width:100%;min-height:50px;border:0;border-radius:14px;background:#2ec4b6;color:#062a30;font:900 1.05rem Nunito,system-ui,sans-serif;box-shadow:0 4px 0 #0a5c55}`;document.head.append(st);
@@ -3551,7 +3551,7 @@ setInterval(apply,400);apply();
 const busy=()=>{const i=$$("#intro");if(i&&i.isConnected)return 1;return !S.tut||["tutO","rpop","lvu","lvx","lvx2","dly","story","bdc","utip","gmp","rlt","awy","chest","fum","fgm","ffo","g3fu","g3ff","g3tw","tlcd","tlrv","tlp","tld","boss","eg","nm"].some(id=>{const e=document.getElementById(id);return e&&e.isConnected&&!e.hidden&&getComputedStyle(e).display!="none"})};
 const show=f=>{const o=document.createElement("div");o.id="utip";o.innerHTML=`<div class="uh"></div><div class="uc"><span class="ub2">🔓 NOUVEAU</span><div class="ui">${f.ic}</div><h3>${f.t}</h3><p>${f.d}</p><button>Compris !</button></div>`;document.body.append(o);
  const h=o.querySelector(".uh"),c=o.querySelector(".uc"),el=f.s&&$$(f.s),r=el&&el.getBoundingClientRect();
- if(r&&r.width){const pd=8;h.style.cssText=`left:${r.left-pd}px;top:${r.top-pd}px;width:${r.width+pd*2}px;height:${r.height+pd*2}px`;const low=r.top+r.height/2>innerHeight/2;c.style.top=low?"calc(env(safe-area-inset-top,0px) + 70px)":"auto";c.style.bottom=low?"auto":"calc(env(safe-area-inset-bottom,0px) + 40px)"}else{h.classList.add("none");c.style.top="50%";c.style.transform="translate(-50%,-50%)"}
+ if(r&&r.width){const pd=8;h.style.cssText=`left:${r.left-pd}px;top:${r.top-pd}px;width:${r.width+pd*2}px;height:${r.height+pd*2}px`;const low=r.top+r.height/2>innerHeight/2;c.style.top=low?"calc(env(safe-area-inset-top,0px) + 70px)":"auto";c.style.bottom=low?"auto":"calc(env(safe-area-inset-bottom,0px) + 40px)"}else{h.classList.add("none");c.style.top="50%";c.style.translate="-50% -50%"}
  try{window.SFX&&SFX.chime([72,76,79,84],.08,.07)}catch(_){}
  o.querySelector("button").onclick=()=>{o.remove();try{window.pocSnd&&pocSnd()}catch(_){}}};
 setInterval(()=>{if(busy())return;const f=FEAT.find(f=>S.p>=f.p&&!S.unl[f.k]);if(!f)return;S.unl[f.k]=1;try{window.saveNow()}catch(_){}show(f)},1200);
@@ -4516,7 +4516,7 @@ const cs=document.createElement("style");cs.textContent=`
 #coin .crune{animation:cRun 2.4s ease-in-out infinite}@keyframes cRun{50%{opacity:.6}}
 #coin .cspk{transform-box:fill-box;transform-origin:center;animation:cSpk 2.2s ease-in-out infinite}#coin .cspk:nth-of-type(2n){animation-delay:-1.1s}@keyframes cSpk{0%,100%{transform:scale(.3);opacity:.2}50%{transform:scale(1);opacity:1}}`;document.head.append(cs);
 let lastI=-1;const paint=()=>{const sv=document.querySelector("#coin svg.cb");if(!sv)return;const i=Math.min(S.p||0,T.length-1),old=document.body.classList.contains("lvold");const k=old?Math.max(0,i-1):i;if(k===lastI)return;lastI=k;sv.innerHTML=coinArt(k,"mc")};
-window.repaintCoin=()=>{lastI=-1;paint()};setInterval(paint,200);paint();try{const cn=document.querySelector("#intro .cn");if(cn){cn.innerHTML=`<svg viewBox="0 0 100 100" style="width:100%;height:auto;display:block">${coinArt(Math.min(S.p||0,T.length-1),"ic")}</svg>`;cn.style.cssText+=";border:0!important;background:none!important"}}catch(_){}
+window.repaintCoin=()=>{lastI=-1;paint()};setInterval(paint,200);paint();try{const cn=document.querySelector("#intro .cn");if(cn){cn.innerHTML=`<svg viewBox="0 0 100 100" style="width:100%;height:auto;display:block">${coinArt(7,"ic")}</svg>`;cn.style.cssText+=";border:0!important;background:none!important"}}catch(_){}
 }catch(e){console.error(e)}})();
 </script>
 <script>
@@ -5028,5 +5028,9 @@ const cs=document.createElement("style");cs.textContent=`
 .twme .twch{width:100%;height:100%;transform:scaleX(-1);filter:drop-shadow(0 10px 8px #000a)}
 .g3big.tw .twch{width:110px;height:140px}
 .twe .twsh{inset:0 -8%!important}
-</style></body>
+</style><script>
+// ================= LOGO : la pièce en or = icône des pièces partout =================
+(function(){try{const svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">'+window.coinArt(7,"cur")+'</svg>',u="url(\"data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg)+"\")";
+const st=document.createElement("style");st.textContent=`.mc,em.mc{background:${u} center/contain no-repeat!important;border:0!important;box-shadow:none!important;border-radius:0!important}.mc::after,em.mc::after{content:none!important}`;document.head.append(st);window.GOLD_URL=u}catch(e){console.error(e)}})();
+</script><style>#tlp .fl{flex-wrap:wrap!important;overflow:visible!important;justify-content:center}</style><style>#gmp .gcd .gpl{min-width:0!important;max-width:100%!important;box-sizing:border-box!important;overflow:hidden}#gmp .gpl span{display:flex!important;align-items:center;justify-content:center;gap:3px;max-width:100%}#gmp .gpl span svg{max-width:52px!important;height:auto!important;flex:0 1 auto}@media (max-width:360px){#gmp .gcd .gpl{font-size:.8rem!important;padding:6px 3px!important}}</style><style>@media (max-width:380px){#gmp .gcd .gpl{flex-direction:column!important;gap:2px!important;height:auto!important;min-height:58px}#gmp h2{font-size:1.7rem!important;padding:0 40px}}</style></body>
 </html>
