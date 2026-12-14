@@ -89,7 +89,7 @@ h1#lvl{text-shadow:-1px -1px #fff,1px -1px #fff,-1px 1px #fff,1px 1px #fff,0 3px
 .bo button{flex:1}
 </style>
 </head>
-<body>
+<body><script>(function(){try{let A=null;try{A=JSON.parse(localStorage.getItem("usine_acc"))}catch(_){}const id=A&&A.cur||"main",k=id=="main"?"usine2":"usine2_"+id;let d=null;try{d=JSON.parse(localStorage.getItem(k))}catch(_){}if(!d||!d.cin1)document.documentElement.classList.add("fr1")}catch(e){}})();</script><style>#fr1k{display:none;position:fixed;inset:0;bottom:calc(0px - var(--gap,0px));z-index:9250;background:#000;transition:opacity 1s ease}html.fr1 #fr1k{display:block}</style><div id="fr1k"></div>
 <svg width="0" height="0" style="position:absolute"><defs><radialGradient id="cnD" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".4"/></radialGradient></defs></svg><main>
 <header>
 <h1 id="lvl"></h1>
@@ -1453,13 +1453,14 @@ window.showAway=()=>away();function away(){const a=window.__away;if(!a)return;wi
  o.querySelector(".g1").onclick=close;
  o.querySelector(".g2").onclick=()=>{if(S.g<2)return;S.g-=2;gain(a.x);H("jackpot");try{toast("Gain doublé : +"+f(a.x)+" \u{1FA99}")}catch(e){}close()}}
 // --- tutoriel
-const TS=[{s:null,ic:"🏭",t:"Bienvenue, forgeron !",p:"Tu es Élias. Ton grand-père t’a laissé une vieille presse. Fais revivre sa forge, une pièce à la fois."},
-{s:"#coin",t:"Frappe ta première pièce",p:"Touche la pièce pour gagner des pièces. Tape vite, sans t’arrêter : le combo augmente tes gains.",tap:5,r:"50%"},
-{s:"#top",t:"Ta fortune",p:"À gauche, tes pièces. À droite, tes éclairs : la monnaie rare des inventions de Lina."},
-{s:"#bar",t:"Ta progression",p:"Remplis la barre pour ouvrir l’usine suivante. Chaque usine double tous tes gains."},
-{s:"#dock",t:"Ton atelier",p:"🗺️ Aventure (ou glisse vers le haut), ⚒️ Améliorer et 🎮 Jeux. L’Établi et les Reliques s’ouvriront plus tard."},
-{s:"#bur",t:"Le menu",p:"Ton profil, tes statistiques et les réglages."},
-{s:null,ic:"🔓",t:"Tout se débloque en avançant",p:"Chaque nouvelle usine ouvre quelque chose. Commence par acheter ta première amélioration !"}];
+const TS=[{s:null,ic:"🔨",t:"La forge d’Émile est à toi",p:"Tu as frappé ta première pièce. Maintenant, fais revivre la forge, usine après usine."},
+{s:"#coin",t:"Frappe la pièce",p:"Touche la pièce pour gagner des pièces. Tape vite et sans t’arrêter : le combo monte jusqu’à ×3 !",tap:5,r:"50%"},
+{s:"#top",t:"Tes pièces et tes éclairs",p:"Les pièces servent à t’améliorer. Les éclairs ⚡ se gagnent à Frappe éclair et paient les inventions de Lina."},
+{s:"#dock [data-d=up]",t:"Améliorer",p:"Achète la Main ferme : chaque frappe rapportera plus. Garde le doigt appuyé pour acheter en rafale."},
+{s:"#bar",t:"La prochaine usine",p:"Remplis la barre pour ouvrir l’usine suivante : nouvelle pièce et gains ×2. Tes pièces et améliorations repartent alors de zéro."},
+{s:"#dock [data-d=adv]",t:"L’Aventure",p:"Chaque nouvelle usine ouvre un chapitre de l’histoire. Touche ce bouton pour la suivre."},
+{s:null,ic:"💗",t:"La pièce rose",p:"De temps en temps, une pièce rose apparaît. Attrape-la : elle donne un boost !"},
+{s:null,ic:"🔓",t:"À toi de jouer !",p:"Cadeaux, mini-jeux, reliques, outils… tout se débloque en avançant."}];
 function tut(){if(S.tut||document.getElementById("tutO"))return;let k=0,tc=0;const o=document.createElement("div");o.id="tutO";
  o.innerHTML='<div class="th"></div><div class="tf">👆</div><div class="tc"><div class="ttop"><span class="tdots"></span><button class="sk">Passer</button></div><div class="tic"></div><h3></h3><p></p><div class="tpr"><i></i></div><div class="tb"><button class="bk">←</button><button class="nx">Suivant</button></div></div>';document.body.append(o);
  const h=o.querySelector(".th"),c=o.querySelector(".tc"),fg=o.querySelector(".tf"),pr=o.querySelector(".tpr"),nx=o.querySelector(".nx"),bk=o.querySelector(".bk"),coin=document.getElementById("coin");
@@ -1515,7 +1516,7 @@ function startFe(){if(document.getElementById("fgm"))return;
  const flash=c=>{const f=document.createElement("div");f.className="ffl";f.style.background=c;fld.append(f);setTimeout(()=>f.remove(),400)};
  const SZ=72,spot=()=>{const W=fld.clientWidth-SZ-8,Hh=fld.clientHeight-SZ-8,on=[...fld.querySelectorAll(".tg")].map(e=>[parseFloat(e.style.left),parseFloat(e.style.top)]);let x=0,y=0;for(let k=0;k<14;k++){x=4+Math.random()*W;y=4+Math.random()*Hh;if(on.every(([a,b])=>Math.hypot(a-x,b-y)>SZ+10))break}return [x,y]};
  const ICON={e:"✨",t:"⏱️",b:"⛈️"};
- const spawn=()=>{if(!run)return;const el=performance.now()-t0,lv=Math.min(1,el/DUR),max=2+Math.floor(lv*3)+(fz?1:0);
+ const spawn=()=>{if(!run)return;const el=performance.now()-t0,lv=Math.min(1,el/DUR),fin5=DUR-el<5000,max=2+Math.floor(lv*3)+(fz?1:0)+(fin5?2:0);if(fin5&&!o.classList.contains("final")){o.classList.add("final");pop(fld.clientWidth/2-70,40,"⚡ Orage final !","big")}
   if(fld.querySelectorAll(".tg:not(.got):not(.hit)").length<max){const r=Math.random(),ty=r<.15+lv*.07?"b":r<.27+lv*.07?"e":r<.31+lv*.07&&el<DUR-4000?"t":r<.36+lv*.07?"p":"c";
    const life=ty=="b"?1700:ty=="e"?850:ty=="t"?1000:ty=="p"?750:Math.round(1350-lv*420);
    const e=document.createElement("button");e.className="tg "+ty;
@@ -4959,7 +4960,8 @@ window.startFu=function(){if(document.getElementById("g3fu"))return;
   const bn=document.createElement("div");bn.className="g3bn";bn.innerHTML=`<img src="${coinImg(base+NT-1)}"><b>${T[base+NT-1][0]} !</b>`;o.append(bn);setTimeout(()=>bn.remove(),1500);ping(500,1500,.13,"triangle",.35);HP("double");end+=3000;updCol()};
  const resolve=async(chain)=>{const {m,lines}=findM();if(!m.size){busy=0;if(!hasMove())shuffle();return}
   const s=cs();let gain=0;const bonus=new Set();
-  lines.forEach(L=>{if(L.length>=4){const hz=L[0].r==L[1].r;g.flat().forEach(t=>{if(t&&(hz?t.r==L[0].r:t.c==L[0].c))bonus.add(t)})}});
+  let master=0;lines.forEach(L=>{if(L.length>=5){master=1;const v=L[0].v;g.flat().forEach(t=>{if(t&&t.v==v)bonus.add(t)})}else if(L.length>=4){const hz=L[0].r==L[1].r;g.flat().forEach(t=>{if(t&&(hz?t.r==L[0].r:t.c==L[0].c))bonus.add(t)})}});
+  if(master){const mt=document.createElement("div");mt.className="casc";mt.textContent="👑 Pièce maîtresse !";o.append(mt);setTimeout(()=>mt.remove(),1000);end+=4000}
   bonus.forEach(t=>m.add(t));
   m.forEach(t=>{gain+=(t.v+1)*10});gain=Math.round(gain*(1+.5*chain));sc+=gain;thr+=gain;
   const any=[...m][0];pop(any.c*s,any.r*s,"+"+gain+(chain?" ×"+(1+.5*chain):""),chain?"big":"");try{window.fuFx&&fuFx(o,bd,[...m].map(t=>[t.c*s+s/2,t.r*s+s/2,T[t.v][1]]),chain,bonus.size)}catch(_){}
@@ -5006,7 +5008,8 @@ window.startFf=function(){if(document.getElementById("g3ff"))return;
  const btn=[...bd.querySelectorAll(".g3c")];
  bd.addEventListener("click",e=>{const b=e.target.closest(".g3c");if(!b||!run||lock||b.classList.contains("on"))return;b.classList.add("on");ping(700,900,.06,"triangle",.08);HP("tap");
   if(first==null){first=b;return}const a=first;first=null;tries++;trE.textContent=tries;
-  if(deck[+a.dataset.i]==deck[+b.dataset.i]){pairs++;combo++;const g0=100*combo;sc+=g0;sE.textContent=f(sc);prE.textContent=pairs;
+  if(deck[+a.dataset.i]==deck[+b.dataset.i]){pairs++;combo++;const g0=100*combo;sc+=g0;sE.textContent=f(sc);prE.textContent=pairs;end+=2000;
+   if(combo==3&&pairs<NP){first=null;setTimeout(()=>{const eye=document.createElement("div");eye.className="g3eye";eye.innerHTML="👁️<b>L’œil de la Guilde</b><small>Toutes les cartes se dévoilent…</small>";o.append(eye);btn.forEach(x=>{if(!x.classList.contains("ok"))x.classList.add("on","peek")});lock=1;setTimeout(()=>{btn.forEach(x=>{if(x.classList.contains("peek")){x.classList.remove("on","peek")}});lock=0;eye.remove()},1100)},300)}
    setTimeout(()=>{a.classList.add("ok");b.classList.add("ok");ping(600,1500,.11,"triangle",.3);HP("double");const sk=shelf.querySelector(`[data-k="${deck[+a.dataset.i]}"]`);try{window.ffFx&&ffFx(o,a,b,sk,RLL[deck[+a.dataset.i]][0])}catch(_){}setTimeout(()=>sk?.classList.add("got"),650)},250);
    const p=document.createElement("span");p.className="g3pop big";p.textContent=(combo>1?"Combo ×"+combo+" ! ":"")+"+"+g0;p.style.left="50%";p.style.top="45%";bd.append(p);setTimeout(()=>p.remove(),900);
    if(pairs>=NP){run=0;setTimeout(()=>fin(true),700)}}
@@ -5040,8 +5043,8 @@ window.towerFight=n=>{document.getElementById("g3tw")?.remove();const F=twF(n),f
   o.innerHTML=`<div class="twsky ar"></div><div class="twbar"><div class="twen"><b>${twName(n)}</b><span class="twhp"><u></u><em>${F.hp} / ${F.hp}</em></span></div><div class="twtm">${F.t}</div></div>
   <div class="twar"><div class="twe ${gd?"gd":""} ${boss?"bs":""}">${chr({w:boss?"grand":"krall",x:0,y:0,s:1.15,f:"angry",p:boss?"fist":gd?"fist":"cross"})}<div class="twsh"></div><div class="twwarn">!</div></div><div class="twfx"></div>
   <div class="twme">${chr({w:"nolan",x:0,y:0,s:1.1,f:"det",p:"fist"})}</div><div class="twhr"><span>❤️</span><span>❤️</span><span>❤️</span></div></div>
-  <div class="twhint">Tape le champion ! <b>Bouclier doré</b> : ne tape pas · <b>« ! »</b> : pare vite</div><button class="twpar">🛡️ PARER</button>`;
-  const q=s=>o.querySelector(s),hpU=q(".twhp u"),hpE=q(".twhp em"),tmE=q(".twtm"),en=q(".twe"),fx=q(".twfx"),hr=[...o.querySelectorAll(".twhr span")],par=q(".twpar"),meE=q(".twme");
+  <div class="twhint">Tape Krall ! <b>Bouclier doré</b> : ne tape pas · <b>« ! »</b> : pare vite · remplis la jauge ⚡</div><button class="twpar">🛡️ PARER</button><button class="twult"><span class="ug"><u></u></span><b>⚡ ULTIME</b></button>`;
+  const q=s=>o.querySelector(s),ultB=q(".twult"),ultU=q(".twult u");let ult=0,rage=0,rgT=0;const ultUp=v=>{ult=Math.min(1,ult+v);ultU.style.width=(ult*100)+"%";ultB.classList.toggle("on",ult>=1)};const hpU=q(".twhp u"),hpE=q(".twhp em"),tmE=q(".twtm"),en=q(".twe"),fx=q(".twfx"),hr=[...o.querySelectorAll(".twhr span")],par=q(".twpar"),meE=q(".twme");
   let hp=F.hp,t=F.t,hearts=3,shield=0,charge=0,over=0,parried=0,cmb=0;
   const dmgPop=(txt,cl,x,y)=>{const d=document.createElement("i");d.className="twd "+(cl||"");d.textContent=txt;d.style.left=x+"px";d.style.top=y+"px";fx.append(d);setTimeout(()=>d.remove(),750)};
   const hurt=()=>{try{window.twFx&&twFx(o,"hurt")}catch(_){}hearts--;hr.forEach((h,k)=>h.classList.toggle("off",k>=hearts));meE.classList.remove("hit");void meE.offsetWidth;meE.classList.add("hit");o.classList.remove("shk");void o.offsetWidth;o.classList.add("shk");SF("deny");HP("bad");cmb=0;if(hearts<=0)end(false)};
@@ -5049,15 +5052,17 @@ window.towerFight=n=>{document.getElementById("g3tw")?.remove();const F=twF(n),f
   const shT=setInterval(()=>{if(over||charge)return;shield=1;en.classList.add("shd");setTimeout(()=>{shield=0;en.classList.remove("shd")},1000)},F.sh*1000);
   const chT=setInterval(()=>{if(over||shield)return;charge=1;parried=0;en.classList.add("chg");par.classList.add("on");ping(300,700,.1,"sawtooth",.5);
    setTimeout(()=>{if(over)return;charge=0;en.classList.remove("chg");par.classList.remove("on");if(parried){dmgPop("Paré !","par",meE.offsetLeft+20,meE.offsetTop-10)}else{en.classList.remove("atk");void en.offsetWidth;en.classList.add("atk");hurt()}},950)},Math.max(2600,5200-n*60));
-  par.onclick=e=>{e.stopPropagation();if(!charge||over)return;parried=1;par.classList.remove("on");SF("chime");HP("double");const bonus=fo*4;hp=Math.max(0,hp-bonus);upd();dmgPop("Contre ! −"+(+bonus.toFixed(1)).toLocaleString("fr-FR"),"crt",en.offsetLeft+30,en.offsetTop+20);if(hp<=0)end(true)};
-  const upd=()=>{hpU.style.width=(100*hp/F.hp)+"%";hpE.textContent=Math.ceil(hp)+" / "+F.hp};
+  par.onclick=e=>{e.stopPropagation();if(!charge||over)return;parried=1;par.classList.remove("on");SF("chime");HP("double");ultUp(.25);const bonus=fo*4;hp=Math.max(0,hp-bonus);upd();dmgPop("Contre ! −"+(+bonus.toFixed(1)).toLocaleString("fr-FR"),"crt",en.offsetLeft+30,en.offsetTop+20);if(hp<=0)end(true)};
+  const upd=()=>{hpU.style.width=(100*hp/F.hp)+"%";hpE.textContent=Math.ceil(hp)+" / "+F.hp};const ar0=()=>q(".twar").getBoundingClientRect();
+  ultB.onclick=e=>{e.stopPropagation();if(ult<1||over)return;ult=0;ultUp(0);o.classList.add("ultfx");SF("fanfare");HP("jackpot");const dm=fo*22;setTimeout(()=>{hp=Math.max(0,hp-dm);upd();dmgPop("FRAPPE ULTIME −"+(+dm.toFixed(0)).toLocaleString("fr-FR"),"crt",ar0().width/2-110,80);en.classList.remove("tk");void en.offsetWidth;en.classList.add("tk");try{window.twFx&&twFx(o,"hit",innerWidth/2,ar0().top+120,1)}catch(_){}if(hp<=0)end(true)},650);setTimeout(()=>o.classList.remove("ultfx"),1300)};
   q(".twar").addEventListener("pointerdown",e=>{if(over||e.target.closest(".twpar"))return;e.preventDefault();
    if(shield){hurt();dmgPop("Bouclier !","bad",e.clientX-o.getBoundingClientRect().left-30,e.clientY-60);return}
-   cmb++;const cr=Math.random()<.12,dm=fo*(cr?2:1)*(1+Math.min(cmb,30)*.01);hp=Math.max(0,hp-dm);upd();
+   cmb++;const cr=Math.random()<.12,dm=fo*(cr?2:1)*(1+Math.min(cmb,30)*.01);hp=Math.max(0,hp-dm);upd();ultUp(cr?.08:.035);
+   if(!rage&&hp<F.hp*.3&&hp>0){rage=1;o.classList.add("rage");dmgPop("KRALL ENRAGE !","bad",ar0().width/2-80,40);rgT=setInterval(()=>{if(over||shield||charge)return;charge=1;parried=0;en.classList.add("chg");par.classList.add("on");ping(400,900,.1,"sawtooth",.4);setTimeout(()=>{if(over)return;charge=0;en.classList.remove("chg");par.classList.remove("on");if(parried){dmgPop("Paré !","par",meE.offsetLeft+20,meE.offsetTop-10)}else{en.classList.remove("atk");void en.offsetWidth;en.classList.add("atk");hurt()}},800)},3600)}
    en.classList.remove("tk");void en.offsetWidth;en.classList.add("tk");try{window.twFx&&twFx(o,"hit",e.clientX,e.clientY,cr)}catch(_){}
    const R0=o.getBoundingClientRect();dmgPop((cr?"CRITIQUE −":"−")+(+dm.toFixed(1)).toLocaleString("fr-FR"),cr?"crt":"",e.clientX-R0.left-20,e.clientY-R0.top-50);
    try{window.SFX&&SFX.tap(cr)}catch(_){}HP("tap");if(hp<=0)end(true)});
-  const end=win=>{if(over)return;over=1;clearInterval(tk);clearInterval(shT);clearInterval(chT);en.classList.remove("shd","chg");par.classList.remove("on");
+  const end=win=>{if(over)return;over=1;clearInterval(tk);clearInterval(shT);clearInterval(chT);clearInterval(rgT);o.classList.remove("rage");en.classList.remove("shd","chg");par.classList.remove("on");
    const first=win&&n>(S.tw||0);
    if(win){en.classList.add("ko");try{window.twFx&&twFx(o,"win")}catch(_){}if(first){S.tw=n;S.sd=(S.sd||0)+F.sd;S.lgb=(S.lgb||0)+.01;try{relBonus()}catch(_){}try{saveNow()}catch(_){}}SF("fanfare");HP("jackpot")}
    const tkn=(S.tk&&S.tk.tw)||0;
@@ -5450,7 +5455,7 @@ body.pg:not(.up) #pghead{background:linear-gradient(color-mix(in srgb,var(--t3,#
 </style>
 <script>
 // le chapitre 1 se lance directement à l’ouverture du jeu
-(function(){const set=()=>{if(window.openingCin&&window.openingCin.__ch1)return;window.openingCin=cb=>{const go=()=>{try{window.storyMarkRead&&storyMarkRead(0)}catch(_){}S.cin1=1;try{saveNow()}catch(_){}cb&&cb()};if(window.bdPlay){try{bdPlay(0,{onEnd:go})}catch(e){go()}}else go()};window.openingCin.__ch1=1};set();setTimeout(set,0);setTimeout(set,1500)})();
+(function(){const set=()=>{if(window.openingCin&&window.openingCin.__ch1)return;window.openingCin=cb=>{const go=()=>{try{window.storyMarkRead&&storyMarkRead(0)}catch(_){}S.cin1=1;try{saveNow()}catch(_){}const k=document.getElementById("fr1k");if(k){k.style.opacity=0;setTimeout(()=>{document.documentElement.classList.remove("fr1");k.style.opacity=""},1050)}setTimeout(()=>{cb&&cb()},k?1100:0)};if(window.bdPlay){try{bdPlay(0,{onEnd:go})}catch(e){go()}}else go()};window.openingCin.__ch1=1};set();setTimeout(set,0);setTimeout(set,1500)})();
 </script><style>
 #nm .soon{display:flex;align-items:center;gap:10px;width:100%;margin:12px 0 0;padding:12px 14px;border:2px dashed #ffffff40;border-radius:18px;background:#ffffff0d;color:#fff;font:900 .95rem Nunito,system-ui,sans-serif;text-align:left;box-shadow:none}
 #nm .soon span{font-size:1.5rem}#nm .soon small{display:block;margin-left:auto;font-size:.68rem;color:#aeb9ee;max-width:55%;text-align:right}
@@ -5690,5 +5695,47 @@ let pg0=false;new MutationObserver(()=>{const p=document.body.classList.contains
  for(let n=0;n<26;n++){const e=document.createElement("i");e.className="lvrain";e.innerHTML=svg;e.style.left=(Math.random()*100)+"%";e.style.animationDuration=(1.6+Math.random()*1.6)+"s";e.style.animationDelay=(Math.random()*1.2)+"s";e.style.scale=(.5+Math.random()*.7).toFixed(2);document.body.append(e);setTimeout(()=>e.remove(),4400)}
 },250)}catch(e){}})();
 </script>
-</body>
+<style>
+/* ===== Tour : ultime et rage ===== */
+#g3tw .twult{position:absolute;left:16px;bottom:calc(env(safe-area-inset-bottom,0px) + 90px);z-index:4;width:92px;height:92px;border-radius:50%;border:0;margin:0;padding:0;background:#2a1030;color:#fff;font:900 .7rem Nunito,system-ui,sans-serif;box-shadow:0 5px 0 #0a0410;overflow:hidden;opacity:.85}
+#g3tw .twult .ug{position:absolute;inset:0;display:block}#g3tw .twult u{position:absolute;left:0;right:0;bottom:0;height:0;width:100%!important;background:linear-gradient(#fff6b0,#ffd84a 50%,#ff8a3d);transition:height .2s}
+#g3tw .twult b{position:relative;z-index:1;text-shadow:0 2px 0 #000}
+#g3tw .twult.on{opacity:1;box-shadow:0 0 0 4px #ffd84a,0 0 30px #ffd84a,0 5px 0 #6a3a00;animation:twW .3s infinite alternate}
+#g3tw .twult.on u{height:100%!important}
+#g3tw.rage .twar{box-shadow:inset 0 0 80px #ff1a3a88}#g3tw.rage .twe .twch{filter:drop-shadow(0 0 18px #ff1a3a) saturate(1.4)!important}
+#g3tw.rage .twbar b{color:#ff8a9a}
+#g3tw.ultfx::after{content:"";position:absolute;inset:0;z-index:30;pointer-events:none;background:radial-gradient(circle at 50% 35%,#fff 0,#ffd84a 25%,#0000 60%);animation:ulF 1.2s ease-out forwards}
+@keyframes ulF{0%{opacity:0}20%{opacity:1}100%{opacity:0}}
+#g3tw.ultfx .twme{animation:ulM .65s cubic-bezier(.6,-.4,.4,1.4)}@keyframes ulM{60%{transform:translateY(-180px) scale(1.25)}}
+/* ===== Mémoire : l’œil de la Guilde ===== */
+.g3eye{position:absolute;left:50%;top:40%;translate:-50% -50%;z-index:20;display:flex;flex-direction:column;align-items:center;gap:2px;padding:14px 18px;border-radius:20px;background:#140a1ee8;box-shadow:0 0 0 2px #b06bff,0 0 40px #b06bff;font:900 2.6rem Nunito,system-ui,sans-serif;pointer-events:none;animation:popIn .4s cubic-bezier(.2,1.3,.3,1)}
+.g3eye b{font-size:1rem;color:#e0c0ff}.g3eye small{font-size:.7rem;color:#c5b0e0}
+.g3c.peek .fr{box-shadow:inset 0 0 0 3px #b06bff,0 0 18px #b06bff!important}
+/* ===== animations globales ===== */
+#coin.prs{animation:none}
+#coin:active svg,#coin.prs svg{transform:scale(1.04,.92)}
+#coin svg{transition:transform .12s cubic-bezier(.3,1.8,.5,1)}
+.pop{animation:popUp .8s cubic-bezier(.2,1,.3,1) forwards!important}
+@keyframes popUp{0%{transform:translateY(0) scale(.6);opacity:0}15%{transform:translateY(-6px) scale(1.2);opacity:1}100%{transform:translateY(-70px) scale(.9);opacity:0}}
+body.pg main{animation:pgIn .35s cubic-bezier(.2,1,.3,1)}@keyframes pgIn{from{opacity:0;transform:translateY(24px)}}
+body.up main>#upsh{animation:pgIn .35s cubic-bezier(.2,1,.3,1)}
+#dock button:active{transform:translateY(3px) scale(.94)}#dock button{transition:transform .12s cubic-bezier(.3,1.8,.5,1)}
+#shop .card:not(:disabled):active{animation:buyF .3s}@keyframes buyF{40%{filter:brightness(1.6);transform:scale(.97)}}
+#nm .tl,#nm .ad,#gmp .gcd{animation:pgIn .4s cubic-bezier(.2,1,.3,1) both}
+#nm .tl:nth-child(2),#gmp .gcd:nth-child(2){animation-delay:.05s}#nm .tl:nth-child(3),#gmp .gcd:nth-child(3){animation-delay:.1s}#nm .tl:nth-child(4),#gmp .gcd:nth-child(4){animation-delay:.15s}#nm .tl:nth-child(5){animation-delay:.2s}
+#bar #fill{transition:width .25s cubic-bezier(.3,1.4,.5,1)}
+</style><style>
+#fgm.storm.final{background:linear-gradient(#12001a,#3a0a4a 55%,#6a1a5a)!important}
+#fgm.storm.final .frainy{opacity:.75;animation-duration:.2s}
+#fgm.storm.final .fcity{filter:brightness(1.4) hue-rotate(-30deg)}
+#fgm.storm .tg.c .fbt,#fgm.storm .tg.p .fbt{animation:fbIn .25s cubic-bezier(.2,1.8,.4,1)}@keyframes fbIn{from{transform:scale(0) rotate(-40deg)}}
+</style><style>
+/* pas de sélection de texte ni de menu d’appui long (iPhone) */
+html,body,button,main,div,span,b,small,i,em,p,h1,h2,h3,h4,img,svg{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+input,textarea{-webkit-user-select:text;user-select:text}
+img,svg{-webkit-user-drag:none}
+html{touch-action:manipulation}
+*{-webkit-tap-highlight-color:transparent}
+</style>
+<script>document.addEventListener("selectionchange",()=>{const a=document.activeElement;if(a&&/INPUT|TEXTAREA/.test(a.tagName))return;const s=getSelection();if(s&&s.rangeCount&&String(s))s.removeAllRanges()});document.addEventListener("dblclick",e=>e.preventDefault(),{passive:false});</script></body>
 </html>
