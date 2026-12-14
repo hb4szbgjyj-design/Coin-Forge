@@ -1455,11 +1455,12 @@ window.showAway=()=>away();function away(){const a=window.__away;if(!a)return;wi
 // --- tutoriel
 const TS=[{s:null,ic:"🔨",t:"La forge d’Émile est à toi",p:"Tu as frappé ta première pièce. Maintenant, fais revivre la forge, usine après usine."},
 {s:"#coin",t:"Frappe la pièce",p:"Touche la pièce pour gagner des pièces. Tape vite et sans t’arrêter : le combo monte jusqu’à ×3 !",tap:5,r:"50%"},
-{s:"#top",t:"Tes pièces et tes éclairs",p:"Les pièces servent à t’améliorer. Les éclairs ⚡ se gagnent à Frappe éclair et paient les inventions de Lina."},
-{s:"#dock [data-d=up]",t:"Améliorer",p:"Achète la Main ferme : chaque frappe rapportera plus. Garde le doigt appuyé pour acheter en rafale."},
-{s:"#bar",t:"La prochaine usine",p:"Remplis la barre pour ouvrir l’usine suivante : nouvelle pièce et gains ×2. Tes pièces et améliorations repartent alors de zéro."},
-{s:"#dock [data-d=adv]",t:"L’Aventure",p:"Chaque nouvelle usine ouvre un chapitre de l’histoire. Touche ce bouton pour la suivre."},
-{s:null,ic:"💗",t:"La pièce rose",p:"De temps en temps, une pièce rose apparaît. Attrape-la : elle donne un boost !"},
+{s:"#dock [data-d=up]",t:"Ouvre Améliorer",p:"Touche ce bouton pour ouvrir les améliorations.",w:()=>document.body.classList.contains("up")},
+{s:"#shop .card",t:"Achète la Main ferme",p:"Touche-la pour l’acheter : chaque frappe rapportera plus. Astuce : garde le doigt appuyé pour acheter en rafale.",w:()=>(S.o[0]||0)>=1,pre:()=>{try{draw();for(let n=0;n<60;n++){const c=document.querySelector("#shop .card");if(!c||!c.disabled)break;S.c=(S.c||0)+Math.max(5,(S.c||0)*.3);draw()}}catch(_){}}},
+{s:"#upx button",t:"Reviens à la forge",p:"Bravo ! Touche ✕ pour fermer Améliorer.",r:"50%",w:()=>!document.body.classList.contains("up")},
+{s:"#bar",t:"La prochaine usine",p:"Remplis cette barre pour ouvrir l’usine suivante : nouvelle pièce et gains ×2. Tes pièces et améliorations repartent alors de zéro (les inventions restent)."},
+{s:"#dock [data-d=adv]",t:"L’Aventure",p:"Chaque nouvelle usine ouvre un chapitre de l’histoire. Touche ce bouton quand une pastille apparaît."},
+{s:null,ic:"💗",t:"La pièce rose",p:"De temps en temps, une pièce rose traverse l’écran. Attrape-la : elle donne un boost !"},
 {s:null,ic:"🔓",t:"À toi de jouer !",p:"Cadeaux, mini-jeux, reliques, outils… tout se débloque en avançant."}];
 function tut(){if(S.tut||document.getElementById("tutO"))return;let k=0,tc=0;const o=document.createElement("div");o.id="tutO";
  o.innerHTML='<div class="th"></div><div class="tf">👆</div><div class="tc"><div class="ttop"><span class="tdots"></span><button class="sk">Passer</button></div><div class="tic"></div><h3></h3><p></p><div class="tpr"><i></i></div><div class="tb"><button class="bk">←</button><button class="nx">Suivant</button></div></div>';document.body.append(o);
@@ -1473,14 +1474,14 @@ function tut(){if(S.tut||document.getElementById("tutO"))return;let k=0,tc=0;con
  const show=()=>{const s=TS[k];o.querySelector(".tdots").innerHTML=TS.map((_,j)=>`<i class="${j<k?"d":j==k?"on":""}"></i>`).join("");
   const ic=o.querySelector(".tic");ic.textContent=s.ic||"";ic.removeAttribute("hidden");ic.style.display=s.ic?"block":"none";c.querySelector("h3").textContent=s.t;c.querySelector("p").textContent=s.p;
   c.classList.remove("in");void c.offsetWidth;c.classList.add("in");bk.hidden=k==0;
-  tc=0;o.classList.toggle("act",!!s.tap);pr.hidden=!s.tap;nx.disabled=!!s.tap;nx.textContent=s.tap?"0 / "+s.tap+" touches":k==TS.length-1?"C’est parti !":"Suivant";pr.firstChild.style.width="0%";
+  tc=0;o.classList.toggle("act",!!(s.tap||s.w));pr.hidden=!s.tap;nx.disabled=!!(s.tap||s.w);nx.textContent=s.tap?"0 / "+s.tap+" touches":s.w?"À toi !":k==TS.length-1?"C’est parti !":"Suivant";pr.firstChild.style.width="0%";try{s.pre&&s.pre()}catch(_){};if(s.w){const kk=k;const iv=setInterval(()=>{if(!o.isConnected||k!==kk){clearInterval(iv);return}place();let ok=0;try{ok=s.w()}catch(_){}if(ok){clearInterval(iv);nx.textContent="Bravo !";c.classList.add("ok");setTimeout(()=>{c.classList.remove("ok");if(k===kk){k++;show()}},550)}},200)}
   place()};
  const onTap=()=>{const s=TS[k];if(!s||!s.tap||tc>=s.tap)return;tc++;pr.firstChild.style.width=(tc/s.tap*100)+"%";nx.textContent=tc+" / "+s.tap+" touches";
   if(tc>=s.tap){nx.textContent="Bravo !";c.classList.add("ok");setTimeout(()=>{c.classList.remove("ok");if(TS[k]===s){k++;show()}},650)}};
  coin&&coin.addEventListener("click",onTap);
  const rs=()=>{if(o.isConnected)place()};addEventListener("resize",rs);
  const end=()=>{S.tut=1;coin&&coin.removeEventListener("click",onTap);removeEventListener("resize",rs);o.classList.add("out");setTimeout(()=>o.remove(),300);try{window.saveNow()}catch(e){}};
- o.querySelector(".sk").onclick=end;bk.onclick=()=>{if(k>0){k--;show()}};nx.onclick=()=>{if(TS[k].tap)return;if(++k>=TS.length)end();else show()};show()}
+ o.querySelector(".sk").onclick=end;bk.onclick=()=>{if(k>0){k--;show()}};nx.onclick=()=>{if(TS[k].tap||TS[k].w)return;if(++k>=TS.length)end();else show()};show()}
 window.tutStart=()=>{S.tut=0;view!==""&&0;const p=document.getElementById("panel");if(p)p.hidden=true;document.body.classList.remove("pg");tut()};
 const boot=setInterval(()=>{const i=document.getElementById("intro");if(i&&!i.classList.contains("out"))return;if(i&&document.body.contains(i)&&getComputedStyle(i).opacity>.05)return;clearInterval(boot);setTimeout(()=>{away();if(!window.__away&&!document.getElementById("awy")){if(window.openingCin&&!S.tut&&!S.cin1)openingCin(()=>tut());else tut()}},600)},400);
 // --- mini-jeu Frappe éclair
@@ -2713,7 +2714,7 @@ const rep=()=>{if(!card||card.disabled){stop();return}held=1;card.click();n++;tr
 const st=document.createElement("style");st.textContent=`#shop .card.hold{filter:brightness(1.15);box-shadow:0 0 0 2px #7ee8c0,0 4px 0 #05080f!important}`;document.head.append(st);
 document.addEventListener("pointerdown",e=>{const c=e.target.closest&&e.target.closest("#shop .card");if(!c||c.disabled)return;stop();card=c;n=0;held=0;sx=e.clientX;sy=e.clientY;tm=setTimeout(()=>{if(card){card.classList.add("hold");rep()}},380)},true);
 document.addEventListener("pointermove",e=>{if(card&&(Math.abs(e.clientX-sx)>10||Math.abs(e.clientY-sy)>10))stop()},true);
-["pointerup","pointercancel","pointerleave"].forEach(k=>document.addEventListener(k,()=>{const h=held;stop();if(h){const blk=ev=>{ev.stopPropagation();ev.preventDefault()};document.addEventListener("click",blk,{capture:true,once:true});setTimeout(()=>document.removeEventListener("click",blk,true),60)}},true));
+["pointerup","pointercancel"].forEach(k=>document.addEventListener(k,()=>{const h=held;held=0;stop();if(h){const blk=ev=>{if(ev.target.closest&&ev.target.closest("#shop .card")){ev.stopPropagation();ev.preventDefault()}};document.addEventListener("click",blk,{capture:true,once:true});setTimeout(()=>document.removeEventListener("click",blk,true),400)}},true));
 document.addEventListener("contextmenu",e=>{if(e.target.closest&&e.target.closest("#shop .card"))e.preventDefault()},true);
 const s2=document.createElement("style");s2.textContent=`#shop .card{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}`;document.head.append(s2);
 }catch(e){}})();
@@ -5455,7 +5456,11 @@ body.pg:not(.up) #pghead{background:linear-gradient(color-mix(in srgb,var(--t3,#
 </style>
 <script>
 // le chapitre 1 se lance directement à l’ouverture du jeu
-(function(){const set=()=>{if(window.openingCin&&window.openingCin.__ch1)return;window.openingCin=cb=>{const go=()=>{try{window.storyMarkRead&&storyMarkRead(0)}catch(_){}S.cin1=1;try{saveNow()}catch(_){}const k=document.getElementById("fr1k");if(k){k.style.opacity=0;setTimeout(()=>{document.documentElement.classList.remove("fr1");k.style.opacity=""},1050)}setTimeout(()=>{cb&&cb()},k?1100:0)};if(window.bdPlay){try{bdPlay(0,{onEnd:go})}catch(e){go()}}else go()};window.openingCin.__ch1=1};set();setTimeout(set,0);setTimeout(set,1500)})();
+(function(){const set=()=>{if(window.openingCin&&window.openingCin.__ch1)return;window.openingCin=cb=>{const go=()=>{try{window.storyMarkRead&&storyMarkRead(0)}catch(_){}S.cin1=1;try{saveNow()}catch(_){}const k=document.getElementById("fr1k");if(k){document.documentElement.classList.add("fr1");try{const c=document.getElementById("coin").getBoundingClientRect();k.style.setProperty("--ix",(c.left+c.width/2)+"px");k.style.setProperty("--iy",(c.top+c.height/2)+"px")}catch(_){}
+ const t=document.createElement("div");t.className="fr1t";t.innerHTML="<small>Usine 1</small><b>La forge de bois</b>";k.append(t);
+ setTimeout(()=>{k.classList.add("iris");document.body.classList.add("fr1pop");try{window.SFX&&SFX.chime&&SFX.chime()}catch(_){}},900);
+ setTimeout(()=>{document.documentElement.classList.remove("fr1");k.classList.remove("iris");t.remove();document.body.classList.remove("fr1pop")},2700)}
+ setTimeout(()=>{cb&&cb()},k?2500:0)};document.documentElement.classList.add("fr1");if(window.bdPlay){try{bdPlay(0,{onEnd:go})}catch(e){go()}}else go()};window.openingCin.__ch1=1};set();setTimeout(set,0);setTimeout(set,1500)})();
 </script><style>
 #nm .soon{display:flex;align-items:center;gap:10px;width:100%;margin:12px 0 0;padding:12px 14px;border:2px dashed #ffffff40;border-radius:18px;background:#ffffff0d;color:#fff;font:900 .95rem Nunito,system-ui,sans-serif;text-align:left;box-shadow:none}
 #nm .soon span{font-size:1.5rem}#nm .soon small{display:block;margin-left:auto;font-size:.68rem;color:#aeb9ee;max-width:55%;text-align:right}
@@ -5851,5 +5856,22 @@ const skip=()=>{if(fast||!p1.classList.contains("on"))return;fast=1;p1.classList
 const close=()=>{if(!fast||!go||!go.classList.contains("on")||it.classList.contains("v4out"))return;it.classList.add("v4out","out");try{window.fanfare&&fanfare()}catch(_){}setTimeout(()=>it.remove(),700)};
 it.addEventListener("pointerup",()=>{if(p1.classList.contains("on")&&performance.now()-t0>900)skip();else if(fast)close()},true);
 }catch(e){console.warn(e)}})();</script>
-</body>
+<style>
+/* tuto : ne bloque jamais le jeu, seule la carte est touchable */
+#tutO{pointer-events:none!important}
+#tutO .tc{pointer-events:auto!important}
+#tutO.act .th{box-shadow:0 0 0 200vmax #05081e66,0 0 0 4px #ffd84a,0 0 24px 6px #ffd84a!important}
+</style><style>
+#fr1k{--ix:50vw;--iy:45vh;transition:none!important;opacity:1!important}
+#fr1k .fr1t{position:absolute;left:0;right:0;top:40%;text-align:center;color:#fff;opacity:0;animation:fr1t 1.6s ease both}
+#fr1k .fr1t small{display:block;font:800 .75rem Nunito,system-ui,sans-serif;letter-spacing:.5em;text-indent:.5em;text-transform:uppercase;color:#ffcf9a}
+#fr1k .fr1t b{display:block;margin-top:8px;font:900 1.9rem Nunito,system-ui,sans-serif;background:linear-gradient(#fffbd0,#ffd84a 55%,#ff9f1c);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 0 #3a1a00)}
+@keyframes fr1t{0%{opacity:0;transform:translateY(14px) scale(.95);letter-spacing:.2em}30%,70%{opacity:1;transform:none;letter-spacing:0}100%{opacity:0;transform:scale(1.06)}}
+#fr1k.iris{animation:fr1fade 1.5s ease-in-out forwards}
+@keyframes fr1fade{0%{opacity:1}100%{opacity:0}}
+#fr1k.iris::before{content:"";position:absolute;left:var(--ix);top:var(--iy);width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:radial-gradient(circle,#fff6c2,#ffd84a 40%,#ff9f1c00 70%);animation:fr1burst 1.2s ease-out forwards}
+@keyframes fr1burst{0%{transform:scale(0);opacity:1}100%{transform:scale(160);opacity:0}}
+body.fr1pop main{animation:fr1main 1.6s cubic-bezier(.2,.8,.2,1) both}
+@keyframes fr1main{0%{filter:blur(10px) brightness(2.2) saturate(.4)}100%{filter:none}}
+</style></body>
 </html>
