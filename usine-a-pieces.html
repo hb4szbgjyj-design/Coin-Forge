@@ -2793,10 +2793,22 @@ const st=document.createElement("style");st.textContent=`
 #ph2 .crd img{width:24px;height:24px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px #ffffff33}
 #ph2 .go.on{background:linear-gradient(#ffd84a,#ff9f1c)!important;color:#14205a!important;border-color:#fff3!important;box-shadow:0 5px 0 #7a4a00,0 0 30px #ffd84a99!important;text-shadow:none}`;document.head.append(st);
 // page éditeur
-p1.innerHTML=`<div class="smk"><i></i><i></i><i></i><i></i><i></i><i></i></div><canvas class="wsp"></canvas><div class="vg2"></div>
+p1.innerHTML=`<canvas class="smc"></canvas><canvas class="wsp"></canvas><div class="vg2"></div>
 <div class="shk"><div class="nav"><picture><source srcset="nlk-mask.webp" type="image/webp"><img alt="NLK" src="nlk-mask.png"></picture></div></div>
 <div class="ttl"><div class="nm"><s></s>NLK<s></s></div><div class="stu">STUDIO</div><div class="prs">présente</div></div>`;
 const img=p1.querySelector("img");img.onerror=()=>{img.closest("picture").remove();p1.querySelector(".nav").insertAdjacentHTML("beforeend",'<div class="fb">NLK</div>')};
+// fumée naturelle : bouffées qui partent de derrière le masque (canevas basse résolution)
+try{const cv=p1.querySelector(".smc"),SC=3,W=Math.ceil(innerWidth/SC),H=Math.ceil(innerHeight/SC);cv.width=W;cv.height=H;const x=cv.getContext("2d");
+ const PAL=[[255,42,42],[255,159,26],[43,255,74],[42,107,255],[255,42,212],[255,216,74]];
+ const spr=PAL.map(c=>{const o=document.createElement("canvas");o.width=o.height=64;const g=o.getContext("2d"),r=g.createRadialGradient(32,32,0,32,32,32);r.addColorStop(0,`rgba(${c},1)`);r.addColorStop(.45,`rgba(${c},.55)`);r.addColorStop(1,`rgba(${c},0)`);g.fillStyle=r;g.fillRect(0,0,64,64);return o});
+ const col=a=>{const d=(a*180/Math.PI+360)%360;let k=d<45?2:d<120?4:d<200?3:d<260?0:d<320?5:1;if(d>=230&&d<275)k=0;if(d>=275&&d<330)k=Math.random()<.5?1:5;if(Math.random()<.18)k=Math.floor(Math.random()*5);return k};
+ const cx=W*.5,cy=H*.4,P=[];let t0=performance.now()+450,last=0;
+ const loop=now=>{if(!it.isConnected||!p1.classList.contains("on")){return}requestAnimationFrame(loop);if(now<t0)return;const T=(now-t0)/1000,dt=Math.min(.05,(now-(last||now))/1000);last=now;
+  const rate=Math.min(26,4+T*9);for(let n=0;n<rate*dt*10;n++){const a=Math.random()*6.283,r0=W*(.05+Math.random()*.12),sp=(12+Math.random()*18)*(1+T*.95);P.push({x:cx+Math.cos(a)*r0,y:cy+Math.sin(a)*r0*1.2,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp*1.6-2,r:4+Math.random()*5,g:14+Math.random()*16,l:0,L:2.8+Math.random()*1.8,k:col(a),s:(Math.random()<.5?-1:1)*(.4+Math.random()*.6)})}
+  for(let i=P.length-1;i>=0;i--){const q=P[i];q.l+=dt;if(q.l>q.L){P.splice(i,1);continue}const cs=Math.cos(q.s*dt),sn=Math.sin(q.s*dt),vx=q.vx*cs-q.vy*sn;q.vy=q.vx*sn+q.vy*cs;q.vx=vx;q.vx*=.985;q.vy*=.985;q.x+=q.vx*dt;q.y+=q.vy*dt;q.r+=q.g*dt;
+   const f=q.l/q.L,al=(f<.15?f/.15:1-(f-.15)/.85)*.16;x.globalAlpha=al;x.drawImage(spr[q.k],q.x-q.r,q.y-q.r,q.r*2,q.r*2)}
+  if(P.length>700)P.splice(0,P.length-700)};
+ requestAnimationFrame(loop)}catch(_){}
 // volutes de fumée : texture de bruit générée une fois
 try{const cv=p1.querySelector(".wsp"),N=160;cv.width=cv.height=N;const x=cv.getContext("2d"),id=x.createImageData(N,N);const G=(n=>{const a=[];for(let i=0;i<n*n;i++)a.push(Math.random());return a});const oct=[[4,G(5)],[8,G(9)],[16,G(17)],[32,G(33)]];
  const smp=(g,n,u,v)=>{const X=u*n,Y=v*n,x0=Math.floor(X),y0=Math.floor(Y),fx=X-x0,fy=Y-y0,s=t=>t*t*(3-2*t),q=(i,j)=>g[((j%n+n)%n)*(n+1)+((i%n+n)%n)],a=q(x0,y0)+(q(x0+1,y0)-q(x0,y0))*s(fx),b=q(x0,y0+1)+(q(x0+1,y0+1)-q(x0,y0+1))*s(fx);return a+(b-a)*s(fy)};
@@ -2816,6 +2828,7 @@ const crd=document.createElement("div");crd.className="crd";crd.innerHTML='<img 
 #ph1 .nav picture,#ph1 .nav img{display:block;width:100%;height:100%;object-fit:contain}
 #ph1 .shk{position:relative;z-index:2}
 #ph1 .ttl{z-index:3;margin-top:-6vh}
+#ph1 .smc{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
 #ph1 .smk{position:absolute!important;inset:0!important;left:0!important;top:0!important;width:auto!important;height:auto!important;margin:0!important;transform-origin:50% 38%;opacity:0;transform:scale(.08);animation:smGrow 4.6s cubic-bezier(.35,.05,.25,1) .5s forwards!important;mix-blend-mode:normal!important;z-index:1;-webkit-mask:radial-gradient(farthest-corner at 50% 38%,#000 55%,#0000 100%);mask:radial-gradient(farthest-corner at 50% 38%,#000 55%,#0000 100%)}
 @keyframes smGrow{0%{opacity:0;transform:scale(.08)}12%{opacity:1}100%{opacity:1;transform:scale(1.35)}}
 #ph1 .smk i{position:absolute;inset:0;border-radius:0!important;animation:none!important;mix-blend-mode:normal!important;opacity:.9}
@@ -2826,7 +2839,7 @@ const crd=document.createElement("div");crd.className="crd";crd.innerHTML='<img 
 #ph1 .smk i:nth-child(5){background:radial-gradient(ellipse 60% 35% at 50% 88%,#ff2ad4 0,#ff2ad400 100%)!important}
 #ph1 .smk i:nth-child(6){background:radial-gradient(ellipse 40% 25% at 50% 8%,#ffd84aaa 0,#ffd84a00 100%)!important}
 #ph1 .wsp{position:absolute;left:-15%;top:-15%;width:130%;height:130%;z-index:1;opacity:0;animation:wspIn 4s ease-out 1.2s forwards;pointer-events:none}
-@keyframes wspIn{to{opacity:.55}}
+@keyframes wspIn{to{opacity:.3}}
 #ph1 .vg2{z-index:1;background:radial-gradient(ellipse at 50% 40%,#0000 40%,#0007 100%)!important}
 #ph1 .nm{text-shadow:0 -1px 0 #fff8,0 3px 0 #1a1a20,0 6px 16px #000,0 0 30px #000!important}
 #ph1 .stu{text-shadow:0 2px 8px #000,0 0 14px #000;color:#fff!important}
