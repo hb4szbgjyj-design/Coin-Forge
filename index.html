@@ -3227,9 +3227,10 @@ let finish=i=>{const y=st(),c=STORY[i];if(y.dn[i])return;y.dn[i]=1;S.g+=2+i;cons
 
 // ---------- l'histoire commande la progression : finir le chapitre de l'usine pour passer au matériau suivant
 window.storyGate=()=>{try{return S.p>=NS-1||!!st().dn[S.p]}catch(_){return true}};
-const gs=document.createElement("style");gs.textContent=`#bar.gate{cursor:pointer;animation:gtP 1.4s ease-in-out infinite}#bar.gate #xp{font-size:0!important}#bar.gate #xp::after{content:attr(data-g);font-size:.78rem;font-weight:900;color:#14205a;text-shadow:none}@keyframes gtP{50%{box-shadow:0 0 0 3px #ffd84a,0 0 18px #ffd84a}}`;document.head.append(gs);
+const gs=document.createElement("style");gs.textContent=`#bar,#lvl{cursor:pointer}#bar:active{filter:brightness(1.15)}#bar.gate{cursor:pointer;animation:gtP 1.4s ease-in-out infinite}#bar.gate #xp{font-size:0!important}#bar.gate #xp::after{content:attr(data-g);font-size:.78rem;font-weight:900;color:#14205a;text-shadow:none}@keyframes gtP{50%{box-shadow:0 0 0 3px #ffd84a,0 0 18px #ffd84a}}`;document.head.append(gs);
 const bar=document.getElementById("bar"),xp=document.getElementById("xp");let gTold=-1;
-bar.addEventListener("click",e=>{if(bar.classList.contains("gate")){e.stopPropagation();open();setTimeout(()=>{try{openCh(S.p)}catch(_){}},60)}});
+bar.addEventListener("click",e=>{e.stopPropagation();if(bar.classList.contains("gate")){open();setTimeout(()=>{try{openCh(S.p)}catch(_){}},60)}else open()});
+const lvl=document.getElementById("lvl");if(lvl)lvl.addEventListener("click",e=>{e.stopPropagation();open()});
 setInterval(()=>{const g=!storyGate()&&S.t>=goal()*.999;bar.classList.toggle("gate",g);if(g){const s=stateOf(S.p),t="📖 "+(s=="ready"?"Termine":s=="new"?"Lis":"Finis")+" le chapitre "+(S.p+1)+" pour avancer";if(xp.dataset.g!==t)xp.dataset.g=t;if(gTold!==S.p){gTold=S.p;try{toast("Barre pleine ! Termine le chapitre « "+STORY[S.p].t+" » pour débloquer "+T[S.p+1][0])}catch(_){}}}},500);
 // à la fin d'un chapitre : passage immédiat au matériau suivant si la barre est pleine
 const _fin=finish;finish=function(i){_fin(i);setTimeout(()=>{try{gain(0)}catch(_){}try{draw()}catch(_){}},400)};
