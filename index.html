@@ -2373,11 +2373,11 @@ setInterval(run,1000);run()}catch(e){}})();
 <script>
 // --- paliers d'amélioration : tous les 25 niveaux = un bonus de pièces
 (function(){try{const STEP=25;S.ml=S.ml||{};
-const st=document.createElement("style");st.textContent=`#shop .card.mlf{animation:mlF .9s ease-out}@keyframes mlF{0%{box-shadow:0 0 0 3px #7ee8c0,0 0 30px #7ee8c0}100%{}}#shop .card .mlt{position:absolute;right:12px;top:3px;font:900 .58rem Nunito,system-ui,sans-serif;color:#7ee8c0;opacity:.85;pointer-events:none;text-shadow:none}`;document.head.append(st);
+const st=document.createElement("style");st.textContent=`#shop .card.mlf{}@keyframes mlF{0%{box-shadow:0 0 0 3px #7ee8c0,0 0 30px #7ee8c0}100%{}}#shop .card .mlt{display:none!important;position:absolute;right:12px;top:3px;font:900 .58rem Nunito,system-ui,sans-serif;color:#7ee8c0;opacity:.85;pointer-events:none;text-shadow:none}`;document.head.append(st);
 for(const i of [...FORGE,...USINE])if(S.ml[i]===undefined)S.ml[i]=Math.floor(S.o[i]/STEP);
 const chk=()=>{let tot=0,nm="",top=0;for(const i of [...FORGE,...USINE]){const t=Math.floor(S.o[i]/STEP);if(t>S.ml[i]){tot+=t-S.ml[i];nm=U[i][0];top=t*STEP;S.ml[i]=t;const c=cards[i];c.classList.remove("mlf");void c.offsetWidth;c.classList.add("mlf")}else if(t<S.ml[i])S.ml[i]=t;
 }
- if(tot){const x=Math.max(100,goal()*.01*tot);gain(x);try{toast((tot>1?tot+" paliers atteints":"Palier "+top+" · "+nm)+" ! +"+f(x)+" \u{1FA99}")}catch(_){}try{window.hap&&hap("eclair")}catch(_){}}};
+ if(tot){}};
 const _d=draw;draw=function(){_d();try{chk()}catch(e){}};chk();
 }catch(e){}})();
 // --- pièces filantes : à attraper de temps en temps
@@ -5993,5 +5993,6 @@ const BUSY="#fgm,#fum,#ffo,#g3ff,#g3fu,#g3tw,#boss,#bdc,#hname,#gmp:not([hidden]
 const busy=()=>!!document.querySelector(BUSY);
 const wrap=()=>{const L=window.lvUp;if(!L||L.__wait)return;const W=function(p,cb){const a=arguments,t=this;if(!busy())return L.apply(t,a);const iv=setInterval(()=>{if(busy())return;clearInterval(iv);setTimeout(()=>{if(busy()){W.apply(t,a);return}L.apply(t,a)},500)},400)};W.__wait=1;window.lvUp=W};
 wrap();setTimeout(wrap,0);setTimeout(wrap,2000);setInterval(wrap,3000);
-})();</script></body>
+})();</script><style>#shop .card.ecard em.mc{background:none!important;border:0!important;box-shadow:none!important;width:auto!important;height:auto!important;margin-right:.15em}#shop .card.ecard em.mc::before{content:"⚡";font-style:normal;font-size:1em;line-height:1;filter:drop-shadow(0 1px 0 #0008)}</style>
+<script>(()=>{const B=[18,19,20,21,22,23,24,25,26,33];const mk=()=>{try{const N=new Set(B.map(i=>U[i][0]));document.querySelectorAll("#shop .card").forEach(c=>{const sp=c.querySelector("span");if(!sp)return;const n=sp.textContent.split(" · ")[0].trim();c.classList.toggle("ecard",N.has(n))})}catch(_){}};mk();setInterval(mk,1000)})();</script></body>
 </html>
