@@ -89,7 +89,7 @@ h1#lvl{text-shadow:-1px -1px #fff,1px -1px #fff,-1px 1px #fff,1px 1px #fff,0 3px
 .bo button{flex:1}
 </style>
 </head>
-<body><script>(function(){try{let A=null;try{A=JSON.parse(localStorage.getItem("usine_acc"))}catch(_){}const id=A&&A.cur||"main",k=id=="main"?"usine2":"usine2_"+id;let d=null;try{d=JSON.parse(localStorage.getItem(k))}catch(_){}if(!d||!d.cin1)document.documentElement.classList.add("fr1")}catch(e){}})();</script><style>#fr1k{display:none;position:fixed;inset:0;bottom:calc(0px - var(--gap,0px));z-index:9250;background:#000;transition:opacity 1s ease}html.fr1 #fr1k{display:block}</style><div id="fr1k"></div>
+<body><script>window.__eatClk=0;document.addEventListener("click",e=>{if(e.isTrusted&&performance.now()<window.__eatClk&&e.target.closest&&e.target.closest("button")&&!e.target.closest("#coin,#gold")){window.__eatClk=0;e.stopImmediatePropagation();e.preventDefault()}},true);</script><script>(function(){try{let A=null;try{A=JSON.parse(localStorage.getItem("usine_acc"))}catch(_){}const id=A&&A.cur||"main",k=id=="main"?"usine2":"usine2_"+id;let d=null;try{d=JSON.parse(localStorage.getItem(k))}catch(_){}if(!d||!d.cin1)document.documentElement.classList.add("fr1")}catch(e){}})();</script><style>#fr1k{display:none;position:fixed;inset:0;bottom:calc(0px - var(--gap,0px));z-index:9250;background:#000;transition:opacity 1s ease}html.fr1 #fr1k{display:block}</style><div id="fr1k"></div>
 <svg width="0" height="0" style="position:absolute"><defs><radialGradient id="cnD" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".4"/></radialGradient></defs></svg><main>
 <header>
 <h1 id="lvl"></h1>
@@ -5737,5 +5737,28 @@ img,svg{-webkit-user-drag:none}
 html{touch-action:manipulation}
 *{-webkit-tap-highlight-color:transparent}
 </style>
-<script>document.addEventListener("selectionchange",()=>{const a=document.activeElement;if(a&&/INPUT|TEXTAREA/.test(a.tagName))return;const s=getSelection();if(s&&s.rangeCount&&String(s))s.removeAllRanges()});document.addEventListener("dblclick",e=>e.preventDefault(),{passive:false});</script></body>
+<script>document.addEventListener("selectionchange",()=>{const a=document.activeElement;if(a&&/INPUT|TEXTAREA/.test(a.tagName))return;const s=getSelection();if(s&&s.rangeCount&&String(s))s.removeAllRanges()});document.addEventListener("dblclick",e=>e.preventDefault(),{passive:false});</script><script>
+// ===== Toucher fiable (iPhone) =====
+// Cause : la boutique est redessinée ~15 fois/s (prix, classes, disabled réécrits sur chaque carte).
+// Sur Safari iOS, quand le bouton touché change pendant l'appui, le "click" natif est annulé : l'achat ne passe pas.
+// Remède : 1) on ne redessine rien pendant qu'un doigt est posé ; 2) l'achat part au lever du doigt, sans attendre le click natif.
+(()=>{try{
+const SEL="#shop,#upsh,#themes,#acts,#dock,#pghead,#upx";
+let tg=null,x0=0,y0=0,t0=0,pid=null,eat=0;
+window.__touchDown=0;
+const _d=draw;draw=function(){if(window.__touchDown&&performance.now()-window.__touchDown<700)return;return _d.apply(this,arguments)};
+const rel=()=>{window.__touchDown=0;try{_d()}catch(_){}};
+document.addEventListener("pointerdown",e=>{if(e.pointerType=="mouse")return;const b=e.target.closest&&e.target.closest("button");if(!b||b.closest("#coin,#gold")){tg=null;return}tg=b;pid=e.pointerId;x0=e.clientX;y0=e.clientY;t0=performance.now();window.__touchDown=t0},true);
+document.addEventListener("pointermove",e=>{if(!tg||e.pointerId!==pid)return;if(Math.abs(e.clientX-x0)>10||Math.abs(e.clientY-y0)>10){tg=null;rel()}},true);
+document.addEventListener("pointercancel",e=>{if(e.pointerId!==pid)return;tg=null;rel()},true);
+document.addEventListener("pointerup",e=>{if(!tg||e.pointerId!==pid){return}const b=tg;tg=null;const dt=performance.now()-t0;window.__touchDown=0;
+ // appui long sur une carte : l'achat en rafale s'en charge déjà
+ if(dt>=370&&b.matches("#shop .card")){try{_d()}catch(_){}return}
+ if(!b.isConnected||b.disabled){try{_d()}catch(_){}return}
+ window.__eatClk=performance.now()+800;
+ const cx=e.clientX,cy=e.clientY;setTimeout(()=>{if(!b.isConnected||b.disabled)return;b.dispatchEvent(new MouseEvent("click",{bubbles:true,cancelable:true,view:window,detail:1,clientX:cx,clientY:cy}));try{_d()}catch(_){}},0)},true);
+// le click natif qui suit (s'il arrive) est ignoré : pas de double achat
+
+}catch(e){console.warn(e)}})();
+</script></body>
 </html>
