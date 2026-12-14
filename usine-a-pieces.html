@@ -1672,7 +1672,7 @@ const GMS=[{k:"fe",ic:"⚡",n:"Frappe éclair",d:"Touche les pièces, évite les
 {k:"ff",ic:"🔨",n:"Forge parfaite",d:"Frappe au bon moment. Vise le centre doré pour une frappe parfaite !",rec:()=>S.ffb,go:()=>startFf(),c:"#ff8a3d"}];
 const gp=document.createElement("div");gp.id="gmp";gp.hidden=true;document.body.append(gp);
 let gmSig="";
-const gmUpd=()=>{tkRegen();const sig=TK.map(t=>S.tk[t.k]||0).join(",");if(sig!==gmSig){gmSig=sig;gmb.innerHTML='<b>🎮 Jeux</b>'+TK.map(t=>`<span class="gtc ${(S.tk[t.k]||0)?"":"z"}">${tkH(t.k)}<i>${S.tk[t.k]||0}</i></span>`).join("")}gmb.classList.toggle("rd",tkTot()>0);
+const gmUpd=()=>{tkRegen();const sig=TK.map(t=>S.tk[t.k]||0).join(",");if(sig!==gmSig){gmSig=sig;gmb.innerHTML='<b>🎮 Jeux</b>'+`<span class="gtc ${tkTot()?"":"z"}">${tkH((TK.find(t=>S.tk[t.k])||TK[0]).k)}<i>${tkTot()}</i></span>`}gmb.classList.toggle("rd",tkTot()>0);
  if(!gp.hidden){const nx=gp.querySelector(".gnx");if(nx)nx.textContent=tkTot()>=TKM?"Stock plein : la recharge reprend sous "+TKM+" tickets":mmss2(S.tkt+TKR-Date.now());
   GMS.forEach((g,i)=>{const b=gp.querySelector(`.gpl[data-i="${i}"]`);if(b){b.disabled=(S.tk[g.k]||0)<1;const q=b.querySelector("u");if(q)q.textContent=S.tk[g.k]||0}})}};
 const gmOpen=()=>{tkRegen();gp.innerHTML=`<div class="gbx"><button class="gx">✕</button><h2>Mini-jeux</h2><small class="gsb">Chaque jeu a son propre ticket</small>
@@ -2702,7 +2702,7 @@ body.up #gring{top:calc(50% - 24px)}
 #coin.gold{animation:gldF .5s ease-out}@keyframes gldF{30%{filter:brightness(1.6) drop-shadow(0 0 30px #ffd84a)}}`;document.head.append(st);
 const R=48,C=2*Math.PI*R;tank.insertAdjacentHTML("beforeend",`<svg id="gring" viewBox="0 0 100 100"><circle class="bg" cx="50" cy="50" r="${R}"/><circle class="fg" cx="50" cy="50" r="${R}" stroke-dasharray="${C}" stroke-dashoffset="${C}"/></svg>`);
 const ring=document.getElementById("gring"),fg=ring.querySelector(".fg");
-const upd=()=>{const k=S.gk%100;fg.style.strokeDashoffset=(C*(1-k/100)).toFixed(1);ring.classList.toggle("rdy",k==99)};upd();
+const upd=()=>{const k=S.gk%100;fg.style.strokeDashoffset=(C*(1-k/100)).toFixed(1);ring.classList.toggle("rdy",k==99);ring.classList.toggle("vis",k>=80)};upd();
 coin.addEventListener("click",()=>{S.gk=(S.gk||0)+1;if(S.gk%100==0){const x=clickS()*9;gain(x);S.gkd=(S.gkd||0)+1;
  const p=document.createElement("span"),r=tank.getBoundingClientRect();p.className="pop gd";p.textContent="+"+f(x+clickS());p.style.left=(r.width/2-60)+"px";p.style.top=(r.height/2-90)+"px";p.style.setProperty("--dx","0px");tank.append(p);setTimeout(()=>p.remove(),1100);
  coin.classList.remove("gold");void coin.offsetWidth;coin.classList.add("gold");try{const b=coin.getBoundingClientRect();window.fxBurst&&fxBurst(b.left+b.width/2,b.top+b.height/2,18,"#ffd84a",1);window.fxWave&&fxWave(b.left+b.width/2,b.top+b.height/2,"#ffd84aaa")}catch(_){}
@@ -3258,6 +3258,16 @@ svg.tk2.tk3{display:inline-block;width:2.5em;height:1.25em;overflow:visible;back
 #gmb .gtc.z svg{filter:grayscale(.8) brightness(.7)}#gmb .gtc.z i{background:#5a6090}
 #gmb{gap:16px!important}
 #gmp svg.tk3{width:3.3em;height:1.65em}
+</style>
+<style>
+/* --- épuration : plus de décalages ni de superpositions */
+#nt{position:fixed!important;left:50%!important;top:calc(env(safe-area-inset-top,0px) + 6px)!important;width:max-content!important;transform:translate(-50%,-10px) scale(.96);margin:0!important;max-height:none!important;max-width:min(90vw,400px)!important;padding:8px 16px!important;border-width:2.5px!important;opacity:0;z-index:95;pointer-events:none;box-shadow:0 8px 24px #000a;transition:opacity .25s ease,transform .3s cubic-bezier(.2,1.3,.4,1)!important;order:0!important}
+#nt.on{opacity:1;transform:translate(-50%,0) scale(1)}
+
+#gring{opacity:0;transition:opacity .4s}#gring.vis{opacity:1}
+#themes button .ub{min-width:10px!important;width:10px;height:10px!important;padding:0!important;top:4px!important;right:6px!important;font-size:0!important;box-shadow:0 0 0 2px #14205a!important}
+#gmb .gtc i{right:-8px!important}
+#ctr{top:-4px!important}
 </style>
 </body>
 </html>
