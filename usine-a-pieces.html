@@ -3957,7 +3957,7 @@ const canScroll=el=>{for(let e=el;e&&e!==document.body&&e!==document.documentEle
 document.addEventListener("touchmove",e=>{if(e.touches.length>1){e.preventDefault();return}if(e.target.closest&&e.target.closest("input[type=range]"))return;if(!canScroll(e.target))e.preventDefault()},{passive:false});
 
 // ---------- 6. une seule fenêtre à la fois
-const AP=["rpop","utip","dly","awy","tlrv"],BL=["intro","tutO","lvx","lvu","story","bdc","opc","gmp","rlt","chest","fum","fgm","ffo","boss","eg","nm","pfb","tlp"];
+const AP=["rpop","utip","dly","awy","tlrv"],BL=["intro","tutO","lvx","lvu","story","bdc","opc","gmp","rlt","chest","fum","fgm","ffo","boss","eg","nm","pfb"];
 const qs=document.createElement("style");qs.textContent=`.qhold{display:none!important}`;document.head.append(qs);
 const vis=e=>e&&e.isConnected&&!e.hidden&&!e.classList.contains("qhold")&&getComputedStyle(e).display!="none";
 const anyBlock=()=>BL.some(id=>vis($(id)))||AP.some(id=>vis($(id)));
@@ -4043,78 +4043,105 @@ setInterval(()=>{const sa=!!(window.storyAlert&&storyAlert());advb.classList.tog
 // ================= ÉTABLI : outils de frappe (collection + fusion) + DOCK de la page principale =================
 (function(){try{
 const $=id=>document.getElementById(id);
-const TL=[["Doigt","👆",1,"Là où tout commence."],["Bâton","🥢",1.25,"Un bout de bois ramassé dans le grenier."],["Pierre","🪨",1.5,"Lourde, mais efficace."],["Clé à molette","🔧",2,"Lina en avait une de trop."],["Hache","🪓",2.5,"Pour fendre le métal… presque."],["Pioche","⛏️",3,"Directement des mines."],["Massue","🏏",4,"Chaque coup fait trembler l’atelier."],["Épée","🗡️",5,"Forgée par Élias lui-même."],["Trident","🔱",6.5,"Remontée de la cité engloutie."],["Baguette céleste","🪄",8,"Un éclat de la Forge céleste."],["Marteau des étoiles","☄️",10,"L’outil du gardien du masque."]];
-const RC=["#aeb9ee","#aeb9ee","#4da3ff","#4da3ff","#b06bff","#b06bff","#ffc71f","#ffc71f","#ff4d6d","#ff4d6d","#3df5e6"];
+// [nom, icône, multiplicateur, texte, rareté 0..5]
+const TL=[["Doigt","👆",1,"Là où tout commence.",0],["Bâton","🥢",1.15,"Un bout de bois ramassé dans le grenier.",0],["Cuillère","🥄",1.3,"Celle de la cuisine d’Émile.",0],["Pierre","🪨",1.5,"Lourde, mais efficace.",0],
+["Os","🦴",1.7,"Trouvé dans les mines du désert.",1],["Clé à molette","🔧",2,"Lina en avait une de trop.",1],["Tournevis","🪛",2.3,"Précis, pour les frappes délicates.",1],["Hache","🪓",2.6,"Pour fendre le métal… presque.",1],
+["Pioche","⛏️",3,"Directement des mines.",2],["Scie","🪚",3.5,"Elle chante quand elle frappe.",2],["Massue","🏏",4,"Chaque coup fait trembler l’atelier.",2],["Épée","🗡️",5,"Forgée par Élias lui-même.",2],
+["Boomerang","🪃",5.8,"Il revient toujours frapper deux fois.",3],["Lames jumelles","⚔️",7,"Volées aux gardes de Krall.",3],["Trident","🔱",8,"Remonté de la cité engloutie.",3],
+["Clé ancienne","🗝️",9,"Elle ouvrait les portes de la Guilde.",4],["Baguette céleste","🪄",10.5,"Un éclat de la Forge céleste.",4],["Orbe de foudre","🔮",12,"Il gronde au creux de la main.",4],
+["Marteau des étoiles","☄️",15,"L’outil du gardien du masque.",5],["Cœur d’Éther","💫",20,"La dernière pièce du cosmos.",5]];
+const RN=["Commun","Rare","Épique","Légendaire","Mythique","Divin"],RC=["#aeb9ee","#4da3ff","#b06bff","#ffc71f","#ff4d6d","#3df5e6"],RW=[68,23,6.5,2,.45,.05],RWB=[0,60,28,10,1.8,.2];
 const FU=3;
-S.tl=S.tl&&typeof S.tl=="object"?S.tl:{o:{0:1},eq:0,tc:0};S.tl.o=S.tl.o||{0:1};if(!S.tl.o[0])S.tl.o[0]=1;if(S.tl.eq==null)S.tl.eq=0;
-const own=k=>S.tl.o[k]||0,best=()=>{let b=0;for(let k=0;k<TL.length;k++)if(own(k))b=k;return b};
+S.tl=S.tl&&typeof S.tl=="object"?S.tl:{o:{0:1},eq:0,tc:0,v:2};S.tl.o=S.tl.o||{0:1};
+if(S.tl.v!==2){const MAP=[0,1,3,5,7,8,10,11,14,16,18],o={};Object.keys(S.tl.o).forEach(k=>{const n=MAP[+k];if(n!=null)o[n]=(o[n]||0)+S.tl.o[k]});S.tl.o=o;S.tl.eq=MAP[S.tl.eq||0]||0;S.tl.v=2}
+if(!S.tl.o[0])S.tl.o[0]=1;if(S.tl.eq==null)S.tl.eq=0;
+const own=k=>S.tl.o[k]||0;
 window.toolM=()=>TL[Math.min(S.tl.eq||0,TL.length-1)][2];
-const maxT=()=>Math.min(TL.length-2,1+Math.floor((S.p||0)/2));
-const roll=(bonus=0)=>{const mx=Math.min(TL.length-2,maxT()+bonus);const w=[];for(let k=1;k<=mx;k++)w.push(Math.pow(.45,k-1));let x=Math.random()*w.reduce((a,b)=>a+b,0),k=0;for(;k<w.length;k++){x-=w[k];if(x<=0)break}return Math.min(mx,k+1)};
+const maxR=()=>{const p=S.p||0;return p<2?1:p<5?2:p<9?3:p<14?4:5};
+const roll=(bonus=0)=>{const W=(bonus?RWB:RW).map((w,r)=>r<=maxR()?w:0);let x=Math.random()*W.reduce((a,b)=>a+b,0),r=0;for(;r<W.length;r++){x-=W[r];if(x<=0)break}r=Math.min(r,maxR());const pool=TL.map((t,k)=>k).filter(k=>k>0&&TL[k][4]==r);return pool[Math.floor(Math.random()*pool.length)]||1};
 const snd=k=>{try{window.SFX&&SFX[k]&&SFX[k]()}catch(_){}};
+const WOOD="repeating-linear-gradient(90deg,#0000 0 118px,#0005 118px 121px),repeating-linear-gradient(90deg,#0000 0 9px,#ffffff06 9px 10px,#0000 10px 23px,#00000010 23px 24px),linear-gradient(#5a3a1f,#3e2612)";
 const st=document.createElement("style");st.textContent=`
 #tlbx{position:absolute;z-index:6;left:var(--x);top:var(--y);width:58px;height:58px;margin:-29px;border:0;border-radius:16px;padding:0;background:linear-gradient(#c98a4a,#8a5222);box-shadow:0 4px 0 #4a2a10,0 0 0 3px #ffd84a,0 0 22px #ffd84a;font-size:2rem;line-height:58px;text-align:center;animation:tbIn .5s cubic-bezier(.2,1.6,.4,1),tbB 1.1s ease-in-out .5s infinite}
 @keyframes tbIn{from{transform:scale(0) rotate(-40deg)}}@keyframes tbB{50%{transform:translateY(-6px) rotate(4deg)}}
-#tlp{position:fixed;inset:0;bottom:calc(0px - var(--gap,0px));z-index:86;display:flex;flex-direction:column;background:radial-gradient(ellipse at 50% 0,#5a3a1e,#241508 55%,#120a04);font-family:Nunito,system-ui,sans-serif;font-weight:900;color:#fff;animation:cnIn .25s}
-#tlp .hd{flex:none;display:flex;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top,0px)) 14px 8px}
-#tlp .hd b{flex:1;text-align:center;font-size:1.2rem;letter-spacing:.06em}
-#tlp .hd button{width:40px;height:40px;border-radius:50%;border:0;background:#ffffff1a;color:#fff;font-size:1.1rem;padding:0;margin:0;box-shadow:none}
-#tlp .bd{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:4px 14px calc(24px + env(safe-area-inset-bottom,0px))}
-#tlp .hero{position:relative;display:flex;align-items:center;gap:14px;padding:16px;border-radius:22px;background:linear-gradient(160deg,#6a4220,#3a220e);box-shadow:inset 0 0 0 2px #ffd84a66,0 6px 18px #0008;margin-bottom:12px}
-#tlp .hero .ic{flex:none;width:92px;height:92px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:3.4rem;background:radial-gradient(circle at 35% 30%,#fff6,#0000 60%),radial-gradient(circle,var(--rc) 0,#2a1608 75%);box-shadow:0 0 0 4px #2a1608,0 0 0 6px var(--rc),0 0 26px var(--rc);animation:tlG 2.4s ease-in-out infinite}
-@keyframes tlG{50%{box-shadow:0 0 0 4px #2a1608,0 0 0 6px var(--rc),0 0 40px var(--rc)}}
-#tlp .hero small{display:block;font-size:.7rem;letter-spacing:.18em;color:#ffd9a0}
-#tlp .hero b{display:block;font-size:1.4rem}
-#tlp .hero em{display:inline-block;margin-top:4px;padding:3px 10px;border-radius:10px;background:#ffd84a;color:#3a2300;font-style:normal;font-size:.9rem}
-#tlp .hero p{margin:6px 0 0;font-size:.78rem;color:#ffe9c8;font-weight:700}
-#tlp h4{margin:14px 4px 8px;font-size:.72rem;letter-spacing:.2em;color:#ffcf8a}
-#tlp .gr{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-#tlp .tc{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;padding:12px 6px 10px;border:0;border-radius:18px;background:linear-gradient(170deg,#5a3818,#33200c);box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--rc) 70%,#0000),0 4px 0 #1a0e04;color:#fff;font:inherit;margin:0}
-#tlp .tc .ic{font-size:2.1rem;line-height:1.1;filter:drop-shadow(0 3px 0 #0008)}
-#tlp .tc b{font-size:.74rem;text-align:center;line-height:1.15}
-#tlp .tc small{font-size:.68rem;color:#ffd84a}
-#tlp .tc .n{position:absolute;top:6px;right:7px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:#120a04;color:#fff;font-size:.68rem;line-height:20px}
-#tlp .tc.eq{box-shadow:inset 0 0 0 3px #ffd84a,0 0 16px #ffd84a88,0 4px 0 #1a0e04}
-#tlp .tc.eq::before{content:"ÉQUIPÉ";position:absolute;top:-8px;left:50%;transform:translateX(-50%);padding:1px 7px;border-radius:8px;background:#ffd84a;color:#3a2300;font-size:.55rem;letter-spacing:.1em}
-#tlp .tc.no{background:repeating-linear-gradient(135deg,#2a1a0a 0 8px,#22150a 8px 16px);box-shadow:inset 0 0 0 1.5px #ffd84a44}
-#tlp .tc.no .ic{filter:brightness(0) drop-shadow(0 0 1.5px #ffd84aaa);opacity:.6}#tlp .tc.no b{color:#c9a87a}
-#tlp .tc .fu{margin-top:4px;padding:4px 8px;border-radius:9px;background:linear-gradient(#ffe27a,#ffb02e);color:#3a2300;font-size:.66rem;box-shadow:0 2px 0 #9a5a00}
-#tlp .tc .pg{width:80%;height:5px;border-radius:3px;background:#0007;overflow:hidden;margin-top:3px}#tlp .tc .pg u{display:block;height:100%;background:#ffd84a}
-#tlp .inf{margin-top:14px;padding:12px;border-radius:16px;background:#0005;font-size:.8rem;line-height:1.45;color:#ffe9c8;font-weight:700}
+#tlp{position:fixed;inset:0;bottom:calc(0px - var(--gap,0px));z-index:86;display:flex;flex-direction:column;background:${WOOD};font-family:Nunito,system-ui,sans-serif;font-weight:900;color:#fff;animation:cnIn .25s}
+#tlp::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 18%,#ffd58a30 0,#0000 45%),radial-gradient(ellipse at 50% 50%,#0000 55%,#000a 100%)}
+#tlp .hd{position:relative;z-index:1;flex:none;display:flex;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top,0px)) 14px 6px}
+#tlp .hd .sg{flex:1;display:flex;justify-content:center}
+#tlp .hd .sg b{position:relative;padding:6px 22px;border-radius:6px;background:linear-gradient(#c79a5c,#9a6a34);color:#3a2109;font-size:1.15rem;letter-spacing:.14em;text-shadow:0 1px 0 #f3d29a;box-shadow:inset 0 0 0 2px #6a4320,inset 0 -4px 0 #7a5228,0 4px 8px #0008}
+#tlp .hd .sg b::before,#tlp .hd .sg b::after{content:"";position:absolute;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#eee,#666);box-shadow:0 1px 1px #0008}
+#tlp .hd .sg b::before{left:7px}#tlp .hd .sg b::after{right:7px}
+#tlp .hd button{width:40px;height:40px;border-radius:50%;border:0;background:#0006;color:#fff;font-size:1.1rem;padding:0;margin:0;box-shadow:inset 0 0 0 2px #ffffff22}
+#tlp .wb{position:relative;z-index:1;flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:6px 12px calc(24px + env(safe-area-inset-bottom,0px))}
+#tlp .bench{position:relative;margin:4px 0 14px;padding:16px 14px 26px;border-radius:14px 14px 6px 6px;background:radial-gradient(ellipse at 50% 0,#ffe2a055,#0000 60%),linear-gradient(#2a1a0c,#1c1108);box-shadow:inset 0 0 0 2px #0006,0 6px 14px #0009}
+#tlp .bench::after{content:"";position:absolute;left:-6px;right:-6px;bottom:-10px;height:22px;border-radius:4px;background:repeating-linear-gradient(90deg,#0000 0 30px,#0002 30px 31px),linear-gradient(#a5713c,#7a4f25 60%,#5e3b1a);box-shadow:0 6px 10px #000a,inset 0 2px 0 #c99560}
+#tlp .bench .row{position:relative;display:flex;align-items:center;gap:14px}
+#tlp .bench .tool{flex:none;position:relative;width:104px;height:104px;display:flex;align-items:center;justify-content:center;font-size:3.6rem;filter:drop-shadow(0 8px 6px #000c)}
+#tlp .bench .tool::before{content:"";position:absolute;inset:6px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--rc) 60%,#0000) 0,#0000 70%);animation:tlG 2.4s ease-in-out infinite;z-index:-1}
+@keyframes tlG{50%{transform:scale(1.12);opacity:.7}}
+#tlp .bench small{display:block;font-size:.66rem;letter-spacing:.18em;color:#e8c58e}
+#tlp .bench b{display:block;font-size:1.35rem;color:#fff3dc}
+#tlp .rar{display:inline-block;margin:3px 0;padding:1px 9px;border-radius:8px;font-size:.68rem;letter-spacing:.06em;color:#14102e;background:var(--rc)}
+#tlp .plate{display:inline-block;margin-left:6px;padding:3px 10px;border-radius:5px;background:linear-gradient(#f3d27a,#c99a3a);color:#3a2300;font-size:.9rem;box-shadow:inset 0 0 0 1.5px #8a6420,0 2px 0 #5a3a10}
+#tlp .bench p{margin:6px 0 0;font-size:.78rem;color:#f0d9b5;font-weight:700;font-style:italic}
+#tlp h4{display:flex;align-items:center;gap:8px;margin:20px 4px 8px;font-size:.72rem;letter-spacing:.2em;color:#f0d9b5;text-shadow:0 1px 2px #000}
+#tlp h4 span{margin-left:auto;padding:2px 9px;border-radius:8px;background:#0006;letter-spacing:.04em}
+#tlp .peg{padding:12px 10px 14px;border-radius:10px;background:radial-gradient(circle,#5a3d1f 0 1.6px,#0000 2.2px) 0 0/16px 16px,linear-gradient(#c59a62,#ad8048);box-shadow:inset 0 0 0 3px #7a5228,inset 0 0 30px #5a381855,0 6px 14px #0009}
+#tlp .gr{display:grid;grid-template-columns:repeat(4,1fr);gap:12px 8px}
+#tlp .tc{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;padding:14px 2px 0;border:0;background:none;color:#3a2109;font:inherit;margin:0;box-shadow:none}
+#tlp .tc::before{content:"";position:absolute;top:2px;left:50%;width:14px;height:8px;margin-left:-7px;border:3px solid #8a8f99;border-bottom:0;border-radius:8px 8px 0 0;box-shadow:0 -1px 0 #444 inset}
+#tlp .tc .ic{position:relative;width:58px;height:58px;display:flex;align-items:center;justify-content:center;font-size:2.2rem;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--rc) 45%,#0000) 0,#0000 68%);filter:drop-shadow(0 5px 3px #0009)}
+#tlp .tc .tg{position:relative;min-width:64px;padding:3px 4px 4px;border-radius:4px;background:#fffbea;box-shadow:inset 0 3px 0 var(--rc),0 2px 3px #0007;transform:rotate(-2deg)}
+#tlp .tc:nth-child(even) .tg{transform:rotate(2deg)}
+#tlp .tc .tg b{display:block;font-size:.64rem;line-height:1.15;color:#2a1708}
+#tlp .tc .tg small{display:block;font-size:.62rem;color:var(--rd,#7a4f25)}
+#tlp .tc .tg *,#tlp .note,#tlp .note *,#tlp .hd .sg b,#tlp .plate,#tlp .rar,#tlp .lg span{text-shadow:none!important;-webkit-text-stroke:0!important}
+#tlp .tc .n{position:absolute;top:10px;right:2px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:linear-gradient(#f3d27a,#c99a3a);color:#3a2300;font-size:.66rem;line-height:20px;box-shadow:0 1px 2px #0008}
+#tlp .tc.eq .ic{background:radial-gradient(circle,#fff3c0 0,var(--rc) 35%,#0000 70%);animation:tlG 2s ease-in-out infinite}
+#tlp .tc.eq .tg::after{content:"ÉQUIPÉ";position:absolute;left:50%;top:-10px;transform:translateX(-50%);padding:0 6px;border-radius:6px;background:#d23b3b;color:#fff;font-size:.5rem;letter-spacing:.12em;line-height:1.6}
+#tlp .tc.no .ic{filter:brightness(0) opacity(.28)}
+#tlp .tc.no .tg{background:#e9dcbf;opacity:.8}
+#tlp .tc.no .tg b{color:#7a6448}
+#tlp .tc .fu{margin-top:4px;padding:3px 7px;border-radius:7px;background:linear-gradient(#ffe27a,#ffb02e);color:#3a2300;font-size:.6rem;box-shadow:0 2px 0 #9a5a00;animation:fuP 1.2s ease-in-out infinite}
+@keyframes fuP{50%{transform:scale(1.08)}}
+#tlp .tc .pg{width:60px;height:5px;border-radius:3px;background:#0003;overflow:hidden;margin-top:4px}#tlp .tc .pg u{display:block;height:100%;background:var(--rc)}
+#tlp .lg{display:flex;flex-wrap:wrap;gap:6px;margin:10px 2px 0}
+#tlp .lg span{padding:2px 8px;border-radius:8px;font-size:.62rem;color:#14102e;background:var(--rc)}
+#tlp .lg span.off{opacity:.35}
+#tlp .note{position:relative;margin:18px 6px 0;padding:14px 14px 12px;background:#fff6d8;color:#3a2109;border-radius:2px;font-size:.78rem;line-height:1.5;font-weight:700;transform:rotate(-1deg);box-shadow:0 6px 12px #0009}
+#tlp .note::before{content:"";position:absolute;top:-7px;left:50%;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ff8a8a,#b01e2e);box-shadow:0 2px 2px #0008}
 #tlrv{position:fixed;inset:0;z-index:9300;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:radial-gradient(circle,#3a220ee6,#0a0602f5);font-family:Nunito,system-ui,sans-serif;font-weight:900;color:#fff;text-align:center;animation:cnIn .25s}
 #tlrv .rb{position:relative;width:150px;height:150px;display:flex;align-items:center;justify-content:center;font-size:5rem;border-radius:50%;background:radial-gradient(circle,var(--rc) 0,#0000 70%);animation:tlR .8s cubic-bezier(.2,1.6,.4,1)}
 #tlrv .rb::before{content:"";position:absolute;inset:-60px;background:repeating-conic-gradient(var(--rc) 0 8deg,#0000 8deg 24deg);-webkit-mask:radial-gradient(circle,#000 20%,#0000 70%);mask:radial-gradient(circle,#000 20%,#0000 70%);animation:bgrot 8s linear infinite;opacity:.6;z-index:-1}
 @keyframes tlR{from{transform:scale(0) rotate(-180deg)}}
 #tlrv small{font-size:.75rem;letter-spacing:.2em;color:#ffcf8a}#tlrv b{font-size:1.6rem}#tlrv em{font-style:normal;color:#ffd84a}
+#tlrv .rar{padding:2px 12px;border-radius:10px;background:var(--rc);color:#14102e;font-size:.8rem}
 #tlrv button{min-width:220px;min-height:50px;margin:8px 0 0;border:0;border-radius:14px;background:#ffd84a;color:#3a2300;font:900 1rem Nunito,system-ui,sans-serif;box-shadow:0 4px 0 #9a6a00}
-#coin .tlb{position:absolute;right:2%;bottom:4%;width:26%;height:26%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff8,#0000 60%),#2a1608;box-shadow:0 0 0 3px #ffd84a,0 3px 0 4px #0008;display:flex;align-items:center;justify-content:center;font-size:.3em;pointer-events:none;z-index:2}
+#coin .tlb{position:absolute;right:2%;bottom:4%;width:26%;height:26%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff8,#0000 60%),#2a1608;box-shadow:0 0 0 3px var(--rc,#ffd84a),0 3px 0 4px #0008;display:flex;align-items:center;justify-content:center;font-size:.3em;pointer-events:none;z-index:2}
 `;document.head.append(st);
-// révélation d'un outil
-const reveal=(k,src)=>{const o=document.createElement("div");o.id="tlrv";o.style.setProperty("--rc",RC[k]);const T0=TL[k],nw=!own(k);S.tl.o[k]=own(k)+1;
- o.innerHTML=`<small>${src||"CAISSE À OUTILS"}</small><div class="rb">${T0[1]}</div><b>${T0[0]}</b><span>${nw?"Nouvel outil !":"Doublon · "+own(k)+"/"+FU+" pour la fusion"} · frappe <em>×${T0[2]}</em></span><button>Super !</button>`;
- document.body.append(o);snd("chime");try{window.hap&&hap("jackpot")}catch(_){}
- if(nw&&k>(S.tl.eq||0)){S.tl.eq=k;setTimeout(()=>{try{toast(T0[1]+" "+T0[0]+" équipé : frappe ×"+T0[2])}catch(_){}},400)}
+const reveal=(k,src)=>{const o=document.createElement("div");o.id="tlrv";const T0=TL[k],r=T0[4];o.style.setProperty("--rc",RC[r]);const nw=!own(k);S.tl.o[k]=own(k)+1;
+ o.innerHTML=`<small>${src||"CAISSE À OUTILS"}</small><div class="rb">${T0[1]}</div><span class="rar">${RN[r]}</span><b>${T0[0]}</b><span>${nw?"Nouvel outil !":"Doublon · "+own(k)+"/"+FU+" pour la fusion"} · frappe <em>×${T0[2]}</em></span><button>Super !</button>`;
+ document.body.append(o);snd(r>=3?"fanfare":"chime");try{window.hap&&hap("jackpot")}catch(_){}
+ if(nw&&T0[2]>TL[S.tl.eq||0][2]){S.tl.eq=k;setTimeout(()=>{try{toast(T0[1]+" "+T0[0]+" équipé : frappe ×"+T0[2])}catch(_){}},400)}
  o.querySelector("button").onclick=()=>{o.remove();try{saveNow()}catch(_){}if(tlp&&tlp.isConnected)render()};upBadge()};
 window.toolBox=(src,bonus)=>reveal(roll(bonus||0),src);
-// caisse à outils trouvée en tapant
 const tank=$("tank");let box=null;
 const spawn=()=>{if(box&&box.isConnected)return;box=document.createElement("button");box.id="tlbx";box.textContent="🧰";const w=tank.clientWidth,h=tank.clientHeight;box.style.setProperty("--x",(w*(Math.random()<.5?.16:.84)).toFixed(0)+"px");box.style.setProperty("--y",(h*(.2+Math.random()*.25)).toFixed(0)+"px");tank.append(box);snd("chime");
  box.onclick=e=>{e.stopPropagation();box.remove();box=null;reveal(roll())};setTimeout(()=>{if(box){box.remove();box=null}},25000)};
 $("coin").addEventListener("click",()=>{S.tl.tc=(S.tl.tc||0)+1;if(S.tl.tc>=60&&Math.random()<1/320){S.tl.tc=0;spawn()}});
-// tour : une caisse tous les 3 étages ; usines : une caisse à chaque nouvelle usine
 let lastTw=S.tw||0;setInterval(()=>{const t=S.tw||0;if(t>lastTw){for(let n=lastTw+1;n<=t;n++)if(n%3==0)setTimeout(()=>{if(!document.getElementById("boss"))window.toolBox("TOUR DE KRALL · ÉTAGE "+n,1)},900);lastTw=t}},1200);
 let lastP=S.p||0;setInterval(()=>{const p=S.p||0;if(p>lastP){lastP=p;const wait=()=>{if(document.getElementById("lvx")||document.getElementById("lvu")||document.getElementById("rpop")){setTimeout(wait,800);return}window.toolBox("NOUVELLE USINE",0)};setTimeout(wait,5000)}},1500);
-// badge de l'outil sur la pièce
-const upBadge=()=>{const c=$("coin");if(!c)return;let b=c.querySelector(".tlb");const k=S.tl.eq||0;if(!k){b&&b.remove();return}if(!b){b=document.createElement("span");b.className="tlb";c.append(b)}const ic=TL[k][1];if(b.textContent!==ic)b.textContent=ic};upBadge();
-// page de l'établi
+const upBadge=()=>{const c=$("coin");if(!c)return;let b=c.querySelector(".tlb");const k=S.tl.eq||0;if(!k){b&&b.remove();return}if(!b){b=document.createElement("span");b.className="tlb";c.append(b)}b.style.setProperty("--rc",RC[TL[k][4]]);const ic=TL[k][1];if(b.textContent!==ic)b.textContent=ic};upBadge();
 let tlp=null;
-const render=()=>{if(!tlp)return;const e=S.tl.eq||0,E=TL[e];
- tlp.querySelector(".bd").innerHTML=`<div class="hero" style="--rc:${RC[e]}"><span class="ic">${E[1]}</span><div><small>OUTIL ÉQUIPÉ</small><b>${E[0]}</b><em>Frappe ×${E[2]}</em><p>${E[3]}</p></div></div>
- <h4>COLLECTION · ${TL.filter((_,k)=>own(k)).length} / ${TL.length}</h4><div class="gr">${TL.map((t,k)=>{const n=own(k);return `<button class="tc ${n?"":"no"} ${k==e?"eq":""}" data-k="${k}" style="--rc:${RC[k]}"><span class="ic">${t[1]}</span><b>${n?t[0]:"???"}</b><small>×${t[2]}</small>${n?`<span class="n">${n}</span>`:""}${n&&k<TL.length-1?(n>=FU?`<span class="fu" data-f="${k}">⚒️ Fusionner</span>`:`<span class="pg"><u style="width:${Math.min(100,100*n/FU)}%"></u></span>`):""}</button>`}).join("")}</div>
- <div class="inf">🧰 <b>Les caisses à outils</b> tombent parfois quand tu frappes la pièce, à chaque nouvelle usine et tous les 3 étages de la Tour de Krall.<br>⚒️ <b>Fusion</b> : ${FU} outils identiques donnent l’outil supérieur.<br>👆 Touche un outil pour l’équiper. Il multiplie la valeur de chaque frappe, et donc aussi les presses automatiques.</div>`};
-window.openTools=()=>{tlp?.remove();tlp=document.createElement("div");tlp.id="tlp";tlp.innerHTML=`<div class="hd"><button class="x">✕</button><b>🔨 L’ÉTABLI</b><span style="width:40px"></span></div><div class="bd"></div>`;document.body.append(tlp);render();
+const render=()=>{if(!tlp)return;const e=S.tl.eq||0,E=TL[e],mr=maxR();
+ tlp.querySelector(".wb").innerHTML=`<div class="bench" style="--rc:${RC[E[4]]}"><div class="row"><span class="tool">${E[1]}</span><div><small>SUR L’ÉTABLI</small><b>${E[0]}</b><span class="rar">${RN[E[4]]}</span><span class="plate">Frappe ×${E[2]}</span><p>« ${E[3]} »</p></div></div></div>
+ <h4>LE MUR À OUTILS<span>${TL.filter((_,k)=>own(k)).length} / ${TL.length}</span></h4>
+ <div class="peg"><div class="gr">${TL.map((t,k)=>{const n=own(k),r=t[4];return `<button class="tc ${n?"":"no"} ${k==e?"eq":""}" data-k="${k}" style="--rc:${RC[r]};--rd:${r?"#5a3a1a":"#7a4f25"}"><span class="ic">${t[1]}</span><span class="tg"><b>${n?t[0]:"???"}</b><small>${RN[r]} · ×${t[2]}</small></span>${n?`<span class="n">${n}</span>`:""}${n&&k<TL.length-1?(n>=FU?`<span class="fu" data-f="${k}">⚒️ Fusion</span>`:`<span class="pg"><u style="width:${Math.min(100,100*n/FU)}%"></u></span>`):""}</button>`}).join("")}</div>
+ <div class="lg">${RN.map((n,r)=>`<span class="${r>mr?"off":""}" style="--rc:${RC[r]}">${r>mr?"🔒 ":""}${n}</span>`).join("")}</div></div>
+ <div class="note">🧰 <b>Caisses à outils</b> : elles tombent parfois quand tu frappes la pièce, à chaque nouvelle usine et tous les 3 étages de la Tour de Krall (caisses boostées).<br>✨ <b>Raretés</b> : comme les reliques, de Commun à Divin. Les raretés supérieures se débloquent en avançant dans les usines.<br>⚒️ <b>Fusion</b> : ${FU} outils identiques donnent l’outil suivant.<br>👆 Touche un outil pour le poser sur l’établi : il multiplie chaque frappe, et donc aussi les presses automatiques.</div>`};
+window.openTools=()=>{tlp?.remove();tlp=document.createElement("div");tlp.id="tlp";tlp.innerHTML=`<div class="hd"><button class="x">✕</button><div class="sg"><b>L’ÉTABLI</b></div><span style="width:40px"></span></div><div class="wb"></div>`;document.body.append(tlp);render();
  tlp.querySelector(".x").onclick=()=>{tlp.remove();tlp=null};
- tlp.querySelector(".bd").addEventListener("click",ev=>{const fz=ev.target.closest("[data-f]");if(fz){const k=+fz.dataset.f;if(own(k)>=FU){S.tl.o[k]-=FU;if(!S.tl.o[k]&&k)delete S.tl.o[k];if(S.tl.eq==k&&!own(k))S.tl.eq=k+1;snd("cascade");reveal(k+1,"FUSION !")}return}
+ tlp.querySelector(".wb").addEventListener("click",ev=>{const fz=ev.target.closest("[data-f]");if(fz){const k=+fz.dataset.f;if(own(k)>=FU){S.tl.o[k]-=FU;if(!S.tl.o[k]&&k)delete S.tl.o[k];if(S.tl.eq==k&&!own(k))S.tl.eq=k+1;snd("cascade");reveal(k+1,"FUSION !")}return}
   const c=ev.target.closest(".tc");if(!c||c.classList.contains("no"))return;S.tl.eq=+c.dataset.k;snd("tap");upBadge();render();try{saveNow()}catch(_){}})};
 
 // ---------- DOCK de la page principale
