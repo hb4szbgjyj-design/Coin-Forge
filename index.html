@@ -2800,7 +2800,7 @@ const img=p1.querySelector("img");img.onerror=()=>{img.closest("picture").remove
 // volutes de fumée : texture de bruit générée une fois
 try{const cv=p1.querySelector(".wsp"),N=160;cv.width=cv.height=N;const x=cv.getContext("2d"),id=x.createImageData(N,N);const G=(n=>{const a=[];for(let i=0;i<n*n;i++)a.push(Math.random());return a});const oct=[[4,G(5)],[8,G(9)],[16,G(17)],[32,G(33)]];
  const smp=(g,n,u,v)=>{const X=u*n,Y=v*n,x0=Math.floor(X),y0=Math.floor(Y),fx=X-x0,fy=Y-y0,s=t=>t*t*(3-2*t),q=(i,j)=>g[((j%n+n)%n)*(n+1)+((i%n+n)%n)],a=q(x0,y0)+(q(x0+1,y0)-q(x0,y0))*s(fx),b=q(x0,y0+1)+(q(x0+1,y0+1)-q(x0,y0+1))*s(fx);return a+(b-a)*s(fy)};
- for(let j=0;j<N;j++)for(let i=0;i<N;i++){let v=0,w=.55;for(const [n,g] of oct){v+=w*smp(g,n,i/N,j/N);w*=.5}const k=Math.min(1,.35+Math.pow(Math.abs(v-.5)*2,.7)*.9);const o=(j*N+i)*4;id.data[o]=id.data[o+1]=id.data[o+2]=Math.round(255*k);id.data[o+3]=255}x.putImageData(id,0,0)}catch(_){}
+ for(let j=0;j<N;j++)for(let i=0;i<N;i++){let v=0,w=.55;for(const [n,g] of oct){v+=w*smp(g,n,i/N,j/N);w*=.5}const k=Math.min(1,.35+Math.pow(Math.abs(v-.5)*2,.7)*.9);const o=(j*N+i)*4;id.data[o]=id.data[o+1]=id.data[o+2]=0;id.data[o+3]=Math.round(255*(1-k))}x.putImageData(id,0,0)}catch(_){}
 // page de chargement : astuces + crédit
 const TIPS=["Garde le doigt sur une amélioration pour l'acheter <b>en rafale</b>.","La <b>pièce rose</b> est la seule source de boosts : attrape-la !","Toutes les <b>100 touches</b>, une frappe d'or vaut ×10.","Le bouton <b>Achat malin</b> choisit les meilleures améliorations pour toi.","Un <b>ticket</b> de mini-jeu est offert toutes les heures.","Reviens chaque jour : le <b>bonus du jour</b> grossit jusqu'au jour 7.","Accepte les <b>contrats express</b> pour gagner des éclairs.","Chaque nouveau <b>matériau</b> double tous tes gains."];
 const tip=document.createElement("div");tip.className="tip";const sm=p2.querySelector("small");(sm||p2.querySelector(".bar")).after(tip);
@@ -2809,24 +2809,25 @@ const crd=document.createElement("div");crd.className="crd";crd.innerHTML='<img 
 }catch(e){console.error(e)}})();
 </script>
 <style>
-/* --- éditeur NLK v2 : masque détouré, fumées qui envahissent l'écran */
-#ph1 .nav{width:min(78vw,40vh,330px)!important;aspect-ratio:1;margin-bottom:max(4px,1vh)!important;z-index:2;filter:brightness(0) blur(10px)}
+/* --- éditeur NLK v2 (léger en mémoire) : masque détouré, fumées qui envahissent l'écran */
+#ph1 .nav{width:min(78vw,40vh,330px)!important;aspect-ratio:1;margin-bottom:max(4px,1vh)!important;z-index:2;filter:none!important;animation:avIn2 1.1s cubic-bezier(.2,.9,.25,1) .3s forwards!important}
+@keyframes avIn2{0%{opacity:0;transform:scale(1.4)}60%{opacity:1;transform:scale(.96)}100%{opacity:1;transform:scale(1)}}
 #ph1 .nav::before,#ph1 .nav::after{display:none!important}
-#ph1 .nav picture,#ph1 .nav img{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 18px 30px #000c)}
+#ph1 .nav picture,#ph1 .nav img{display:block;width:100%;height:100%;object-fit:contain}
 #ph1 .shk{position:relative;z-index:2}
 #ph1 .ttl{z-index:3;margin-top:-6vh}
-#ph1 .smk{left:50%!important;top:38%!important;width:230vmax!important;height:230vmax!important;margin:-115vmax 0 0 -115vmax!important;opacity:0;transform:scale(.06);animation:smGrow 4.6s cubic-bezier(.35,.05,.25,1) .5s forwards!important;mix-blend-mode:normal!important;z-index:1}
-@keyframes smGrow{0%{opacity:0;transform:scale(.06) rotate(-20deg)}12%{opacity:1}100%{opacity:1;transform:scale(1) rotate(0)}}
-#ph1 .smk i{animation:smR 9s ease-in-out infinite!important;mix-blend-mode:screen}
-#ph1 .smk i:nth-child(1){background:radial-gradient(ellipse 24% 20% at 40% 41%,#ff2a2a 0,#ff2a2a00 100%)!important}
-#ph1 .smk i:nth-child(2){background:radial-gradient(ellipse 22% 22% at 60% 40%,#ff9f1a 0,#ff9f1a00 100%)!important;animation-duration:11s!important}
-#ph1 .smk i:nth-child(3){background:radial-gradient(ellipse 22% 24% at 61% 58%,#2bff4a 0,#2bff4a00 100%)!important;animation-duration:12s!important}
-#ph1 .smk i:nth-child(4){background:radial-gradient(ellipse 22% 24% at 39% 58%,#2a6bff 0,#2a6bff00 100%)!important;animation-duration:10s!important}
-#ph1 .smk i:nth-child(5){background:radial-gradient(ellipse 20% 18% at 50% 68%,#ff2ad4 0,#ff2ad400 100%)!important;animation-duration:13s!important}
-#ph1 .smk i:nth-child(6){background:radial-gradient(ellipse 16% 16% at 50% 30%,#ffd84aaa 0,#ffd84a00 100%);animation-duration:8s!important}
-#ph1 .wsp{position:absolute;left:-30%;top:-30%;width:160%;height:160%;z-index:1;mix-blend-mode:multiply;opacity:0;filter:blur(10px);animation:wspIn 4s ease-out 1.2s forwards,wspM 16s linear infinite;pointer-events:none}
-@keyframes wspIn{to{opacity:.5}}@keyframes wspM{50%{transform:translate(4%,-5%) rotate(6deg) scale(1.08)}}
-#ph1 .vg2{z-index:1;background:radial-gradient(ellipse at 50% 40%,#0000 35%,#0008 100%)!important}
+#ph1 .smk{position:absolute!important;inset:0!important;left:0!important;top:0!important;width:auto!important;height:auto!important;margin:0!important;transform-origin:50% 38%;opacity:0;transform:scale(.08);animation:smGrow 4.6s cubic-bezier(.35,.05,.25,1) .5s forwards!important;mix-blend-mode:normal!important;z-index:1;-webkit-mask:radial-gradient(farthest-corner at 50% 38%,#000 55%,#0000 100%);mask:radial-gradient(farthest-corner at 50% 38%,#000 55%,#0000 100%)}
+@keyframes smGrow{0%{opacity:0;transform:scale(.08)}12%{opacity:1}100%{opacity:1;transform:scale(1.35)}}
+#ph1 .smk i{position:absolute;inset:0;border-radius:0!important;animation:none!important;mix-blend-mode:normal!important;opacity:.9}
+#ph1 .smk i:nth-child(1){background:radial-gradient(ellipse 55% 40% at 32% 32%,#ff2a2a 0,#ff2a2a00 100%)!important}
+#ph1 .smk i:nth-child(2){background:radial-gradient(ellipse 55% 40% at 70% 30%,#ff9f1a 0,#ff9f1a00 100%)!important}
+#ph1 .smk i:nth-child(3){background:radial-gradient(ellipse 55% 40% at 72% 62%,#2bff4a 0,#2bff4a00 100%)!important}
+#ph1 .smk i:nth-child(4){background:radial-gradient(ellipse 55% 40% at 28% 62%,#2a6bff 0,#2a6bff00 100%)!important}
+#ph1 .smk i:nth-child(5){background:radial-gradient(ellipse 60% 35% at 50% 88%,#ff2ad4 0,#ff2ad400 100%)!important}
+#ph1 .smk i:nth-child(6){background:radial-gradient(ellipse 40% 25% at 50% 8%,#ffd84aaa 0,#ffd84a00 100%)!important}
+#ph1 .wsp{position:absolute;left:-15%;top:-15%;width:130%;height:130%;z-index:1;opacity:0;animation:wspIn 4s ease-out 1.2s forwards;pointer-events:none}
+@keyframes wspIn{to{opacity:.55}}
+#ph1 .vg2{z-index:1;background:radial-gradient(ellipse at 50% 40%,#0000 40%,#0007 100%)!important}
 #ph1 .nm{text-shadow:0 -1px 0 #fff8,0 3px 0 #1a1a20,0 6px 16px #000,0 0 30px #000!important}
 #ph1 .stu{text-shadow:0 2px 8px #000,0 0 14px #000;color:#fff!important}
 #ph1 .prs{color:#fff!important;text-shadow:0 2px 8px #000}
