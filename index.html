@@ -2651,5 +2651,35 @@ body.up #upsh>#shop{display:block!important;flex:1 1 0;min-height:0;overflow-y:a
 main>#tank{transition:transform .4s cubic-bezier(.22,.8,.25,1)}body.up main>#tank{transform:translateY(-9vh)}body.up #combo{opacity:0}`;document.head.append(st);
 }catch(e){console.error(e)}})();
 </script>
+<script>
+// --- appui long pour acheter en rafale
+(function(){try{let tm=null,iv=null,sx=0,sy=0,card=null,n=0,held=0;
+const stop=()=>{clearTimeout(tm);clearTimeout(iv);tm=iv=null;if(card)card.classList.remove("hold");card=null};
+const rep=()=>{if(!card||card.disabled){stop();return}held=1;card.click();n++;try{window.hap&&hap("tap")}catch(_){}iv=setTimeout(rep,Math.max(45,170-n*12))};
+const st=document.createElement("style");st.textContent=`#shop .card.hold{filter:brightness(1.15);box-shadow:0 0 0 2px #7ee8c0,0 4px 0 #05080f!important}`;document.head.append(st);
+document.addEventListener("pointerdown",e=>{const c=e.target.closest&&e.target.closest("#shop .card");if(!c||c.disabled)return;stop();card=c;n=0;held=0;sx=e.clientX;sy=e.clientY;tm=setTimeout(()=>{if(card){card.classList.add("hold");rep()}},380)},true);
+document.addEventListener("pointermove",e=>{if(card&&(Math.abs(e.clientX-sx)>10||Math.abs(e.clientY-sy)>10))stop()},true);
+["pointerup","pointercancel","pointerleave"].forEach(k=>document.addEventListener(k,()=>{const h=held;stop();if(h){const blk=ev=>{ev.stopPropagation();ev.preventDefault()};document.addEventListener("click",blk,{capture:true,once:true});setTimeout(()=>document.removeEventListener("click",blk,true),60)}},true));
+document.addEventListener("contextmenu",e=>{if(e.target.closest&&e.target.closest("#shop .card"))e.preventDefault()},true);
+const s2=document.createElement("style");s2.textContent=`#shop .card{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}`;document.head.append(s2);
+}catch(e){}})();
+// --- frappe d'or : toutes les 100 touches, une frappe vaut x10
+(function(){try{const coin=document.getElementById("coin"),tank=document.getElementById("tank");S.gk=S.gk||0;
+const st=document.createElement("style");st.textContent=`#gring{position:absolute;left:50%;top:calc(50% - 24px);width:min(calc(100cqh - 30px),99cqw,386px);height:min(calc(100cqh - 30px),99cqw,386px);transform:translate(-50%,-50%) rotate(-90deg);pointer-events:none;z-index:1}
+body.up #gring{top:calc(50% - 24px)}
+#gring circle{fill:none;stroke-width:1.8;stroke-linecap:round}#gring .bg{stroke:#ffffff14}#gring .fg{stroke:#ffd84a;filter:drop-shadow(0 0 4px #ffb02e);transition:stroke-dashoffset .15s}
+#gring.rdy .fg{stroke:#fff3a0;animation:grP .6s ease-in-out infinite alternate}@keyframes grP{to{stroke-width:3}}
+#tank .pop.gd{font-size:2.6rem!important;color:#fff8c8!important;-webkit-text-stroke:2px #8a5a00;text-shadow:0 3px 0 #5a3a00,0 0 22px #ffd84a!important;animation:popC 1.1s cubic-bezier(.2,.8,.3,1) forwards!important;text-align:center}
+#tank .pop.gd::before{content:"FRAPPE D’OR ×10";display:block;font-size:.7rem;letter-spacing:.1em;-webkit-text-stroke:0;color:#fff;text-shadow:0 1px 0 #5a3a00,0 0 6px #ffb02e;margin-bottom:2px}
+#coin.gold{animation:gldF .5s ease-out}@keyframes gldF{30%{filter:brightness(1.6) drop-shadow(0 0 30px #ffd84a)}}`;document.head.append(st);
+const R=48,C=2*Math.PI*R;tank.insertAdjacentHTML("beforeend",`<svg id="gring" viewBox="0 0 100 100"><circle class="bg" cx="50" cy="50" r="${R}"/><circle class="fg" cx="50" cy="50" r="${R}" stroke-dasharray="${C}" stroke-dashoffset="${C}"/></svg>`);
+const ring=document.getElementById("gring"),fg=ring.querySelector(".fg");
+const upd=()=>{const k=S.gk%100;fg.style.strokeDashoffset=(C*(1-k/100)).toFixed(1);ring.classList.toggle("rdy",k==99)};upd();
+coin.addEventListener("click",()=>{S.gk=(S.gk||0)+1;if(S.gk%100==0){const x=clickS()*9;gain(x);S.gkd=(S.gkd||0)+1;
+ const p=document.createElement("span"),r=tank.getBoundingClientRect();p.className="pop gd";p.textContent="+"+f(x+clickS());p.style.left=(r.width/2-60)+"px";p.style.top=(r.height/2-90)+"px";p.style.setProperty("--dx","0px");tank.append(p);setTimeout(()=>p.remove(),1100);
+ coin.classList.remove("gold");void coin.offsetWidth;coin.classList.add("gold");try{const b=coin.getBoundingClientRect();window.fxBurst&&fxBurst(b.left+b.width/2,b.top+b.height/2,18,"#ffd84a",1);window.fxWave&&fxWave(b.left+b.width/2,b.top+b.height/2,"#ffd84aaa")}catch(_){}
+ try{window.SFX&&SFX.chime([84,88,91,96,100],.05,.09)}catch(_){}try{window.hap&&hap("jackpot")}catch(_){}}upd()});
+}catch(e){console.error(e)}})();
+</script>
 </body>
 </html>
