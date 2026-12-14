@@ -2512,6 +2512,8 @@ const SONGS={
   prog2:[[-7,[41,48,53,57,60,65]],[-5,[43,50,55,59,62,67]],[-8,[40,47,52,55,59,64]],[-3,[45,52,57,60,64,69]]],
   mel:[[76,0,0,79,0,0,76,0,74,0,72,0,74,0,0,0],[72,0,0,74,0,0,76,0,0,0,79,0,76,0,0,0],[77,0,0,76,0,0,74,0,72,0,74,0,72,0,0,0],[71,0,72,0,74,0,0,79,0,0,0,0,0,0,0,0]],
   mel2:[[81,0,0,79,0,0,77,0,76,0,0,0,77,0,79,0],[79,0,0,0,74,0,0,0,76,0,77,0,79,0,0,0],[76,0,0,74,0,0,72,0,71,0,0,0,72,0,74,0],[72,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]]},
+ story:{bpm:84,prog:[[0,[48,55,60,64,67]],[-5,[43,50,55,59,62]],[-3,[45,52,57,60,64]],[-7,[41,48,53,57,60]]],
+  mel:[[72,0,0,0,76,0,74,0,72,0,0,0,67,0,0,0],[71,0,0,0,74,0,72,0,71,0,0,0,67,0,0,0],[69,0,0,0,72,0,76,0,79,0,0,0,76,0,0,0],[77,0,76,0,74,0,72,0,74,0,0,0,0,0,0,0]]},
  load:{bpm:112,prog:[[2,[50,57,62,66,69]],[-3,[45,52,57,61,64]],[-1,[47,54,59,62,66]],[-5,[43,50,55,59,62]]],
   mel:[[74,0,0,76,78,0,81,0,0,0,78,0,76,0,74,0],[73,0,0,74,76,0,81,0,0,0,0,0,76,0,0,0],[74,0,76,0,78,0,79,0,81,0,83,0,81,0,78,0],[79,0,0,78,76,0,74,0,76,0,0,0,0,0,0,0]]},
  game:{bpm:132,prog:[[-3,[45,52,57,60,64]],[-7,[41,48,53,57,60]],[0,[48,55,60,64,67]],[-5,[43,50,55,59,62]]],
@@ -2529,6 +2531,12 @@ const playStep=(t)=>{const sg=SONGS[song],sp=60/sg.bpm/4,bar=Math.floor(step/16)
   if(full&&!brk){if(st==0||st==8)kick(t,.55);if(st==4||st==12)snare(t,.13);if(st%2==0||hot)noise(t,.03,st%4==2?.05:.025,MB,"highpass",8000)}
   const ml=(sec==1||sec==3?sg.mel2:sg.mel)[bi][st];if(ml&&sec!=0&&!brk){osc("square",hz(ml+k),t,sp*3.2,.045,MB,.01,2200,.35,.3);osc("triangle",hz(ml+k+12),t,sp*2,.03,MB,.01,4000,.3)}
   if(sec==0&&bar%8>=4&&st%4==0&&!brk){const m=chord[2+(st/4)%3]+24;osc("sine",hz(m),t,.6,.04,MB,.01,0,.6,.4)}
+ }else if(song=="story"){const half=bar%8>=4;
+  if(st==0)chord.slice(1).forEach((m,j)=>{osc("sawtooth",hz(m),t,sp*16,.016,MB,.6,900+j*120,.6);osc("triangle",hz(m+12),t,sp*16,.012,MB,.8,0,.5)});
+  if(st==0||st==8)osc("sine",hz(root),t,sp*7,.22,MB,.02,300);
+  {const ar=[0,2,4,2,1,3,4,3],m=chord[1+ar[(st/2|0)%8]%4]+12;if(st%2==0)osc("triangle",hz(m),t,.5,.045,MB,.002,2800,.4,.35)}
+  const ml=sg.mel[bi][st];if(ml&&half){osc("sine",hz(ml),t,sp*5,.07,MB,.01,0,.5,.35);osc("triangle",hz(ml+12),t,sp*2,.02,MB,.01,0,.4)}
+  if(half&&(st==4||st==12))noise(t,.08,.03,MB,"bandpass",3000,1.5);
  }else if(song=="load"){const half=bar%8>=4;
   if(st==0)chord.slice(1).forEach((m,j)=>{osc("sawtooth",hz(m),t,sp*15.5,.026,MB,.08,1300+j*200,.45);osc("sawtooth",hz(m)*1.005,t,sp*15.5,.02,MB,.1,1100,.35)});
   if(st%2==0)osc("sawtooth",hz(root+(st%8==6?12:0)),t,sp*1.7,.12,MB,.004,650);
@@ -2548,8 +2556,8 @@ const snare=(t,v)=>{const f=noise(t,.16,v,MB,"bandpass",1900,.8);osc("triangle",
 const sched=()=>{if(!on||!run())return;MB.gain.setTargetAtTime(mvol(),A.currentTime,.3);if(mvol()==0){nt=0;return}
  if(nt<A.currentTime)nt=A.currentTime+.06;
  while(nt<A.currentTime+.3){if(step%16==0&&pend){song=pend;pend=null;step=0}playStep(nt);nt+=60/SONGS[song].bpm/4;step++}};
-const want=()=>{const i=document.getElementById("intro");if(i&&i.isConnected)return "load";return document.querySelector("#fgm,#fum,#ffo")?"game":"main"};
-setInterval(()=>{if(!on)return;const w=want();if(w!=song&&w!=pend){if(w=="game"||song=="load"){song=w;step=0;pend=null;nt=0}else pend=w}tr=song=="load"?0:KEYS[(S.p||0)%KEYS.length];sched()},90);
+const want=()=>{const i=document.getElementById("intro");if(i&&i.isConnected)return "load";if(document.getElementById("story"))return "story";return document.querySelector("#fgm,#fum,#ffo")?"game":"main"};
+setInterval(()=>{if(!on)return;const w=want();if(w!=song&&w!=pend){if(w=="game"||song=="load"||w=="story"||song=="story"){song=w;step=0;pend=null;nt=0}else pend=w}tr=song=="load"?0:KEYS[(S.p||0)%KEYS.length];sched()},90);
 const startM=()=>{if(on)return;on=1;try{window.stopLaunch&&stopLaunch()}catch(_){}};
 let didEd=0;
 const editorSting=()=>{if(!S.snd||!ctx()||!run())return;const t=A.currentTime+.03;
@@ -2868,7 +2876,7 @@ const mouths={happy:`<path d="M-8,8 Q0,15 8,8" fill="none" stroke="${O}" stroke-
 const eyes=f=>{const big=f=="shock",ry=big?6:5,py=f=="sad"?1:0;return [-8,8].map(x=>`<ellipse cx="${x}" cy="-2" rx="${big?5:4}" ry="${ry}" fill="#fff" stroke="${O}" stroke-width="1.6"/><circle cx="${x+(f=="det"?1:0)}" cy="${-1+py}" r="${big?2:2.4}" fill="${O}"/>`).join("")};
 const head=(w,f)=>{const c=CH[w]||CH.villager;let h="";
  if(w=="masque")return `<path d="M-33,22 Q-36,-34 0,-40 Q36,-34 33,22 Q20,30 0,30 Q-20,30 -33,22Z" fill="#15151c" stroke="${O}" stroke-width="3"/><path d="M-19,-18 Q0,-30 19,-18 Q22,6 12,18 Q0,26 -12,18 Q-22,6 -19,-18Z" fill="#ecebe6" stroke="${O}" stroke-width="2.5"/><path d="M-15,-4 Q-9,-10 -3,-4 Q-9,0 -15,-4Z M3,-4 Q9,-10 15,-4 Q9,0 3,-4Z" fill="#111"/><path d="M-6,-24 L-3,-18 L0,-25 L3,-18 L6,-24 L5,-15 L-5,-15Z" fill="#222"/><path d="M-10,-12 L-6,-7 L-8,2 M9,3 L5,10 L7,16 M0,6 L1,14" stroke="#555" stroke-width="1.2" fill="none"/>`;
- h+=`<circle cx="0" cy="0" r="24" fill="${SKIN}" stroke="${O}" stroke-width="3"/>`;
+ h+=`<circle cx="0" cy="0" r="24" fill="${SKIN}" stroke="${O}" stroke-width="3"/><path d="M-20,8 Q-4,24 14,16 Q4,22 -8,20Z" fill="#d9a57a" opacity=".55"/><circle cx="-13" cy="8" r="4.5" fill="#ff8a8a" opacity=".35"/><circle cx="13" cy="8" r="4.5" fill="#ff8a8a" opacity=".35"/><path d="M-1,1 Q2,6 -2,7" fill="none" stroke="#b07a55" stroke-width="2" stroke-linecap="round"/>`;
  if(c.extra=="bald"){}else if(w=="lina")h+=`<path d="M-25,-2 Q-27,-30 0,-28 Q27,-30 25,-2 Q18,-18 0,-18 Q-14,-18 -25,-2Z" fill="${c.hair}" stroke="${O}" stroke-width="3"/><path d="M22,-12 Q40,-6 34,22 Q30,8 24,2Z" fill="${c.hair}" stroke="${O}" stroke-width="3"/>`;
  else if(w=="nolan")h+=`<path d="M-25,-4 L-22,-22 L-14,-17 L-10,-30 L-2,-20 L4,-31 L9,-20 L17,-27 L18,-16 L26,-18 L24,-4 Q14,-14 0,-14 Q-14,-14 -25,-4Z" fill="${c.hair}" stroke="${O}" stroke-width="3" stroke-linejoin="round"/>`;
  else h+=`<path d="M-25,-4 Q-25,-28 0,-27 Q25,-28 25,-4 Q14,-15 0,-15 Q-14,-15 -25,-4Z" fill="${c.hair}" stroke="${O}" stroke-width="3"/>`;
@@ -2881,7 +2889,7 @@ const head=(w,f)=>{const c=CH[w]||CH.villager;let h="";
  if(c.extra=="crown")h+=`<path d="M-18,-20 L-20,-40 L-9,-30 L0,-44 L9,-30 L20,-40 L18,-20Z" fill="#ffd84a" stroke="${O}" stroke-width="3" stroke-linejoin="round"/><path d="M-24,-6 Q-26,-26 0,-26 Q26,-26 24,-6 Q22,10 26,24 L-26,24 Q-22,10 -24,-6Z" fill="#3a2410" stroke="${O}" stroke-width="2.5" transform="translate(0,0)" opacity="0"/>`;
  return h};
 const POSE={idle:[[-30,-58],[30,-58]],wave:[[-30,-58],[38,-150]],point:[[-30,-58],[72,-104]],cheer:[[-38,-152],[38,-152]],think:[[-30,-58],[6,-118]],hold:[[-16,-80],[16,-80]],cross:[[14,-86],[-14,-86]],shock:[[-28,-128],[28,-128]],fist:[[-30,-58],[30,-146]],give:[[-30,-58],[60,-86]]};
-const ch=(o)=>{const w=o.w,c=CH[w]||CH.villager,s=(o.s||1)*(c.small?.72:1)*1.02,x=o.x,g=o.y!=null?o.y:290,f=o.f||"neutral",pz=POSE[o.p||"idle"]||POSE.idle;
+const ch=(o)=>{if(o.z){o=Object.assign({},o,{s:2.3,y:o.y!=null?o.y:505})}const w=o.w,c=CH[w]||CH.villager,s=(o.s||1)*(c.small?.72:1)*1.02,x=o.x,g=o.y!=null?o.y:290,f=o.f||"neutral",pz=POSE[o.p||"idle"]||POSE.idle;
  let b="";const cloak=!!c.cloak;
  const arm=(sx,hx,hy)=>`<path d="M${sx},-104 Q${(sx+hx)/2+(hx>0?6:-6)},${(hy-104)/2-6} ${hx},${hy}" stroke="${O}" stroke-width="16" fill="none" stroke-linecap="round"/><path d="M${sx},-104 Q${(sx+hx)/2+(hx>0?6:-6)},${(hy-104)/2-6} ${hx},${hy}" stroke="${cloak?c.cloak:c.shirt}" stroke-width="11" fill="none" stroke-linecap="round"/><circle cx="${hx}" cy="${hy}" r="7" fill="${w=="masque"?"#ecebe6":SKIN}" stroke="${O}" stroke-width="2.5"/>`;
  if(cloak){b+=`<path d="M-24,-112 Q-34,-40 -40,0 L40,0 Q34,-40 24,-112 Q0,-120 -24,-112Z" fill="${c.cloak}" stroke="${O}" stroke-width="3"/>`;if(w=="queen")b+=`<path d="M-20,-108 L0,-60 L20,-108" fill="none" stroke="#ffd84a" stroke-width="3"/>`}
@@ -2893,7 +2901,8 @@ const ch=(o)=>{const w=o.w,c=CH[w]||CH.villager,s=(o.s||1)*(c.small?.72:1)*1.02,
  if(c.extra=="scarf")b+=`<path d="M-16,-114 Q0,-106 16,-114 L14,-104 Q0,-98 -14,-104Z" fill="#d23b3b" stroke="${O}" stroke-width="2.5"/><path d="M8,-106 L16,-84 L8,-86Z" fill="#d23b3b" stroke="${O}" stroke-width="2"/>`;
  if(o.hold)b+=`<g transform="translate(${(pz[0][0]+pz[1][0])/2},${Math.min(pz[0][1],pz[1][1])-14})">${o.hold}</g>`;
  b+=`<g transform="translate(0,-134)">${head(w,f)}</g>`;
- return `<g transform="translate(${x},${g}) scale(${o.flip?-s:s},${s})">${b}</g>`};
+ const sh=o.z?"":`<ellipse cx="${x}" cy="${g+2}" rx="${40*s}" ry="${7*s}" fill="#000" opacity=".28"/>`;
+ return sh+`<g transform="translate(${x},${g}) scale(${o.flip?-s:s},${s})">${b}</g>`};
 // ---------- accessoires
 const coin=(c,r=14)=>`<circle r="${r}" fill="${c}" stroke="${O}" stroke-width="3"/><circle r="${r*.68}" fill="none" stroke="#fff8" stroke-width="2"/><path d="M${r*.12},${-r*.55} L${-r*.3},${r*.08} L${0},${r*.08} L${-r*.12},${r*.55} L${r*.3},${-r*.08} L${0},${-r*.08}Z" fill="#ffd84a" stroke="${O}" stroke-width="1.5"/>`;
 const PR={
@@ -2937,16 +2946,17 @@ const bubble=(t,x,y,w,tx,ty,think)=>{const L=wrap(t,Math.floor((w-18)/7.1)),h=L.
  return {h,svg:`<g>${think?"":tail}<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${think?h/2:14}" fill="#fff" stroke="${O}" stroke-width="3"/>${think?tail:""}${L.map((l,i)=>`<text x="${x+w/2}" y="${y+21+i*16}" text-anchor="middle" font-family="Nunito,system-ui,sans-serif" font-weight="800" font-size="13.5" fill="${O}">${esc(l)}</text>`).join("")}</g>`}};
 const caption=(t)=>{const L=wrap(t,48),h=L.length*15+12;return {h,svg:`<g><rect x="8" y="8" width="${Math.min(384,Math.max(...L.map(l=>l.length))*7.2+24)}" height="${h}" fill="#ffe27a" stroke="${O}" stroke-width="3"/>${L.map((l,i)=>`<text x="20" y="${26+i*15}" font-family="Nunito,system-ui,sans-serif" font-weight="800" font-style="italic" font-size="12.5" fill="${O}">${esc(l)}</text>`).join("")}</g>`}};
 const sfx=(t,x,y,c)=>`<g transform="translate(${x},${y}) rotate(-10)"><path d="${Array.from({length:16},(_,k)=>{const a=k/16*6.283,r=k%2?34:58;return (k?"L":"M")+(Math.cos(a)*r*1.5).toFixed(1)+","+(Math.sin(a)*r).toFixed(1)}).join("")}Z" fill="#ffd84a" stroke="${O}" stroke-width="3"/><text x="0" y="10" text-anchor="middle" font-family="Nunito,system-ui,sans-serif" font-weight="900" font-size="30" fill="${c||"#e5314f"}" stroke="${O}" stroke-width="2">${esc(t)}</text></g>`;
-const bdPanel=(P,mc)=>{let g=(BG[P.bg]||BG.street)(mc);
+const bdPanel=(P,mc)=>{let g=(BG[P.bg]||BG.street)(mc)+"<!--FO-->";
  if(P.fx=="lines")g+=`<g opacity=".5">${Array.from({length:24},(_,k)=>{const a=k/24*6.283;return `<line x1="${200+Math.cos(a)*120}" y1="${150+Math.sin(a)*90}" x2="${200+Math.cos(a)*300}" y2="${150+Math.sin(a)*240}" stroke="#fff" stroke-width="${2+k%3}"/>`}).join("")}</g>`;
  (P.pr||[]).forEach(p=>{const f=PR[p[0]];if(f)g+=f(p[1],p[2],p[3]||mc)});
  (P.c||[]).forEach(c=>g+=ch(c));
  let y=P.cap?caption(P.cap):null,top=8;if(y){g+=y.svg;top=y.h+16}
  const says=P.say||[];says.forEach((sa,i)=>{const sp=P.c&&P.c[sa[0]],n=says.length,w=n>1?Math.min(220,Math.max(150,sa[1].length*4)):Math.min(300,Math.max(150,sa[1].length*6.5));
-  const hx=sp?sp.x:200,s=(sp&&sp.s||1)*1.02*((CH[sp&&sp.w]||{}).small?.72:1),hy=sp?(sp.y!=null?sp.y:290)-162*s:140;let x=Math.max(6,Math.min(394-w,hx-w/2));if(n>1)x=i==0?Math.max(6,Math.min(hx-w/2,394-w-60)):Math.min(394-w,Math.max(hx-w/2,66));
+  const zz=sp&&sp.z,hx=sp?sp.x:200,s=(zz?2.3:(sp&&sp.s||1))*1.02*((CH[sp&&sp.w]||{}).small?.72:1),hy=sp?(sp.y!=null?sp.y:(zz?505:290))-(zz?150:162)*s:140;let x=Math.max(6,Math.min(394-w,hx-w/2));if(n>1)x=i==0?Math.max(6,Math.min(hx-w/2,394-w-60)):Math.min(394-w,Math.max(hx-w/2,66));
   const b=bubble(sa[1],x,top,w,hx,hy,sa[2]=="think");g+=b.svg;top+=b.h+8});
  if(P.sfx)g+=sfx(P.sfx[0],P.sfx[1],P.sfx[2],P.sfx[3]);
- return `<svg class="bdp" viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">${g}<rect width="400" height="300" fill="url(#bdht)" opacity=".18"/><rect x="1.5" y="1.5" width="397" height="297" fill="none" stroke="${O}" stroke-width="5"/></svg>`};
+ const fo=P.fx=="focus"?`<g opacity=".55">${Array.from({length:36},(_,k)=>{const a=k/36*6.283;return `<path d="M${200+Math.cos(a)*150},${150+Math.sin(a)*120} L${200+Math.cos(a+.05)*400},${150+Math.sin(a+.05)*400} L${200+Math.cos(a-.05)*400},${150+Math.sin(a-.05)*400}Z" fill="#fff"/>`}).join("")}</g>`:"";
+ return `<svg class="bdp" viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="bdl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".12"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".25"/></linearGradient><radialGradient id="bdv" cx=".5" cy=".5" r=".75"><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".28"/></radialGradient></defs>${g.replace("<!--FO-->",fo)}<rect width="400" height="300" fill="url(#bdl)"/><rect width="400" height="300" fill="url(#bdv)"/><rect width="400" height="300" fill="url(#bdht)" opacity=".09"/><rect x="1.5" y="1.5" width="397" height="297" fill="none" stroke="${O}" stroke-width="5"/></svg>`};
 // ---------- le scénario (20 usines, une par matériau)
 const N="nolan",LI="lina",KR="krall",MQ="masque",EM="emile";
 const STORY=[
@@ -3052,6 +3062,32 @@ const STORY=[
   o:{bg:"sky",c:[{w:MQ,x:200,f:"neutral",p:"give"}],say:[[0,"Le masque est à toi. La Guilde NLK a un nouveau gardien."]]},
   fin:{bg:"sky",fx:"lines",c:[{w:MQ,x:200,f:"neutral",p:"cheer"}],cap:"Élias devint le gardien du masque. Et la forge ne s’arrêta jamais. FIN… pour l’instant.",say:[[0,"Une pièce à la fois, le monde change."]]}}
 ];
+
+// ---------- cases supplémentaires : gros plans et dialogues
+const E="nolan",Z=(w,x,f,p,o)=>Object.assign({w,x,f,p:p||"idle",z:1},o||{});
+const XTRA={
+0:[[1,{bg:"night",fx:"focus",cap:"Ses économies : trois pièces.",c:[Z(E,200,"sad","hold",{hold:PR.coins(0,0,"#3a3a40")})],say:[[0,"Avec ça, je tiens une semaine. Peut-être deux."]]}],[4,{bg:"attic",c:[Z(E,140,"det","think")],say:[[0,"NLK… Qui peut bien signer comme ça ?","think"]]}]],
+1:[[1,{bg:"workshop",cap:"Toute la nuit, Élias frappe.",c:[{w:E,x:130,f:"det",p:"fist"}],pr:[["press",300,270]],say:[[0,"Encore une… et encore une !"]],sfx:["TAC TAC",310,110]}],[4,{bg:"street",c:[{w:"villager",x:120,f:"grin",p:"give"},{w:E,x:290,f:"shock",p:"shock",flip:1}],say:[[0,"Finalement, j’en prends dix !"],[1,"DIX ?!"]]}]],
+2:[[2,{bg:"factory",fx:"focus",c:[Z(LI,200,"det","point")],say:[[0,"Les gens frappent trop fort. La précision, c’est tout."]]}],[4,{bg:"factory",c:[{w:LI,x:130,f:"happy",p:"give"},{w:E,x:280,f:"happy",p:"give",flip:1}],say:[[0,"Associés ?"],[1,"Associés."]]}]],
+3:[[1,{bg:"port",cap:"Les premières caisses partent par bateau.",c:[{w:"worker",x:100,f:"happy",p:"hold",hold:PR.sack(0,20)},{w:"worker",x:300,f:"grin",p:"wave",flip:1}],say:[[1,"Direction la capitale !"]]}],[4,{bg:"night",fx:"focus",c:[Z(E,200,"angry","think")],say:[[0,"Krall… je ne me laisserai pas faire."]]}]],
+4:[[1,{bg:"night",fx:"focus",cap:"Un souvenir.",c:[Z(E,200,"sad","idle")],say:[[0,"« Tu es renvoyé, Élias. » Je ne l’ai jamais oublié."]]}],[4,{bg:"factory",c:[{w:"worker",x:130,f:"grin",p:"give"},{w:E,x:280,f:"happy",p:"wave",flip:1}],say:[[0,"Merci, patron. Ma famille mangera ce soir."],[1,"C’est vous qui faites tourner l’usine."]]}]],
+5:[[2,{bg:"night",fx:"focus",c:[Z(KR,200,"grin","cross")],say:[[0,"Personne ne résiste à un sac d’or."]]}],[4,{bg:"factory",c:[{w:E,x:200,f:"det",p:"fist"}],pr:[["fire",60,280],["press",340,280]],say:[[0,"Une pièce parfaite. Rien de moins."]],sfx:["CLANG",300,110]}]],
+6:[[1,{bg:"city",fx:"lines",c:[{w:"kid",x:110,f:"grin",p:"cheer"},{w:"villager",x:300,f:"grin",p:"cheer",flip:1}],say:[[0,"Vive les pièces d’Élias !"]]}],[4,{bg:"night",fx:"focus",c:[Z(E,200,"sad","idle")],say:[[0,"Grand-père… pardon. J’ai tout perdu."]]}]],
+7:[[2,{bg:"factory",fx:"focus",c:[Z(LI,200,"grin","fist")],say:[[0,"Et cette fois, j’ai prévu des extincteurs !"]]}],[4,{bg:"night",c:[{w:MQ,x:300,f:"neutral",p:"idle",flip:1,s:.8}],cap:"Sur un toit, quelqu’un observe.",say:[[0,"Bien. Il ne renonce pas.","think"]]}]],
+8:[[1,{bg:"office",c:[{w:LI,x:140,f:"det",p:"point"},{w:E,x:300,f:"neutral",p:"think",flip:1}],say:[[0,"Trois montagnes, deux tunnels. On y va !"]]}],[3,{bg:"mountain",fx:"focus",c:[Z(E,200,"det","fist")],say:[[0,"Plein gaz !"]],sfx:["TCHOU!",320,240]}]],
+9:[[1,{bg:"desert",fx:"focus",c:[Z(E,200,"sad","think")],say:[[0,"Si on ne trouve rien, on perd tout."]]}],[4,{bg:"mine",c:[{w:LI,x:280,f:"shock",p:"point",flip:1},{w:E,x:110,f:"det",p:"hold",hold:PR.mask(0,0)}],say:[[0,"Ce masque… c’est le même que sur les lettres !"]]}]],
+10:[[2,{bg:"jungle",fx:"focus",c:[Z(LI,200,"shock","shock")],say:[[0,"Ne lâche pas ma main !"]]}],[4,{bg:"jungle",c:[{w:E,x:130,f:"grin",p:"cheer"},{w:LI,x:280,f:"grin",p:"cheer",flip:1}],say:[[0,"On a eu chaud !"],[1,"Plus jamais de temple !"]]}]],
+11:[[1,{bg:"palace",fx:"focus",c:[Z("queen",200,"happy","idle")],say:[[0,"On dit que vos pièces chantent quand on les lance."]]}],[4,{bg:"night",fx:"focus",c:[Z(KR,200,"angry","fist")],say:[[0,"Ce gamin va tout me prendre…"]]}]],
+12:[[1,{bg:"sea",c:[{w:LI,x:130,f:"det",p:"point"},{w:E,x:290,f:"shock",p:"idle",flip:1}],say:[[0,"Les casques tiennent deux heures. Pas une minute de plus."]]}],[4,{bg:"sea",fx:"focus",c:[Z(E,200,"det","think")],say:[[0,"Le monastère violet… le Masque m’attend.","think"]]}]],
+13:[[2,{bg:"night",fx:"focus",c:[Z(MQ,200,"neutral","idle")],say:[[0,"Ton grand-père aussi est monté jusqu’ici."]]}],[4,{bg:"mountain",c:[{w:"monk",x:200,f:"happy",p:"wave"}],say:[[0,"La Forge céleste ne s’ouvre qu’au vrai forgeron."]]}]],
+14:[[1,{bg:"workshop",c:[{w:"worker",x:130,f:"sad",p:"shock"},{w:E,x:290,f:"shock",p:"idle",flip:1}],say:[[0,"Patron… l’atelier a été fouillé !"]]}],[4,{bg:"night",fx:"focus",c:[Z(E,200,"angry","fist")],say:[[0,"Tiens bon, Lina. J’arrive."]],sfx:["GRRR",320,240]}]],
+15:[[1,{bg:"volcano",fx:"focus",c:[Z(LI,200,"det","cross")],say:[[0,"Élias viendra. Il vient toujours."]]}],[4,{bg:"volcano",fx:"focus",c:[Z(KR,200,"sad","idle")],say:[[0,"Pourquoi… pourquoi c’est toujours lui qui gagne ?"]]}]],
+16:[[1,{bg:"mine",c:[{w:LI,x:130,f:"sad",p:"think"},{w:E,x:290,f:"det",p:"idle",flip:1}],say:[[0,"Mes machines n’y arrivent pas."],[1,"Alors ce sera à la main."]]}],[4,{bg:"mine",fx:"focus",c:[Z(MQ,200,"neutral","idle")],say:[[0,"Voilà. Tu es prêt."]]}]],
+17:[[1,{bg:"ruins",fx:"focus",c:[Z(E,200,"shock","shock")],say:[[0,"Cette fresque… c’est le visage de grand-père !"]]}],[4,{bg:"ruins",c:[{w:LI,x:130,f:"happy",p:"give"},{w:E,x:290,f:"sad",p:"idle",flip:1}],say:[[0,"Il serait fier de toi, tu sais."]]}]],
+18:[[1,{bg:"night",fx:"focus",c:[Z(KR,200,"sad","think")],say:[[0,"J’ai tout perdu par jalousie."]]}],[4,{bg:"factory",c:[{w:LI,x:120,f:"angry",p:"cross"},{w:E,x:290,f:"happy",p:"idle",flip:1}],say:[[0,"Tu es sûr de toi ?"],[1,"Tout le monde mérite une deuxième frappe."]]}]],
+19:[[1,{bg:"sky",fx:"focus",c:[Z(LI,200,"happy","idle")],say:[[0,"Quoi qu’il arrive… je suis fière de toi."]]}],[4,{bg:"sky",fx:"lines",c:[{w:E,x:200,f:"shock",p:"shock"}],pr:[["bigcoin",200,120,"#f4f0ff"]],say:[[0,"Elle… brille comme une étoile !"]],sfx:["!!!",330,240,"#2f5fa8"]}]]
+};
+Object.keys(XTRA).forEach(k=>{const p=STORY[k].p.slice();XTRA[k].slice().sort((a,b)=>b[0]-a[0]).forEach(([pos,P])=>p.splice(Math.min(pos,p.length),0,P));STORY[k].p=p});
 // ---------- missions
 const VAL={k:()=>S.k,nb:()=>S.nb||0,b:()=>S.b||0,cr:()=>S.cr||0,gk:()=>S.gkd||0,ct:()=>S.ctw||0,all:()=>S.all};
 const st=()=>{S.sty=S.sty||{r:{},b:{},g:{},dn:{}};const y=S.sty;if(!y.dn){y.dn={};for(let i=0;i<(y.d||0);i++)y.dn[i]=1}return y};const nd=()=>Object.keys(st().dn).length;
@@ -3107,7 +3143,7 @@ const mapHtml=()=>{const y=st(),H=top0+NS*SP+60;let d="",d2="";for(let i=0;i<NS;
   h+=`<button class="nd ${s} ${i==S.p?"cur":""}" data-i="${i}" style="left:${p.x}%;top:${p.y-32}px;--m:${m}"><span class="cn">${ic}${fac(m)}${(s=="new"||s=="ready")?`<i class="bd2">!</i>`:""}</span><b>${i+1}. ${c.t}</b><small>${T[i][0]} · gains ×${f(2**i)}${s=="done"?" · ✓":s=="ready"?" · mission accomplie !":s=="new"?" · nouveau chapitre":s=="run"?" · mission en cours":""}</small>${i==S.p+1?`<span class="nxp"><u style="width:${Math.min(100,100*S.t/goal()).toFixed(1)}%"></u></span><small class="nxt">${f(S.t)} / ${f(goal())}</small>`:""}</button>`});
  const hp=pos(Math.min(S.p,NS-1));h+=`<svg class="hero" viewBox="-40 -180 80 190" style="left:${hp.x}%;top:${hp.y}px">${ch({w:"nolan",x:0,y:0,s:1.05,f:"happy",p:"wave"})}</svg></div>`;return h};
 const close=()=>{if(root){root.remove();root=null}try{draw()}catch(_){}};
-const open=()=>{if(root)return;root=document.createElement("div");root.id="story";root.innerHTML=`<div class="sh"><button class="bk" aria-label="Retour">✕</button><b>La Forge d’Élias<small></small></b><span style="width:40px"></span></div><div class="sb"></div>`;document.body.append(root);root.querySelector(".bk").onclick=()=>{if(mode=="map")close();else showMap()};showMap();try{window.swSnd&&swSnd()}catch(_){}};
+const open=()=>{if(root&&root.isConnected)return;root=document.createElement("div");root.id="story";root.innerHTML=`<div class="sh"><button class="bk" aria-label="Retour">✕</button><b>La Forge d’Élias<small></small></b><span style="width:40px"></span></div><div class="sb"></div>`;document.body.append(root);root.querySelector(".bk").onclick=()=>{if(mode=="map")close();else showMap()};showMap();try{window.swSnd&&swSnd()}catch(_){}};
 const hdr=()=>{root.querySelector(".sh small").textContent=`${T[S.p][0]} ×${f(2**S.p)} · histoire ${nd()}/${NS} · +${3*nd()} % gains`};
 const showMap=()=>{mode="map";hdr();root.querySelector(".bk").textContent="✕";const sb=root.querySelector(".sb");sb.innerHTML=mapHtml();const p=pos(Math.min(S.p,NS-1));requestAnimationFrame(()=>{sb.scrollTop=Math.max(0,p.y-sb.clientHeight*.55)});
  sb.querySelectorAll(".nd").forEach(b=>b.onclick=()=>{const i=+b.dataset.i,s=stateOf(i);if(s=="mat"){try{toast("Atteins le matériau "+T[i][0]+" pour ouvrir cette usine")}catch(_){}return}openCh(i)})};
