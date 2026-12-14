@@ -1471,7 +1471,7 @@ function tut(){if(S.tut||document.getElementById("tutO"))return;let k=0,tc=0;con
  const end=()=>{S.tut=1;coin&&coin.removeEventListener("click",onTap);removeEventListener("resize",rs);o.classList.add("out");setTimeout(()=>o.remove(),300);try{window.saveNow()}catch(e){}};
  o.querySelector(".sk").onclick=end;bk.onclick=()=>{if(k>0){k--;show()}};nx.onclick=()=>{if(TS[k].tap)return;if(++k>=TS.length)end();else show()};show()}
 window.tutStart=()=>{S.tut=0;view!==""&&0;const p=document.getElementById("panel");if(p)p.hidden=true;document.body.classList.remove("pg");tut()};
-const boot=setInterval(()=>{const i=document.getElementById("intro");if(i&&!i.classList.contains("out"))return;if(i&&document.body.contains(i)&&getComputedStyle(i).opacity>.05)return;clearInterval(boot);setTimeout(()=>{away();if(!window.__away&&!document.getElementById("awy"))tut()},600)},400);
+const boot=setInterval(()=>{const i=document.getElementById("intro");if(i&&!i.classList.contains("out"))return;if(i&&document.body.contains(i)&&getComputedStyle(i).opacity>.05)return;clearInterval(boot);setTimeout(()=>{away();if(!window.__away&&!document.getElementById("awy")){if(window.openingCin&&!S.tut&&!S.cin1)openingCin(()=>tut());else tut()}},600)},400);
 // --- mini-jeu Frappe éclair
 const CD=6*60000,fe=document.createElement("button");fe.id="fe";document.getElementById("acts")?.append(fe);
 const feTick=()=>{const l=(S.fe||0)+CD-Date.now();fe.textContent=l>0?"⚡ Frappe "+Math.floor(Math.ceil(l/1000)/60)+":"+String(Math.ceil(l/1000)%60).padStart(2,"0"):"⚡ Frappe";fe.classList.toggle("rd",l<=0)};setInterval(feTick,1000);feTick();
@@ -2561,7 +2561,7 @@ const snare=(t,v)=>{const f=noise(t,.16,v,MB,"bandpass",1900,.8);osc("triangle",
 const sched=()=>{if(!on||!run())return;MB.gain.setTargetAtTime(mvol(),A.currentTime,.3);if(mvol()==0){nt=0;return}
  if(nt<A.currentTime)nt=A.currentTime+.06;
  while(nt<A.currentTime+.3){if(step%16==0&&pend){song=pend;pend=null;step=0}playStep(nt);nt+=60/SONGS[song].bpm/4;step++}};
-const want=()=>{const i=document.getElementById("intro");if(i&&i.isConnected)return "load";if(document.getElementById("story"))return "story";return document.querySelector("#fgm,#fum,#ffo")?"game":"main"};
+const want=()=>{const i=document.getElementById("intro");if(i&&i.isConnected)return "load";if(document.getElementById("story")||document.getElementById("opc"))return "story";return document.querySelector("#fgm,#fum,#ffo")?"game":"main"};
 setInterval(()=>{if(!on)return;const w=want();if(w!=song&&w!=pend){if(w=="game"||song=="load"||w=="story"||song=="story"){song=w;step=0;pend=null;nt=0}else pend=w}tr=song=="load"?0:KEYS[(S.p||0)%KEYS.length];sched()},90);
 const startM=()=>{if(on)return;on=1;try{window.stopLaunch&&stopLaunch()}catch(_){}};
 let didEd=0;
@@ -3247,7 +3247,7 @@ const _pS=panel;panel=function(){if(view=="p"){view="";_pS.apply(this,arguments)
 let lastP=S.p;setInterval(()=>{if(S.p>lastP&&S.p<NS){const c=STORY[S.p];setTimeout(()=>{try{toast("Nouvelle usine : "+c.t+" ! Un chapitre t’attend dans Histoire")}catch(_){}},3200)}lastP=S.p},1000);
 mbt.onclick=e=>{e.stopPropagation();open()};
 const mb=()=>{if(root&&mode=="map"){const tp=root.querySelector(".top"),k=topCard();if(tp.dataset.k!==k){tp.dataset.k=k;tp.innerHTML=k}}const n=alerts();const t=n?n+" chapitre"+(n>1?"s":"")+" à lire ou terminer":T[S.p][0]+" · gains ×"+f(2**S.p)+" · histoire "+nd()+"/"+NS;const sm=mbt.querySelector("small");if(sm.textContent!==t)sm.textContent=t;mbt.classList.toggle("nd2",n>0);if(root&&mode=="map"){hdr();const u=root.querySelector(".nxp u"),x=root.querySelector(".nxt");if(u)u.style.width=Math.min(100,100*S.t/goal()).toFixed(1)+"%";if(x)x.textContent=storyGate()?f(S.t)+" / "+f(goal()):"🔒 Termine le chapitre "+(S.p+1)}};mb();
-window.storyOpen=open;window.storyTitle=i=>STORY[Math.min(i,NS-1)].t;window.storyOpenCh=i=>{open();setTimeout(()=>{try{openCh(Math.min(i,NS-1))}catch(_){}},80)};
+window.storyOpen=open;window.storyPanelsSvg=i=>{const c=STORY[i];return [...c.p,c.o].map(P=>bdPanel(P,T[i][1]))};window.storyMarkRead=i=>{const y=st();if(y.dn[i])return;y.dn[i]=1;y.r[i]=1;S.g+=2+i;try{relBonus()}catch(_){}};window.storyTitle=i=>STORY[Math.min(i,NS-1)].t;window.storyOpenCh=i=>{open();setTimeout(()=>{try{openCh(Math.min(i,NS-1))}catch(_){}},80)};
 }catch(e){console.error(e)}})();
 
 </script>
@@ -3404,20 +3404,48 @@ const coinSvg=(c,crack)=>`<svg viewBox="-60 -60 120 120"><circle r="54" fill="${
 const facSvg=c=>{let w="";let k=0;for(let r=0;r<2;r++)for(let i=0;i<9;i++){w+=`<rect class="wn" x="${40+i*36}" y="${70+r*22}" width="14" height="12" rx="2" fill="#ffe27a" style="animation-delay:${(2.9+k*.06).toFixed(2)}s"/>`;k++}
  return `<svg viewBox="0 0 400 140" preserveAspectRatio="xMidYMax meet"><path d="M20,140 V60 L70,80 V60 L120,80 V60 L170,80 V60 L220,80 V30 H245 V80 L280,60 V20 H305 V60 L340,40 V140Z" fill="color-mix(in srgb,${c} 35%,#0b0b16)" stroke="#000" stroke-width="3"/>${w}<g><circle class="sm" cx="232" cy="20" r="14" fill="#fff" style="animation-delay:3s"/><circle class="sm" cx="292" cy="10" r="16" fill="#fff" style="animation-delay:3.6s"/><circle class="sm" cx="236" cy="10" r="12" fill="#fff" style="animation-delay:4.2s"/></g><rect y="136" width="400" height="4" fill="#000"/></svg>`};
 const playSfx=()=>{try{const S2=window.SFX;if(!S2)return;S2.fanfare&&setTimeout(()=>S2.fanfare(),1250);S2.chime&&setTimeout(()=>S2.chime([84,88,91,96,100,103],.09,.08),2200);S2.cascade&&setTimeout(()=>S2.cascade(9,79),3100)}catch(_){}};
-window.lvUp=p=>{const i=Math.min(p,T.length-1),m=T[i],o0=T[Math.max(0,i-1)];document.getElementById("lvu")?.remove();const o=document.createElement("div");o.id="lvu";o.className="cin";o.style.setProperty("--c",m[1]);
+window.lvUp=(p,cb)=>{const i=Math.min(p,T.length-1),m=T[i],o0=T[Math.max(0,i-1)],first=i==0;document.getElementById("lvu")?.remove();const o=document.createElement("div");o.id="lvu";o.className="cin";o.style.setProperty("--c",m[1]);
  const name=m[0].toUpperCase();let letters="";[...name].forEach((ch,k)=>letters+=`<i style="animation-delay:${(2.3+k*.07).toFixed(2)}s">${ch}</i>`);
  let shards="";for(let k=0;k<22;k++){const a=k/22*6.283+Math.random()*.3,d=140+Math.random()*180;shards+=`<i class="sh" style="--o:${o0[1]};--x:${(Math.cos(a)*d).toFixed(0)}px;--y:${(Math.sin(a)*d).toFixed(0)}px;--r:${(Math.random()*720-360).toFixed(0)}deg"></i>`}
  let sparks="";for(let k=0;k<26;k++)sparks+=`<i class="sp" style="--l:${(Math.random()*100).toFixed(1)}%;--d:${(2.2+Math.random()*2).toFixed(2)}s;--w:${(1.4+Math.random()*2.5).toFixed(2)}s"></i>`;
  const ttl=(window.storyTitle&&window.storyTitle(i))||"";const un=UNL[i];
- o.innerHTML=`<div class="bg"></div><div class="ry"></div>${sparks}<div class="old">${coinSvg(o0[1],1)}</div>${shards}<div class="nw">${coinSvg(m[1],0)}</div><div class="fac">${facSvg(m[1])}</div>
- <div class="tx"><small>USINE ${i+1} DÉBLOQUÉE</small><b>${letters}</b><span class="mu">Tous tes gains ×${f(2**i)}</span></div>
- <div class="inf"><div class="chp">${ttl?`<span>📖 Chapitre ${i+1} : ${ttl}</span>`:""}${un?`<span>🔓 ${un}</span>`:""}<span>🏺 Nouvelle relique</span></div><div class="bt"><button class="b1">📖 Lire le chapitre</button><button class="b2">Continuer</button></div></div>
+ o.innerHTML=`<div class="bg"></div><div class="ry"></div>${sparks}${first?"":`<div class="old">${coinSvg(o0[1],1)}</div>${shards}`}<div class="nw">${coinSvg(m[1],0)}</div><div class="fac">${facSvg(m[1])}</div>
+ <div class="tx"><small>${first?"TA PREMIÈRE USINE":"USINE "+(i+1)+" DÉBLOQUÉE"}</small><b>${letters}</b><span class="mu">${first?"La forge est ouverte !":"Tous tes gains ×"+f(2**i)}</span></div>
+ <div class="inf"><div class="chp">${first?`<span>📖 Chapitre 1 lu · +3 % de gains</span><span>🎯 Remplis la barre pour ouvrir l’usine 2</span>`:`${ttl?`<span>📖 Chapitre ${i+1} : ${ttl}</span>`:""}${un?`<span>🔓 ${un}</span>`:""}<span>🏺 Nouvelle relique</span>`}</div><div class="bt">${first?`<button class="b2">Commencer ▸</button>`:`<button class="b1">📖 Lire le chapitre</button><button class="b2">Continuer</button>`}</div></div>
  <div class="bars"></div><div class="fl"></div><span class="skp">TOUCHE POUR PASSER</span>`;
  document.body.append(o);playSfx();try{if(S.vib&&navigator.vibrate)navigator.vibrate([60,80,40,40,120,60,200])}catch(_){}
  let done=0;const fin=()=>{if(done)return;done=1;o.classList.add("end");const sk=o.querySelector(".skp");sk&&sk.remove()};setTimeout(fin,4400);
- const close=fn=>{o.style.transition="opacity .35s";o.style.opacity=0;setTimeout(()=>{o.remove();fn&&fn()},350)};
+ const close=fn=>{o.style.transition="opacity .35s";o.style.opacity=0;setTimeout(()=>{o.remove();fn&&fn();cb&&cb()},350)};
  o.addEventListener("click",e=>{const b=e.target.closest("button");if(!done&&!b){fin();return}if(b&&b.classList.contains("b1"))close(()=>window.storyOpenCh&&storyOpenCh(i));else if(b)close()});
 };
+}catch(e){console.error(e)}})();
+</script>
+<script>
+// ================= CINÉMATIQUE D’OUVERTURE (première partie) =================
+(function(){try{
+const st=document.createElement("style");st.textContent=`#opc{position:fixed;inset:0;bottom:calc(0px - var(--gap,0px));z-index:9350;background:#000;overflow:hidden;font-family:Nunito,system-ui,sans-serif;color:#fff;animation:cnIn .5s ease-out}
+#opc::before,#opc::after{content:"";position:absolute;left:0;right:0;height:10vh;background:#000;z-index:5}#opc::before{top:0}#opc::after{bottom:0}
+#opc .ttl{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:0 24px;transition:opacity .8s}
+#opc .ttl small{font:800 .8rem Nunito,system-ui,sans-serif;letter-spacing:.45em;text-indent:.45em;color:#9a9aa8;opacity:0;animation:upI .9s ease-out .3s forwards}
+#opc .ttl b{font:700 clamp(1.6rem,8vw,2.2rem)/1.2 "Cinzel","Didot","Georgia",serif;letter-spacing:.06em;opacity:0;animation:upI 1.1s ease-out .8s forwards}
+#opc .pn{position:absolute;left:50%;top:50%;width:min(94vw,520px);transform:translate(-50%,-50%);opacity:0;transition:opacity .7s ease}
+#opc .pn.on{opacity:1}
+#opc .pn .kb{animation:kb 5s ease-out forwards;transform-origin:var(--ox,50%) var(--oy,50%)}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.08)}}
+#opc .pn svg{display:block;width:100%;height:auto;border-radius:4px;box-shadow:0 20px 60px #000}
+#opc .dots{position:absolute;left:0;right:0;bottom:calc(10vh + 14px);display:flex;justify-content:center;gap:6px;z-index:6}
+#opc .dots i{width:8px;height:8px;border-radius:50%;background:#ffffff33;transition:.3s}#opc .dots i.on{background:#ffd84a;width:22px;border-radius:5px}
+#opc .skp{position:absolute;top:calc(10vh + 10px);right:14px;z-index:6;border:0;background:#ffffff1a;color:#fff;font:800 .8rem Nunito,system-ui,sans-serif;padding:7px 12px;border-radius:12px;box-shadow:none}
+#opc .hint{position:absolute;left:0;right:0;bottom:calc(10vh + 34px);text-align:center;font:800 .72rem Nunito,system-ui,sans-serif;letter-spacing:.2em;color:#ffffff66;z-index:6}`;document.head.append(st);
+window.openingCin=cb=>{let pans=[];try{pans=window.storyPanelsSvg(0)}catch(_){}
+ const o=document.createElement("div");o.id="opc";o.innerHTML=`<div class="ttl"><small>FERBOURG · AUJOURD’HUI</small><b>La Forge d’Élias</b></div>${pans.map(p=>`<div class="pn"><div class="kb">${p}</div></div>`).join("")}<div class="dots">${pans.map(()=>"<i></i>").join("")}</div><button class="skp">Passer ›</button><div class="hint">TOUCHE POUR CONTINUER</div>`;document.body.append(o);
+ const P=[...o.querySelectorAll(".pn")],D=[...o.querySelectorAll(".dots i")],T0=o.querySelector(".ttl");let k=-1,tm=null,ended=0;
+ const ox=["35%","70%","40%","60%","50%","45%"];
+ const go=()=>{clearTimeout(tm);if(ended)return;if(k==-1)T0.style.opacity=0;if(k>=0)P[k].classList.remove("on");k++;if(k>=P.length){end();return}
+  P[k].style.setProperty("--ox",ox[k%ox.length]);const kb=P[k].querySelector(".kb");kb.style.animation="none";void kb.offsetWidth;kb.style.animation="";P[k].classList.add("on");D.forEach((d,j)=>d.classList.toggle("on",j==k));try{window.pocSnd&&pocSnd()}catch(_){}tm=setTimeout(go,4800)};
+ const end=()=>{if(ended)return;ended=1;clearTimeout(tm);try{window.storyMarkRead&&storyMarkRead(0)}catch(_){}S.cin1=1;try{window.saveNow()}catch(_){}o.style.transition="opacity .6s";o.style.opacity=0;setTimeout(()=>{o.remove();try{window.lvUp(0,cb)}catch(_){cb&&cb()}},600)};
+ o.addEventListener("click",e=>{if(e.target.closest(".skp")){end();return}go()});
+ tm=setTimeout(go,2600)};
 }catch(e){console.error(e)}})();
 </script>
 </body>
