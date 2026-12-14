@@ -698,7 +698,7 @@ const loop=t=>{if(!gold.hidden){const W=innerWidth,H=innerHeight,z=gold.offsetWi
 // --- barre d’actions : boost, cadeau du jour, quantité
 const acts=document.createElement("div");acts.id="acts";
 const gift=document.createElement("button");gift.id="gift";gift.textContent="🎁 Cadeau";gift.hidden=true;
-const GCD=3600000,gLeft=()=>(S.gt||0)+GCD-Date.now(),mmss=l=>{const t=Math.ceil(l/1000),h=Math.floor(t/3600),m=Math.floor(t%3600/60),x=t%60;return (h?h+":"+String(m).padStart(2,"0"):m)+":"+String(x).padStart(2,"0")};
+const GCD=15*60000,gLeft=()=>(S.gt||0)+GCD-Date.now(),mmss=l=>{const t=Math.ceil(l/1000),h=Math.floor(t/3600),m=Math.floor(t%3600/60),x=t%60;return (h?h+":"+String(m).padStart(2,"0"):m)+":"+String(x).padStart(2,"0")};
 const gTick=()=>{const l=gLeft(),w=l>0,t=w?"🎁 "+mmss(l):"🎁 Cadeau";gift.classList.toggle("wt",w);if(gift.textContent!==t)gift.textContent=t};gift.hidden=false;gTick();
 gift.onclick=()=>{const l=gLeft();if(l>0){try{toast("Prochain cadeau dans "+mmss(l))}catch(e){}return}S.gt=Date.now();S.gd=day(new Date());openChest("Cadeau !");gTick();try{window.saveNow()}catch(e){}};
 $("tank").after(acts);acts.append(qb,gift);
@@ -1682,12 +1682,12 @@ function startFf(){if(document.getElementById("ffo"))return;
 // --- tickets de mini-jeux (un type par jeu)
 const TKR=30*60000,TKM=12,TK=[{k:"fe",ic:"⚡",n:"Frappe",c:"#ffd84a"},{k:"fu",ic:"🧩",n:"Fusion",c:"#7ed3ff"},{k:"ff",ic:"🔨",n:"Reliques",c:"#ff8a3d"},{k:"tw",ic:"🗼",n:"Tour",c:"#ff5a6e"}];if(S.tk&&typeof S.tk=="object"&&S.tk.tw==null)S.tk.tw=2;
 if(typeof S.tk!="object"||!S.tk){const n=typeof S.tk=="number"?S.tk:2;S.tk={fe:n,fu:n,ff:n,tw:n};S.tkt=Date.now()}
-const tkTot=()=>TK.reduce((a,t)=>a+(S.tk[t.k]||0),0),tkRnd=()=>{const UL={fe:1,fu:2,ff:3,tw:4},L=TK.filter(t=>(S.p||0)>=UL[t.k]);if(!L.length)return "fe";return L[Math.floor(Math.random()*L.length)].k};
+const tkTot=()=>TK.reduce((a,t)=>a+(S.tk[t.k]||0),0),tkRnd=()=>{const UL={fe:1,fu:2,ff:3,tw:4},L=TK.filter(t=>(S.p||0)>=UL[t.k]);if(!L.length)return null;return L[Math.floor(Math.random()*L.length)].k};
 const tkI=k=>tkH(k);
 let tkNew=[];
-const tkRegen=()=>{const n=Date.now();S.tkt=S.tkt||n;if(tkTot()>=TKM){S.tkt=n;return}while(tkTot()<TKM&&n-S.tkt>=TKR){{const k=tkRnd();S.tk[k]=(S.tk[k]||0)+1;tkNew.push(k)}S.tkt+=TKR}if(tkTot()>=TKM)S.tkt=n;
+const tkRegen=()=>{const n=Date.now();S.tkt=S.tkt||n;if(tkTot()>=TKM){S.tkt=n;return}while(tkTot()<TKM&&n-S.tkt>=TKR){{const k=tkRnd();if(!k){S.tkt=n;break}S.tk[k]=(S.tk[k]||0)+1;tkNew.push(k)}S.tkt+=TKR}if(tkTot()>=TKM)S.tkt=n;
  if(tkNew.length){const c={};tkNew.forEach(k=>c[k]=(c[k]||0)+1);tkNew=[];try{toast("Ticket offert : "+Object.keys(c).map(k=>"+"+c[k]+" "+TK.find(t=>t.k==k).n).join(", "))}catch(_){}}};
-window.addTickets=(k,q=1)=>{const kk=k=="rnd"?tkRnd():k;S.tk[kk]=(S.tk[kk]||0)+q;try{gmUpd()}catch(e){}return TK.find(t=>t.k==kk).n};
+window.addTickets=(k,q=1)=>{const UL={fe:1,fu:2,ff:3,tw:4};let kk=k=="rnd"?tkRnd():k;if(kk&&(S.p||0)<UL[kk])kk=tkRnd();if(!kk)return "";S.tk[kk]=(S.tk[kk]||0)+q;try{gmUpd()}catch(e){}return TK.find(t=>t.k==kk).n};
 ["fe","fu","ffb"].forEach(id=>{const e=document.getElementById(id);if(e)e.style.display="none"});
 const gmb=document.createElement("button");gmb.id="gmb";document.getElementById("acts")?.append(gmb);
 const mmss2=l=>{const t=Math.max(0,Math.ceil(l/1000));return Math.floor(t/60)+":"+String(t%60).padStart(2,"0")};
@@ -3667,7 +3667,7 @@ const ts=document.createElement("style");ts.textContent=`#tutO .tc{width:min(92v
 const FEAT=[
  {k:"pink",p:0,s:null,ic:"\u{1F496}",t:"La pièce rose",d:"De temps en temps, une pièce rose apparaît : touche-la vite ! Elle donne une pluie de pièces ou une ruée vers l’or."},
  {k:"prod",p:1,s:"#dock [data-d=up]",ic:"🏭",t:"Onglet Usine",d:"Ta forge s’agrandit : cabanon, chalet, garage… Ils produisent des pièces chaque seconde, même quand tu ne frappes pas."},
- {k:"gift",p:1,s:"#gift",ic:"🎁",t:"Le cadeau",d:"Toutes les heures, fais tourner la roue du cadeau. Reviens aussi chaque jour pour le bonus du jour !"},
+ {k:"gift",p:1,s:"#gift",ic:"🎁",t:"Le cadeau",d:"Toutes les 15 minutes, fais tourner la roue du cadeau. Reviens aussi chaque jour pour le bonus du jour !"},
  {k:"mg",p:1,s:"#dock [data-d=gm]",ic:"🎮",t:"Les mini-jeux",d:"Chaque jeu rapporte quelque chose d’unique : éclairs, pièces, reliques ou outils. Un nouveau jeu s’ouvre à chaque usine."},
  {k:"bonus",p:2,s:"#dock [data-d=up]",ic:"💡",t:"Les inventions de Lina",d:"Dans Améliorer : des inventions qui se paient en éclairs. Les éclairs se gagnent uniquement à Frappe éclair."},
  {k:"rel",p:3,s:"#dock [data-d=rel]",ic:"🏺",t:"Les reliques",d:"Les objets de l’ancienne Guilde. On les gagne uniquement à la Forge des reliques (usine 4) : équipe-les et fusionne les doublons."},
@@ -5980,5 +5980,5 @@ const rep=t=>{const n=heroName();if(n=="Élias")return t;const v=VOW.test(n);ret
 const fixNode=nd=>{if(nd.nodeType==3){if(nd.nodeValue&&/Élias|ÉLIAS/.test(nd.nodeValue)){const r=rep(nd.nodeValue);if(r!==nd.nodeValue)nd.nodeValue=r}return}if(nd.nodeType!=1||nd.id=="hname")return;const tc=nd.textContent;if(!tc||!/Élias|ÉLIAS/.test(tc))return;const w=document.createTreeWalker(nd,NodeFilter.SHOW_TEXT);let x;while(x=w.nextNode())if(/Élias|ÉLIAS/.test(x.nodeValue)){const r=rep(x.nodeValue);if(r!==x.nodeValue)x.nodeValue=r}};
 new MutationObserver(ms=>{if(heroName()=="Élias")return;for(const m of ms){if(m.type=="characterData")fixNode(m.target);else m.addedNodes.forEach(fixNode)}}).observe(document.body,{childList:true,subtree:true,characterData:true});
 const once=()=>{if(heroName()!="Élias")fixNode(document.body)};setInterval(once,3000);
-}catch(e){console.warn(e)}})();</script></body>
+}catch(e){console.warn(e)}})();</script><script>(()=>{const UL={fe:1,fu:2,ff:3,tw:4};const san=()=>{try{if(!S.tk||typeof S.tk!="object")return;S.tkS=S.tkS||{};if(!S.tkC){S.tkC=1;for(const k in UL)if((S.tk[k]||0)>12)S.tk[k]=3}for(const k in UL){if((S.p||0)<UL[k]){S.tk[k]=0}else if(!S.tkS[k]){S.tkS[k]=1;S.tk[k]=Math.max(S.tk[k]||0,2)}}}catch(_){}};san();setInterval(san,1000)})();</script></body>
 </html>
