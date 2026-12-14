@@ -2793,11 +2793,14 @@ const st=document.createElement("style");st.textContent=`
 #ph2 .crd img{width:24px;height:24px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px #ffffff33}
 #ph2 .go.on{background:linear-gradient(#ffd84a,#ff9f1c)!important;color:#14205a!important;border-color:#fff3!important;box-shadow:0 5px 0 #7a4a00,0 0 30px #ffd84a99!important;text-shadow:none}`;document.head.append(st);
 // page éditeur
-p1.innerHTML=`<div class="smk"><i></i><i></i><i></i><i></i><i></i></div><div class="vg2"></div>
-<div class="shk"><div class="nav"><div class="im"><img alt="NLK" src="nlk-studio.jpg"></div></div></div>
-<div class="ttl"><svg class="cr" viewBox="0 0 64 40"><path d="M6 34 L2 10 L18 22 L32 4 L46 22 L62 10 L58 34 Z" fill="#e9e9ee" stroke="#111" stroke-width="2" stroke-linejoin="round"/><circle cx="2" cy="10" r="3" fill="#e9e9ee"/><circle cx="32" cy="4" r="3" fill="#e9e9ee"/><circle cx="62" cy="10" r="3" fill="#e9e9ee"/><rect x="6" y="33" width="52" height="5" rx="1" fill="#e9e9ee" stroke="#111" stroke-width="1.5"/></svg>
-<div class="nm"><s></s>NLK<s></s></div><div class="stu">STUDIO</div><div class="prs">présente</div></div>`;
-const img=p1.querySelector("img");img.onerror=()=>{img.remove();p1.querySelector(".im").insertAdjacentHTML("beforeend",'<div class="fb">NLK</div>')};
+p1.innerHTML=`<div class="smk"><i></i><i></i><i></i><i></i><i></i><i></i></div><canvas class="wsp"></canvas><div class="vg2"></div>
+<div class="shk"><div class="nav"><picture><source srcset="nlk-mask.webp" type="image/webp"><img alt="NLK" src="nlk-mask.png"></picture></div></div>
+<div class="ttl"><div class="nm"><s></s>NLK<s></s></div><div class="stu">STUDIO</div><div class="prs">présente</div></div>`;
+const img=p1.querySelector("img");img.onerror=()=>{img.closest("picture").remove();p1.querySelector(".nav").insertAdjacentHTML("beforeend",'<div class="fb">NLK</div>')};
+// volutes de fumée : texture de bruit générée une fois
+try{const cv=p1.querySelector(".wsp"),N=160;cv.width=cv.height=N;const x=cv.getContext("2d"),id=x.createImageData(N,N);const G=(n=>{const a=[];for(let i=0;i<n*n;i++)a.push(Math.random());return a});const oct=[[4,G(5)],[8,G(9)],[16,G(17)],[32,G(33)]];
+ const smp=(g,n,u,v)=>{const X=u*n,Y=v*n,x0=Math.floor(X),y0=Math.floor(Y),fx=X-x0,fy=Y-y0,s=t=>t*t*(3-2*t),q=(i,j)=>g[((j%n+n)%n)*(n+1)+((i%n+n)%n)],a=q(x0,y0)+(q(x0+1,y0)-q(x0,y0))*s(fx),b=q(x0,y0+1)+(q(x0+1,y0+1)-q(x0,y0+1))*s(fx);return a+(b-a)*s(fy)};
+ for(let j=0;j<N;j++)for(let i=0;i<N;i++){let v=0,w=.55;for(const [n,g] of oct){v+=w*smp(g,n,i/N,j/N);w*=.5}const k=Math.min(1,.35+Math.pow(Math.abs(v-.5)*2,.7)*.9);const o=(j*N+i)*4;id.data[o]=id.data[o+1]=id.data[o+2]=Math.round(255*k);id.data[o+3]=255}x.putImageData(id,0,0)}catch(_){}
 // page de chargement : astuces + crédit
 const TIPS=["Garde le doigt sur une amélioration pour l'acheter <b>en rafale</b>.","La <b>pièce rose</b> est la seule source de boosts : attrape-la !","Toutes les <b>100 touches</b>, une frappe d'or vaut ×10.","Le bouton <b>Achat malin</b> choisit les meilleures améliorations pour toi.","Un <b>ticket</b> de mini-jeu est offert toutes les heures.","Reviens chaque jour : le <b>bonus du jour</b> grossit jusqu'au jour 7.","Accepte les <b>contrats express</b> pour gagner des éclairs.","Chaque nouveau <b>matériau</b> double tous tes gains."];
 const tip=document.createElement("div");tip.className="tip";const sm=p2.querySelector("small");(sm||p2.querySelector(".bar")).after(tip);
@@ -2805,5 +2808,28 @@ let ti=Math.floor(Math.random()*TIPS.length);const showT=()=>{tip.style.opacity=
 const crd=document.createElement("div");crd.className="crd";crd.innerHTML='<img alt="" src="nlk-studio.jpg" onerror="this.remove()"><span>NLK STUDIO</span>';p2.append(crd);
 }catch(e){console.error(e)}})();
 </script>
+<style>
+/* --- éditeur NLK v2 : masque détouré, fumées qui envahissent l'écran */
+#ph1 .nav{width:min(78vw,40vh,330px)!important;aspect-ratio:1;margin-bottom:max(4px,1vh)!important;z-index:2;filter:brightness(0) blur(10px)}
+#ph1 .nav::before,#ph1 .nav::after{display:none!important}
+#ph1 .nav picture,#ph1 .nav img{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 18px 30px #000c)}
+#ph1 .shk{position:relative;z-index:2}
+#ph1 .ttl{z-index:3;margin-top:-6vh}
+#ph1 .smk{left:50%!important;top:38%!important;width:230vmax!important;height:230vmax!important;margin:-115vmax 0 0 -115vmax!important;opacity:0;transform:scale(.06);animation:smGrow 4.6s cubic-bezier(.35,.05,.25,1) .5s forwards!important;mix-blend-mode:normal!important;z-index:1}
+@keyframes smGrow{0%{opacity:0;transform:scale(.06) rotate(-20deg)}12%{opacity:1}100%{opacity:1;transform:scale(1) rotate(0)}}
+#ph1 .smk i{animation:smR 9s ease-in-out infinite!important;mix-blend-mode:screen}
+#ph1 .smk i:nth-child(1){background:radial-gradient(ellipse 24% 20% at 40% 41%,#ff2a2a 0,#ff2a2a00 100%)!important}
+#ph1 .smk i:nth-child(2){background:radial-gradient(ellipse 22% 22% at 60% 40%,#ff9f1a 0,#ff9f1a00 100%)!important;animation-duration:11s!important}
+#ph1 .smk i:nth-child(3){background:radial-gradient(ellipse 22% 24% at 61% 58%,#2bff4a 0,#2bff4a00 100%)!important;animation-duration:12s!important}
+#ph1 .smk i:nth-child(4){background:radial-gradient(ellipse 22% 24% at 39% 58%,#2a6bff 0,#2a6bff00 100%)!important;animation-duration:10s!important}
+#ph1 .smk i:nth-child(5){background:radial-gradient(ellipse 20% 18% at 50% 68%,#ff2ad4 0,#ff2ad400 100%)!important;animation-duration:13s!important}
+#ph1 .smk i:nth-child(6){background:radial-gradient(ellipse 16% 16% at 50% 30%,#ffd84aaa 0,#ffd84a00 100%);animation-duration:8s!important}
+#ph1 .wsp{position:absolute;left:-30%;top:-30%;width:160%;height:160%;z-index:1;mix-blend-mode:multiply;opacity:0;filter:blur(10px);animation:wspIn 4s ease-out 1.2s forwards,wspM 16s linear infinite;pointer-events:none}
+@keyframes wspIn{to{opacity:.5}}@keyframes wspM{50%{transform:translate(4%,-5%) rotate(6deg) scale(1.08)}}
+#ph1 .vg2{z-index:1;background:radial-gradient(ellipse at 50% 40%,#0000 35%,#0008 100%)!important}
+#ph1 .nm{text-shadow:0 -1px 0 #fff8,0 3px 0 #1a1a20,0 6px 16px #000,0 0 30px #000!important}
+#ph1 .stu{text-shadow:0 2px 8px #000,0 0 14px #000;color:#fff!important}
+#ph1 .prs{color:#fff!important;text-shadow:0 2px 8px #000}
+</style>
 </body>
 </html>
