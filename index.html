@@ -3416,7 +3416,7 @@ const bdPlay=(i,o={})=>{const c=STORY[i];if(!c)return;const all=[...c.p,c.o].con
  const end=()=>{if(ended)return;ended=1;clearTimeout(at);clearTimeout(tt);segs.forEach(u=>u.style.width="100%");nxa.classList.remove("on");hn.style.opacity=0;
   if(o.onEnd){close(o.onEnd);return}
   let rw="";if(!done){const x=Math.max(100,.08*goal());rw=[`+${f(x)} \u{1FA99}`,"+3 % de gains pour toujours"].map((t,k)=>`<span style="animation-delay:${(.5+k*.15).toFixed(2)}s">${t}</span>`).join("");try{finish(i)}catch(e){console.error(e)}}
-  const ec=document.createElement("div");ec.className="ec";ec.innerHTML=`<small>${done?"FIN DU CHAPITRE":"CHAPITRE TERMINÉ"}</small><b>${c.t}</b>${rw?`<div class="rw">${rw}</div>`:"<div></div>"}<button class="b1">Retour à la carte ▸</button>${done?`<button class="b2">↻ Revoir</button>`:""}`;R.append(ec);try{conv(ec)}catch(_){}
+  const ec=document.createElement("div");ec.className="ec";ec.innerHTML=`<small>${done?"FIN DU CHAPITRE":"CHAPITRE TERMINÉ"}</small><b>${c.t}</b>${rw?`<div class="rw">${rw}</div>`:"<div></div>"}<button class="b1">${root&&root.isConnected?"Retour à la carte ▸":"Continuer ▸"}</button>${done?`<button class="b2">↻ Revoir</button>`:""}`;R.append(ec);try{conv(ec)}catch(_){}
   ec.querySelector(".b1").onclick=e=>{e.stopPropagation();close(()=>{try{if(root&&root.isConnected)showMap()}catch(_){}})};const b2=ec.querySelector(".b2");if(b2)b2.onclick=e=>{e.stopPropagation();R.remove();bdPlay(i,o)}};
  R.addEventListener("click",e=>{if(e.target.closest(".ec"))return;const bt=e.target.closest("button");
   if(bt&&bt.classList.contains("au")){S.bdAuto=auto()?0:1;setAu();if(auto()&&!typing&&started&&!ended)ready(10);return}
@@ -3548,7 +3548,7 @@ const apply=()=>{const th=document.querySelectorAll("#themes button");lockEl(th[
  if(typeof cards!="undefined")cards.forEach((c,i)=>{const lk=locked(i);let hide=lk&&tabLk(i)&&i<23;c.classList.toggle("hd2",hide);c.classList.toggle("lk3",lk&&!hide)})};
 setInterval(apply,400);apply();
 // ---- annonces de déblocage
-const busy=()=>{const i=$$("#intro");if(i&&i.isConnected)return 1;return !S.tut||["tutO","rpop","lvu","dly","story","utip","gmp","rlt","awy","chest","fum","fgm","ffo"].some(id=>{const e=document.getElementById(id);return e&&e.isConnected&&!e.hidden&&getComputedStyle(e).display!="none"})};
+const busy=()=>{const i=$$("#intro");if(i&&i.isConnected)return 1;return !S.tut||["tlx","tutO","rpop","lvu","lvx","lvx2","dly","story","bdc","utip","gmp","rlt","awy","chest","fum","fgm","ffo","g3fu","g3ff","g3tw","tlcd","tlrv","tlp","tld","boss","eg","nm"].some(id=>{const e=document.getElementById(id);return e&&e.isConnected&&!e.hidden&&getComputedStyle(e).display!="none"})};
 const show=f=>{const o=document.createElement("div");o.id="utip";o.innerHTML=`<div class="uh"></div><div class="uc"><span class="ub2">🔓 NOUVEAU</span><div class="ui">${f.ic}</div><h3>${f.t}</h3><p>${f.d}</p><button>Compris !</button></div>`;document.body.append(o);
  const h=o.querySelector(".uh"),c=o.querySelector(".uc"),el=f.s&&$$(f.s),r=el&&el.getBoundingClientRect();
  if(r&&r.width){const pd=8;h.style.cssText=`left:${r.left-pd}px;top:${r.top-pd}px;width:${r.width+pd*2}px;height:${r.height+pd*2}px`;const low=r.top+r.height/2>innerHeight/2;c.style.top=low?"calc(env(safe-area-inset-top,0px) + 70px)":"auto";c.style.bottom=low?"auto":"calc(env(safe-area-inset-bottom,0px) + 40px)"}else{h.classList.add("none");c.style.top="50%";c.style.transform="translate(-50%,-50%)"}
@@ -4012,7 +4012,7 @@ const canScroll=el=>{for(let e=el;e&&e!==document.body&&e!==document.documentEle
 document.addEventListener("touchmove",e=>{if(e.touches.length>1){e.preventDefault();return}if(e.target.closest&&e.target.closest("input[type=range]"))return;if(!canScroll(e.target))e.preventDefault()},{passive:false});
 
 // ---------- 6. une seule fenêtre à la fois
-const AP=["rpop","utip","dly","awy","tlrv"],BL=["intro","tutO","lvx","lvx2","lvu","story","bdc","opc","gmp","rlt","chest","fum","fgm","ffo","boss","eg","nm","pfb","g3fu","g3ff","g3tw","tlcd","tlp","tld","dvp"];
+const AP=["rpop","utip","dly","awy","tlrv"],BL=["intro","tlx","tutO","lvx","lvx2","lvu","story","bdc","opc","gmp","rlt","chest","fum","fgm","ffo","boss","eg","nm","pfb","g3fu","g3ff","g3tw","tlcd","tlp","tld","dvp"];
 const qs=document.createElement("style");qs.textContent=`.qhold{display:none!important}`;document.head.append(qs);
 const vis=e=>e&&e.isConnected&&!e.hidden&&!e.classList.contains("qhold")&&getComputedStyle(e).display!="none";
 const anyBlock=()=>BL.some(id=>vis($(id)))||AP.some(id=>vis($(id)));
@@ -4020,6 +4020,7 @@ const held=[];
 new MutationObserver(ms=>{for(const m of ms)for(const n of m.addedNodes){if(n.nodeType!==1||!AP.includes(n.id))continue;const other=BL.some(id=>vis($(id)))||AP.some(id=>id!==n.id&&vis($(id)))||document.querySelectorAll("#"+n.id).length>1;if(other){n.classList.add("qhold");held.push(n)}}}).observe(document.body,{childList:true});
 let ntP=0;
 setInterval(()=>{for(let k=held.length-1;k>=0;k--)if(!held[k].isConnected)held.splice(k,1);
+ if(BL.some(id=>vis($(id))))AP.forEach(id=>{const e=$(id);if(vis(e)){e.classList.add("qhold");if(!held.includes(e))held.unshift(e)}});
  const busy=anyBlock();
  if(!busy&&held.length){const e=held.shift();e.classList.remove("qhold")}
  try{if(busy&&!ntP&&!NTbusy){NTbusy=1;ntP=1}else if(!busy&&ntP){ntP=0;NTbusy=0;NTrun()}}catch(_){}},250);
@@ -4780,7 +4781,7 @@ window.startFu=function(){if(document.getElementById("g3fu"))return;
  const C=7,R=8,DUR=60000,best=S.fub||0,NT=6,NM=NMAT();
  const o=document.createElement("div");o.id="g3fu";o.className="g3";document.body.append(o);
  head(o,"Fusion de pièces","🪙");
- const col=document.createElement("div");col.className="g3col";col.innerHTML=Array.from({length:NM},(_,k)=>`<img src="${coinImg(k,"g")}" data-k="${k}" alt="">`).join("");o.append(col);
+ const col=document.createElement("div");col.className="g3col";col.innerHTML=Array.from({length:NM},(_,k)=>`<img src="${coinImg(k)}" data-k="${k}" alt="">`).join("");o.append(col);
  const info=document.createElement("div");info.className="g3inf";info.innerHTML=`Aligne 3 pièces identiques. Chaque palier fait apparaître une pièce plus précieuse !`;o.append(info);
  const wrap=document.createElement("div");wrap.className="g3bw";const bd=document.createElement("div");bd.className="g3bd";wrap.append(bd);o.append(wrap);
  const lvl=document.createElement("div");lvl.className="g3lv";lvl.innerHTML=`<small>Prochaine pièce</small><img class="g3nx"><span class="g3pb"><u></u></span>`;o.append(lvl);
@@ -4789,9 +4790,9 @@ window.startFu=function(){if(document.getElementById("g3fu"))return;
  const TH=k=>Math.round(260*1.32**k);// points pour faire monter la gamme
  const rnd=()=>base+Math.floor(Math.random()*NT);
  const cs=()=>bd.clientWidth/C;
- const mk=(r,c,v,from)=>{const e=document.createElement("img");e.className="g3p";e.src=coinImg(v,"g");e.draggable=false;const t={r,c,v,e};place(t,from==null?r:from);bd.append(e);if(from!=null)requestAnimationFrame(()=>requestAnimationFrame(()=>place(t,r)));return t};
+ const mk=(r,c,v,from)=>{const e=document.createElement("img");e.className="g3p";e.src=coinImg(v);e.draggable=false;const t={r,c,v,e};place(t,from==null?r:from);bd.append(e);if(from!=null)requestAnimationFrame(()=>requestAnimationFrame(()=>place(t,r)));return t};
  const place=(t,r)=>{const s=cs();t.e.style.width=t.e.style.height=(s*.9)+"px";t.e.style.transform=`translate(${t.c*s+s*.05}px,${(r==null?t.r:r)*s+s*.05}px)`};
- const setV=(t,v)=>{t.v=v;t.e.src=coinImg(v,"g")};
+ const setV=(t,v)=>{t.v=v;t.e.src=coinImg(v)};
  const at=(r,c)=>r>=0&&r<R&&c>=0&&c<C?g[r][c]:null;
  const init=()=>{bd.style.height=(cs()*R)+"px";for(let r=0;r<R;r++){g[r]=[];for(let c=0;c<C;c++){let v;do{v=rnd()}while((c>=2&&g[r][c-1].v==v&&g[r][c-2].v==v)||(r>=2&&g[r-1][c].v==v&&g[r-2][c].v==v));g[r][c]=mk(r,c,v)}}};
  const findM=()=>{const m=new Set(),lines=[];
@@ -4799,10 +4800,10 @@ window.startFu=function(){if(document.getElementById("g3fu"))return;
   for(let c=0;c<C;c++){let k=0;for(let r=1;r<=R;r++){if(r<R&&g[r][c]&&g[k][c]&&g[r][c].v==g[k][c].v)continue;if(r-k>=3){const L=[];for(let q=k;q<r;q++){m.add(g[q][c]);L.push(g[q][c])}lines.push(L)}k=r}}
   return {m,lines}};
  const pop=(x,y,txt,cl)=>{const p=document.createElement("span");p.className="g3pop "+(cl||"");p.textContent=txt;p.style.left=x+"px";p.style.top=y+"px";bd.append(p);setTimeout(()=>p.remove(),850)};
- const updCol=()=>{const top=base+NT-1;col.querySelectorAll("img").forEach(e=>{const k=+e.dataset.k;e.classList.toggle("on",k<=top);e.classList.toggle("cur",k==top)});nxI.src=coinImg(Math.min(NM-1,top+1),"g");pbU.style.width=Math.min(100,100*thr/TH(base))+"%"};
+ const updCol=()=>{const top=base+NT-1;col.querySelectorAll("img").forEach(e=>{const k=+e.dataset.k;e.classList.toggle("on",k<=top);e.classList.toggle("cur",k==top)});nxI.src=coinImg(Math.min(NM-1,top+1));pbU.style.width=Math.min(100,100*thr/TH(base))+"%"};
  const levelUp=()=>{if(base+NT>=NM)return;const old=base;base++;thr=0;
   g.flat().forEach(t=>{if(t&&t.v==old){setV(t,base+NT-1);t.e.classList.remove("up");void t.e.offsetWidth;t.e.classList.add("up")}});
-  const bn=document.createElement("div");bn.className="g3bn";bn.innerHTML=`<img src="${coinImg(base+NT-1,"g")}"><b>${T[base+NT-1][0]} !</b>`;o.append(bn);setTimeout(()=>bn.remove(),1500);ping(500,1500,.13,"triangle",.35);HP("double");end+=3000;updCol()};
+  const bn=document.createElement("div");bn.className="g3bn";bn.innerHTML=`<img src="${coinImg(base+NT-1)}"><b>${T[base+NT-1][0]} !</b>`;o.append(bn);setTimeout(()=>bn.remove(),1500);ping(500,1500,.13,"triangle",.35);HP("double");end+=3000;updCol()};
  const resolve=async(chain)=>{const {m,lines}=findM();if(!m.size){busy=0;if(!hasMove())shuffle();return}
   const s=cs();let gain=0;const bonus=new Set();
   lines.forEach(L=>{if(L.length>=4){const hz=L[0].r==L[1].r;g.flat().forEach(t=>{if(t&&(hz?t.r==L[0].r:t.c==L[0].c))bonus.add(t)})}});
@@ -4873,7 +4874,8 @@ window.startFf=function(){if(document.getElementById("g3ff"))return;
 const twF=n=>{const g=n%5==0;return {g,hp:Math.round(30*1.11**(n-1)*(g?1.6:1)),t:g?25:20,sh:Math.max(1.8,4.6-.05*n),sd:(S.p||0)>=19?2+Math.floor(n/4)+(g?10:0):0}};
 const twForce=()=>(1+.05*(S.p||0))*(1+.08*Object.values(S.rs||{}).reduce((a,b)=>a+b,0));
 const twMat=n=>(n-1)%NMAT();
-const twName=n=>n%10==0?"Le Grand Krall":n%5==0?"Gardien de "+T[twMat(n)][0]:"Champion de "+T[twMat(n)][0];
+const twName=n=>n%10==0?"Le Grand Krall":n%5==0?"Le Baron Krall · enragé":"Le Baron Krall";
+const chr=o=>{try{return `<svg class="twch" viewBox="-80 -200 160 210">${window.storyChar(o)}</svg>`}catch(_){return ""}};
 const face=(ang)=>`<svg class="g3face" viewBox="0 0 100 100"><path d="M26 ${ang?36:40} L44 ${ang?44:42}" stroke="#1a0a0a" stroke-width="5" stroke-linecap="round"/><path d="M74 ${ang?36:40} L56 ${ang?44:42}" stroke="#1a0a0a" stroke-width="5" stroke-linecap="round"/><circle cx="36" cy="52" r="6" fill="#1a0a0a"/><circle cx="64" cy="52" r="6" fill="#1a0a0a"/><circle cx="38" cy="50" r="2" fill="#fff"/><circle cx="66" cy="50" r="2" fill="#fff"/><path d="M38 72 Q50 ${ang?64:80} 62 72" stroke="#1a0a0a" stroke-width="5" fill="none" stroke-linecap="round"/></svg>`;
 window.towerFight=n=>{document.getElementById("g3tw")?.remove();const F=twF(n),fo=twForce(),mat=twMat(n),me=Math.min(S.p||0,T.length-1);
  const o=document.createElement("div");o.id="g3tw";o.className="g3";document.body.append(o);
@@ -4883,8 +4885,8 @@ window.towerFight=n=>{document.getElementById("g3tw")?.remove();const F=twF(n),f
  o.querySelector(".twgo").onclick=()=>arena();
  const arena=()=>{const boss=n%10==0,gd=n%5==0;
   o.innerHTML=`<div class="twsky ar"></div><div class="twbar"><div class="twen"><b>${twName(n)}</b><span class="twhp"><u></u><em>${F.hp} / ${F.hp}</em></span></div><div class="twtm">${F.t}</div></div>
-  <div class="twar"><div class="twe ${gd?"gd":""} ${boss?"bs":""}"><img src="${coinImg(mat,"f")}">${face(1)}${boss?'<i class="twcr">👑</i>':gd?'<i class="twcr">🛡️</i>':""}<div class="twsh"></div><div class="twwarn">!</div></div><div class="twfx"></div>
-  <div class="twme"><img src="${coinImg(me,"f")}">${face(0)}</div><div class="twhr"><span>❤️</span><span>❤️</span><span>❤️</span></div></div>
+  <div class="twar"><div class="twe ${gd?"gd":""} ${boss?"bs":""}">${chr({w:boss?"grand":"krall",x:0,y:0,s:1.15,f:"angry",p:boss?"fist":gd?"fist":"cross"})}<div class="twsh"></div><div class="twwarn">!</div></div><div class="twfx"></div>
+  <div class="twme">${chr({w:"nolan",x:0,y:0,s:1.1,f:"det",p:"fist"})}</div><div class="twhr"><span>❤️</span><span>❤️</span><span>❤️</span></div></div>
   <div class="twhint">Tape le champion ! <b>Bouclier doré</b> : ne tape pas · <b>« ! »</b> : pare vite</div><button class="twpar">🛡️ PARER</button>`;
   const q=s=>o.querySelector(s),hpU=q(".twhp u"),hpE=q(".twhp em"),tmE=q(".twtm"),en=q(".twe"),fx=q(".twfx"),hr=[...o.querySelectorAll(".twhr span")],par=q(".twpar"),meE=q(".twme");
   let hp=F.hp,t=F.t,hearts=3,shield=0,charge=0,over=0,parried=0,cmb=0;
@@ -4906,7 +4908,7 @@ window.towerFight=n=>{document.getElementById("g3tw")?.remove();const F=twF(n),f
    const first=win&&n>(S.tw||0);
    if(win){en.classList.add("ko");if(first){S.tw=n;S.sd=(S.sd||0)+F.sd;S.lgb=(S.lgb||0)+.01;try{relBonus()}catch(_){}try{saveNow()}catch(_){}}SF("fanfare");HP("jackpot")}
    const tkn=(S.tk&&S.tk.tw)||0;
-   setTimeout(()=>{endCard(o,win?`<small>ÉTAGE ${n} CONQUIS</small><h2>Victoire !</h2><div class="g3big"><img src="${coinImg(mat)}"><span>${twName(n)} est vaincu</span></div><div class="g3rw">${first?`<b>+1 % de gains pour toujours</b><br>🃏 Choisis ta carte : un outil t’attend !${F.sd?`<br>+${F.sd} ✨`:""}`:"Étage déjà conquis."}</div>`:`<small>DÉFAITE</small><h2>Raté…</h2><div class="g3big"><img src="${coinImg(mat)}"><span>Il restait ${Math.ceil(hp)} PV</span></div><div class="g3rw">Ta force grandit à chaque usine et chaque étoile de relique.</div>`);
+   setTimeout(()=>{endCard(o,win?`<small>ÉTAGE ${n} CONQUIS</small><h2>Victoire !</h2><div class="g3big tw">${chr({w:boss?"grand":"krall",x:0,y:0,s:1,f:"sad",p:"shock"})}<span>${twName(n)} est vaincu !</span></div><div class="g3rw">${first?`<b>+1 % de gains pour toujours</b><br>🃏 Choisis ta carte : un outil t’attend !${F.sd?`<br>+${F.sd} ✨`:""}`:"Étage déjà conquis."}</div>`:`<small>DÉFAITE</small><h2>Raté…</h2><div class="g3big tw">${chr({w:boss?"grand":"krall",x:0,y:0,s:1,f:"grin",p:"cross"})}<span>Il restait ${Math.ceil(hp)} PV</span></div><div class="g3rw">Ta force grandit à chaque usine et chaque étoile de relique.</div>`);
     const r=o.querySelector(".g3ec"),b2=document.createElement("button");b2.className="g3nx2";b2.disabled=!tkn;b2.textContent=(win?"⚔️ Étage "+(n+1):"↻ Réessayer")+" · 🎟️ "+tkn;r.append(b2);
     r.querySelector(".g3ok").textContent="Retour";
     b2.onclick=()=>{if(!(S.tk&&S.tk.tw))return;S.tk.tw--;try{saveNow()}catch(_){}o.remove();towerFight(win?n+1:n)}},win?900:400)};
@@ -5018,5 +5020,65 @@ const cs=document.createElement("style");cs.textContent=`
 #fgm.storm .tg .fbt path{animation:fbZap .18s steps(2) infinite}
 @keyframes fbZap{50%{fill:#fff}}
 #fgm.storm .fc2[data-m="5"]{color:#ffd84a;text-shadow:0 0 12px #ffd84a}
-</style></body>
+</style><style>
+.twe .twch{width:100%;height:100%;filter:drop-shadow(0 10px 8px #000a)}
+.twe{top:2%!important;width:min(56vw,220px)!important;aspect-ratio:160/210!important}
+.twe.bs{width:min(62vw,250px)!important}
+.twme{width:min(36vw,140px)!important;aspect-ratio:160/210!important;bottom:12%!important}
+.twme .twch{width:100%;height:100%;transform:scaleX(-1);filter:drop-shadow(0 10px 8px #000a)}
+.g3big.tw .twch{width:110px;height:140px}
+.twe .twsh{inset:0 -8%!important}
+</style><script>
+// ================= CINÉMATIQUE D’OUVERTURE : timelapse des 20 usines =================
+(function(){try{
+const css=document.createElement("style");css.textContent=`
+#tlx{position:fixed;inset:0;bottom:calc(0px - var(--gap,0px));z-index:9500;overflow:hidden;background:#04040c;font-family:Nunito,system-ui,sans-serif;font-weight:900;color:#fff;text-align:center;-webkit-user-select:none;user-select:none}
+#tlx .bg{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,color-mix(in srgb,var(--c) 60%,#1a1458) 0%,color-mix(in srgb,var(--c) 20%,#0e0b30) 45%,#05061a 100%);transition:background .25s}
+#tlx .rays{position:absolute;left:50%;top:40%;width:180vmax;height:180vmax;margin:-90vmax 0 0 -90vmax;background:repeating-conic-gradient(color-mix(in srgb,var(--c) 30%,#0000) 0 6deg,#0000 6deg 18deg);animation:tlR 6s linear infinite;opacity:.7}
+@keyframes tlR{to{transform:rotate(360deg)}}
+#tlx .hd{position:absolute;left:0;right:0;top:calc(env(safe-area-inset-top,0px) + 14px);display:flex;flex-direction:column;align-items:center;gap:6px}
+#tlx .pl{padding:6px 18px;border-radius:14px;background:linear-gradient(color-mix(in srgb,var(--c) 70%,#fff),var(--c));color:#14102e;font-size:1.1rem;box-shadow:0 4px 0 #0008;min-width:120px}
+#tlx .pl small{display:block;font-size:.6rem;letter-spacing:.14em;opacity:.75}
+#tlx .bar{width:min(80vw,360px);height:14px;border-radius:8px;background:#0007;overflow:hidden;box-shadow:inset 0 0 0 2px #ffffff22}
+#tlx .bar u{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--c),#fff)}
+#tlx .rs{display:flex;gap:10px;font-size:1rem}#tlx .rs span{padding:4px 12px;border-radius:12px;background:#0006}
+#tlx .cn{position:absolute;left:50%;top:43%;width:min(62vw,280px);aspect-ratio:1;translate:-50% -50%;filter:drop-shadow(0 0 40px var(--c)) drop-shadow(0 14px 12px #000a)}
+#tlx .cn svg{width:100%;height:100%;display:block}
+#tlx .cn.sw{animation:tlS .32s cubic-bezier(.2,1.5,.4,1)}@keyframes tlS{0%{transform:scale(.6) rotate(-25deg);filter:brightness(3)}}
+#tlx .cn.tp{animation:tlT .09s}@keyframes tlT{50%{transform:scale(.94)}}
+#tlx .fl{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+#tlx .fl.on{animation:tlF .3s ease-out}@keyframes tlF{0%{opacity:.55}100%{opacity:0}}
+#tlx .dk{position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 18px);translate:-50% 0;display:flex;gap:8px}
+#tlx .dk i{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-style:normal;font-size:1.4rem;background:color-mix(in srgb,var(--c) 35%,#1b2569);box-shadow:inset 0 -4px 0 #0005;opacity:.25;transition:.3s}
+#tlx .dk i.on{opacity:1}
+#tlx .pp{position:absolute;font-size:1.1rem;color:#ffd84a;text-shadow:0 2px 0 #000;pointer-events:none;animation:tlP .7s ease-out forwards}@keyframes tlP{to{translate:0 -60px;opacity:0}}
+#tlx .ttl{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:radial-gradient(circle,#0000,#000c 70%);opacity:0;transition:opacity .6s}
+#tlx .ttl.on{opacity:1}#tlx .ttl b{font-size:3.2rem;background:linear-gradient(#fff6b0,#ffb02e);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 0 #6a3a00)}
+#tlx .ttl small{letter-spacing:.3em;font-size:.8rem;color:#ffe6a8}
+#tlx .spd{position:absolute;right:14px;bottom:calc(env(safe-area-inset-bottom,0px) + 90px);font-size:.75rem;letter-spacing:.1em;padding:4px 10px;border-radius:10px;background:#0008;color:#ffd84a}
+`;document.head.append(css);
+window.timelapseCin=cb=>{try{
+ const o=document.createElement("div");o.id="tlx";const N=Math.min(20,T.length),c0=T[0][1];o.style.setProperty("--c",c0);
+ o.innerHTML=`<div class="bg"></div><div class="rays"></div><div class="hd"><div class="pl"><b>${T[0][0]}</b><small>USINE 1</small></div><div class="bar"><u></u></div><div class="rs"><span class="co">🪙 0</span><span>+<em class="ps">0</em>/s</span></div></div><div class="cn"><svg viewBox="0 0 100 100"></svg></div><div class="dk"><i>🗺️</i><i>⚒️</i><i>🎮</i><i>🏺</i><i>🔨</i></div><div class="spd">▶▶ ×1000</div><div class="fl"></div><div class="ttl"><small>NLK STUDIO PRÉSENTE</small><b>COIN FORGE</b><small>DU BOIS… À L’ÉTHER</small></div>`;
+ document.body.append(o);
+ const q=s=>o.querySelector(s),sv=q(".cn svg"),cn=q(".cn"),bar=q(".bar u"),pl=q(".pl"),co=q(".co"),ps=q(".ps"),dk=[...o.querySelectorAll(".dk i")],fl=q(".fl"),ttl=q(".ttl");
+ const art=i=>{try{return window.coinArt(i,"tl"+i)}catch(_){return `<circle cx="50" cy="50" r="46" fill="${T[i][1]}"/>`}};
+ const fmt=v=>{try{return f(v)}catch(_){return Math.round(v)+""}};
+ const unl=[1,2,3,4,5];// usine qui ouvre chaque bouton du dock
+ let i=0,val=0;const STEP=480,t0=performance.now();
+ const set=k=>{const m=T[k];o.style.setProperty("--c",m[1]);sv.innerHTML=art(k);pl.innerHTML=`<b>${m[0]}</b><small>USINE ${k+1}</small>`;cn.classList.remove("sw");void cn.offsetWidth;cn.classList.add("sw");fl.classList.remove("on");void fl.offsetWidth;fl.classList.add("on");dk.forEach((d,j)=>d.classList.toggle("on",k>=j));try{window.SFX&&SFX.chime()}catch(_){}try{window.hap&&hap("tap")}catch(_){}};
+ set(0);
+ const tapT=setInterval(()=>{cn.classList.remove("tp");void cn.offsetWidth;cn.classList.add("tp");if(Math.random()<.5){const p=document.createElement("span");p.className="pp";p.textContent="+"+fmt(10**(i*0.9+1)*(1+Math.random()));p.style.left=(35+Math.random()*30)+"%";p.style.top=(30+Math.random()*20)+"%";o.append(p);setTimeout(()=>p.remove(),700)}},110);
+ const raf=()=>{if(!o.isConnected)return;const el=performance.now()-t0,k=Math.min(N-1,Math.floor(el/STEP)),fr=(el%STEP)/STEP;
+  if(k!==i){i=k;set(k)}bar.style.width=(i>=N-1?100:fr*100)+"%";val=10**(i*0.9+2)*(1+fr*8);co.textContent="🪙 "+fmt(val);ps.textContent=fmt(val/40);
+  if(el<STEP*N+300)requestAnimationFrame(raf);else finish()};requestAnimationFrame(raf);
+ let done=0;const finish=()=>{if(done)return;done=1;clearInterval(tapT);ttl.classList.add("on");try{window.SFX&&SFX.fanfare()}catch(_){}
+  setTimeout(()=>{o.style.transition="opacity .6s";o.style.opacity=0;setTimeout(()=>{o.remove();cb&&cb()},600)},2000)};
+}catch(e){console.error(e);cb&&cb()}};
+// la vraie histoire commence après le timelapse
+const wrap=()=>{const oc=window.openingCin;if(!oc||oc.__tl){return}const nw=cb=>window.timelapseCin(()=>oc(cb));nw.__tl=1;window.openingCin=nw};
+wrap();setTimeout(wrap,0);
+}catch(e){console.error(e)}})();
+</script>
+</body>
 </html>
