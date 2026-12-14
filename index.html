@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Coin Forge</title>
+<script>(function(){try{if(window.self!==window.top){document.documentElement.classList.add("ifr");var vm=document.querySelector("meta[name=viewport]");if(vm)vm.setAttribute("content","width=device-width, initial-scale=1")}}catch(e){document.documentElement.classList.add("ifr")}})()</script>
 <script>(function(){var d=document.documentElement;function m(){try{var sa=(window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||navigator.standalone;var p=innerHeight>=innerWidth,H=p?Math.max(screen.width,screen.height):Math.min(screen.width,screen.height),v=Math.min(innerHeight,d.clientHeight||innerHeight),g=sa?H-v:0;if(g<0||g>120)g=0;d.style.setProperty("--gap",g+"px");d.style.setProperty("--fh",(v+g)+"px")}catch(e){}}m();addEventListener("resize",m);addEventListener("orientationchange",function(){setTimeout(m,300)})})()</script>
 <link rel="manifest" href="manifest.webmanifest?v=7">
 <meta name="theme-color" content="#1a1458">
@@ -1456,9 +1457,9 @@ window.showAway=()=>away();function away(){const a=window.__away;if(!a)return;wi
 const TS=[{s:null,ic:"🔨",t:"Bienvenue à la forge !",p:"Je suis Émile. La forge d’Élias tourne enfin : on va la faire grandir ensemble, usine après usine."},
 {s:"#coin",t:"Frappe la pièce",p:"Touche la pièce pour gagner des pièces. Tape vite et sans t’arrêter : le combo monte jusqu’à ×3 !",tap:6,r:"50%"},
 {s:"#top",t:"Ton trésor",p:"Ici : tes pièces 🪙 pour t’améliorer, et tes éclairs ⚡, gagnés à Frappe éclair, pour les inventions de Lina."},
-{s:"#dock [data-d=up]",t:"Ouvre Améliorer",p:"Touche ce bouton pour voir les améliorations.",w:()=>document.body.classList.contains("up"),hand:1},
-{s:"#shop .card",t:"Achète la Main ferme",p:"Touche-la : chaque frappe rapportera plus. Garde le doigt appuyé pour acheter en rafale !",w:()=>(S.o[0]||0)>=1,hand:1,pre:()=>{try{draw();for(let n=0;n<60;n++){const c=document.querySelector("#shop .card");if(!c||!c.disabled)break;S.c=(S.c||0)+Math.max(5,(S.c||0)*.3);draw()}}catch(_){}}},
-{s:"#upx button",t:"Retour à la forge",p:"Bien joué ! Touche ✕ pour fermer.",r:"50%",w:()=>!document.body.classList.contains("up"),hand:1},
+{s:"#dock [data-d=up]",t:"Ouvre Améliorer",p:"Touche le bouton Améliorer en bas de l’écran (ou ce bouton-ci).",w:()=>document.body.classList.contains("up"),hand:1,act:()=>document.querySelector("#dock [data-d=up]").click(),bt:"Ouvrir Améliorer"},
+{s:"#shop .card",t:"Achète la Main ferme",p:"Touche-la : chaque frappe rapportera plus. Garde le doigt appuyé pour acheter en rafale !",w:()=>(S.o[0]||0)>=1,hand:1,act:()=>document.querySelector("#shop .card").click(),bt:"Acheter",pre:()=>{try{draw();for(let n=0;n<60;n++){const c=document.querySelector("#shop .card");if(!c||!c.disabled)break;S.c=(S.c||0)+Math.max(5,(S.c||0)*.3);draw()}}catch(_){}}},
+{s:"#upx button",t:"Retour à la forge",p:"Bien joué ! Touche ✕ pour fermer.",r:"50%",w:()=>!document.body.classList.contains("up"),hand:1,act:()=>document.querySelector("#upx button").click(),bt:"Fermer"},
 {s:"#bar",t:"La prochaine usine",p:"Remplis cette barre pour ouvrir l’usine suivante : nouvelle pièce et gains ×2. Tes pièces et améliorations repartent de zéro, mais les inventions restent."},
 {s:"#dock [data-d=adv]",t:"L’Aventure",p:"Chaque usine ouvre un chapitre de l’histoire. Quand une pastille ❗ apparaît ici, un chapitre t’attend."},
 {s:null,ic:"💗",t:"La pièce rose",p:"Parfois, une pièce rose traverse l’écran. Attrape-la vite : elle donne un boost surprise !"},
@@ -1475,14 +1476,14 @@ function tut(){if(S.tut||document.getElementById("tutO"))return;let k=0,tc=0;con
  const show=()=>{const s=TS[k];o.querySelector(".tdots").innerHTML=TS.map((_,j)=>`<i class="${j<k?"d":j==k?"on":""}"></i>`).join("");
   const ic=o.querySelector(".tic");ic.textContent=s.ic||"";ic.removeAttribute("hidden");ic.style.display=s.ic?"block":"none";c.querySelector("h3").textContent=s.t;c.querySelector("p").textContent=s.p;
   c.classList.remove("in");void c.offsetWidth;c.classList.add("in");bk.hidden=k==0;
-  tc=0;o.classList.toggle("act",!!(s.tap||s.w));pr.hidden=!s.tap;nx.disabled=!!(s.tap||s.w);nx.textContent=s.tap?"0 / "+s.tap+" touches":s.w?"À toi !":k==TS.length-1?"C’est parti !":"Suivant";pr.firstChild.style.width="0%";try{s.pre&&s.pre()}catch(_){};if(s.w){const kk=k;const iv=setInterval(()=>{if(!o.isConnected||k!==kk){clearInterval(iv);return}place();let ok=0;try{ok=s.w()}catch(_){}if(ok){clearInterval(iv);nx.textContent="Bravo !";c.classList.add("ok");try{const r=c.getBoundingClientRect();tutBoom(r.left+r.width/2,r.top+10,26);window.SFX&&SFX.chime&&SFX.chime()}catch(_){};setTimeout(()=>{c.classList.remove("ok");if(k===kk){k++;show()}},550)}},200)}
+  tc=0;o.classList.toggle("act",!!(s.tap||s.w));pr.hidden=!s.tap;nx.disabled=!!(s.tap||(s.w&&!s.act));nx.textContent=s.tap?"0 / "+s.tap+" touches":s.w?(s.bt||"À toi !"):k==TS.length-1?"C’est parti !":"Suivant";pr.firstChild.style.width="0%";try{s.pre&&s.pre()}catch(_){};if(s.w){const kk=k;const iv=setInterval(()=>{if(!o.isConnected||k!==kk){clearInterval(iv);return}place();let ok=0;try{ok=s.w()}catch(_){}if(ok){clearInterval(iv);nx.textContent="Bravo !";c.classList.add("ok");try{const r=c.getBoundingClientRect();tutBoom(r.left+r.width/2,r.top+10,26);window.SFX&&SFX.chime&&SFX.chime()}catch(_){};setTimeout(()=>{c.classList.remove("ok");if(k===kk){k++;show()}},550)}},200)}
   place()};
  const onTap=()=>{const s=TS[k];if(!s||!s.tap||tc>=s.tap)return;tc++;pr.firstChild.style.width=(tc/s.tap*100)+"%";nx.textContent=tc+" / "+s.tap+" touches";
   if(tc>=s.tap){nx.textContent="Bravo !";c.classList.add("ok");try{const r=c.getBoundingClientRect();tutBoom(r.left+r.width/2,r.top+10,26);window.SFX&&SFX.chime&&SFX.chime()}catch(_){};setTimeout(()=>{c.classList.remove("ok");if(TS[k]===s){k++;show()}},650)}};
  coin&&coin.addEventListener("click",onTap);
  const rs=()=>{if(o.isConnected)place()};addEventListener("resize",rs);
  const end=()=>{try{window.tutBoom&&tutBoom(innerWidth/2,innerHeight*.55,60)}catch(_){}S.tut=1;coin&&coin.removeEventListener("click",onTap);removeEventListener("resize",rs);o.classList.add("out");setTimeout(()=>o.remove(),300);try{window.saveNow()}catch(e){}};
- o.querySelector(".sk").onclick=end;bk.onclick=()=>{if(k>0){k--;show()}};nx.onclick=()=>{if(TS[k].tap||TS[k].w)return;if(++k>=TS.length)end();else show()};show()}
+ o.querySelector(".sk").onclick=end;bk.onclick=()=>{if(k>0){k--;show()}};nx.onclick=()=>{if(TS[k].w&&TS[k].act){try{TS[k].act()}catch(_){}return}if(TS[k].tap||TS[k].w)return;if(++k>=TS.length)end();else show()};show()}
 window.tutStart=()=>{S.tut=0;view!==""&&0;const p=document.getElementById("panel");if(p)p.hidden=true;document.body.classList.remove("pg");tut()};
 const boot=setInterval(()=>{const i=document.getElementById("intro");if(i&&!i.classList.contains("out"))return;if(i&&document.body.contains(i)&&getComputedStyle(i).opacity>.05)return;clearInterval(boot);setTimeout(()=>{away();if(!window.__away&&!document.getElementById("awy")){if(window.openingCin&&!S.tut&&!S.cin1)openingCin(()=>tut());else tut()}},600)},400);
 // --- mini-jeu Frappe éclair
@@ -5459,10 +5460,9 @@ body.pg:not(.up) #pghead{background:linear-gradient(color-mix(in srgb,var(--t3,#
 <script>
 // le chapitre 1 se lance directement à l’ouverture du jeu
 (function(){const set=()=>{if(window.openingCin&&window.openingCin.__ch1)return;window.openingCin=cb=>{const go=()=>{try{window.storyMarkRead&&storyMarkRead(0)}catch(_){}S.cin1=1;try{saveNow()}catch(_){}const k=document.getElementById("fr1k");if(k){document.documentElement.classList.add("fr1");try{const c=document.getElementById("coin").getBoundingClientRect();k.style.setProperty("--ix",(c.left+c.width/2)+"px");k.style.setProperty("--iy",(c.top+c.height/2)+"px")}catch(_){}
- const t=document.createElement("div");t.className="fr1t";t.innerHTML="<small>Usine 1</small><b>La forge de bois</b>";k.append(t);
- setTimeout(()=>{k.classList.add("iris");document.body.classList.add("fr1pop");try{window.SFX&&SFX.chime&&SFX.chime()}catch(_){}},900);
- setTimeout(()=>{document.documentElement.classList.remove("fr1");k.classList.remove("iris");t.remove();document.body.classList.remove("fr1pop")},2700)}
- setTimeout(()=>{cb&&cb()},k?2500:0)};document.documentElement.classList.add("fr1");const st=()=>{if(window.bdPlay){try{bdPlay(0,{onEnd:go})}catch(e){go()}}else go()};if(!S.hero&&window.askHero)askHero(st);else st()};window.openingCin.__ch1=1};set();setTimeout(set,0);setTimeout(set,1500)})();
+ setTimeout(()=>{k.classList.add("iris")},150);
+ setTimeout(()=>{document.documentElement.classList.remove("fr1");k.classList.remove("iris")},1700)}
+ setTimeout(()=>{let d=0;const fin=()=>{if(d)return;d=1;cb&&cb()};try{if(window.lvUp){lvUp(0,fin);setTimeout(()=>{if(!document.querySelector("#lvx2,#lvx,#lvu"))fin()},9000)}else fin()}catch(_){fin()}},k?700:0)};document.documentElement.classList.add("fr1");const st=()=>{if(window.bdPlay){try{bdPlay(0,{onEnd:go})}catch(e){go()}}else go()};if(!S.hero&&window.askHero)askHero(st);else st()};window.openingCin.__ch1=1};set();setTimeout(set,0);setTimeout(set,1500)})();
 </script><style>
 #nm .soon{display:flex;align-items:center;gap:10px;width:100%;margin:12px 0 0;padding:12px 14px;border:2px dashed #ffffff40;border-radius:18px;background:#ffffff0d;color:#fff;font:900 .95rem Nunito,system-ui,sans-serif;text-align:left;box-shadow:none}
 #nm .soon span{font-size:1.5rem}#nm .soon small{display:block;margin-left:auto;font-size:.68rem;color:#aeb9ee;max-width:55%;text-align:right}
