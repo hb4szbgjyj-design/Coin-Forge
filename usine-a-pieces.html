@@ -141,7 +141,7 @@ const F=(x,d)=>(+(x/d).toFixed(1)).toLocaleString("fr-FR");
 const f=c=>{if(c<1e3&&c!=Math.floor(c))return (+c.toFixed(c<10?2:1)).toLocaleString("fr-FR");const x=Math.floor(c+1e-6);return x>=1e24?F(x,1e24)+" Qd":x>=1e21?F(x,1e21)+" Trd":x>=1e18?F(x,1e18)+" Tn":x>=1e15?F(x,1e15)+" Brd":x>=1e12?F(x,1e12)+" Bn":x>=1e9?F(x,1e9)+" Md":x>=1e6?F(x,1e6)+" M":x>=1e4?F(x,1e3)+" K":x.toLocaleString("fr-FR")};
 const R=x=>{const p=10**Math.max(0,Math.floor(Math.log10(x))-1);return Math.round(x/p)*p};
 const RBv=[0,0,0,0,0,0,0,0],RB=i=>RBv[i];
-const price=i=>R(U[i][2]*GW[i]**S.o[i]*.97**S.o[24]*.97**S.gs[11]*(1-Math.min(.5,RB(3)))),G=[2e4,15e5,9e7,22e8,35e9,4e11,25e11,12e12,4e13,12e13,3e14,8e14,2e15,6e15,15e15,4e16,1e17,3e17,8e17],goal=()=>G[Math.min(S.p,G.length-1)];
+const price=i=>R(U[i][2]*GW[i]**S.o[i]*.97**S.o[24]*.97**S.gs[11]*(1-Math.min(.5,RB(3)))),G=[2e4,15e5,9e7,22e8,35e9,4e11,25e11,1e13,3e13,7e13,2e14,5e14,12e14,3e15,7e15,15e15,4e16,12e16,25e16],goal=()=>G[Math.min(S.p,G.length-1)];
 const gemAt=n=>Math.round(1e4*1.4**n),mult=()=>(Date.now()<end?2:1)*(1+.05*S.o[18])*(1+.1*S.o[21])*(1+.25*S.o[22])*2**S.p*(1+.02*S.a.length)*(1+.9*S.gs[0])*(1+RB(0))*(Date.now()<lk?7:1)*(Date.now()<tb?3:1),TF=()=>{const n=Date.now();return (n<end?2:1)*(n<lk?7:1)*(n<tb?3:1)},NR=v=>{if(!(v>0))return 0;const e=10**Math.floor(Math.log10(v)),m=v/e;return e*(m<1.414?1:m<3.162?2:m<7.071?5:10)},CV=[.05,.2,1,5,20],AV=[.02,.2,2,10,50,200,2000,10000,50000],ACV=[.5,1,2,4],
 clickS=()=>{const M=mult()/TF()*(1+.9*S.gs[4])*(1+RB(1));let x=NR(M);for(let i=0;i<5;i++)x+=S.o[i]*NR(CV[i]*M);return x},click=()=>clickS()*TF(),
 autoS=()=>{const M=mult()/TF()*(1+.9*S.gs[5])*(1+RB(2)),c=clickS();let x=0;for(let i=0;i<9;i++)x+=S.o[9+i]*NR(AV[i]*M);for(let i=0;i<4;i++)x+=S.o[5+i]*NR(ACV[i]*c);return x},auto=()=>autoS()*TF();
@@ -180,12 +180,12 @@ if(view=="t")P.innerHTML=`<p>Clics : ${S.k}</p><p>Total gagné : \u{1FA99}${f(S.
 [["p","Prestige"],["t","Stats"]].forEach(m=>{const b=document.createElement("button");b.textContent=m[1];b.onclick=()=>{view=view==m[0]?"":m[0];panel()};$("menu").append(b)});
 const star=()=>{const d=Math.min(120000,Math.max(1000,(20000+70000*Math.random())/(1+.1*S.gs[1])/(1+RB(5))*.95**S.o[23]));setTimeout(function show(){if(document.body.classList.contains("pg")||view!==""||document.hidden||S.p<1){setTimeout(show,1500);return}const g=$("gold");g.style.left=10+Math.random()*70+"%";g.style.top=5+Math.random()*70+"%";g.hidden=false;try{window.starSnd&&starSnd()}catch(_){}setTimeout(()=>{g.hidden=true;star()},10000)},d)};star();
 $("gold").onclick=()=>{const r=Math.random();S.g+=1+S.o[26];S.b++;if(r<.45){const x=Math.max(50,auto()*60,click()*30)*(1+.5*S.gs[7]);gain(x);toast("Pluie de pièces : +\u{1FA99}"+f(x))}else if(r<.8){lk=Date.now()+15000;toast("Ruée vers l’or : gains x7 pendant 15 s")}else{S.g+=3;toast("Trésor : +4 \u{1F48E}")}$("gold").hidden=true;draw()};
-if(S.ts){const away=Math.min(7200*(1+S.gs[2]),(Date.now()-S.ts)/1000),x=auto()*away*(.5+.1*S.o[25]+.1*S.gs[8]+RB(4));if(away>60&&x>=1){gain(x);window.__away={x,away}}}
+if(S.ts){const away=Math.min(7200*(1+S.gs[2])*(1+(S.p||0)*.25)+(S.lgo||0)*3600,(Date.now()-S.ts)/1000),x=auto()*away*(.5+.1*S.o[25]+.1*S.gs[8]+RB(4));if(away>60&&x>=1){gain(x);window.__away={x,away}}}
 $("coin").onclick=e=>{cmb=Math.min(50,cmb+1);cl=Date.now();if(cmb>=50)S.cm=1;const crit=Math.random()<1-.95**S.o[19]+RB(6),x=click()*(crit?5+S.o[20]:1)*(1+cmb/50*(1+.25*S.gs[10]));if(crit)S.cr=(S.cr||0)+1;S.k++;gain(x);const p=document.createElement("span"),r=(window.__tr&&performance.now()-window.__trt<800)?window.__tr:(window.__trt=performance.now(),window.__tr=$("tank").getBoundingClientRect());p.className="pop";p.textContent=(crit?"💥 ":"")+"+"+f(x);
 p.style.left=(e.detail?e.clientX-r.left-30:r.width/2)+"px";p.style.top=(e.detail?e.clientY-r.top-50:60)+"px";$("tank").append(p);setTimeout(()=>p.remove(),800);window.dq()};
 $("boost").onclick=()=>{if(Date.now()>=end&&S.g>=5){S.g-=5;end=Date.now()+30000;draw()}};
 let t=Date.now();
-setInterval(()=>{const n=Date.now(),dt=(n-t)/1000;if(dt>10){const away=Math.min(7200*(1+S.gs[2]),dt),x=autoS()*away*(.5+.1*S.o[25]+.1*S.gs[8]+RB(4));if(x>0){gain(x);if(dt>60&&x>=1&&!document.getElementById("awy")){window.__away={x,away};try{window.showAway&&showAway()}catch(_){}}}}else{gain(auto()*dt);if(n<frz)gain(click()*10*dt)}t=n;S.ts=n;draw();if(++window.__sv>=25){window.__sv=0;window.saveNow()}},200);window.__sv=0;window.saveNow=()=>{try{localStorage.setItem(SK,JSON.stringify(S))}catch(e){}};addEventListener("pagehide",()=>window.saveNow());document.addEventListener("visibilitychange",()=>{if(document.hidden)window.saveNow()});
+setInterval(()=>{const n=Date.now(),dt=(n-t)/1000;if(dt>10){const away=Math.min(7200*(1+S.gs[2])*(1+(S.p||0)*.25)+(S.lgo||0)*3600,dt),x=autoS()*away*(.5+.1*S.o[25]+.1*S.gs[8]+RB(4));if(x>0){gain(x);if(dt>60&&x>=1&&!document.getElementById("awy")){window.__away={x,away};try{window.showAway&&showAway()}catch(_){}}}}else{gain(auto()*dt);if(n<frz)gain(click()*10*dt)}t=n;S.ts=n;draw();if(++window.__sv>=25){window.__sv=0;window.saveNow()}},200);window.__sv=0;window.saveNow=()=>{try{localStorage.setItem(SK,JSON.stringify(S))}catch(e){}};addEventListener("pagehide",()=>window.saveNow());document.addEventListener("visibilitychange",()=>{if(document.hidden)window.saveNow()});
 draw();
 </script>
 <style>
@@ -795,7 +795,7 @@ window.RLX={MR,RL,RN,RC,own,RT,RV,lv,SETS,setDone,setCnt,MAXL,NT,slots,eqd,SLOTU
  Object.entries(S.rd||{}).forEach(([i,c])=>{const n=mp(+i);rd[n]=(rd[n]||0)+c});
  if(S.es>0){const ks=Object.keys(rr);for(let k=Math.floor(S.es/10);k>0&&ks.length;k--){const n=ks[Math.floor(Math.random()*ks.length)];rd[n]=(rd[n]||0)+1}S.es=0}
  S.rl=Object.keys(rr).map(Number);S.rr=rr;S.rd=rd;S.re=[...new Set((S.re||[]).filter(i=>i<64).map(mp))];S.rv={};S.rm=2}}
-window.giveRelic=boost=>{const n=boost?2:1,o=own(),W=boost?[0,60,28,10,1.8,.2]:[68,23,6.5,2,.45,.05];let msg="";const ev=[];S.rd=S.rd||{};S.rr=S.rr||{};
+window.giveRelic=boost=>{const fr=typeof boost=="string"?+boost:null,n=fr!=null?1:boost?2:1,o=own(),W=fr!=null?[0,0,0,0,0,0].map((_,j)=>j==fr?1:0):boost?[0,60,28,10,1.8,.2]:[68,23,6.5,2,.45,.05];let msg="";const ev=[];S.rd=S.rd||{};S.rr=S.rr||{};
  for(let k=0;k<n;k++){let x=Math.random()*W.reduce((a,b)=>a+b,0),r=0;for(;r<MR;r++){x-=W[r];if(x<=0)break}
   const i=Math.floor(Math.random()*RL.length),pre=msg?" + ":"";
   if(!o.includes(i)){o.push(i);S.rr[i]=r;const e=eqd();let eq="";if(e.length<slots()){e.push(i);eq=" · équipée"}msg+=pre+"Relique "+RN[r]+" : "+RL[i][0]+" "+RL[i][1]+eq;ev.push({i,r,k:"n",eq:!!eq})}
@@ -3102,7 +3102,7 @@ const prog=i=>{const y=st(),c=STORY[i];if(y.b[i]==null)return 0;return Math.max(
 const stateOf=i=>{const y=st();if(y.dn[i])return "done";if(S.p<i)return "mat";return "new"};
 const alerts=()=>{let n=0;for(let i=0;i<=Math.min(S.p,19);i++){const s=stateOf(i);if(s=="new"||s=="ready")n++}return n};window.storyAlert=()=>{try{return alerts()>0}catch(_){return false}};
 // bonus permanent : +3 % de gains par chapitre terminé
-const _rb=window.relBonus;if(_rb){window.relBonus=()=>{const b=_rb();b[0]+=.03*nd();RBv[0]=b[0];return b};try{relBonus()}catch(_){}}
+const _rb=window.relBonus;if(_rb){window.relBonus=()=>{const b=_rb();b[0]+=.03*nd()+(S.lgb||0);RBv[0]=b[0];return b};try{relBonus()}catch(_){}}
 // ---------- interface
 const css=document.createElement("style");css.textContent=`#story{position:fixed;inset:0;bottom:calc(0px - var(--gap,0px));z-index:80;background:#0e1238;display:flex;flex-direction:column;font-family:Nunito,system-ui,sans-serif;font-weight:900;color:#fff;animation:wPop .3s}
 #story .sh{flex:none;display:flex;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top,0px)) 14px 10px;background:#141c55;box-shadow:0 4px 16px #0008;z-index:2}
@@ -3163,6 +3163,7 @@ const css2=document.createElement("style");css2.textContent=`#story .top{flex:no
 #story .nd .lb b{font-size:.84rem!important;line-height:1.15;background:none!important;padding:0!important;opacity:1!important}
 #story .nd .lb em{font-style:normal;font-size:.62rem;font-weight:900;padding:2px 7px;border-radius:7px}
 #story .nd.mat .lb{opacity:.7}
+#story .nd .lgr{font-size:.6rem;font-weight:900;color:#ffd84a;line-height:1.2}
 #story .nd .mp{display:block;width:100%;height:5px;border-radius:3px;background:#0d1440;overflow:hidden}#story .nd .mp u{display:block;height:100%;background:#4d8bff}
 #story .nd.cur .cn{animation:ndP 1.4s ease-in-out infinite;box-shadow:none!important}
 #story .nd.cur .cn::before{content:"";position:absolute;inset:-10px;border-radius:50%;background:radial-gradient(circle,#ffd84a66,#ffd84a00 70%)}
@@ -3198,7 +3199,7 @@ const mapHtml=()=>{const H=top0+NS*SP+60;let d="",d2="";for(let i=0;i<NS;i++){co
  let dec="";STORY.forEach((c,i)=>{const p=pos(i),k=DECO[c.bg]||"star",side=p.x>50?-1:1;for(let n=0;n<3;n++){const x=(side<0?28+n*26:330+n*20-(n==2?40:0))+(n%2?6:0),y=p.y-30+n*42-(n==1?18:0);dec+=deco(k,x,y,T[i][1])}});
  let h=`<div class="map" style="height:${H}px"><svg class="road" viewBox="0 0 400 ${H}" style="height:${H}px" preserveAspectRatio="none"><defs><linearGradient id="mapg" x1="0" y1="0" x2="0" y2="1">${stops}</linearGradient></defs><rect width="400" height="${H}" fill="url(#mapg)"/><rect width="400" height="${H}" fill="#000" opacity=".18"/>${dec}<path d="${d}" stroke="#0008" stroke-width="24" fill="none" stroke-linecap="round"/><path d="${d}" stroke="#4a4f7a" stroke-width="16" fill="none" stroke-linecap="round"/><path d="${d}" stroke="#ffffff44" stroke-width="3" stroke-dasharray="7 10" fill="none"/><path d="${d2}" stroke="#0008" stroke-width="26" fill="none" stroke-linecap="round"/><path d="${d2}" stroke="#c98a2a" stroke-width="18" fill="none" stroke-linecap="round"/><path d="${d2}" stroke="#ffe27a" stroke-width="5" stroke-dasharray="12 9" fill="none" class="rdash"/></svg>`;
  STORY.forEach((c,i)=>{const p=pos(i),s=stateOf(i),m=T[i][1],st2=ST[s],L=p.x>50;const prg=s=="run"?`<span class="mp"><u style="width:${(100*prog(i)/goalOf(i)).toFixed(0)}%"></u></span>`:"";
-  h+=`<button class="nd ${s} ${i==S.p?"cur":""} ${L?"lft":"rgt"}" data-i="${i}" style="left:${p.x}%;top:${p.y-34}px;--m:${m}"><span class="cn"><svg viewBox="-30 -30 60 60">${coin(m,22)}</svg>${s=="mat"?`<i class="lk">🔒</i>`:""}${(s=="new"||s=="ready")?`<i class="bd2">!</i>`:""}</span><span class="lb"><i>Usine ${i+1} · ${T[i][0]} ×${f(2**i)}</i><b>${c.t}</b><em style="background:${st2[1]};color:${st2[2]}">${st2[0]}</em>${prg}</span></button>`});
+  h+=`<button class="nd ${s} ${i==S.p?"cur":""} ${L?"lft":"rgt"}" data-i="${i}" style="left:${p.x}%;top:${p.y-34}px;--m:${m}"><span class="cn"><svg viewBox="-30 -30 60 60">${coin(m,22)}</svg>${s=="mat"?`<i class="lk">🔒</i>`:""}${(s=="new"||s=="ready")?`<i class="bd2">!</i>`:""}</span><span class="lb"><i>Usine ${i+1} · ${T[i][0]} ×${f(2**i)}</i><b>${c.t}</b><em style="background:${st2[1]};color:${st2[2]}">${st2[0]}</em>${prg}${window.lgInfo&&lgInfo(i)?`<small class="lgr">${lgInfo(i).ic} ${lgInfo(i).t}</small>`:""}</span></button>`});
  const hp=pos(Math.min(S.p,NS-1));h+=`<svg class="hero ${hp.x>50?"hl":""}" viewBox="-40 -180 80 190" style="left:${hp.x}%;top:${hp.y}px">${ch({w:"nolan",x:0,y:0,s:1.05,f:"happy",p:"wave"})}</svg><span class="here" style="left:${hp.x}%;top:${hp.y+40}px">Tu es ici</span></div>`;return h};
 // carte du chapitre actuel (en haut) + bouton de position
 const topCard=()=>{const i=Math.min(S.p,NS-1),c=STORY[i],s=stateOf(i),gt=storyGate();let line="",bar=0,btn="",act="";
@@ -3247,7 +3248,7 @@ const _pS=panel;panel=function(){if(view=="p"){view="";_pS.apply(this,arguments)
 let lastP=S.p;setInterval(()=>{if(S.p>lastP&&S.p<NS){const c=STORY[S.p];setTimeout(()=>{try{toast("Nouvelle usine : "+c.t+" ! Un chapitre t’attend dans Histoire")}catch(_){}},3200)}lastP=S.p},1000);
 mbt.onclick=e=>{e.stopPropagation();open()};
 const mb=()=>{if(root&&mode=="map"){const tp=root.querySelector(".top"),k=topCard();if(tp.dataset.k!==k){tp.dataset.k=k;tp.innerHTML=k}}const n=alerts();const t=n?n+" chapitre"+(n>1?"s":"")+" à lire ou terminer":T[S.p][0]+" · gains ×"+f(2**S.p)+" · histoire "+nd()+"/"+NS;const sm=mbt.querySelector("small");if(sm.textContent!==t)sm.textContent=t;mbt.classList.toggle("nd2",n>0);if(root&&mode=="map"){hdr();const u=root.querySelector(".nxp u"),x=root.querySelector(".nxt");if(u)u.style.width=Math.min(100,100*S.t/goal()).toFixed(1)+"%";if(x)x.textContent=storyGate()?f(S.t)+" / "+f(goal()):"🔒 Termine le chapitre "+(S.p+1)}};mb();
-window.storyOpen=open;window.storyPanelsSvg=i=>{const c=STORY[i];return [...c.p,c.o].map(P=>bdPanel(P,T[i][1]))};window.storyMarkRead=i=>{const y=st();if(y.dn[i])return;y.dn[i]=1;y.r[i]=1;S.g+=2+i;try{relBonus()}catch(_){}};window.storyTitle=i=>STORY[Math.min(i,NS-1)].t;window.storyOpenCh=i=>{open();setTimeout(()=>{try{openCh(Math.min(i,NS-1))}catch(_){}},80)};
+window.storyOpen=open;window.storyChar=o=>ch(o);window.storyPanelsSvg=i=>{const c=STORY[i];return [...c.p,c.o].map(P=>bdPanel(P,T[i][1]))};window.storyMarkRead=i=>{const y=st();if(y.dn[i])return;y.dn[i]=1;y.r[i]=1;S.g+=2+i;try{relBonus()}catch(_){}};window.storyTitle=i=>STORY[Math.min(i,NS-1)].t;window.storyOpenCh=i=>{open();setTimeout(()=>{try{openCh(Math.min(i,NS-1))}catch(_){}},80)};
 }catch(e){console.error(e)}})();
 
 </script>
@@ -3446,6 +3447,65 @@ window.openingCin=cb=>{let pans=[];try{pans=window.storyPanelsSvg(0)}catch(_){}
  const end=()=>{if(ended)return;ended=1;clearTimeout(tm);try{window.storyMarkRead&&storyMarkRead(0)}catch(_){}S.cin1=1;try{window.saveNow()}catch(_){}o.style.transition="opacity .6s";o.style.opacity=0;setTimeout(()=>{o.remove();try{window.lvUp(0,cb)}catch(_){cb&&cb()}},600)};
  o.addEventListener("click",e=>{if(e.target.closest(".skp")){end();return}go()});
  tm=setTimeout(go,2600)};
+}catch(e){console.error(e)}})();
+</script>
+<script>
+// ================= FIN DE JEU : grandes récompenses + boss =================
+(function(){try{
+S.lgd=S.lgd||{};S.boss=S.boss||{};
+const LG={5:{ic:"🏺",t:"Relique légendaire garantie",g:()=>{try{return giveRelic("3")}catch(_){}}},
+ 7:{ic:"🌙",t:"Forge de nuit : +4 h de gains hors ligne",g:()=>{S.lgo=(S.lgo||0)+4}},
+ 9:{ic:"⚔️",t:"Boss : les gardes du Baron Krall",boss:1},
+ 11:{ic:"🏺",t:"Relique mythique garantie",g:()=>{try{return giveRelic("4")}catch(_){}}},
+ 13:{ic:"🙏",t:"Bénédiction du monastère : +25 % de gains pour toujours",g:()=>{S.lgb=(S.lgb||0)+.25;try{relBonus()}catch(_){}}},
+ 15:{ic:"⚔️",t:"Boss final : le Baron Krall",boss:2},
+ 17:{ic:"\u{1F48E}",t:"Trésor englouti : +100 éclairs",g:()=>{S.g+=100}},
+ 19:{ic:"🏺",t:"Relique divine garantie",g:()=>{try{return giveRelic("5")}catch(_){}}}};
+window.lgInfo=i=>LG[i];
+const grant=i=>{const L=LG[i];if(!L||S.lgd[i])return;S.lgd[i]=1;if(L.boss){S.boss[L.boss]=S.boss[L.boss]||0}else L.g&&L.g();try{window.saveNow()}catch(_){}};
+// rattrapage pour une partie déjà avancée
+Object.keys(LG).forEach(k=>{if(S.p>=+k)grant(+k)});
+// ajout dans la cinématique de nouvelle usine
+const _lv=window.lvUp;window.lvUp=(p,cb)=>{const i=Math.min(p,T.length-1),L=LG[i];grant(i);_lv(p,cb);if(L){setTimeout(()=>{const o=document.getElementById("lvu");if(!o)return;const chp=o.querySelector(".chp");if(chp)chp.insertAdjacentHTML("afterbegin",`<span style="background:linear-gradient(#ffd84a,#ff9f1c)!important;color:#14205a!important">${L.ic} ${L.t}</span>`);if(L.boss){const bt=o.querySelector(".bt");if(bt){bt.insertAdjacentHTML("afterbegin",`<button class="b3">⚔️ Affronter</button>`);const b=bt.querySelector(".b3");b.style.cssText="background:#e5314f;color:#fff;box-shadow:0 4px 0 #6a0f1f";b.onclick=e=>{e.stopPropagation();o.remove();bossFight(L.boss)}}}},30)}};
+// ---- combat de boss
+const st=document.createElement("style");st.textContent=`#boss{position:fixed;inset:0;bottom:calc(0px - var(--gap,0px));z-index:9450;background:radial-gradient(circle at 50% 40%,#5a1410,#12040a 70%);font-family:Nunito,system-ui,sans-serif;font-weight:900;color:#fff;text-align:center;overflow:hidden;animation:cnIn .3s;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+#boss .bh{position:absolute;top:calc(env(safe-area-inset-top,0px) + 14px);left:16px;right:16px}
+#boss .bh b{display:block;font-size:1.1rem;margin-bottom:6px;text-shadow:0 2px 0 #000}
+#boss .hp{height:22px;border-radius:11px;background:#2a0a0a;box-shadow:inset 0 0 0 2px #000,0 0 0 2px #ff5a5a55;overflow:hidden;position:relative}
+#boss .hp u{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,#ff3b3b,#ffb02e);transition:width .12s}
+#boss .hp span{position:absolute;inset:0;font-size:.78rem;line-height:22px;text-shadow:0 1px 2px #000}
+#boss .tm{margin-top:8px;font-size:1.4rem;color:#ffd84a}
+#boss .kr{position:absolute;left:50%;top:52%;width:min(70vw,300px);aspect-ratio:.82;transform:translate(-50%,-50%)}
+#boss .kr svg{width:100%;height:100%;filter:drop-shadow(0 20px 30px #000)}
+#boss .kr.hit{animation:bHit .15s}@keyframes bHit{50%{transform:translate(-48%,-50%) scale(.97);filter:brightness(1.8)}}
+#boss .sh2{position:absolute;inset:-6%;border-radius:50%;background:radial-gradient(circle,#ffd84a00 50%,#ffd84a88 68%,#fff3a0 72%,#ffd84a00 76%);opacity:0;transform:scale(.8);transition:.2s;pointer-events:none}
+#boss.shield .sh2{opacity:1;transform:scale(1)}
+#boss .dm{position:absolute;font-size:1.6rem;color:#ffe27a;text-shadow:0 3px 0 #000;pointer-events:none;animation:dmU .7s ease-out forwards}@keyframes dmU{to{opacity:0;transform:translateY(-60px)}}
+#boss .hint{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + 28px);font-size:.9rem;color:#ffc9c9}
+#boss .red{position:absolute;inset:0;background:#ff0000;opacity:0;pointer-events:none}#boss .red.on{animation:redF .3s}@keyframes redF{0%{opacity:.4}100%{opacity:0}}
+#boss .res{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:#000c;padding:24px;animation:cnIn .4s}
+#boss .res h2{margin:0;font-size:2rem;color:#ffd84a}#boss .res p{margin:0;font-size:1rem;line-height:1.5;max-width:320px}
+#boss .res button{min-width:220px;min-height:52px;border:0;border-radius:14px;font:900 1.05rem Nunito,system-ui,sans-serif;background:#2ec4b6;color:#062a30;box-shadow:0 4px 0 #0a5c55}
+#boss .res .r2{background:#e5314f;color:#fff;box-shadow:0 4px 0 #6a0f1f}`;document.head.append(st);
+const BOSS={1:{n:"Les gardes de Krall",hp:60,t:25,sh:4.5,rw:{g:20,b:.15}},2:{n:"Baron Krall",hp:95,t:32,sh:3.4,rw:{g:40,b:.30}}};
+window.bossFight=id=>{const B=BOSS[id];if(!B)return;document.getElementById("boss")?.remove();const o=document.createElement("div");o.id="boss";
+ let kr="";try{kr=`<svg viewBox="-80 -200 160 210">${window.storyChar({w:id==2?"krall":"worker",x:0,y:0,s:1.15,f:"angry",p:id==2?"fist":"cross"})}</svg>`}catch(_){}
+ o.innerHTML=`<div class="bh"><b>⚔️ ${B.n}</b><div class="hp"><u style="width:100%"></u><span>${B.hp} / ${B.hp}</span></div><div class="tm">${B.t}</div></div><div class="kr">${kr}<div class="sh2"></div></div><div class="hint">Tape vite ! Mais pas quand il lève son bouclier doré…</div><div class="red"></div>`;document.body.append(o);
+ let hp=B.hp,t=B.t,shield=0,over=0;const hu=o.querySelector(".hp u"),hs=o.querySelector(".hp span"),tm=o.querySelector(".tm"),k=o.querySelector(".kr"),red=o.querySelector(".red");
+ const tick=setInterval(()=>{if(over)return;t-=.1;tm.textContent=Math.max(0,Math.ceil(t));if(t<=0)end(false)},100);
+ const shT=setInterval(()=>{if(over)return;shield=1;o.classList.add("shield");setTimeout(()=>{shield=0;o.classList.remove("shield")},1200)},B.sh*1000);
+ o.addEventListener("pointerdown",e=>{if(over||e.target.closest(".res"))return;if(shield){t-=1.5;red.classList.remove("on");void red.offsetWidth;red.classList.add("on");try{window.SFX&&SFX.deny()}catch(_){}try{window.hap&&hap("bad")}catch(_){}return}
+  hp--;hu.style.width=(100*hp/B.hp)+"%";hs.textContent=hp+" / "+B.hp;k.classList.remove("hit");void k.offsetWidth;k.classList.add("hit");const d=document.createElement("i");d.className="dm";d.textContent="-1";d.style.left=(e.clientX-10)+"px";d.style.top=(e.clientY-30)+"px";o.append(d);setTimeout(()=>d.remove(),700);
+  try{window.SFX&&SFX.tap(Math.random()<.15)}catch(_){}try{window.hap&&hap("tap")}catch(_){}if(hp<=0)end(true)});
+ const end=win=>{if(over)return;over=1;clearInterval(tick);clearInterval(shT);o.classList.remove("shield");const first=win&&!S.boss[id];
+  if(win){S.boss[id]=(S.boss[id]||0)+1;if(first){S.g+=B.rw.g;S.lgb=(S.lgb||0)+B.rw.b;try{relBonus()}catch(_){}try{giveRelic(1)}catch(_){}}else{gain(Math.max(100,goal()*.05))}try{window.saveNow()}catch(_){}try{window.SFX&&SFX.fanfare()}catch(_){}}
+  const r=document.createElement("div");r.className="res";r.innerHTML=win?`<h2>VICTOIRE !</h2><p>${first?`+${B.rw.g} \u{1F48E} · une relique · <b>+${Math.round(B.rw.b*100)} % de gains pour toujours</b>`:`Revanche gagnée : +${f(Math.max(100,goal()*.05))} \u{1FA99}`}</p><button>Continuer</button>`:`<h2>Raté…</h2><p>${B.n} a résisté. Évite de taper sur le bouclier doré et réessaie !</p><button class="r2">Réessayer</button><button>Plus tard</button>`;o.append(r);try{conv(r)}catch(_){}
+  r.querySelectorAll("button").forEach(b=>b.onclick=()=>{o.remove();if(b.classList.contains("r2"))bossFight(id)})};
+};
+// accès aux boss depuis la carte de l’histoire
+setInterval(()=>{const sr=document.getElementById("story");if(!sr)return;const avail=[[9,1],[15,2]].filter(([i,id])=>S.p>=i&&S.boss[id]!==undefined);let b=sr.querySelector(".bossb");if(!avail.length){b&&b.remove();return}
+ if(!b){b=document.createElement("button");b.className="bossb";b.style.cssText="position:absolute;left:14px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:3;height:50px;padding:0 16px;border:0;border-radius:25px;background:#e5314f;color:#fff;font:900 .95rem Nunito,system-ui,sans-serif;box-shadow:0 4px 0 #6a0f1f,0 6px 16px #000a";sr.append(b);b.onclick=()=>{const a=avail.map(x=>x[1]),nb=a.find(id=>!S.boss[id])||a[a.length-1];sr.remove();bossFight(nb)}}
+ const nb=avail.find(([i,id])=>!S.boss[id]);b.textContent=nb?"⚔️ Boss à battre !":"⚔️ Revanche";if(sr.classList.contains("chm"))b.style.display="none";else b.style.display=""},800);
 }catch(e){console.error(e)}})();
 </script>
 </body>
