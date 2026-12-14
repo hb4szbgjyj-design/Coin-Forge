@@ -218,7 +218,7 @@ $("coin").onclick=e=>{cmb=Math.min(50,cmb+1);cl=Date.now();if(cmb>=50)S.cm=1;con
 p.style.left=(e.detail?e.clientX-r.left-30:r.width/2)+"px";p.style.top=(e.detail?e.clientY-r.top-50:60)+"px";$("tank").append(p);setTimeout(()=>p.remove(),800);window.dq()};
 $("boost").onclick=()=>{if(Date.now()>=end&&S.g>=5){S.g-=5;end=Date.now()+30000;draw()}};
 let t=Date.now();
-setInterval(()=>{const n=Date.now(),dt=(n-t)/1000;if(dt>10){const away=Math.min(7200*(1+S.gs[2]),dt),x=autoS()*away*(.5+.1*S.o[25]+.1*S.gs[8]+RB(4));if(x>0)gain(x)}else{gain(auto()*dt);if(n<frz)gain(click()*10*dt)}t=n;S.ts=n;draw();if(++window.__sv>=25){window.__sv=0;window.saveNow()}},200);window.__sv=0;window.saveNow=()=>{try{localStorage.setItem(SK,JSON.stringify(S))}catch(e){}};addEventListener("pagehide",()=>window.saveNow());document.addEventListener("visibilitychange",()=>{if(document.hidden)window.saveNow()});
+setInterval(()=>{const n=Date.now(),dt=(n-t)/1000;if(dt>10){const away=Math.min(7200*(1+S.gs[2]),dt),x=autoS()*away*(.5+.1*S.o[25]+.1*S.gs[8]+RB(4));if(x>0){gain(x);if(dt>60&&x>=1&&!document.getElementById("awy")){window.__away={x,away};try{window.showAway&&showAway()}catch(_){}}}}else{gain(auto()*dt);if(n<frz)gain(click()*10*dt)}t=n;S.ts=n;draw();if(++window.__sv>=25){window.__sv=0;window.saveNow()}},200);window.__sv=0;window.saveNow=()=>{try{localStorage.setItem(SK,JSON.stringify(S))}catch(e){}};addEventListener("pagehide",()=>window.saveNow());document.addEventListener("visibilitychange",()=>{if(document.hidden)window.saveNow()});
 draw();
 </script>
 <style>
@@ -1528,7 +1528,7 @@ window.synHtml=()=>{const R=window.RLX;return `<div class="cardx"><h3>Synergies<
 const of=window.fuseFx;if(of)window.fuseFx=function(){H("fuse");return of.apply(this,arguments)};
 // --- retour hors ligne
 const fmt=s=>{s=Math.round(s);const h=Math.floor(s/3600),m=Math.floor(s%3600/60);return h?h+" h "+(m<10?"0":"")+m:m+" min"};
-function away(){const a=window.__away;if(!a)return;window.__away=null;const o=document.createElement("div");o.id="awy";
+window.showAway=()=>away();function away(){const a=window.__away;if(!a)return;window.__away=null;const o=document.createElement("div");o.id="awy";
  o.innerHTML=`<div class="ac"><i>🌙</i><h2>Bon retour !</h2><p>Tu étais absent <b>${fmt(a.away)}</b>.<br>Ta forge a travaillé pour toi :</p><div class="ax">+<span>0</span> \u{1FA99}</div><button class="g1">Récupérer</button><button class="g2" ${S.g<2?"disabled":""}>✨ Doubler le gain · 2 \u{1F48E}</button></div>`;
  document.body.append(o);o.innerHTML=o.innerHTML.replace(new RegExp("\u{1FA99}","gu"),'<em class="mc"></em>').replace(new RegExp("\u{1F48E}","gu"),'<em class="md"></em>');
  const sp=o.querySelector(".ax span"),t0=performance.now();const step=t=>{const k=Math.min(1,(t-t0)/1200);sp.textContent=f(a.x*(1-(1-k)**3));if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step);
@@ -1719,7 +1719,7 @@ function startFf(){if(document.getElementById("ffo"))return;
  const st=$q(".ost");
  const pop=(txt,cl)=>{const e=document.createElement("span");e.className="opo "+(cl||"");e.textContent=txt;st.append(e);setTimeout(()=>e.remove(),800)};
  const sparks=(col,n)=>{const r=coin.getBoundingClientRect(),s0=st.getBoundingClientRect(),x=r.left-s0.left+r.width/2,y=r.top-s0.top+r.height*.25;for(let k=0;k<n;k++){const s=document.createElement("i");s.className="fsp";const a=-Math.PI*Math.random(),rr=50+Math.random()*80;s.style.cssText=`left:${x}px;top:${y}px;--dx:${Math.cos(a)*rr}px;--dy:${Math.sin(a)*rr}px;background:${col}`;st.append(s);setTimeout(()=>s.remove(),550)}};
- const mat=()=>{const m=MAT(ml);coin.style.setProperty("--m",m[1]);mn.textContent=m[0];mn.style.color=m[1];pg.style.width=(fg%3)/3*100+"%"};mat();
+ const mat=()=>{const m=MAT(ml);coin.style.setProperty("--m",m[1]);mn.textContent=m[0];mn.style.setProperty("--mc",m[1]);pg.style.width=(fg%3)/3*100+"%"};mat();
  const zone=()=>{zn.style.left=(zc-zw/2)*100+"%";zn.style.width=zw*100+"%"};zone();
  const upd=()=>{const m=Math.min(5,1+Math.floor(cb/4));cbE.textContent="x"+m;cbE.dataset.m=m;lv.forEach((e,k)=>e.classList.toggle("off",k>=lives))};upd();
  const roll=()=>{if(shown!==sc){shown+=Math.sign(sc-shown)*Math.max(1,Math.ceil(Math.abs(sc-shown)/6));sE.textContent=shown}if(o.isConnected)requestAnimationFrame(roll)};roll();
@@ -2038,7 +2038,7 @@ const st=document.createElement("style");st.textContent=`
 #ffo .ohm.hit{animation:ohit .22s ease-in}
 @keyframes ohit{50%{transform:rotate(-38deg) translate(-12px,10px)}100%{transform:rotate(25deg)}}
 #ffo .oan{width:min(70vw,290px);height:38px;margin-top:-6px;background:linear-gradient(#5a6070,#2a2e3a);clip-path:polygon(0 0,100% 0,88% 100%,12% 100%);border-radius:6px;box-shadow:0 10px 20px #0008}
-#ffo .omn{margin-top:12px;font-size:1.5rem;text-shadow:0 3px 0 #05080f,0 0 16px currentColor}
+#ffo .omn{margin-top:12px;font-size:1.5rem;color:#fff!important;text-shadow:0 3px 0 #05080f,0 0 14px var(--mc,#ffd84a),0 0 4px var(--mc,#ffd84a)}
 #ffo .opg{width:140px;height:8px;margin-top:6px;border-radius:5px;background:#ffffff1a;overflow:hidden}
 #ffo .opg i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ff9f1c,#ffd84a);transition:width .2s}
 #ffo .opo{position:absolute;top:18%;left:0;right:0;text-align:center;z-index:4;font-size:1.8rem;color:#ffd84a;text-shadow:0 3px #05080f;pointer-events:none;animation:fpup .8s ease-out forwards}
