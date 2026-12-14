@@ -126,14 +126,15 @@ h1#lvl{text-shadow:-1px -1px #fff,1px -1px #fff,-1px 1px #fff,1px 1px #fff,0 3px
 <div id="menu"></div><div id="panel" hidden></div>
 </main>
 <script>
-const U=[["Maillet","🪵",8,"+0,05 par frappe"],["Marteau de forge","🔨",180,"+0,2 par frappe"],["Double marteau","⚒️",4500,"+1 par frappe"],["Presse à vis","🗜️",180000,"+5 par frappe"],["Marteau de foudre","🌩️",9000000,"+20 par frappe"],["Presse à levier","⚙️",120,"+0,5 frappe par sec."],["Presse à vapeur","♨️",6000,"+1 frappe par sec."],["Presse hydraulique","🛢️",360000,"+2 frappes par sec."],["Presse automatique","🤖",27000000,"+4 frappes par sec."],["Apprenti forgeron","🧑‍🎓",5,"+0,02 par sec."],["Fondeur","👷",35,"+0,2 par sec."],["Graveur","✒️",350,"+2 par sec."],["Maître forgeron","🧑‍🏭",4000,"+10 par sec."],["Atelier de frappe","🏚️",40000,"+50 par sec."],["Fonderie","🏭",500000,"+200 par sec."],["Hôtel de la Monnaie","🏛️",7000000,"+2 000 par sec."],["Banque centrale","🏦",100000000,"+10 000 par sec."],["Empire monétaire","🌐",1500000000,"+50 000 par sec."],["Alliage pur","⚗️",50000,"+5 % partout"],["Coup précis","🎯",20000,"chance de critique x5"],["Coup de maître","💥",800000,"critique +1"],["Alliage noble","🥇",500000,"+10 % partout"],["Alliage légendaire","👑",30000000,"+25 % partout"],["Porte-bonheur","🍀",300000,"bonus -5 % d’attente"],["Négociant","🤝",400000,"prix -3 %"],["Veilleur de nuit","🌙",200000,"+10 % de gains hors ligne"],["Coffre au trésor","🧰",600000,"bonus +10 % de pièces"]];
+const U=[["Main ferme","✊",8,"+0,05 par frappe"],["Maillet","🪵",180,"+0,2 par frappe"],["Marteau","🔨",4500,"+1 par frappe"],["Burin","🪛",180000,"+5 par frappe"],["Masse","⚒️",9000000,"+20 par frappe"],["Presse à levier","⚙️",120,""],["Presse à vapeur","♨️",6000,""],["Presse hydraulique","🛢️",360000,""],["Presse automatique","🤖",27000000,""],["Cabanon","🛖",5,"+0,02 par sec."],["Chalet","🏡",35,"+0,2 par sec."],["Garage","🚗",350,"+2 par sec."],["Entrepôt","📦",4000,"+10 par sec."],["Atelier","🏚️",40000,"+50 par sec."],["Fonderie","🏭",500000,"+200 par sec."],["Grande usine","🏢",7000000,"+2 000 par sec."],["Hôtel de la Monnaie","🏛️",100000000,"+10 000 par sec."],["Banque centrale","🏦",1500000000,"+50 000 par sec."],["Alliage pur","⚗️",50000,"+5 % partout"],["Coup précis","🎯",20000,"chance de critique x5"],["Coup de maître","💥",800000,"critique +1"],["Alliage noble","🥇",500000,"+10 % partout"],["Alliage légendaire","👑",30000000,"+25 % partout"],["Porte-bonheur","🍀",300000,"bonus -5 % d’attente"],["Négociant","🤝",400000,"prix -3 %"],["Veilleur de nuit","🌙",200000,"+10 % de gains hors ligne"],["Coffre au trésor","🧰",600000,"bonus +10 % de pièces"],["Presse à vis","🗜️",450000000,"+80 par frappe"],["Balancier","⚖️",22000000000,"+350 par frappe"],["Marteau-pilon","🏗️",1100000000000,"+1 500 par frappe"],["Presse hydraulique","🛢️",55000000000000,"+7 000 par frappe"],["Presse à foudre","🌩️",2700000000000000,"+30 000 par frappe"],["Empire monétaire","🌐",25000000000,"+250 000 par sec."]];
+const FORGE=[0,1,2,3,4,27,28,29,30,31],USINE=[9,10,11,12,13,14,15,16,17,32],BOOST=[18,19,20,21,22,23,24,25,26],isTap=i=>i<5||(i>=27&&i<32);window.FORGE=FORGE;window.USINE=USINE;
 const HDR={0:"Forge · par frappe",5:"Usine · presses",9:"Usine · équipe",14:"Usine · bâtiments",18:"Boosts",23:"Boosts · atouts"};
 const CAP={18:25,19:30,20:15,21:20,22:15};
-const GW=[1.07,1.07,1.07,1.07,1.07,1.08,1.08,1.08,1.08,1.07,1.07,1.07,1.07,1.07,1.07,1.07,1.07,1.07,1.7,1.7,1.7,1.7,1.7,1.7,1.7,1.7,1.7];
-const REQ={1:[0,5],2:[1,5],3:[2,5],4:[3,5],5:[0,10],6:[5,5],7:[6,5],8:[7,5],10:[9,5],11:[10,5],12:[11,5],13:[12,5],14:[13,5],15:[14,5],16:[15,5],17:[16,5],19:[18,1],20:[19,1],21:[20,1],22:[21,1],24:[23,1],25:[24,1],26:[25,1]};
-const tabLk=i=>(i>=18&&i<23&&S.p<1)||(i>=23&&S.p<4);
+const GW=[1.07,1.07,1.07,1.07,1.07,1.08,1.08,1.08,1.08,1.07,1.07,1.07,1.07,1.07,1.07,1.07,1.07,1.07,1.7,1.7,1.7,1.7,1.7,1.7,1.7,1.7,1.7,1.07,1.07,1.07,1.07,1.07,1.07];
+const REQ={27:[4,5],28:[27,5],29:[28,5],30:[29,5],31:[30,5],32:[17,5],1:[0,5],2:[1,5],3:[2,5],4:[3,5],5:[0,10],6:[5,5],7:[6,5],8:[7,5],10:[9,5],11:[10,5],12:[11,5],13:[12,5],14:[13,5],15:[14,5],16:[15,5],17:[16,5],19:[18,1],20:[19,1],21:[20,1],22:[21,1],24:[23,1],25:[24,1],26:[25,1]};
+const tabLk=i=>(i>=5&&i<9)||(i>=18&&i<23&&S.p<1)||(i>=23&&i<27&&S.p<4);
 const locked=i=>tabLk(i)||(REQ[i]!==undefined&&S.o[REQ[i][0]]<REQ[i][1]);
-const lockTxt=i=>tabLk(i)?"Usine "+(i>=23?5:2):U[REQ[i][0]][0]+" niv. "+REQ[i][1];
+const lockTxt=i=>tabLk(i)?((i>=5&&i<9)?"Retiré":"Usine "+(i>=23?5:2)):U[REQ[i][0]][0]+" niv. "+REQ[i][1];
 const T=[["Bois","#8a5a2b"],["Charbon","#3a3a40"],["Cuivre","#d26a3c"],["Bronze","#b0833a"],["Fer","#7d858f"],["Argent","#c3ccd6"],["Or","#ffc71f"],["Titane","#6c7fa8"],["Platine","#a9d6cf"],["Améthyste","#a24dff"],["Opale","#ff9ee0"],["Émeraude","#1fae66"],["Saphir","#2f6bff"],["Rubis","#e5314f"],["Diamant","#35d0e8"],["Obsidienne","#5a4a8f"],["Mithril","#8fe3ff"],["Orichalque","#ff8a3d"],["Adamantium","#ff3df0"],["Éther","#f4f0ff"]];
 (()=>{const CN=["Nébuleuse","Comète","Pulsar","Quasar","Nova","Magnétar","Supernova","Galaxie","Singularité","Néant"],RM=n=>{const v=[[10,"X"],[9,"IX"],[5,"V"],[4,"IV"],[1,"I"]];let r="";for(const[a,b]of v)while(n>=a){r+=b;n-=a}return r},hx=(h,s,l)=>{s/=100;l/=100;const k=n=>(n+h/30)%12,a=s*Math.min(l,1-l),c=n=>Math.round(255*(l-a*Math.max(-1,Math.min(k(n)-3,9-k(n),1)))).toString(16).padStart(2,"0");return "#"+c(0)+c(8)+c(4)};
 for(let k=0;k<280;k++){const c=Math.floor(k/CN.length);T.push([CN[k%CN.length]+(c?" "+RM(c+1):""),hx((200+k*37)%360,75,62),1])}})();
@@ -142,17 +143,17 @@ if(!ACC||!ACC.list||!ACC.list.length)ACC={cur:"main",list:[{id:"main",name:"Joue
 if(!ACC.list.some(a=>a.id==ACC.cur))ACC.cur=ACC.list[0].id;
 const accSave=()=>{try{localStorage.setItem(AK,JSON.stringify(ACC))}catch(e){}},accKey=id=>id=="main"?"usine2":"usine2_"+id,SK=accKey(ACC.cur);accSave();
 let S={v:5,c:0,t:0,l:1,g:0,o:U.map(()=>0),p:0,k:0,all:0,b:0,ts:0,a:[],gs:Array(13).fill(0),qo:[],cr:0,nb:0,snd:1,vib:1,st:0,ld:"",dq:null,cm:0,pt:0},end=0,view="";
-try{const d=JSON.parse(localStorage.getItem(SK));if(d&&d.o&&d.v==5){S=Object.assign(S,d)}}catch(e){}
+try{const d=JSON.parse(localStorage.getItem(SK));if(d&&d.o&&d.v==5){S=Object.assign(S,d)}}catch(e){}while(S.o.length<U.length)S.o.push(0);
 S.gs=S.gs||[];while(S.gs.length<13)S.gs.push(0);if(S.qv!==4){S.qo=[];S.qv=4}S.qo=S.qo||[];S.cr=S.cr||0;
 const $=id=>document.getElementById(id);
 const F=(x,d)=>(+(x/d).toFixed(1)).toLocaleString("fr-FR");
 const f=c=>{if(c<1e3&&c!=Math.floor(c))return (+c.toFixed(c<10?2:1)).toLocaleString("fr-FR");const x=Math.floor(c+1e-6);if(x>=1e27){const SU=["Qrd","Qt","Qtd","Sx","Sxd","Sp","Spd","Oc","Ocd","No","Nod","Dc","Dcd"],e=Math.floor(Math.log10(x)/3)-9;if(e<SU.length)return F(x,10**(27+3*e))+" "+SU[e];const E=Math.floor(Math.log10(x));return (+(x/10**E).toFixed(2)).toLocaleString("fr-FR")+"e"+E}return x>=1e24?F(x,1e24)+" Qd":x>=1e21?F(x,1e21)+" Trd":x>=1e18?F(x,1e18)+" Tn":x>=1e15?F(x,1e15)+" Brd":x>=1e12?F(x,1e12)+" Bn":x>=1e9?F(x,1e9)+" Md":x>=1e6?F(x,1e6)+" M":x>=1e4?F(x,1e3)+" K":x.toLocaleString("fr-FR")};
 const R=x=>{const p=10**Math.max(0,Math.floor(Math.log10(x))-1);return Math.round(x/p)*p};
 const RBv=[0,0,0,0,0,0,0,0],RB=i=>RBv[i];
-const price=i=>R(U[i][2]*GW[i]**S.o[i]*.97**S.o[24]*.97**S.gs[11]*(1-Math.min(.5,RB(3)))),G=[15e3,3e6,4e8,7e10,2e13,1e14,4e14,1e15,2e15,7e15,2e16,4e16,1e17,3e17,9e17,2e18,5e18,15e18,4e19],goal=()=>G[Math.min(S.p,G.length-1)];while(G.length<T.length-1)G.push(G[G.length-1]*2.2);
-const gemAt=n=>Math.round(1e4*1.65**n),mult=()=>(Date.now()<end?2:1)*(1+.05*S.o[18])*(1+.1*S.o[21])*(1+.25*S.o[22])*2**S.p*(1+.02*S.a.length)*(1+.9*S.gs[0])*(1+RB(0))*(Date.now()<lk?7:1)*(Date.now()<tb?3:1),TF=()=>{const n=Date.now();return (n<end?2:1)*(n<lk?7:1)*(n<tb?3:1)},NR=v=>{if(!(v>0))return 0;const e=10**Math.floor(Math.log10(v)),m=v/e;return e*(m<1.414?1:m<3.162?2:m<7.071?5:10)},CV=[.05,.2,1,5,20],AV=[.02,.2,2,10,50,200,2000,10000,50000],ACV=[.5,1,2,4],
-clickS=()=>{const M=mult()/TF()*(1+.9*S.gs[4])*(1+RB(1))*(window.toolM?toolM():1);let x=M;for(let i=0;i<5;i++)x+=S.o[i]*CV[i]*M;return x},click=()=>clickS()*TF(),
-autoS=()=>{const M=mult()/TF()*(1+.9*S.gs[5])*(1+RB(2)),c=clickS();let x=0;for(let i=0;i<9;i++)x+=S.o[9+i]*AV[i]*M;for(let i=0;i<4;i++)x+=S.o[5+i]*ACV[i]*c;return x},auto=()=>autoS()*TF();
+const price=i=>R(U[i][2]*GW[i]**S.o[i]*.97**S.o[24]*.97**S.gs[11]*(1-Math.min(.5,RB(3)))),G=[7e3,5e5,25e6,12e9,12e12,9e13,4e14,12e14,3e15,12e15,3e16,9e16,25e16,1e18,3e18,1e19,3e19,7e19,2e20],goal=()=>G[Math.min(S.p,G.length-1)];while(G.length<T.length-1)G.push(G[G.length-1]*2.2);
+const gemAt=n=>Math.round(1e4*1.65**n),mult=()=>(Date.now()<end?2:1)*(1+.05*S.o[18])*(1+.1*S.o[21])*(1+.25*S.o[22])*2**S.p*(1+.02*S.a.length)*(1+.9*S.gs[0])*(1+RB(0))*(Date.now()<lk?7:1)*(Date.now()<tb?3:1),TF=()=>{const n=Date.now();return (n<end?2:1)*(n<lk?7:1)*(n<tb?3:1)},NR=v=>{if(!(v>0))return 0;const e=10**Math.floor(Math.log10(v)),m=v/e;return e*(m<1.414?1:m<3.162?2:m<7.071?5:10)},CV=[.05,.2,1,5,20],CV2=[80,350,1500,7000,30000],AV=[.02,.2,2,10,50,200,2000,10000,50000],ACV=[.5,1,2,4],
+clickS=()=>{const M=mult()/TF()*(1+.9*S.gs[4])*(1+RB(1))*(window.toolM?toolM():1);let x=M;for(let i=0;i<5;i++)x+=S.o[i]*CV[i]*M;for(let i=0;i<5;i++)x+=(S.o[27+i]||0)*CV2[i]*M;return x},click=()=>clickS()*TF(),
+autoS=()=>{const M=mult()/TF()*(1+.9*S.gs[5])*(1+RB(2)),c=clickS();let x=0;for(let i=0;i<9;i++)x+=S.o[9+i]*AV[i]*M;x+=(S.o[32]||0)*250000*M;for(let i=0;i<4;i++)x+=S.o[5+i]*ACV[i]*c;return x},auto=()=>autoS()*TF();
 function gain(x){S.all+=x;S.c+=x;S.t+=x;S.gm=S.gm||0;let ng=0;while(S.all>=gemAt(S.gm)&&ng<500){S.gm++;S.g++;ng++}if(ng)try{toast("Éclair capturé ! +"+ng+" \u{1F48E}")}catch(_){}if(window.storyGate&&!storyGate()&&S.t>goal())S.t=goal();while(S.p<T.length-1&&S.t>=goal()&&(!window.storyGate||storyGate())){S.t-=goal();S.p++;S.g+=1+S.gs[12];try{window.lvUp&&lvUp(S.p)}catch(_){}if(S.p>=2)try{window.giveRelic(S.p==2?1:1)}catch(_){}}}
 const cards=U.map((u,i)=>{const b=document.createElement("button");b.className="card";b.innerHTML=`<span>${u[0]}</span><i>${u[1]}</i><small>${u[3]}</small><b></b>`;b.onclick=()=>{const p=price(i);if(S.c>=p){S.c-=p;S.o[i]++;draw()}};$("shop").append(b);return b});
 function draw(){
@@ -169,7 +170,7 @@ $("coin").style.setProperty("--m",T[Math.min(S.p,T.length-1)][1]);
 tiers.forEach((b,i)=>{const nx=i==S.p+1,h=`<i style="background:${T[i][1]}">⚡</i><span>${T[i][0]} x${2**i}</span><b>${i<S.p?"✓":i==S.p?"Actuelle":"\u{1FA99} "+f(G[i-1])}</b>`;if(b.dataset.h!==h){b.innerHTML=h;b.dataset.h=h}b.disabled=true})}
 const need=()=>6;
 const tiers=T.map((x,i)=>{const b=document.createElement("button");b.className="tier";b.onclick=()=>{if(i!=S.p+1||S.l<need())return;S.p++;S.c=0;S.t=0;S.l=1;S.o=U.map(()=>0);draw()};$("tiers").append(b);return b});
-const A=[["100 clics",()=>S.k>=100],["10 000 clics",()=>S.k>=1e4],["Niveau 25 Clic",()=>S.o[0]>=25],["Niveau 25 Apprenti",()=>S.o[9]>=25],["Tout acheter",()=>S.o.every(q=>q>0)],["Combo max",()=>S.cm],["50 pièces roses",()=>S.b>=50],["Cuivre",()=>S.p>=2],["Or",()=>S.p>=6],["Diamant",()=>S.p>=14],["1 000 clics",()=>S.k>=1000],["100 pièces gagnées",()=>S.all>=1e2],["10 000 pièces gagnées",()=>S.all>=1e4],["1 M pièces gagnées",()=>S.all>=1e6],["Deuxième usine",()=>S.p>=1],["Pièce en bronze",()=>S.p>=3],["10 pièces roses",()=>S.b>=10],["100 000 clics",()=>S.k>=1e5],["Niveau 50 Clic",()=>S.o[0]>=50],["Niveau 50 Apprenti",()=>S.o[9]>=50],["100 améliorations",()=>S.o.reduce((a,b)=>a+b,0)>=100],["500 améliorations",()=>S.o.reduce((a,b)=>a+b,0)>=500],["1 Md pièces gagnées",()=>S.all>=1e9],["1 Bn pièces gagnées",()=>S.all>=1e12],["Platine",()=>S.p>=8],["Améthyste",()=>S.p>=9],["Rubis",()=>S.p>=13],["Mithril",()=>S.p>=16],["Éther",()=>S.p>=19],["200 pièces roses",()=>S.b>=200],["Frappe éclair : 100 pts",()=>(S.feb||0)>=100],["Fusion : 1 000 pts",()=>(S.fub||0)>=1000],["Forge : 50 pts",()=>(S.ffb||0)>=50],["10 cadeaux ouverts",()=>(S.ch||0)>=10],["50 cadeaux ouverts",()=>(S.ch||0)>=50]];
+const A=[["100 clics",()=>S.k>=100],["10 000 clics",()=>S.k>=1e4],["Niveau 25 Main ferme",()=>S.o[0]>=25],["Niveau 25 Cabanon",()=>S.o[9]>=25],["Tout acheter",()=>S.o.every((q,i)=>q>0||(i>=5&&i<9))],["Combo max",()=>S.cm],["50 pièces roses",()=>S.b>=50],["Cuivre",()=>S.p>=2],["Or",()=>S.p>=6],["Diamant",()=>S.p>=14],["1 000 clics",()=>S.k>=1000],["100 pièces gagnées",()=>S.all>=1e2],["10 000 pièces gagnées",()=>S.all>=1e4],["1 M pièces gagnées",()=>S.all>=1e6],["Deuxième usine",()=>S.p>=1],["Pièce en bronze",()=>S.p>=3],["10 pièces roses",()=>S.b>=10],["100 000 clics",()=>S.k>=1e5],["Niveau 50 Clic",()=>S.o[0]>=50],["Niveau 50 Apprenti",()=>S.o[9]>=50],["100 améliorations",()=>S.o.reduce((a,b)=>a+b,0)>=100],["500 améliorations",()=>S.o.reduce((a,b)=>a+b,0)>=500],["1 Md pièces gagnées",()=>S.all>=1e9],["1 Bn pièces gagnées",()=>S.all>=1e12],["Platine",()=>S.p>=8],["Améthyste",()=>S.p>=9],["Rubis",()=>S.p>=13],["Mithril",()=>S.p>=16],["Éther",()=>S.p>=19],["200 pièces roses",()=>S.b>=200],["Frappe éclair : 100 pts",()=>(S.feb||0)>=100],["Fusion : 1 000 pts",()=>(S.fub||0)>=1000],["Forge : 50 pts",()=>(S.ffb||0)>=50],["10 cadeaux ouverts",()=>(S.ch||0)>=10],["50 cadeaux ouverts",()=>(S.ch||0)>=50]];
 const H=[["L’atelier endormi","Vous héritez d’une vieille frappe de monnaie. Réveillez-la.","Faire 200 clics",()=>S.k,200,3],["Le premier apprenti","Seul, vous n’irez pas loin.","Auto niveau 3",()=>S.o[1],3,3],["Le bon geste","La main devient précise.","Clic niveau 15",()=>S.o[0],15,5],["Les commandes","La ville reparle de l’atelier.","Gagner 1 500 pièces au total",()=>Math.floor(S.all/100),1500,5],["La chaîne","Les machines tournent jour et nuit.","Auto niveau 18",()=>S.o[1],18,6],["Coups de maître","Vos frappes font des étincelles.","Critique niveau 8",()=>S.o[3],8,6],["L’étoile filante","On dit qu’elle porte chance.","Attraper 10 étoiles",()=>S.b,10,8],["Un nouveau matériau","Le bois ne suffit plus.","Passer au charbon",()=>S.p,1,10],["La frappe royale","Le roi veut de l’or.","Atteindre l’or",()=>S.p,6,15],["La pièce parfaite","Le chef-d’œuvre de votre vie.","Atteindre le diamant",()=>S.p,14,30]];
 let frz=0,lk=0,cmb=0,cl=0,tb=0;
 function story(){}
@@ -321,7 +322,7 @@ mkOB("⏱️","jeu",()=>(S.pt||0)/3600,nice5(3,30),n=>n+" h de jeu"),
 mkOB("🔥","série",()=>S.st||0,[3,7,14,21,30,45,60,90,120,180,240,365],n=>n+" jours d’affilée"),
 mkOB("🏆","succès",()=>S.a.length,Array.from({length:A.length},(_,k)=>k+1),n=>n+" succès"),
 mkOB("\u{1F48E}","boutique",()=>S.gb||0,nice5(1,25),n=>n+" achats en \u{1F48E}")];
-U.forEach((u,i)=>{OB.push(mkOB(u[1],"niv"+i,()=>S.o[i],Array.from({length:70},(_,k)=>k<20?5*(k+1):100+(k-19)*10),n=>u[0]+" niveau "+n))});
+U.forEach((u,i)=>{if(i>=5&&i<9)return;OB.push(mkOB(u[1],"niv"+i,()=>S.o[i],Array.from({length:70},(_,k)=>k<20?5*(k+1):100+(k-19)*10),n=>u[0]+" niveau "+n))});
 const obCur=i=>{const o=OB[i],k=S.qo[i]||0;return k>=o[3].length?null:{k,t:o[3][k],r:o[4][k],v:o[2]()}};
 const obReady=()=>{let g=0;OB.forEach((o,i)=>{let k=S.qo[i]||0;while(k<o[3].length&&o[2]()>=o[3][k]){g+=o[4][k];k++}});return g};
 const coinReward=r=>{const v=Math.max(100,Math.max(autoS(),clickS()*5)*120*r),e=10**Math.floor(Math.log10(v)),m=v/e;return e*(m<1.5?1:m<3.5?2:m<7?5:10)};
@@ -368,10 +369,10 @@ const tdy=day(new Date()),yst=day(new Date(Date.now()-864e5));
 if(S.ld!==tdy){S.st=S.ld===yst?(S.st||0)+1:1;S.ld=tdy;const gm=(S.st||1)>=7?2:1;S.g+=gm;setTimeout(()=>toast("Bonus du jour : +"+gm+" \u{1F48E}"),600)}
 ensureDQ();
 $("qty").before($("menu"));$("menu").after($("panel"));$("menu").after($("tiers"));$("menu").after(pgh);
-const SUB={0:"Gains par frappe",9:"Gains par seconde · l’équipe",14:"Gains par seconde · les bâtiments",5:"Gains par seconde · les presses",18:"Alliages",23:"Atouts · usine 5"};
+const SUB={0:"Gains par frappe",9:"Gains par seconde",18:"Alliages",23:"Atouts · usine 5"};
 const CN=["Forge","Usine","Boosts","Atouts"];
 const cols=CN.map(n=>{const c=document.createElement("div");c.className="col";const h=document.createElement("div");h.className="grp";h.textContent=n;c.append(h);$("shop").append(c);return c});
-[0,1,2,3,4,9,10,11,12,13,14,15,16,17,5,6,7,8,18,19,20,21,22,23,24,25,26].forEach(i=>{const c=cols[i<5?0:i<18?1:2];if(SUB[i]){const h=document.createElement("div");h.className="sub";h.textContent=SUB[i];c.append(h)}c.append(cards[i])});
+[0,1,2,3,4,27,28,29,30,31,9,10,11,12,13,14,15,16,17,32,18,19,20,21,22,23,24,25,26,5,6,7,8].forEach(i=>{const c=cols[isTap(i)?0:(i<18||i==32)?1:2];if(SUB[i]){const h=document.createElement("div");h.className="sub";h.textContent=SUB[i];c.append(h)}c.append(cards[i])});
 const TI=["⚒️","🏭","🚀","✨"],themes=document.createElement("div");themes.id="themes";
 const tabs=CN.map((n,k)=>{const b=document.createElement("button");b.onclick=()=>{const op=$("shop").classList.contains("closed")||!tabs[k].matches("[aria-selected=true]");cols.forEach((c,j)=>c.classList.toggle("sel",j==k));tabs.forEach((x,j)=>x.setAttribute("aria-selected",op&&j==k));$("shop").classList.toggle("closed",!op);draw()};themes.append(b);return b});
 cols.forEach(c=>c.classList.add("open"));qb.before(themes);tabs[0].onclick();tabs[0].onclick();
@@ -2272,8 +2273,8 @@ const first=()=>{AX()};document.addEventListener("pointerdown",first,{capture:tr
 // --- descriptions des améliorations : gain réel (avec tous les bonus actuels)
 (function(){try{
 const dl=(i,fn)=>{const a=fn();S.o[i]++;const b=fn();S.o[i]--;return b-a};
-const upd=()=>{cards.forEach((b,i)=>{if(i>17)return;const sm=b.querySelector("small");if(!sm)return;
- const t=i<5?"+"+f(NR(dl(i,clickS)))+" par frappe":"+"+f(NR(dl(i,autoS)))+" par sec.";if(sm.textContent!==t)sm.textContent=t})};
+const upd=()=>{cards.forEach((b,i)=>{if(i>17&&i<27)return;const sm=b.querySelector("small");if(!sm)return;
+ const t=isTap(i)?"+"+f(NR(dl(i,clickS)))+" par frappe":"+"+f(NR(dl(i,autoS)))+" par sec.";if(sm.textContent!==t)sm.textContent=t})};
 const _dd=draw;draw=function(){_dd();try{upd()}catch(e){}};upd();
 }catch(e){}})();
 </script>
@@ -2302,8 +2303,8 @@ const _dp=draw;draw=function(){_dp();try{cards.forEach((b,i)=>{let e=b.querySele
 <script>
 // --- pastilles d'achats possibles sur les onglets
 (function(){try{const st=document.createElement("style");st.textContent=`#themes button .ub{position:absolute;top:-6px;right:-4px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:#2ec4b6;color:#06241f;font:900 .72rem/20px Nunito,system-ui,sans-serif;text-shadow:none;box-shadow:0 2px 0 #0a5c55,0 0 0 2px #14205a;pointer-events:none;transform:scale(0);transition:transform .2s cubic-bezier(.3,1.6,.5,1)}#themes button .ub.on{transform:scale(1)}`;document.head.append(st);
-const R=[[0,5],[5,18],[18,27],[27,27]],bs=[...document.querySelectorAll("#themes button")];
-const up=()=>{bs.forEach((b,k)=>{let e=b.querySelector(".ub");if(!e){e=document.createElement("span");e.className="ub";b.append(e)}let n=0;for(let i=R[k][0];i<R[k][1];i++){try{if(!(typeof locked=="function"&&locked(i))&&S.c>=price(i))n++}catch(_){}}e.textContent=n;e.classList.toggle("on",n>0)})};
+const R=[FORGE,USINE,BOOST,[]],bs=[...document.querySelectorAll("#themes button")];
+const up=()=>{bs.forEach((b,k)=>{let e=b.querySelector(".ub");if(!e){e=document.createElement("span");e.className="ub";b.append(e)}let n=0;for(const i of R[k]){try{if(!(typeof locked=="function"&&locked(i))&&S.c>=price(i))n++}catch(_){}}e.textContent=n;e.classList.toggle("on",n>0)})};
 setInterval(up,600);up()}catch(e){}})();
 // --- bonus de connexion quotidien (7 jours)
 (function(){try{
@@ -2350,7 +2351,7 @@ setInterval(chk,1500);
 // --- meilleur choix : l'amélioration la plus rentable
 (function(){try{const st=document.createElement("style");st.textContent=`#shop .card .bst{position:absolute;top:-7px;left:10px;padding:1px 7px;border-radius:8px;background:linear-gradient(#ffd84a,#ff9f1c);color:#14205a;font:900 .62rem/1.5 Nunito,system-ui,sans-serif;text-shadow:none;box-shadow:0 2px 0 #7a4a00;pointer-events:none;display:none;z-index:2}#shop .card.isb>span:first-child::after{content:" ⭐";font-size:.85em}#shop .card.isb{box-shadow:0 0 0 2px #ffd84a,0 4px 0 #05080f!important}`;document.head.append(st);
 const dl=(i,fn)=>{const a=fn();S.o[i]++;const b=fn();S.o[i]--;return b-a};
-const run=()=>{let bi=-1,bv=0;for(let i=0;i<18;i++){try{if(typeof locked=="function"&&locked(i))continue;if(CAP[i]!==undefined&&S.o[i]>=CAP[i])continue;const g=i<5?dl(i,clickS)*3:dl(i,autoS),v=g/price(i);if(v>bv){bv=v;bi=i}}catch(_){}}
+const run=()=>{let bi=-1,bv=0;for(const i of [...FORGE,...USINE]){try{if(typeof locked=="function"&&locked(i))continue;if(CAP[i]!==undefined&&S.o[i]>=CAP[i])continue;const g=isTap(i)?dl(i,clickS)*3:dl(i,autoS),v=g/price(i);if(v>bv){bv=v;bi=i}}catch(_){}}
  cards.forEach((b,i)=>b.classList.toggle("isb",i==bi))};
 setInterval(run,1000);run()}catch(e){}})();
 </script>
@@ -2358,8 +2359,8 @@ setInterval(run,1000);run()}catch(e){}})();
 // --- paliers d'amélioration : tous les 25 niveaux = +1 éclair
 (function(){try{const STEP=25;S.ml=S.ml||{};
 const st=document.createElement("style");st.textContent=`#shop .card.mlf{animation:mlF .9s ease-out}@keyframes mlF{0%{box-shadow:0 0 0 3px #7ee8c0,0 0 30px #7ee8c0}100%{}}#shop .card .mlt{position:absolute;right:12px;top:3px;font:900 .58rem Nunito,system-ui,sans-serif;color:#7ee8c0;opacity:.85;pointer-events:none;text-shadow:none}`;document.head.append(st);
-for(let i=0;i<18;i++)if(S.ml[i]===undefined)S.ml[i]=Math.floor(S.o[i]/STEP);
-const chk=()=>{let tot=0,nm="",top=0;for(let i=0;i<18;i++){const t=Math.floor(S.o[i]/STEP);if(t>S.ml[i]){tot+=t-S.ml[i];nm=U[i][0];top=t*STEP;S.ml[i]=t;const c=cards[i];c.classList.remove("mlf");void c.offsetWidth;c.classList.add("mlf")}else if(t<S.ml[i])S.ml[i]=t;
+for(const i of [...FORGE,...USINE])if(S.ml[i]===undefined)S.ml[i]=Math.floor(S.o[i]/STEP);
+const chk=()=>{let tot=0,nm="",top=0;for(const i of [...FORGE,...USINE]){const t=Math.floor(S.o[i]/STEP);if(t>S.ml[i]){tot+=t-S.ml[i];nm=U[i][0];top=t*STEP;S.ml[i]=t;const c=cards[i];c.classList.remove("mlf");void c.offsetWidth;c.classList.add("mlf")}else if(t<S.ml[i])S.ml[i]=t;
 }
  if(tot){S.g+=tot;try{toast((tot>1?tot+" paliers atteints":"Palier "+top+" · "+nm)+" ! +"+tot+" \u{1F48E}")}catch(_){}try{window.hap&&hap("eclair")}catch(_){}}};
 const _d=draw;draw=function(){_d();try{chk()}catch(e){}};chk();
