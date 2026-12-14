@@ -5980,5 +5980,18 @@ const rep=t=>{const n=heroName();if(n=="Élias")return t;const v=VOW.test(n);ret
 const fixNode=nd=>{if(nd.nodeType==3){if(nd.nodeValue&&/Élias|ÉLIAS/.test(nd.nodeValue)){const r=rep(nd.nodeValue);if(r!==nd.nodeValue)nd.nodeValue=r}return}if(nd.nodeType!=1||nd.id=="hname")return;const tc=nd.textContent;if(!tc||!/Élias|ÉLIAS/.test(tc))return;const w=document.createTreeWalker(nd,NodeFilter.SHOW_TEXT);let x;while(x=w.nextNode())if(/Élias|ÉLIAS/.test(x.nodeValue)){const r=rep(x.nodeValue);if(r!==x.nodeValue)x.nodeValue=r}};
 new MutationObserver(ms=>{if(heroName()=="Élias")return;for(const m of ms){if(m.type=="characterData")fixNode(m.target);else m.addedNodes.forEach(fixNode)}}).observe(document.body,{childList:true,subtree:true,characterData:true});
 const once=()=>{if(heroName()!="Élias")fixNode(document.body)};setInterval(once,3000);
-}catch(e){console.warn(e)}})();</script><script>(()=>{const UL={fe:1,fu:2,ff:3,tw:4};const san=()=>{try{if(!S.tk||typeof S.tk!="object")return;S.tkS=S.tkS||{};if(!S.tkC){S.tkC=1;for(const k in UL)if((S.tk[k]||0)>12)S.tk[k]=3}for(const k in UL){if((S.p||0)<UL[k]){S.tk[k]=0}else if(!S.tkS[k]){S.tkS[k]=1;S.tk[k]=Math.max(S.tk[k]||0,2)}}}catch(_){}};san();setInterval(san,1000)})();</script></body>
+}catch(e){console.warn(e)}})();</script><script>(()=>{const UL={fe:1,fu:2,ff:3,tw:4};const san=()=>{try{if(!S.tk||typeof S.tk!="object")return;S.tkS=S.tkS||{};if(!S.tkC){S.tkC=1;for(const k in UL)if((S.tk[k]||0)>12)S.tk[k]=3}for(const k in UL){if((S.p||0)<UL[k]){S.tk[k]=0}else if(!S.tkS[k]){S.tkS[k]=1;S.tk[k]=Math.max(S.tk[k]||0,2)}}}catch(_){}};san();setInterval(san,1000)})();</script><style>
+/* écrans de fin des mini-jeux : tout tient à l'écran, bouton toujours visible */
+.g3who svg,#fgm .g3who svg,.g3end .g3who svg{width:min(90px,13vh)!important;height:min(110px,16vh)!important;max-width:none!important}
+.g3who{flex:none!important;max-height:17vh}
+#fgm .fr,.g3end{max-height:calc(100vh - 40px - env(safe-area-inset-top,0px));max-height:calc(100dvh - 40px - env(safe-area-inset-top,0px));overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+#fgm .fr button,.g3end .g3ok{position:sticky;bottom:0;z-index:3}
+</style>
+<script>(()=>{
+/* une montée d'usine ou un chapitre n'interrompt jamais un mini-jeu ou un écran ouvert : on attend */
+const BUSY="#fgm,#fum,#ffo,#g3ff,#g3fu,#g3tw,#boss,#bdc,#hname,#gmp:not([hidden]),#chest:not([hidden]),#rlt:not([hidden]),#tld,#tlp,#tlrv,#rnx";
+const busy=()=>!!document.querySelector(BUSY);
+const wrap=()=>{const L=window.lvUp;if(!L||L.__wait)return;const W=function(p,cb){const a=arguments,t=this;if(!busy())return L.apply(t,a);const iv=setInterval(()=>{if(busy())return;clearInterval(iv);setTimeout(()=>{if(busy()){W.apply(t,a);return}L.apply(t,a)},500)},400)};W.__wait=1;window.lvUp=W};
+wrap();setTimeout(wrap,0);setTimeout(wrap,2000);setInterval(wrap,3000);
+})();</script></body>
 </html>
