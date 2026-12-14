@@ -782,7 +782,7 @@ const gTick=()=>{const l=gLeft(),w=l>0,t=w?"🎁 "+mmss(l):"🎁 Cadeau";gift.cl
 gift.onclick=()=>{const l=gLeft();if(l>0){try{toast("Prochain cadeau dans "+mmss(l))}catch(e){}return}S.gt=Date.now();S.gd=day(new Date());openChest("Cadeau !");gTick();try{window.saveNow()}catch(e){}};
 $("tank").after(acts);acts.append(qb,gift);
 const QL=["x1","x2","x5","x10","Max"],QN=[1,2,5,10,"max"],qt3=()=>qb.textContent="Achat : "+QL[qm];qt3();qb.onclick=()=>{qm=(qm+1)%5;qt3();draw()};
-window.plan=i=>{const n=QN[qm];if(n=="max"){let c=S.c,k=0,t=0;while(k<2000){const p=price(i);if(c<p)break;c-=p;t+=p;S.o[i]++;k++}S.o[i]-=k;return k?[k,t]:[1,price(i)]}let t=0;for(let k=0;k<n;k++){t+=price(i);S.o[i]++}S.o[i]-=n;return [n,t]};
+window.plan=i=>{const n=QN[qm];if(n=="max"){const p0=price(i),g=GW[i];if(S.c<p0)return [1,p0];let k=Math.min(1000,Math.floor(Math.log(1+S.c*(g-1)/p0)/Math.log(g)));let t=p0*(g**k-1)/(g-1);while(k>1&&t>S.c){k--;t=p0*(g**k-1)/(g-1)}return [Math.max(1,k),Math.round(t)]}let t=0;for(let k=0;k<n;k++){t+=price(i);S.o[i]++}S.o[i]-=n;return [n,t]};
 cards.forEach((b,i)=>b.onclick=()=>{const [n,t]=plan(i);if(S.c<t)return;S.c-=t;S.o[i]+=n;S.nb=(S.nb||0)+n;draw()});
 const _d3=draw;draw=function(){_d3();cards.forEach((b,i)=>{const [n,t]=plan(i);b.lastChild.textContent=(n>1?"x"+n+" · ":"")+"\u{1FA99}"+f(t);b.disabled=S.c<t})};
 setInterval(()=>{const R=document.getElementById("rlt");gift.hidden=!box.hidden||!!(R&&!R.hidden);gTick()},1000);
@@ -2353,7 +2353,7 @@ const first=()=>{AX()};document.addEventListener("pointerdown",first,{capture:tr
 (function(){try{
 const dl=(i,fn)=>{const a=fn();S.o[i]++;const b=fn();S.o[i]--;return b-a};
 const upd=()=>{cards.forEach((b,i)=>{if(i>17)return;const sm=b.querySelector("small");if(!sm)return;
- const t=i<5?"+"+f(dl(i,clickS))+" par clic":"+"+f(dl(i,autoS))+" par sec.";if(sm.textContent!==t)sm.textContent=t})};
+ const t=i<5?"+"+f(NR(dl(i,clickS)))+" par clic":"+"+f(NR(dl(i,autoS)))+" par sec.";if(sm.textContent!==t)sm.textContent=t})};
 const _dd=draw;draw=function(){_dd();try{upd()}catch(e){}};upd();
 }catch(e){}})();
 </script>
