@@ -2279,7 +2279,7 @@ try{if(S.vib&&navigator.vibrate)navigator.vibrate([30,60,30,60,60])}catch(_){}se
 <script>
 // --- barre de progression vers le prochain achat
 (function(){try{const st=document.createElement("style");st.textContent=`#shop .card .cpb{position:absolute;left:12px;right:12px;bottom:3px;height:3px;border-radius:2px;background:#ffffff14;overflow:hidden;pointer-events:none;grid-column:1/-1}#shop .card .cpb u{display:block;height:100%;width:0;background:linear-gradient(90deg,#2ec4b6,#7ee8c0);border-radius:2px;transition:width .3s}#shop .card:not(:disabled) .cpb{opacity:0}`;document.head.append(st);
-const _dp=draw;draw=function(){_dp();try{cards.forEach((b,i)=>{let e=b.querySelector(".cpb");if(!e){e=document.createElement("i");e.className="cpb";e.innerHTML="<u></u>";b.append(e)}const t=plan(i)[1],w=Math.max(0,Math.min(100,100*S.c/t));e.firstChild.style.width=w.toFixed(1)+"%"})}catch(_){}}}catch(e){}})();
+const _dp=draw;draw=function(){_dp();try{cards.forEach((b,i)=>{let e=b.querySelector(".cpb");if(!e){e=document.createElement("i");e.className="cpb";e.innerHTML="<u></u>";b.lastChild.before(e)}const t=plan(i)[1],w=Math.max(0,Math.min(100,100*S.c/t));e.firstChild.style.width=w.toFixed(1)+"%"})}catch(_){}}}catch(e){}})();
 </script>
 <script>
 // --- pastilles d'achats possibles sur les onglets
@@ -2373,6 +2373,28 @@ setInterval(()=>{if(on||Date.now()<next)return;if(busy()){next=Date.now()+15000;
 (function(){try{const sh=document.getElementById("shop");let was=sh.classList.contains("closed");
 const ap=()=>{const h=document.getElementById("uph");if(h&&(S.upn||0)>=5)h.style.visibility="hidden"};
 setInterval(()=>{const c=sh.classList.contains("closed");if(was&&!c){S.upn=(S.upn||0)+1;ap()}was=c},400);ap()}catch(e){}})();
+</script>
+<script>
+// --- achat malin + auto-achat
+(function(){try{
+const st=document.createElement("style");st.textContent=`#smartb,#autob{display:none;margin:0;border:0;border-radius:10px;min-height:34px;padding:4px 12px;font:900 .85rem Nunito,system-ui,sans-serif;text-shadow:none;color:#06241f;background:#2ec4b6;box-shadow:0 3px 0 #0a5c55}
+body.up #smartb,body.up #autob{display:block}
+#autob{background:#26357f;color:#c5d0ff;box-shadow:0 3px 0 #0a0f33}#autob.on{background:linear-gradient(#ffd84a,#ff9f1c);color:#14205a;box-shadow:0 3px 0 #7a4a00}#autob.lk{opacity:.55}
+#acts{gap:8px!important}`;document.head.append(st);
+const CAND=[...Array(18).keys(),18,21,22],UNL=4;
+const tot=()=>autoS()+3*clickS();
+const best=()=>{const b0=tot();let bi=-1,bv=0;for(const i of CAND){if(typeof locked=="function"&&locked(i))continue;const p=price(i);if(p>S.c)continue;S.o[i]++;const v=(tot()-b0)/p;S.o[i]--;if(v>bv){bv=v;bi=i}}return bi};
+const smart=cap=>{let n=0;while(n<cap){const i=best();if(i<0)break;const p=price(i);if(p>S.c)break;S.c-=p;S.o[i]++;S.nb=(S.nb||0)+1;n++}if(n)try{draw()}catch(_){}return n};
+const acts=document.getElementById("acts"),q=document.getElementById("qty");
+const sb=document.createElement("button");sb.id="smartb";sb.textContent="⚡ Achat malin";
+const ab=document.createElement("button");ab.id="autob";
+(q||acts.lastChild).after(sb);sb.after(ab);
+sb.onclick=()=>{const n=smart(400);try{toast(n?"Achat malin : "+n+" amélioration"+(n>1?"s":"")+" achetée"+(n>1?"s":""):"Pas assez de pièces pour l’instant")}catch(_){}try{window.hap&&hap(n?"ok":"bad")}catch(_){}};
+const lab=()=>{const lk=S.p<UNL;ab.classList.toggle("lk",lk);ab.classList.toggle("on",!lk&&!!S.abuy);const t=lk?"🔒 Auto ("+T[UNL][0]+")":"🤖 Auto : "+(S.abuy?"oui":"non");if(ab.textContent!==t)ab.textContent=t};
+ab.onclick=()=>{if(S.p<UNL){try{toast("Auto-achat débloqué au matériau "+T[UNL][0])}catch(_){}return}S.abuy=!S.abuy;lab();try{toast(S.abuy?"Auto-achat activé : la forge achète la meilleure amélioration toute seule":"Auto-achat désactivé")}catch(_){}};
+setInterval(()=>{lab();if(S.abuy&&S.p>=UNL&&!document.hidden)smart(25)},1500);lab();
+window.smartBuy=smart;
+}catch(e){console.error(e)}})();
 </script>
 </body>
 </html>
