@@ -326,7 +326,7 @@ U.forEach((u,i)=>{if(i>=5&&i<9)return;OB.push(mkOB(u[1],"niv"+i,()=>S.o[i],Array
 const obCur=i=>{const o=OB[i],k=S.qo[i]||0;return k>=o[3].length?null:{k,t:o[3][k],r:o[4][k],v:o[2]()}};
 const obReady=()=>{let g=0;OB.forEach((o,i)=>{let k=S.qo[i]||0;while(k<o[3].length&&o[2]()>=o[3][k]){g+=o[4][k];k++}});return g};
 const coinReward=r=>{const v=Math.max(100,Math.max(autoS(),clickS()*5)*120*r),e=10**Math.floor(Math.log10(v)),m=v/e;return e*(m<1.5?1:m<3.5?2:m<7?5:10)};
-const qReady=()=>window.qReady2?window.qReady2():0;
+const qReady=()=>0;
 const day=d=>d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();
 const ensureDQ=()=>{const t=day(new Date());if(!S.dq||S.dq.d!==t)S.dq={d:t,k:S.k,nb:S.nb||0,b:S.b,pt:S.pt||0,done:[]};if(S.dq.pt===undefined)S.dq.pt=S.pt||0;while(S.dq.done.length<QD.length)S.dq.done.push(0)};
 const fresh=()=>({v:4,c:0,t:0,l:1,g:0,o:U.map(()=>0),p:0,k:0,all:0,b:0,ts:0,a:[],gs:Array(13).fill(0),qo:[],cr:0,nb:0,snd:1,vib:1,st:0,ld:"",dq:null,cm:0,pt:0});
@@ -344,8 +344,8 @@ const m0=$("menu");m0.insertBefore(m0.children[2],m0.children[1]);m0.insertBefor
 const pgh=document.createElement("div");pgh.id="pghead";pgh.innerHTML="<button>← Jeu</button><b></b>";const pgT=pgh.querySelector("b");pgh.querySelector("button").onclick=()=>{view="";panel()};let lastV="";
 const _panel=panel;
 panel=function(){_panel();const P=$("panel");ensureDQ();const K=["p","b","q","t","r"],TT={p:"Prestige",b:"Boutique",q:"Quêtes",t:"Statistiques",r:"Réglages"};[...$("menu").children].forEach((b,i)=>b.classList.toggle("on",view==K[i]));const pg=K.includes(view);document.body.classList.toggle("pg",pg);pgT.textContent=TT[view]||"";if(pg&&lastV!==view)window.scrollTo(0,0);lastV=view;
-if(view=="t"){const pt=Math.floor(S.pt||0),ST=[["👆",S.k,"Frappes"],["\u{1FA99}",f(S.all),"Total gagné"],["⚡",f(click()),"Par frappe"],["⏱️",f(auto())+"/s","Par seconde"],["\u{1F496}",S.b,"Pièces roses"],["🏅",f(S.rc||0)+"/s","Record"],["⌛",Math.floor(pt/3600)+" h "+Math.floor(pt%3600/60)+" min","Temps de jeu"],["🏆",S.a.length+" / "+A.length,"Succès"],["📊",f(auto()*3600)+"/h","Par heure"],["✖️","x"+f(mult()),"Multiplicateur"],["🏭",S.p+1,"Usines"],["🛒",f(S.nb||0),"Achats"],["💡",BOOST.reduce((a,j)=>a+(S.o[j]||0),0),"Niveaux d’inventions"],["🎁",S.ch||0,"Coffres ouverts"],["⛏️",S.gm||0,"Éclairs capturés"],["🔥",(S.st||0)+" j","Jours de suite"],["🏺",(window.RLX?RLX.own().length:1)+" / "+(window.RLX?RLX.RL.length:64),"Reliques"],["🎯",S.qn||0,"Quêtes terminées"],["💥",f(S.cr||0),"Coups critiques"]];
-P.innerHTML=`<div class="tiles">`+ST.map(x=>`<div class="tile"><i>${x[0]}</i><b>${x[1]}</b><small>${x[2]}</small></div>`).join("")+`</div><h3>Succès</h3><div class="badges">`+A.map((a,i)=>`<div class="bd ${S.a.includes(i)?"ok":""}"><i>${S.a.includes(i)?"🏆":"🔒"}</i><small>${a[0]}</small></div>`).join("")+`</div>`}
+if(view=="t"){const pt=Math.floor(S.pt||0),ST=[["👆",S.k,"Frappes"],["\u{1FA99}",f(S.all),"Total gagné"],["⚡",f(click()),"Par frappe"],["⏱️",f(auto())+"/s","Par seconde"],["\u{1F496}",S.b,"Pièces roses"],["🏅",f(S.rc||0)+"/s","Record"],["⌛",Math.floor(pt/3600)+" h "+Math.floor(pt%3600/60)+" min","Temps de jeu"],["📊",f(auto()*3600)+"/h","Par heure"],["✖️","×"+f(mult()),"Multiplicateur"],["🏭",S.p+1,"Usines"],["🛒",f(S.nb||0),"Achats"],["💡",BOOST.reduce((a,j)=>a+(S.o[j]||0),0),"Niveaux d’inventions"],["🎁",S.ch||0,"Coffres ouverts"],["⚡",S.g||0,"Éclairs"],["🔥",(S.st||0)+" j","Jours de suite"],["🏺",(window.RLX?RLX.own().length:1)+" / "+(window.RLX?RLX.RL.length:64),"Reliques"],["💥",f(S.cr||0),"Coups critiques"]];
+P.innerHTML=`<div class="tiles">`+ST.map(x=>`<div class="tile"><i>${x[0]}</i><b>${x[1]}</b><small>${x[2]}</small></div>`).join("")+`</div>`}
 if(view=="b"){P.hidden=false;$("tiers").hidden=true;P.classList.remove("map");const X=l=>String(+(1+.9*l).toFixed(1)).replace(".",","),Y=l=>(1+.1*l).toFixed(1).replace(".",","),INFO={0:l=>"Tous les gains ×"+X(l),5:l=>"Production par sec. x"+X(l),4:l=>"Valeur de la frappe ×"+X(l),1:l=>"Pièce rose x"+Y(l)+" plus souvent",2:l=>"Absence max "+(2+2*l)+" h",8:l=>"Gain hors ligne "+(50+10*l+10*S.o[25])+" %"};const tile=i=>{const g=GS[i],l=S.gs[i],mx=l>=g[2],c=mx?0:gcost(i,l);return `<div class="st"><i>${g[3]}</i><b>${g[0]}</b><div class="lvl">Niveau ${l} / ${g[2]}</div><small>${INFO[i](l)}</small><button class="go" data-g="${i}" ${mx||S.g<c?"disabled":""}>${mx?"Max":"\u{1F48E} "+c}</button></div>`};const st=window.shopTab||"o";const gm=S.gm||0,a0=gm?gemAt(gm-1):0,a1=gemAt(gm),pr=Math.max(0,Math.min(1,(S.all-a0)/(a1-a0)));P.innerHTML=`<div class="gemtop"><span class="gembig">\u{1F48E} ${S.g}</span></div><div class="mine"><small>⛏️ Mine d’éclairs · prochaine à ${f(a1)} \u{1FA99} gagnées</small><div class="qbar"><u style="width:${100*pr}%"></u></div></div><div class="seg"><button data-st="o" class="${st=="o"?"on":""}">⏳ Hors ligne</button><button data-st="b" class="${st=="b"?"on":""}">🚀 Boosts</button></div><div class="shg">${(st=="o"?GO:GX).map(tile).join("")}</div>`}
 if(view=="qOLD"){P.hidden=false;$("tiers").hidden=true;P.classList.remove("map");const nd=S.dq.done.filter(x=>x).length,no=OB.reduce((a,o,i)=>a+(S.qo[i]||0),0),nt=OB.reduce((a,o)=>a+o[3].length,0),ready=qReady();
 const cur=OB.map((o,i)=>({o,i,c:obCur(i)})).filter(x=>x.c).map(x=>({...x,r:Math.min(1,x.c.v/x.c.t),ok:x.c.v>=x.c.t})).sort((a,b)=>(b.ok-a.ok)||(b.r-a.r));const list=window.qAll?cur:cur.slice(0,10);
@@ -394,7 +394,7 @@ if(!S.k)setTimeout(()=>toast("Touche la pièce pour gagner des pièces !"),1200)
 let tk=0;setInterval(()=>{const n=Date.now();tk++;if(n-cl>450)cmb=Math.max(0,cmb-4);
 {if(!cmbEl.firstChild||!cmbEl.querySelector(".cbx"))cmbEl.innerHTML='<div class="cbx"><span class="cbl">COMBO</span><b class="cbv"></b><i class="cbb"><u></u></i></div>';const bx=cmbEl.querySelector(".cbx"),on=cmb>=2,mx=1+(1+.25*S.gs[10]),v=1+cmb/50*(1+.25*S.gs[10]),lv=cmb>=50?3:cmb>=30?2:cmb>=12?1:0;bx.classList.toggle("on",on);bx.dataset.l=lv;if(on){const t=cmb>=50?"x"+v.toFixed(1)+" MAX":"x"+v.toFixed(1),cv=bx.querySelector(".cbv");if(cv.textContent!==t){cv.textContent=t;cv.classList.remove("bp");void cv.offsetWidth;cv.classList.add("bp")}bx.querySelector("u").style.width=Math.min(100,cmb*2)+"%"}}
 S.pt=(S.pt||0)+.25;ensureDQ();
-A.forEach((a,i)=>{if(!S.a.includes(i)&&a[1]()){S.a.push(i);toast("Succès : "+a[0]+" (+2 % de gains)")}});
+
 if(S.gs[3]&&tk%Math.max(4,Math.round(40/S.gs[3]))==0){const i=best();if(i!==null&&S.c>=price(i)){S.c-=price(i);S.o[i]++;S.nb=(S.nb||0)+1}}
 
 if(tk%4==0&&(view=="q"||view=="b"))panel()},250);
@@ -849,10 +849,10 @@ const dt=ms=>new Date(ms).toLocaleDateString("fr-FR");
 let sure=null,adding=false,ptab="p";
 const render=()=>{const a=cur(),pt=Math.floor(S.pt||0);
 const h=Math.floor(pt/3600),mi=Math.floor(pt%3600/60),bk=(k,t)=>`<button data-pt="${k}" class="${ptab==k?"on":""}">${t}</button>`;
-const head=`<div class="big">${av(a,96)}<b class="pn">${esc(a.name)}</b><span class="bd">${T[Math.min(S.p,T.length-1)][0]} · usine ${S.p+1}</span>${window.XP?XP.html():""}<div class="kp"><div><b>${f(S.k||0)}</b><small>Frappes</small></div><div><b>${h} h ${mi}</b><small>Temps</small></div><div><b>${S.a.length}</b><small>Succès</small></div></div></div>`;
+const head=`<div class="big">${av(a,96)}<b class="pn">${esc(a.name)}</b><span class="bd">${T[Math.min(S.p,T.length-1)][0]} · usine ${S.p+1}</span>${window.XP?XP.html():""}<div class="kp"><div><b>${f(S.k||0)}</b><small>Frappes</small></div><div><b>${h} h ${mi}</b><small>Temps</small></div><div><b>${S.p+1}</b><small>Usines</small></div></div></div>`;
 const tP=`<div class="cardx"><h3>Photo</h3><div class="row"><button id="aPh">📷 Choisir</button>${a.photo?'<button id="aNo">Retirer</button>':""}</div><input id="aIn" type="file" accept="image/*" hidden></div>
 <div class="cardx"><h3>Nom</h3><input type="text" id="aNm" maxlength="16" value="${esc(a.name)}" placeholder="Ton pseudo"></div>
-${window.XP?XP.list():""}<div class="cardx"><h3>Statistiques</h3><div class="tl"><div><b>${T[Math.min(S.p,T.length-1)][0]}</b><small>Matériau</small></div><div><b>${f(S.all)}</b><small>Pièces gagnées</small></div><div><b>${f(S.k||0)}</b><small>Frappes</small></div><div><b>${h} h ${mi} min</b><small>Temps de jeu</small></div><div><b>${S.a.length}</b><small>Succès</small></div><div><b>${dt(a.created)}</b><small>Joueur depuis</small></div></div></div>`;
+${window.XP?XP.list():""}<div class="cardx"><h3>Statistiques</h3><div class="tl"><div><b>${T[Math.min(S.p,T.length-1)][0]}</b><small>Matériau</small></div><div><b>${f(S.all)}</b><small>Pièces gagnées</small></div><div><b>${f(S.k||0)}</b><small>Frappes</small></div><div><b>${h} h ${mi} min</b><small>Temps de jeu</small></div><div><b>${dt(a.created)}</b><small>Joueur depuis</small></div></div></div>`;
 const tC=`<div class="cardx"><h3>Cadres</h3><div class="frg">${T.slice(0,Math.max(20,S.p+2)).map((t,k)=>k<=S.p?`<button data-f="${k}" class="${(a.frame||0)==k?"on":""}">${av({color:a.color,emoji:"",photo:"",frame:k},46)}<span>${t[0]}</span></button>`:`<button disabled><div class="av" style="width:46px;height:46px;background:#1c2766;border-color:#3b4789">🔒</div><span>Usine ${k+1}</span></button>`).join("")}</div><p class="hint">Un nouveau cadre à chaque usine</p></div>`;
 const tA=`<div class="cardx"><h3>Mes comptes</h3>${ACC.list.map(x=>{const d=lvlOf(x.id);return `<div class="ac ${x.id==ACC.cur?"on":""}">${av(x,40)}<div class="nm"><b>${esc(x.name)}</b><small>${d?T[Math.min(d.p||0,T.length-1)][0]+" · "+f(d.all||0)+" \u{1FA99}":"Nouvelle partie"}</small></div>${x.id==ACC.cur?"":`<button data-sw="${x.id}">Jouer</button>`}${ACC.list.length>1?`<button class="del ${sure==x.id?"sure":""}" data-dl="${x.id}">${sure==x.id?"Sûr ?":"🗑"}</button>`:""}</div>`}).join("")}
 ${adding?`<div class="row" style="margin-top:8px"><input type="text" id="nNm" maxlength="16" placeholder="Nom du compte" style="flex:1"><button id="nOk" style="background:#2ec4b6;color:#062a30">Créer</button></div>`:`<div class="row" style="margin-top:8px"><button id="nAdd">＋ Nouveau compte</button></div>`}
@@ -1208,7 +1208,7 @@ const mn=$("menu");
 const ini=()=>{if(!S.sn){const R=window.RLX;S.sn={rel:R?R.own().length:1,sl:R?R.slots():1,ach:(S.a||[]).length,fr:S.p||0}}};
 const flags=()=>{ini();const R=window.RLX,sn=S.sn,f={};
  try{f.p=S.l>=need()}catch(e){}
- try{f.q=(window.qReady2?window.qReady2():0)>0}catch(e){}
+ f.q=false;
  try{f.rel=!!R&&(R.own().length>sn.rel||R.slots()>sn.sl)}catch(e){}
  f.t=false;
  f.acc=(S.p||0)>sn.fr;return f};
@@ -1457,7 +1457,7 @@ const TS=[{s:null,ic:"🏭",t:"Bienvenue, forgeron !",p:"Tu es Élias. Ton grand
 {s:"#top",t:"Ta fortune",p:"À gauche, tes pièces. À droite, tes éclairs : la monnaie rare des inventions. Dessous, ce que tu gagnes chaque seconde."},
 {s:"#bar",t:"Ta progression",p:"Remplis la barre pour ouvrir l’usine suivante. Chaque usine double tous tes gains."},
 {s:"#dock",t:"Ton atelier",p:"🗺️ Aventure (ou glisse vers le haut), ⚒️ Améliorer et 🎮 Jeux. L’Établi et les Reliques s’ouvriront plus tard."},
-{s:"#bur",t:"Le menu",p:"Ton profil, tes quêtes, tes statistiques et les réglages."},
+{s:"#bur",t:"Le menu",p:"Ton profil, tes statistiques et les réglages."},
 {s:null,ic:"🔓",t:"Tout se débloque en avançant",p:"Chaque nouvelle usine ouvre quelque chose. Commence par acheter ta première amélioration !"}];
 function tut(){if(S.tut||document.getElementById("tutO"))return;let k=0,tc=0;const o=document.createElement("div");o.id="tutO";
  o.innerHTML='<div class="th"></div><div class="tf">👆</div><div class="tc"><div class="ttop"><span class="tdots"></span><button class="sk">Passer</button></div><div class="tic"></div><h3></h3><p></p><div class="tpr"><i></i></div><div class="tb"><button class="bk">←</button><button class="nx">Suivant</button></div></div>';document.body.append(o);
@@ -1487,16 +1487,19 @@ const feTick=()=>{const l=(S.fe||0)+CD-Date.now();fe.textContent=l>0?"⚡ Frappe
 fe.onclick=()=>{const l=(S.fe||0)+CD-Date.now();if(l>0){try{toast("Frappe éclair dans "+Math.ceil(l/1000)+" s")}catch(e){}return}startFe()};
 function startFe(){if(document.getElementById("fgm"))return;
  const src=document.querySelector("#coin svg.cb"),CS=src?src.outerHTML.replace(/<g clip-path[\s\S]*?<\/g>/,"").replace('class="cb"','class="fcs"'):"";
- const MC=(T[Math.min(S.p,T.length-1)]||[0,MC])[1],MN=(T[Math.min(S.p,T.length-1)]||["Or"])[0];const o=document.createElement("div");o.id="fgm";
- o.innerHTML='<div class="frays"></div><div class="frays b"></div><div class="fglow"></div>'+
+ const MC=(T[Math.min(S.p,T.length-1)]||[0,MC])[1],MN=(T[Math.min(S.p,T.length-1)]||["Or"])[0];const BT='<svg class="fcs fbt" viewBox="0 0 60 60"><circle cx="30" cy="30" r="27"/><path d="M35 5 14 35h13l-4 21 23-32H32z"/></svg>';const o=document.createElement("div");o.id="fgm";o.className="storm";
+ o.innerHTML='<div class="fsky"></div><div class="frainy"></div><svg class="fbig" viewBox="0 0 100 100" preserveAspectRatio="none"><path d=""/></svg><div class="fglow"></div>'+
   '<div class="fh"><div class="ftm"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="19" class="tb0"/><circle cx="22" cy="22" r="19" class="tb1"/></svg><span class="ft">20</span></div>'+
   '<div class="fsc"><span class="fs">0</span><small class="fbs"></small></div>'+
   '<div class="fcx"><span class="fc2">×1</span><span class="fcm"><i></i></span></div></div>'+
   '<div class="ff"><div class="fcd"></div></div>'+
-  '<div class="fi2"><span><b class="lg c"></b>+1</span><span><b class="lg p"></b>+5</span><span>✨ +3</span><span>⏱️ +2 s</span><span>💣 −5</span></div>';
+  '<div class="fi2"><span><b class="lg c"></b>+1</span><span><b class="lg p"></b>+5</span><span>✨ +3</span><span>⏱️ +2 s</span><span>⛈️ −5</span></div>';
  document.body.append(o);
  const $q=q=>o.querySelector(q),fld=$q(".ff"),tE=$q(".ft"),sE=$q(".fs"),cE=$q(".fc2"),cm=$q(".fcm i"),ring=$q(".tb1"),cd=$q(".fcd");
- o.querySelectorAll(".lg").forEach(e=>{e.innerHTML=CS;e.style.setProperty("--m",e.classList.contains("p")?"#ff7ad9":MC)});
+ o.querySelectorAll(".lg").forEach(e=>{e.innerHTML=BT;e.classList.add(e.classList.contains("p")?"pp":"cc")});
+ const big=o.querySelector(".fbig path"),zig=(x0,y0,x1,y1,n)=>{let d="M"+x0+" "+y0;for(let k=1;k<n;k++){const t=k/n;d+=" L"+(x0+(x1-x0)*t+(Math.random()-.5)*10).toFixed(1)+" "+(y0+(y1-y0)*t).toFixed(1)}return d+" L"+x1+" "+y1};
+ const thunder=()=>{if(!o.isConnected)return;big.setAttribute("d",zig(10+Math.random()*80,0,10+Math.random()*80,100,9));o.classList.remove("thd");void o.offsetWidth;o.classList.add("thd");setTimeout(thunder,2500+Math.random()*4000)};setTimeout(thunder,1800);
+ const strike=(x,y,col)=>{const R=fld.getBoundingClientRect(),sv=document.createElementNS("http://www.w3.org/2000/svg","svg");sv.setAttribute("class","fstk");sv.setAttribute("viewBox","0 0 "+R.width+" "+R.height);sv.innerHTML='<path d="'+zig(x+(Math.random()-.5)*60,0,x,y,7)+'" stroke="'+col+'"/>';fld.append(sv);setTimeout(()=>sv.remove(),260)};
  const DUR=20000,best=S.feb||0,RL=2*Math.PI*19;$q(".fbs").textContent=best?"Record "+best:"";ring.style.strokeDasharray=RL;
  let sc=0,shown=0,cb=0,bc=0,hits=0,miss=0,bombs=0,run=0,t0=0,end=0,fz=0;const TMS=new Set(),later=(fn,ms)=>{const id=setTimeout(()=>{TMS.delete(id);fn()},ms);TMS.add(id);return id};
  S.fe=Date.now();
@@ -1510,12 +1513,12 @@ function startFe(){if(document.getElementById("fgm"))return;
  const sparks=(x,y,col,n)=>{for(let k=0;k<n;k++){const s=document.createElement("i");s.className="fsp";const a=Math.random()*6.283,r=40+Math.random()*50;s.style.cssText=`left:${x}px;top:${y}px;--dx:${Math.cos(a)*r}px;--dy:${Math.sin(a)*r}px;background:${col}`;fld.append(s);setTimeout(()=>s.remove(),550)}};
  const flash=c=>{const f=document.createElement("div");f.className="ffl";f.style.background=c;fld.append(f);setTimeout(()=>f.remove(),400)};
  const SZ=72,spot=()=>{const W=fld.clientWidth-SZ-8,Hh=fld.clientHeight-SZ-8,on=[...fld.querySelectorAll(".tg")].map(e=>[parseFloat(e.style.left),parseFloat(e.style.top)]);let x=0,y=0;for(let k=0;k<14;k++){x=4+Math.random()*W;y=4+Math.random()*Hh;if(on.every(([a,b])=>Math.hypot(a-x,b-y)>SZ+10))break}return [x,y]};
- const ICON={e:"✨",t:"⏱️",b:"💣"};
+ const ICON={e:"✨",t:"⏱️",b:"⛈️"};
  const spawn=()=>{if(!run)return;const el=performance.now()-t0,lv=Math.min(1,el/DUR),max=2+Math.floor(lv*3)+(fz?1:0);
   if(fld.querySelectorAll(".tg:not(.got):not(.hit)").length<max){const r=Math.random(),ty=r<.15+lv*.07?"b":r<.27+lv*.07?"e":r<.31+lv*.07&&el<DUR-4000?"t":r<.36+lv*.07?"p":"c";
    const life=ty=="b"?1700:ty=="e"?850:ty=="t"?1000:ty=="p"?750:Math.round(1350-lv*420);
    const e=document.createElement("button");e.className="tg "+ty;
-   e.innerHTML=(ty=="c"||ty=="p"?CS:'<b class="ic">'+ICON[ty]+'</b>')+'<i class="rg" style="animation-duration:'+life+'ms"></i>';
+   e.innerHTML=(ty=="c"||ty=="p"?BT:'<b class="ic">'+ICON[ty]+'</b>')+'<i class="rg" style="animation-duration:'+life+'ms"></i>';
    if(ty=="c"||ty=="p")e.style.setProperty("--m",ty=="p"?"#ff7ad9":MC);
    const [x,y]=spot();e.style.left=x+"px";e.style.top=y+"px";
    if(lv>.45&&ty!="b"){const a=Math.random()*6.283,d=30+lv*40;e.style.transition="transform "+life+"ms linear";requestAnimationFrame(()=>requestAnimationFrame(()=>{if(!e.dataset.done)e.style.transform=`translate(${Math.cos(a)*d}px,${Math.sin(a)*d}px)`}))}
@@ -1524,7 +1527,7 @@ function startFe(){if(document.getElementById("fgm"))return;
    e.onpointerdown=ev=>{ev.preventDefault();ev.stopPropagation();if(!run||e.dataset.done)return;e.dataset.done=1;clearTimeout(kill);TMS.delete(kill);const r0=e.getBoundingClientRect(),fr=fld.getBoundingClientRect(),cx=r0.left-fr.left+r0.width/2,cy=r0.top-fr.top+r0.height/2;
     if(ty=="b"){bombs++;sc=Math.max(0,sc-5);cb=0;ping(160,50,.2,"sawtooth",.25);hp("bad");e.classList.add("hit");sparks(cx,cy,"#ff4d6d",12);pop(cx-14,cy-30,"−5","bad");o.classList.remove("sh");void o.offsetWidth;o.classList.add("sh")}
     else if(ty=="t"){hits++;end+=2000;sc+=1;ping(700,1400,.1,"triangle");hp("tap");e.classList.add("got");sparks(cx,cy,"#7ed3ff",10);pop(cx-22,cy-30,"+2 s","tm");flash("#7ed3ff33")}
-    else{hits++;cb++;bc=Math.max(bc,cb);const m=mul()*(fz?2:1),g=(ty=="e"?3:ty=="p"?5:1)*m;sc+=g;ping(ty=="c"?1050+Math.min(cb,25)*25:1800,ty=="c"?1500+Math.min(cb,25)*25:2700,.11,ty=="c"?"square":"triangle");hp("tap");e.classList.add("got");
+    else{hits++;cb++;bc=Math.max(bc,cb);strike(cx,cy,ty=="p"?"#ff9af0":"#fff6a8");const m=mul()*(fz?2:1),g=(ty=="e"?3:ty=="p"?5:1)*m;sc+=g;ping(ty=="c"?1050+Math.min(cb,25)*25:1800,ty=="c"?1500+Math.min(cb,25)*25:2700,.11,ty=="c"?"square":"triangle");hp("tap");e.classList.add("got");
      sparks(cx,cy,ty=="p"?"#ff7ad9":ty=="e"?"#fff6a8":"#ffd84a",ty=="c"?7:12);pop(cx-16,cy-34,"+"+g,ty=="e"?"st":ty=="p"?"pk":"");if(ty!="c")flash(ty=="p"?"#ff7ad933":"#fff6a833");
      if(cb>0&&cb%5==0&&cb<=20){pop(fld.clientWidth/2-70,fld.clientHeight/2-30,"Combo ×"+mul()+" !","big");ping(900,1800,.12,"triangle",.2)}}
     upd();setTimeout(()=>e.remove(),220)}}
@@ -1542,7 +1545,7 @@ function startFe(){if(document.getElementById("fgm"))return;
   const st=sc>=120?3:sc>=70?2:sc>=30?1:0,acc=hits+miss+bombs?Math.round(100*hits/(hits+miss+bombs)):0;
   fld.innerHTML=`<div class="fr"><h2>${st==3?"Incroyable !":st==2?"Bien joué !":st==1?"Pas mal !":"Terminé"}</h2><div class="fst">${[1,2,3].map(k=>`<span class="${k<=st?"on":""}" style="animation-delay:${.2+k*.22}s">★</span>`).join("")}</div><div class="fx2">${sc}<small> pts</small></div>${rec?'<div class="frec">🏆 Nouveau record !</div>':best?`<div class="fbst">Record : ${best} pts</div>`:""}<div class="fsts"><div><b>${hits}</b><small>Touches</small></div><div><b>${acc} %</b><small>Précision</small></div><div><b>×${Math.min(5,1+Math.floor(bc/5))}</b><small>Combo max</small></div></div><div class="frw">Récompense<br>${gm?`<b>+${gm} \u{1F48E}</b>`:"<b>Pas d’éclair cette fois</b>"}</div><button>Récupérer</button><small class="fnx">10 pts : 1 \u{1F48E} · ★ 30 : 2 · ★★ 70 : 4 · ★★★ 120 : 7</small></div>`;
   fld.innerHTML=fld.innerHTML.replace(new RegExp("\u{1FA99}","gu"),'<em class="mc"></em>').replace(new RegExp("\u{1F48E}","gu"),'<em class="md"></em>');hp(st>=3?"jackpot":"double");try{window.saveNow()}catch(e){}
-  if(st>=2){for(let k=0;k<(st==3?26:12);k++){const d=document.createElement("b");d.className="frain";d.innerHTML=CS;d.style.cssText=`left:${Math.random()*100}%;--m:${MC};animation-delay:${Math.random()*1.2}s;animation-duration:${1.6+Math.random()*1.2}s`;fld.append(d);setTimeout(()=>d.remove(),4200)}}
+  if(st>=2){for(let k=0;k<(st==3?26:12);k++){const d=document.createElement("b");d.className="frain";d.innerHTML=BT;d.style.cssText=`left:${Math.random()*100}%;--m:${MC};animation-delay:${Math.random()*1.2}s;animation-duration:${1.6+Math.random()*1.2}s`;fld.append(d);setTimeout(()=>d.remove(),4200)}}
   fld.querySelector("button").onclick=()=>{o.classList.add("out");setTimeout(()=>o.remove(),250);try{draw()}catch(e){}}}}
 // --- mini-jeu Fusion de pièces
 const FCD=6*60000,fu=document.createElement("button");fu.id="fu";document.getElementById("acts")?.append(fu);
@@ -1550,12 +1553,13 @@ const fuTick=()=>{const l=(S.fu||0)+FCD-Date.now(),t=l>0?"🧩 "+Math.floor(Math
 fu.onclick=()=>{const l=(S.fu||0)+FCD-Date.now();if(l>0){try{toast("Fusion dans "+Math.floor(Math.ceil(l/1000)/60)+" min "+String(Math.ceil(l/1000)%60).padStart(2,"0"))}catch(e){}return}startFu()};
 function startFu(){if(document.getElementById("fum"))return;
  const src=document.querySelector("#coin svg.cb"),CS=src?src.outerHTML.replace(/<g clip-path[\s\S]*?<\/g>/,"").replace('class="cb"','class="fcs"'):"";
- const MAT=k=>T[Math.min(k,T.length-1)],N=4,DUR=90000,best=S.fub||0;
+ const MAT=k=>T[Math.min(k,T.length-1)],N=4,DUR=90000,best=S.fub||0,NM=Math.min(20,T.length);
+ const CA=v=>{v=Math.min(v,T.length-1);try{return '<svg class="fcs" viewBox="0 0 100 100">'+window.coinArt(v,"fuc"+v)+'</svg>'}catch(_){return CS}};
  const o=document.createElement("div");o.id="fum";
  o.innerHTML='<div class="frays"></div><div class="frays b"></div>'+
   '<div class="uh"><div class="ftm"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="19" class="tb0"/><circle cx="22" cy="22" r="19" class="tb1"/></svg><span class="ft">90</span></div>'+
   '<div class="fsc"><span class="fs">0</span><small class="fbs"></small></div><div class="ubm"><small>Meilleure</small><b class="ubi"></b><span class="ubn"></span></div></div>'+
-  '<div class="ugl"></div><div class="uwrap"><div class="ubd"></div></div><div class="upw"><button class="upb" data-p="h"><i>🔨</i><small>Casser</small><b>1</b></button><div class="unx"><small>Suivante</small><b class="unxi"></b></div><button class="upb" data-p="s"><i>🔀</i><small>Mélanger</small><b>1</b></button></div><div class="uhint">Glisse pour fusionner deux pièces identiques · chaque nouveau matériau dès le Cuivre = <b>+5 s</b></div>';
+  '<div class="ucol">'+Array.from({length:NM},(_,k)=>'<i data-k="'+k+'" title="'+T[k][0]+'">'+CA(k)+'</i>').join("")+'</div><div class="ugl"></div><div class="uwrap"><div class="ubd"></div></div><div class="upw"><button class="upb" data-p="h"><i>🔨</i><small>Casser</small><b>1</b></button><div class="unx"><small>Suivante</small><b class="unxi"></b></div><button class="upb" data-p="s"><i>🔀</i><small>Mélanger</small><b>1</b></button></div><div class="uhint">Glisse pour fusionner deux pièces identiques · chaque nouveau matériau dès le Cuivre = <b>+5 s</b></div>';
  document.body.append(o);
  const $q=q=>o.querySelector(q),bd=$q(".ubd"),sE=$q(".fs"),tE=$q(".ft"),ring=$q(".tb1"),RL2=2*Math.PI*19;ring.style.strokeDasharray=RL2;$q(".fbs").textContent=best?"Record "+best:"";
  for(let k=0;k<N*N;k++){const c=document.createElement("i");c.className="ucl";bd.append(c)}
@@ -1566,16 +1570,17 @@ function startFu(){if(document.getElementById("fum"))return;
  const hp=k=>{try{H(k)}catch(e){}};
  const geo=()=>{const W=bd.clientWidth,gap=W*.03,cs=(W-gap*(N+1))/N;return {gap,cs}};
  const pos=(t)=>{const {gap,cs}=geo();t.el.style.width=t.el.style.height=cs+"px";t.el.style.transform=`translate(${gap+t.c*(cs+gap)}px,${gap+t.r*(cs+gap)}px)`};
- const paint=t=>{const m=MAT(t.v);t.el.style.setProperty("--m",m[1]);t.el.querySelector("small").textContent=m[0]};
- const mk=(r,c,v)=>{const el=document.createElement("div");el.className="ut nw";el.innerHTML=CS+"<small></small>";const t={id:nid++,r,c,v,el};paint(t);bd.append(el);pos(t);setTimeout(()=>el.classList.remove("nw"),250);return t};
+ const paint=t=>{const m=MAT(t.v);t.el.style.setProperty("--m",m[1]);if(t.el.dataset.v!=t.v){t.el.dataset.v=t.v;const sv=t.el.querySelector("svg");if(sv)sv.outerHTML=CA(t.v);else t.el.insertAdjacentHTML("afterbegin",CA(t.v))}t.el.querySelector("small").textContent=m[0]};
+ const col=()=>o.querySelectorAll(".ucol i").forEach(e=>{const k=+e.dataset.k;e.classList.toggle("on",k<=hi);e.classList.toggle("cur",k==hi)});
+ const mk=(r,c,v)=>{const el=document.createElement("div");el.className="ut nw";el.innerHTML="<small></small>";const t={id:nid++,r,c,v,el};paint(t);bd.append(el);pos(t);setTimeout(()=>el.classList.remove("nw"),250);return t};
  const empty=()=>{const e=[];for(let r=0;r<N;r++)for(let c=0;c<N;c++)if(!g[r][c])e.push([r,c]);return e};
- const showNx=()=>{const m=MAT(nxv),e=$q(".unxi");e.innerHTML=CS;e.style.setProperty("--m",m[1]);e.title=m[0]};
+ const showNx=()=>{const m=MAT(nxv),e=$q(".unxi");e.innerHTML=CA(nxv);e.style.setProperty("--m",m[1]);e.title=m[0]};
  const add=()=>{const e=empty();if(!e.length)return;const [r,c]=e[Math.floor(Math.random()*e.length)];g[r][c]=mk(r,c,nxv);nxv=Math.random()<.9?0:1;showNx()};
  const goals=()=>{$q(".ugl").innerHTML=[[4,1],[5,2],[6,3]].map(([v,n])=>`<span class="${hi>=v?"ok":""}" style="--m:${MAT(v)[1]}">${"★".repeat(n)} ${MAT(v)[0]}</span>`).join("")};
  const updPw=()=>{o.querySelectorAll(".upb").forEach(b=>{const k=b.dataset.p;b.querySelector("b").textContent=pw[k];b.disabled=!pw[k]||!run;b.classList.toggle("on",k=="h"&&hm)})};
  const pop=(x,y,txt,cl)=>{const p=document.createElement("span");p.className="up "+(cl||"");p.textContent=txt;p.style.left=x+"px";p.style.top=y+"px";bd.append(p);setTimeout(()=>p.remove(),800)};
  const sparks=(x,y,col)=>{for(let k=0;k<8;k++){const s=document.createElement("i");s.className="fsp";const a=Math.random()*6.283,rr=30+Math.random()*40;s.style.cssText=`left:${x}px;top:${y}px;--dx:${Math.cos(a)*rr}px;--dy:${Math.sin(a)*rr}px;background:${col}`;bd.append(s);setTimeout(()=>s.remove(),550)}};
- const setHi=v=>{if(v<=hi)return;const first=hi>0||v>0;hi=v;try{goals()}catch(_){}if(v>=2&&run&&first){bonus+=5000;const W=bd.clientWidth;pop(W/2-30,W*.12,"+5 s","tm")}const m=MAT(v);$q(".ubi").innerHTML=CS;$q(".ubi").style.setProperty("--m",m[1]);$q(".ubn").textContent=m[0];if(v>=3){const bn=document.createElement("div");bn.className="ubn2";bn.textContent="Nouveau : "+m[0]+" !";bn.style.color=m[1];o.append(bn);setTimeout(()=>bn.remove(),1400);ping(500,1500,.13,"triangle",.35);hp("double")}};
+ const setHi=v=>{if(v<=hi)return;const first=hi>0||v>0;hi=v;try{goals()}catch(_){}if(v>=2&&run&&first){bonus+=5000;const W=bd.clientWidth;pop(W/2-30,W*.12,"+5 s","tm")}const m=MAT(v);col();$q(".ubi").innerHTML=CA(v);$q(".ubi").style.setProperty("--m",m[1]);$q(".ubn").textContent=m[0];if(v>=3){const bn=document.createElement("div");bn.className="ubn2";bn.textContent="Nouveau : "+m[0]+" !";bn.style.color=m[1];o.append(bn);setTimeout(()=>bn.remove(),1400);ping(500,1500,.13,"triangle",.35);hp("double")}};
  const canMove=()=>{if(empty().length)return true;for(let r=0;r<N;r++)for(let c=0;c<N;c++){const v=g[r][c].v;if(c<N-1&&g[r][c+1].v==v)return true;if(r<N-1&&g[r+1][c].v==v)return true}return false};
  const move=dir=>{if(!run)return;const dr=[-1,1,0,0][dir],dc=[0,0,-1,1][dir];let ch=false,mc=0;const {gap,cs}=geo();
   const order=[...Array(N).keys()];const rs=dr==1?order.slice().reverse():order,cs2=dc==1?order.slice().reverse():order;const done=new Set();
@@ -1600,13 +1605,13 @@ function startFu(){if(document.getElementById("fum"))return;
  o.querySelectorAll(".upb").forEach(b=>b.onclick=()=>{if(!run)return;const k=b.dataset.p;if(!pw[k])return;if(k=="h"){hm=!hm;updPw();return}
   const ts=g.flat().filter(Boolean),cells=[];for(let r=0;r<N;r++)for(let c=0;c<N;c++)cells.push([r,c]);cells.sort(()=>Math.random()-.5);g=[];for(let r=0;r<N;r++)g.push(Array(N).fill(null));
   ts.forEach((t,i)=>{const [r,c]=cells[i];t.r=r;t.c=c;g[r][c]=t;pos(t)});pw.s--;updPw();ping(400,900,.1,"triangle",.25);hp("tap")});
- nxv=0;showNx();requestAnimationFrame(()=>{add();add();setHi(0);goals();updPw();tick()});
+ nxv=0;showNx();requestAnimationFrame(()=>{add();add();setHi(0);goals();col();updPw();tick()});
  const rz=()=>{g.flat().forEach(t=>t&&pos(t))};addEventListener("resize",rz);
  function fin(why){removeEventListener("keydown",kd);updPw();removeEventListener("resize",rz);o.classList.remove("lw");ping(1200,300,.12,"triangle",.4);
   const base=Math.max(40,autoS()*18,clickS()*25),v=base*sc/4*(1+.5*(hi>=6?3:hi>=5?2:hi>=4?1:0)),e10=10**Math.floor(Math.log10(Math.max(1,v))),m=v/e10,rw=sc?Math.max(10,e10*(m<1.5?1:m<3.5?2:m<7?5:10)):0,st=hi>=6?3:hi>=5?2:hi>=4?1:0,gm=0,rec=sc>best&&sc>0;
   if(rw)gain(rw);let rl="";if(rec)S.fub=sc;
   const M=MAT(hi),cd=document.createElement("div");cd.className="ures";
-  cd.innerHTML=`<div class="fr"><small class="uwhy">${why=="full"?"Plateau plein !":"Temps écoulé !"}</small><h2>${st==3?"Incroyable !":st==2?"Bien joué !":st==1?"Pas mal !":"Terminé"}</h2><div class="fst">${[1,2,3].map(k=>`<span class="${k<=st?"on":""}" style="animation-delay:${.2+k*.22}s">★</span>`).join("")}</div><div class="ubig"><b class="ubi2">${CS}</b><span>${M[0]}</span></div><div class="fx2">${sc}<small> pts</small></div>${rec?'<div class="frec">🏆 Nouveau record !</div>':best?`<div class="fbst">Record : ${best} pts</div>`:""}<div class="fsts"><div><b>${merges}</b><small>Fusions</small></div><div><b>${moves}</b><small>Coups</small></div><div><b>${Math.round((performance.now()-t0)/1000)} s</b><small>Durée</small></div></div><div class="frw">Récompense<br><b>+${f(rw)} \u{1FA99}</b></div><button>Récupérer</button><small class="fnx">★ Fer · ★★ Argent · ★★★ Or : jusqu’à ×2,5 pièces</small></div>`;
+  cd.innerHTML=`<div class="fr"><small class="uwhy">${why=="full"?"Plateau plein !":"Temps écoulé !"}</small><h2>${st==3?"Incroyable !":st==2?"Bien joué !":st==1?"Pas mal !":"Terminé"}</h2><div class="fst">${[1,2,3].map(k=>`<span class="${k<=st?"on":""}" style="animation-delay:${.2+k*.22}s">★</span>`).join("")}</div><div class="ubig"><b class="ubi2">${CA(hi)}</b><span>${M[0]}</span></div><div class="fx2">${sc}<small> pts</small></div>${rec?'<div class="frec">🏆 Nouveau record !</div>':best?`<div class="fbst">Record : ${best} pts</div>`:""}<div class="fsts"><div><b>${merges}</b><small>Fusions</small></div><div><b>${moves}</b><small>Coups</small></div><div><b>${Math.round((performance.now()-t0)/1000)} s</b><small>Durée</small></div></div><div class="frw">Récompense<br><b>+${f(rw)} \u{1FA99}</b></div><button>Récupérer</button><small class="fnx">★ ${T[4][0]} · ★★ ${T[5][0]} · ★★★ ${T[6][0]} : jusqu’à ×2,5 pièces</small></div>`;
   cd.innerHTML=cd.innerHTML.replace(new RegExp("\u{1FA99}","gu"),'<em class="mc"></em>').replace(new RegExp("\u{1F48E}","gu"),'<em class="md"></em>');cd.querySelector(".ubi2").style.setProperty("--m",M[1]);
   setTimeout(()=>{o.append(cd);hp(st>=3?"jackpot":"double")},why=="full"?300:0);try{window.saveNow()}catch(e){}
   cd.addEventListener("click",e=>{if(e.target.tagName=="BUTTON"){o.classList.add("out");setTimeout(()=>o.remove(),250);try{draw()}catch(_){}}})}}
@@ -1617,10 +1622,13 @@ ffb.onclick=()=>{const l=(S.ff||0)+FFD-Date.now();if(l>0){try{toast("Forge dans 
 function startFf(){if(document.getElementById("ffo"))return;
  const src=document.querySelector("#coin svg.cb"),CS=src?src.outerHTML.replace(/<g clip-path[\s\S]*?<\/g>/,"").replace('class="cb"','class="fcs"'):"";
  const MAT=k=>T[Math.min(k,T.length-1)],best=S.ffb||0;
- const o=document.createElement("div");o.id="ffo";
+ const R=window.RLX,RLL=R?R.RL:[["🏺","Relique"]],OWN=new Set(R?R.own():[]),RCc=R?R.RC:["#aeb9ee","#4da3ff","#b06bff","#ffc71f","#ff4d6d","#3df5e6"],RNn=R?R.RN:["Commun"];
+ const ORD=RLL.map((_,k)=>k).sort(()=>Math.random()-.5),rRar=ml=>Math.min(5,Math.floor(ml/3));
+ const o=document.createElement("div");o.id="ffo";o.className="relic";
  o.innerHTML='<div class="frays"></div><div class="frays b"></div><div class="fheat"></div>'+
   '<div class="oh"><div class="olv"><span>🔥</span><span>🔥</span><span>🔥</span></div><div class="fsc"><span class="fs">0</span><small class="fbs"></small></div><div class="ocb">×1</div></div>'+
-  '<div class="ost"><div class="ocn"><b class="oco">'+CS+'</b><i class="ohm">🔨</i></div><div class="oan"></div><div class="omn"></div><div class="opg"><i></i></div></div>'+
+  '<div class="oshf">'+RLL.map((r,k)=>'<i data-k="'+k+'" class="'+(OWN.has(k)?"ow":"")+'">'+r[0]+'</i>').join("")+'</div>'+
+  '<div class="ost"><div class="ocn"><b class="oco"><span class="orl">🏺</span></b><i class="ohm">🔨</i></div><div class="oan"></div><div class="omn"></div><div class="orr"></div><div class="opg"><i></i></div></div>'+
   '<div class="oga"><div class="ozn"><i></i></div><div class="ocu"></div></div>'+
   '<div class="ohi">Touche quand le curseur est dans la <b class="g">zone verte</b> · centre <b class="y">doré</b> = PARFAIT<br>4 parfaits d’affilée = <b class="y">FIÈVRE ×2</b> · toutes les 12 frappes = +1 🔥</div><div class="ocd"></div>';
  document.body.append(o);
@@ -1635,7 +1643,7 @@ function startFf(){if(document.getElementById("ffo"))return;
  const st=$q(".ost");
  const pop=(txt,cl)=>{const e=document.createElement("span");e.className="opo "+(cl||"");e.textContent=txt;st.append(e);setTimeout(()=>e.remove(),800)};
  const sparks=(col,n)=>{const r=coin.getBoundingClientRect(),s0=st.getBoundingClientRect(),x=r.left-s0.left+r.width/2,y=r.top-s0.top+r.height*.25;for(let k=0;k<n;k++){const s=document.createElement("i");s.className="fsp";const a=-Math.PI*Math.random(),rr=50+Math.random()*80;s.style.cssText=`left:${x}px;top:${y}px;--dx:${Math.cos(a)*rr}px;--dy:${Math.sin(a)*rr}px;background:${col}`;st.append(s);setTimeout(()=>s.remove(),550)}};
- const mat=()=>{const m=MAT(ml);coin.style.setProperty("--m",m[1]);mn.textContent=m[0];mn.style.setProperty("--mc",m[1]);pg.style.width=(fg%3)/3*100+"%"};mat();
+ const rr=$q(".orr");const mat=()=>{const k=ORD[ml%ORD.length],ra=rRar(ml),c=RCc[ra];coin.style.setProperty("--m",c);const e=coin.querySelector(".orl");if(e.dataset.k!=k){e.dataset.k=k;e.textContent=RLL[k][0];e.classList.remove("in");void e.offsetWidth;e.classList.add("in")}mn.textContent=RLL[k][1];mn.style.setProperty("--mc",c);rr.textContent=RNn[ra];rr.style.color=c;pg.style.width=(fg%3)/3*100+"%";o.querySelectorAll(".oshf i").forEach(x=>x.classList.toggle("cur",+x.dataset.k==k))};mat();
  const zone=()=>{zn.style.left=(zc-zw/2)*100+"%";zn.style.width=zw*100+"%"};zone();
  const upd=()=>{const m=Math.min(5,1+Math.floor(cb/4));cbE.textContent="x"+m;cbE.dataset.m=m;lv.forEach((e,k)=>e.classList.toggle("off",k>=lives))};upd();
  const roll=()=>{if(shown!==sc){shown+=Math.sign(sc-shown)*Math.max(1,Math.ceil(Math.abs(sc-shown)/6));sE.textContent=shown}if(o.isConnected)requestAnimationFrame(roll)};roll();
@@ -1650,9 +1658,9 @@ function startFf(){if(document.getElementById("ffo"))return;
    if(ps>=4&&!fev){fev=n0()+6000;ps=0;o.classList.add("fv");setTimeout(()=>pop("FIÈVRE ×2 !","pf"),250);ping(300,1600,.16,"sawtooth",.4);hp("jackpot")}
    if(hits%12==0&&lives<3){lives++;setTimeout(()=>pop("+1 🔥","mt"),300)}
    if(hits==15){mv=1;zn.style.transition="width .25s";setTimeout(()=>pop("La zone bouge !","mt"),400)}
-   coin.classList.remove("sq");void coin.offsetWidth;coin.classList.add("sq");clang(perf);hp(perf?"double":"tap");sparks(perf?"#fff6a8":MAT(ml)[1],perf?16:8);pop((perf?"PARFAIT ! +":"+")+g,perf?"pf":"");
+   coin.classList.remove("sq");void coin.offsetWidth;coin.classList.add("sq");clang(perf);hp(perf?"double":"tap");sparks(perf?"#fff6a8":RCc[rRar(ml)],perf?16:8);pop((perf?"PARFAIT ! +":"+")+g,perf?"pf":"");
    if(perf){o.classList.remove("fl");void o.offsetWidth;o.classList.add("fl")}
-   if(fg%3==0&&ml<T.length-1){ml++;setTimeout(()=>{mat();pop("→ "+MAT(ml)[0]+" !","mt");ping(500,1500,.12,"triangle",.3)},180)}else mat();
+   if(fg%3==0){ml++;setTimeout(()=>{mat();pop("→ "+RLL[ORD[ml%ORD.length]][1]+" !","mt");ping(500,1500,.12,"triangle",.3)},180)}else mat();
    zw=Math.max(.07,zw*.94);v=Math.min(2.7,v*1.055);zc=zw/2+.04+Math.random()*(1-zw-.08);zb=zc;zone()}
   else{lives--;cb=0;ps=0;ping(180,60,.2,"sawtooth",.3);hp("bad");pop("Raté !","bad");o.classList.remove("sh");void o.offsetWidth;o.classList.add("sh");if(lives<=0){run=0;setTimeout(fin,500)}}
   upd()};
@@ -1662,8 +1670,8 @@ function startFf(){if(document.getElementById("ffo"))return;
   const base=Math.max(5,autoS()*6,clickS()*8),vv=base*sc,e10=10**Math.floor(Math.log10(Math.max(1,vv))),m=vv/e10,rw=0,stars=sc>=50?3:sc>=30?2:sc>=15?1:0,gm=0,rec=sc>best&&sc>0;
   if(rw)gain(rw);let rl="";if(Math.random()<[0,.4,.75,1][stars]){try{window.__rlOK=1;const m=giveRelic(stars>=3?1:0);rl="<b>🏺 +1 relique</b>"+(m?"<br><small>"+m+"</small>":"")}catch(e){}window.__rlOK=0}if(rec)S.ffb=sc;
   const M=MAT(ml),r=document.createElement("div");r.className="ores";
-  r.innerHTML=`<div class="fr"><small class="uwhy">Forge éteinte !</small><h2>${stars==3?"Maître forgeron !":stars==2?"Bien joué !":stars==1?"Pas mal !":"Terminé"}</h2><div class="fst">${[1,2,3].map(k=>`<span class="${k<=stars?"on":""}" style="animation-delay:${.2+k*.22}s">★</span>`).join("")}</div><div class="ubig"><b class="ubi2">${CS}</b><span>${M[0]}</span></div><div class="fx2">${sc}<small> pts</small></div>${rec?'<div class="frec">🏆 Nouveau record !</div>':best?`<div class="fbst">Record : ${best} pts</div>`:""}<div class="fsts"><div><b>${hits}</b><small>Frappes</small></div><div><b>${pf}</b><small>Parfaites</small></div><div><b>×${Math.min(5,1+Math.floor(bc/4))}</b><small>Combo max</small></div></div><div class="frw">Récompense<br>${rl||"<b>Pas de relique cette fois</b>"}</div><button>Récupérer</button><small class="fnx">Chance de relique : ★ 40 % · ★★ 75 % · ★★★ 100 % (rareté meilleure)</small></div>`;
-  r.innerHTML=r.innerHTML.replace(new RegExp("\u{1FA99}","gu"),'<em class="mc"></em>').replace(new RegExp("\u{1F48E}","gu"),'<em class="md"></em>');r.querySelector(".ubi2").style.setProperty("--m",M[1]);
+  r.innerHTML=`<div class="fr"><small class="uwhy">Forge éteinte !</small><h2>${stars==3?"Maître forgeron !":stars==2?"Bien joué !":stars==1?"Pas mal !":"Terminé"}</h2><div class="fst">${[1,2,3].map(k=>`<span class="${k<=stars?"on":""}" style="animation-delay:${.2+k*.22}s">★</span>`).join("")}</div><div class="ubig"><b class="ubi2 orl2" style="--m:${RCc[rRar(ml)]}">${RLL[ORD[ml%ORD.length]][0]}</b><span>${RLL[ORD[ml%ORD.length]][1]}</span></div><div class="fx2">${sc}<small> pts</small></div>${rec?'<div class="frec">🏆 Nouveau record !</div>':best?`<div class="fbst">Record : ${best} pts</div>`:""}<div class="fsts"><div><b>${hits}</b><small>Frappes</small></div><div><b>${pf}</b><small>Parfaites</small></div><div><b>×${Math.min(5,1+Math.floor(bc/4))}</b><small>Combo max</small></div></div><div class="frw">Récompense<br>${rl||"<b>Pas de relique cette fois</b>"}</div><button>Récupérer</button><small class="fnx">Chance de relique : ★ 40 % · ★★ 75 % · ★★★ 100 % (rareté meilleure)</small></div>`;
+  r.innerHTML=r.innerHTML.replace(new RegExp("\u{1FA99}","gu"),'<em class="mc"></em>').replace(new RegExp("\u{1F48E}","gu"),'<em class="md"></em>');
   o.append(r);hp(stars>=3?"jackpot":"double");try{window.saveNow()}catch(e){}
   r.addEventListener("click",e=>{if(e.target.tagName=="BUTTON"){o.classList.add("out");setTimeout(()=>o.remove(),250);try{draw()}catch(_){}}})}}
 // --- tickets de mini-jeux (un type par jeu)
@@ -3136,7 +3144,6 @@ const XTRA2={
  [99,{bg:"attic",cap:"Au fond du grenier, l’établi d’Émile et son mur à outils… presque vide.",c:[{w:E2,x:130,f:"happy",p:"point"}],pr:[["gear",300,170,"#8a5a2b"]],say:[[0,"Pour l’instant je frappe avec les doigts. Mais chaque outil que je trouverai frappera plus fort !"]]}]],
 1:[[99,{bg:"workshop",cap:"Le soir, Élias fait ses comptes.",c:[{w:E2,x:120,f:"det",p:"think"}],pr:[["coins",300,250,"#8c8f99"]],say:[[0,"Un cabanon, puis un chalet, un garage… Des ateliers qui produisent même quand je ne frappe pas !","think"]]}],
  [99,{bg:"street",c:[{w:"villager",x:120,f:"happy",p:"give"},{w:E2,x:290,f:"shock",p:"idle",flip:1}],pr:[["sack",200,260]],say:[[0,"Un cadeau pour la nouvelle forge ! Reviens chaque jour, il y en aura d’autres."],[1,"Merci ! Je reviendrai, promis."]]}],
- [99,{bg:"street",cap:"Sur la place, les gens du village affichent leurs demandes.",c:[{w:"worker",x:110,f:"happy",p:"point"},{w:E2,x:290,f:"grin",p:"idle",flip:1}],say:[[0,"Cent frappes pour le boulanger, dix achats pour le maire… Des quêtes, chaque jour !"],[1,"J’accepte tout !"]]}],
  [99,{bg:"street",cap:"Au marché, les forgerons s’affrontent dans des concours.",c:[{w:"villager",x:110,f:"grin",p:"give"},{w:E2,x:290,f:"happy",p:"idle",flip:1}],pr:[["ticket",200,170]],say:[[0,"Joue à Frappe éclair : c’est le seul moyen de gagner des éclairs ! D’autres jeux ouvriront avec tes usines."],[1,"J’en garderai toujours un sous le coude."]]}]],
 2:[[99,{bg:"factory",c:[{w:L2,x:120,f:"grin",p:"give"},{w:E2,x:280,f:"shock",p:"shock",flip:1}],pr:[["relic",200,150]],say:[[0,"Trouvée dans le four : une relique de l’ancienne Guilde. Elle rend la forge plus forte."],[1,"Il en existe d’autres ? On dit qu’on les gagne au concours de la Forge parfaite."]]}],
  [99,{bg:"factory",fx:"focus",c:[ZZ(L2,120,"grin","point")],pr:[["gear",300,150,"#7ed3ff"]],say:[[0,"Et moi, j’invente ! Soufflet turbo, lunettes de précision… Mes inventions marchent aux éclairs. Et les éclairs, on les gagne à Frappe éclair !"]],sfx:["BZZT",310,90,"#2f5fa8"]}]],
@@ -3408,7 +3415,7 @@ const bdPlay=(i,o={})=>{const c=STORY[i];if(!c)return;const all=[...c.p,c.o].con
  const close=cb=>{ended=1;clearTimeout(at);clearTimeout(tt);R.style.transition="opacity .5s";R.style.opacity=0;setTimeout(()=>{R.remove();cb&&cb()},500)};
  const end=()=>{if(ended)return;ended=1;clearTimeout(at);clearTimeout(tt);segs.forEach(u=>u.style.width="100%");nxa.classList.remove("on");hn.style.opacity=0;
   if(o.onEnd){close(o.onEnd);return}
-  let rw="";if(!done){const x=Math.max(100,.08*goal());rw=[`+${1+Math.floor(i/4)} \u{1F48E}`,`+${f(x)} \u{1FA99}`,"+3 % de gains pour toujours"].concat((i+1)%5==0?["🏺 Une relique"]:[]).map((t,k)=>`<span style="animation-delay:${(.5+k*.15).toFixed(2)}s">${t}</span>`).join("");try{finish(i)}catch(e){console.error(e)}}
+  let rw="";if(!done){const x=Math.max(100,.08*goal());rw=[`+${f(x)} \u{1FA99}`,"+3 % de gains pour toujours"].map((t,k)=>`<span style="animation-delay:${(.5+k*.15).toFixed(2)}s">${t}</span>`).join("");try{finish(i)}catch(e){console.error(e)}}
   const ec=document.createElement("div");ec.className="ec";ec.innerHTML=`<small>${done?"FIN DU CHAPITRE":"CHAPITRE TERMINÉ"}</small><b>${c.t}</b>${rw?`<div class="rw">${rw}</div>`:"<div></div>"}<button class="b1">Retour à la carte ▸</button>${done?`<button class="b2">↻ Revoir</button>`:""}`;R.append(ec);try{conv(ec)}catch(_){}
   ec.querySelector(".b1").onclick=e=>{e.stopPropagation();close(()=>{try{if(root&&root.isConnected)showMap()}catch(_){}})};const b2=ec.querySelector(".b2");if(b2)b2.onclick=e=>{e.stopPropagation();R.remove();bdPlay(i,o)}};
  R.addEventListener("click",e=>{if(e.target.closest(".ec"))return;const bt=e.target.closest("button");
@@ -3425,7 +3432,7 @@ const upd=()=>{if(!root||mode!="ch")return;const sb=root.querySelector(".sb"),m=
  b.onclick=()=>{if(prog(cur)<goalOf(cur))return;finish(cur)}};
 let finish=i=>{const y=st();if(y.dn[i])return;y.dn[i]=1;const x=Math.max(100,.08*goal());gain(x);try{relBonus()}catch(_){}try{window.saveNow()}catch(_){}
  try{window.SFX&&SFX.fanfare()}catch(_){}try{window.hap&&hap("jackpot")}catch(_){}
- try{if(mode!="ch")throw 0;const sb=root.querySelector(".sb"),nx=sb.querySelector(".nx");if(nx)nx.remove();sb.querySelector(".bd").insertAdjacentHTML("beforeend",`<div class="ms"><h4>🏆 Chapitre terminé</h4><p>+${1+Math.floor(i/4)} \u{1F48E} · +${f(x)} \u{1FA99} · +3 % de gains pour toujours</p><button class="go2">Retour à la carte ▸</button></div>`);try{conv(sb)}catch(_){}
+ try{if(mode!="ch")throw 0;const sb=root.querySelector(".sb"),nx=sb.querySelector(".nx");if(nx)nx.remove();sb.querySelector(".bd").insertAdjacentHTML("beforeend",`<div class="ms"><h4>🏆 Chapitre terminé</h4><p>+${f(x)} \u{1FA99} · +3 % de gains pour toujours</p><button class="go2">Retour à la carte ▸</button></div>`);try{conv(sb)}catch(_){}
  sb.querySelector(".ms .go2").onclick=()=>showMap();setTimeout(()=>{const m=sb.querySelector(".ms");m&&m.scrollIntoView({behavior:"smooth",block:"end"})},80);}catch(_){}try{toast("Chapitre "+(i+1)+" terminé ! +3 % de gains")}catch(_){}};
 
 // ---------- l'histoire commande la progression : finir le chapitre de l'usine pour passer au matériau suivant
@@ -3503,7 +3510,6 @@ const FEAT=[
  {k:"pink",p:0,s:null,ic:"\u{1F496}",t:"La pièce rose",d:"De temps en temps, une pièce rose apparaît : touche-la vite ! Elle donne une pluie de pièces ou une ruée vers l’or."},
  {k:"prod",p:1,s:"#dock [data-d=up]",ic:"🏭",t:"Onglet Usine",d:"Ta forge s’agrandit : cabanon, chalet, garage… Ils produisent des pièces chaque seconde, même quand tu ne frappes pas."},
  {k:"gift",p:1,s:"#gift",ic:"🎁",t:"Le cadeau",d:"Toutes les heures, fais tourner la roue du cadeau. Reviens aussi chaque jour pour le bonus du jour !"},
- {k:"quest",p:1,s:"#bur",ic:"🎯",t:"Les quêtes",d:"Chaque jour et chaque semaine, les villageois ont des demandes : retrouve-les dans le menu ☰."},
  {k:"mg",p:1,s:"#dock [data-d=gm]",ic:"🎮",t:"Les mini-jeux",d:"Chaque jeu rapporte quelque chose d’unique : éclairs, pièces, reliques ou outils. Un nouveau jeu s’ouvre à chaque usine."},
  {k:"bonus",p:2,s:"#dock [data-d=up]",ic:"💡",t:"Les inventions de Lina",d:"Dans Améliorer : des inventions qui se paient en éclairs. Les éclairs se gagnent uniquement à Frappe éclair."},
  {k:"rel",p:3,s:"#dock [data-d=rel]",ic:"🏺",t:"Les reliques",d:"Les objets de l’ancienne Guilde. On les gagne uniquement à la Forge parfaite (usine 4) : équipe-les et fusionne les doublons."},
@@ -3535,7 +3541,7 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
 const lockEl=(el,on,p,what)=>{if(!el)return;el.classList.toggle("flk",on);if(on){el.dataset.lk="Usine "+(p+1);el.dataset.lp=p;el.dataset.lw=what}};
 const apply=()=>{const th=document.querySelectorAll("#themes button");lockEl(th[1],S.p<1,1,"Onglet Usine");lockEl(th[2],S.p<2,2,"Inventions");
  lockEl($$("#gift"),S.p<1,1,"Le cadeau");lockEl($$("#gmb"),S.p<1,1,"Les mini-jeux");
- [["Reliques",2],["Quêtes",1],["Boutique",999]].forEach(([t,p])=>{const b=menuBtn(t);if(b)b.classList.toggle("hid-lk",S.p<p)});
+ [["Reliques",3],["Quêtes",999],["Boutique",999]].forEach(([t,p])=>{const b=menuBtn(t);if(b)b.classList.toggle("hid-lk",S.p<p)});
  ["#smartb"].forEach(q=>{const e=$$(q);if(e)e.classList.toggle("hid-lk",S.p<4)});
  const ab=$$("#autob");if(ab)ab.classList.toggle("hid-lk",S.p<4);
  // améliorations : on ne montre que la prochaine à débloquer
@@ -3555,7 +3561,7 @@ window.unlockPreview=k=>{const f=FEAT.find(x=>x.k==k)||FEAT[0];show(f)};
 <script>
 // ================= CINÉMATIQUE : NOUVELLE USINE =================
 (function(){try{
-const UNL=window.UNLtxt={1:"Onglet Usine · Quêtes · Cadeau · Frappe éclair",2:"Inventions · Fusion de pièces",3:"Forge parfaite · Reliques · Frappe d’or",4:"Tour de Krall · Établi · Contrats · Achat malin",19:"L’Au-delà"};
+const UNL=window.UNLtxt={1:"Onglet Usine · Cadeau · Frappe éclair",2:"Inventions · Fusion de pièces",3:"Forge parfaite · Reliques · Frappe d’or",4:"Tour de Krall · Établi · Contrats · Achat malin",19:"L’Au-delà"};
 const st=document.createElement("style");st.textContent=`#lvu.cin{position:fixed;inset:0;bottom:calc(0px - var(--gap,0px));z-index:9300;overflow:hidden;background:#04040c;font-family:Nunito,system-ui,sans-serif;font-weight:900;color:#fff;text-align:center;animation:cnIn .25s ease-out}
 @keyframes cnIn{from{opacity:0}}
 #lvu.cin .bars::before,#lvu.cin .bars::after{content:"";position:absolute;left:0;right:0;height:11vh;background:#000;z-index:20;animation:barIn .5s cubic-bezier(.2,.8,.2,1) both}
@@ -3870,7 +3876,7 @@ window.towerFight=n=>{const F=fl(n),fo=force();document.getElementById("boss")?.
  const tk=setInterval(()=>{if(over)return;t-=.1;tm.textContent=Math.max(0,Math.ceil(t));if(t<=0)end(false)},100);
  const shT=setInterval(()=>{if(over)return;shield=1;o.classList.add("shield");setTimeout(()=>{shield=0;o.classList.remove("shield")},1000)},F.sh*1000);
  o.addEventListener("pointerdown",e=>{if(over||e.target.closest(".res"))return;if(shield){t-=1.5;red.classList.remove("on");void red.offsetWidth;red.classList.add("on");snd("deny");hp("bad");return}
-  hpv=Math.max(0,hpv-fo);hu.style.width=(100*hpv/F.hp)+"%";hs.textContent=Math.ceil(hpv)+" / "+F.hp;k.classList.remove("hit");void k.offsetWidth;k.classList.add("hit");const d=document.createElement("i");d.className="dm";d.textContent="-"+(+fo.toFixed(1)).toLocaleString("fr-FR");d.style.left=(e.clientX-10)+"px";d.style.top=(e.clientY-30)+"px";o.append(d);setTimeout(()=>d.remove(),700);
+  const cr=Math.random()<.12,dmg=fo*(cr?2:1);hpv=Math.max(0,hpv-dmg);hu.style.width=(100*hpv/F.hp)+"%";hs.textContent=Math.ceil(hpv)+" / "+F.hp;k.classList.remove("hit");void k.offsetWidth;k.classList.add("hit");if(cr){o.classList.remove("crs");void o.offsetWidth;o.classList.add("crs")}const d=document.createElement("i");d.className="dm"+(cr?" crt":"");d.textContent=(cr?"CRITIQUE −":"−")+(+dmg.toFixed(1)).toLocaleString("fr-FR");d.style.left=(e.clientX-10)+"px";d.style.top=(e.clientY-30)+"px";o.append(d);setTimeout(()=>d.remove(),700);
   try{window.SFX&&SFX.tap(Math.random()<.15)}catch(_){}hp("tap");if(hpv<=0)end(true)});
  const end=win=>{if(over)return;over=1;clearInterval(tk);clearInterval(shT);o.classList.remove("shield");
   if(win&&n>S.tw){S.tw=n;S.g+=F.ec;S.sd+=F.sd;S.lgb=(S.lgb||0)+.01;try{relBonus()}catch(_){}try{saveNow()}catch(_){}snd("fanfare")}
@@ -4079,7 +4085,7 @@ const openNM=()=>{const p=S.p||0,i=Math.min(p,19),A=(typeof ACC!="undefined"&&AC
  const prog=p>=19?1:Math.min(1,S.t/goal());
  NM.innerHTML=`<div class="nb"><button class="ph" data-k="acc">${avh}<span><b>${(A.name||"Joueur").replace(/</g,"")}</b><small>${window.playerTitle?playerTitle()+" · ":""}${T[Math.min(p,T.length-1)][0]} · usine ${p+1}</small></span><span class="x" data-k="x">✕</span></button>
  <button class="ad" data-k="story"><span class="mp">🗺️</span>${sa?'<i class="dt"></i>':""}<small>AVENTURE · CHAPITRE ${i+1}</small><b>${window.storyTitle?storyTitle(i):"Aventure"}</b><span class="l">${sa?"Un chapitre t’attend !":p>=19?"L’histoire est complète. L’Au-delà t’attend.":"Prochaine usine : "+T[p+1][0]}</span><div class="pb"><u style="width:${(prog*100).toFixed(1)}%"></u></div><span class="go">${sa?"📖 Lire":"🗺️ Ouvrir la carte"} ▸</span></button>
- <h5>PROGRESSION</h5><div class="gd">${tile("eg","🌌","Au-delà","Cosmos · expéditions","#6a4dff",p>=19||window.EG_FORCE?0:20,nd("eg")||(window.readyEx&&readyEx()))}${tile("rel","🏺","Reliques",(window.RLX?RLX.own().length:0)+" / 32","#b06bff",p>=3?0:4,nd("rel"))}${tile("quest","🎯","Quêtes","Jour · semaine · défis","#2ec4b6",p>=1?0:2,nd("quest"))}${tile("tl","🔨","Établi","Outils de frappe","#c98a4a",0,0)}</div>
+ <h5>PROGRESSION</h5><div class="gd">${tile("eg","🌌","Au-delà","Cosmos · expéditions","#6a4dff",p>=19||window.EG_FORCE?0:20,nd("eg")||(window.readyEx&&readyEx()))}${tile("rel","🏺","Reliques",(window.RLX?RLX.own().length:0)+" / 32","#b06bff",p>=3?0:4,nd("rel"))}${tile("tl","🔨","Établi","Outils de frappe","#c98a4a",p>=4?0:5,0)}</div>
  <h5>JOUEUR</h5><div class="rw">${tile("acc","👤","Profil","","#2ec4b6",0,nd("acc"))}${tile("stats","📊","Stats","","#5a6acf",0,0)}${tile("set","⚙️","Réglages","","#5a6acf",0,0)}</div></div>`;
  try{conv(NM)}catch(_){}NM.hidden=false};
 NM.addEventListener("click",e=>{if(e.target===NM){closeNM();return}const b=e.target.closest("[data-k]");if(!b)return;const k=b.dataset.k;try{window.SFX&&SFX.tap()}catch(_){}if(k=="x"){closeNM();return}
@@ -4093,16 +4099,18 @@ setInterval(()=>{const sa=!!(window.storyAlert&&storyAlert());advb.classList.tog
 (function(){try{
 const $=id=>document.getElementById(id);
 // [nom, icône, multiplicateur, texte, rareté 0..5]
-const TL=[["Doigt","👆",1,"Là où tout commence.",0],["Bâton","🥢",1.15,"Un bout de bois ramassé dans le grenier.",0],["Cuillère","🥄",1.3,"Celle de la cuisine d’Émile.",0],["Pierre","🪨",1.5,"Lourde, mais efficace.",0],
-["Os","🦴",1.7,"Trouvé dans les mines du désert.",1],["Clé à molette","🔧",2,"Lina en avait une de trop.",1],["Tournevis","🪛",2.3,"Précis, pour les frappes délicates.",1],["Hache","🪓",2.6,"Pour fendre le métal… presque.",1],
-["Pioche","⛏️",3,"Directement des mines.",2],["Scie","🪚",3.5,"Elle chante quand elle frappe.",2],["Massue","🏏",4,"Chaque coup fait trembler l’atelier.",2],["Épée","🗡️",5,"Forgée par Élias lui-même.",2],
-["Boomerang","🪃",5.8,"Il revient toujours frapper deux fois.",3],["Lames jumelles","⚔️",7,"Volées aux gardes de Krall.",3],["Trident","🔱",8,"Remonté de la cité engloutie.",3],
-["Clé ancienne","🗝️",9,"Elle ouvrait les portes de la Guilde.",4],["Baguette céleste","🪄",10.5,"Un éclat de la Forge céleste.",4],["Orbe de foudre","🔮",12,"Il gronde au creux de la main.",4],
-["Marteau des étoiles","☄️",15,"L’outil du gardien du masque.",5],["Cœur d’Éther","💫",20,"La dernière pièce du cosmos.",5]];
+const TL=[
+["Doigt","👆",1,"Là où tout commence.",0],["Bâton","🥢",1.1,"Ramassé dans le grenier.",0],["Caillou","🪨",1.2,"Le premier marteau de l’humanité.",0],["Os","🦴",1.3,"Solide comme un vieux mammouth.",0],["Massue","🏏",1.45,"Chaque coup fait trembler l’atelier.",0],["Silex taillé","🔪",1.6,"Tranchant, taillé à la main.",0],["Boomerang","🪃",1.75,"Il revient toujours frapper deux fois.",0],["Arc","🏹",1.9,"Pour frapper de loin.",0],
+["Hache de bronze","🪓",2.2,"L’âge du bronze commence.",1],["Épée de fer","🗡️",2.5,"Forgée par Élias lui-même.",1],["Bouclier","🛡️",2.8,"Il protège… et il cogne.",1],["Marteau de forge","🔨",3.1,"Celui d’Émile, tout cabossé.",1],["Pioche","⛏️",3.4,"Directement des mines.",1],["Trident","🔱",3.8,"Remonté de la cité engloutie.",1],["Lames jumelles","⚔️",4.2,"Volées aux gardes de Krall.",1],
+["Clé à molette","🔧",4.8,"Lina en avait une de trop.",2],["Tournevis","🪛",5.4,"Précis, pour les frappes délicates.",2],["Scie","🪚",6,"Elle chante quand elle frappe.",2],["Étau","🗜️",6.7,"Il serre le métal comme jamais.",2],["Engrenage","⚙️",7.4,"Le cœur des machines à vapeur.",2],["Lanterne à vapeur","🏮",8.2,"Elle chauffe l’acier à blanc.",2],
+["Aimant","🧲",9.3,"Les pièces viennent toutes seules.",3],["Batterie","🔋",10.5,"Pleine d’énergie électrique.",3],["Bobine Tesla","⚡",11.8,"Elle crache des éclairs.",3],["Rayon laser","🔦",13.2,"Il découpe l’or comme du beurre.",3],["Robot forgeron","🤖",14.8,"Il ne se fatigue jamais.",3],
+["Lame plasma","💠",17,"Plus chaude que le soleil.",4],["Gant quantique","🧤",19.5,"Il frappe à deux endroits à la fois.",4],["Drone de frappe","🛸",22,"Piloté depuis l’orbite.",4],["Orbe de foudre","🔮",25,"Il gronde au creux de la main.",4],
+["Marteau des étoiles","☄️",30,"L’outil du gardien du masque.",5],["Cœur d’Éther","💫",40,"La dernière pièce du cosmos.",5]];
 const RN=["Commun","Rare","Épique","Légendaire","Mythique","Divin"],RC=["#aeb9ee","#4da3ff","#b06bff","#ffc71f","#ff4d6d","#3df5e6"],RW=[68,23,6.5,2,.45,.05],RWB=[0,60,28,10,1.8,.2];
 const FU=3;
-S.tl=S.tl&&typeof S.tl=="object"?S.tl:{o:{0:1},eq:0,tc:0,v:2};S.tl.o=S.tl.o||{0:1};
-if(S.tl.v!==2){const MAP=[0,1,3,5,7,8,10,11,14,16,18],o={};Object.keys(S.tl.o).forEach(k=>{const n=MAP[+k];if(n!=null)o[n]=(o[n]||0)+S.tl.o[k]});S.tl.o=o;S.tl.eq=MAP[S.tl.eq||0]||0;S.tl.v=2}
+S.tl=S.tl&&typeof S.tl=="object"?S.tl:{o:{0:1},eq:0,tc:0,v:3};S.tl.o=S.tl.o||{0:1};
+if(S.tl.v!==2&&S.tl.v!==3){const MAP=[0,1,3,5,7,8,10,11,14,16,18],o={};Object.keys(S.tl.o).forEach(k=>{const n=MAP[+k];if(n!=null)o[n]=(o[n]||0)+S.tl.o[k]});S.tl.o=o;S.tl.eq=MAP[S.tl.eq||0]||0;S.tl.v=2}
+if(S.tl.v===2){const M3=[0,1,2,2,3,15,16,8,12,17,4,9,6,14,13,19,26,29,30,31],o={};Object.keys(S.tl.o).forEach(k=>{const n=M3[+k];if(n!=null)o[n]=(o[n]||0)+S.tl.o[k]});S.tl.o=o;S.tl.eq=M3[S.tl.eq||0]||0;S.tl.v=3}
 if(!S.tl.o[0])S.tl.o[0]=1;if(S.tl.eq==null)S.tl.eq=0;
 const own=k=>S.tl.o[k]||0;
 window.toolM=()=>TL[Math.min(S.tl.eq||0,TL.length-1)][2];
@@ -4174,11 +4182,40 @@ const reveal=(k,src)=>{const o=document.createElement("div");o.id="tlrv";const T
  if(nw&&T0[2]>TL[S.tl.eq||0][2]){S.tl.eq=k;setTimeout(()=>{try{toast(T0[1]+" "+T0[0]+" équipé : frappe ×"+T0[2])}catch(_){}},400)}
  o.querySelector("button").onclick=()=>{o.remove();try{saveNow()}catch(_){}if(tlp&&tlp.isConnected)render()};upBadge()};
 window.toolBox=(src,bonus)=>reveal(roll(bonus||0),src);
+// --- Tour de Krall : choisis une carte, elle cache un outil
+const cdq=[];let cdOn=0;
+window.toolCards=(n,bonus)=>{cdq.push([n,bonus]);if(!cdOn)cdNext()};
+const cdNext=()=>{const it=cdq.shift();if(!it){cdOn=0;return}cdOn=1;const [n,bonus]=it,NC=bonus?4:3,picks=Array.from({length:NC},()=>roll(bonus));
+ const o=document.createElement("div");o.id="tlcd";o.className=bonus?"bn":"";
+ o.innerHTML=`<small>TOUR DE KRALL · ÉTAGE ${n}</small><h2>${bonus?"Butin du gardien !":"Butin de l’étage"}</h2><p>Choisis une carte : elle cache un outil.</p><div class="cds">${picks.map((k,j)=>`<button class="cd" data-j="${j}" style="--rc:${RC[TL[k][4]]};animation-delay:${(j*.12).toFixed(2)}s"><span class="fc bk"><i>🗼</i><b>?</b></span><span class="fc fr"><i>${TL[k][1]}</i><b>${TL[k][0]}</b><em>${RN[TL[k][4]]}</em></span></button>`).join("")}</div><button class="go" hidden>Récupérer</button>`;
+ document.body.append(o);snd("chime");let ch=-1;
+ o.querySelector(".cds").addEventListener("click",e=>{const b=e.target.closest(".cd");if(!b||ch>=0)return;ch=+b.dataset.j;b.classList.add("on","pk");snd(TL[picks[ch]][4]>=3?"fanfare":"chime");try{window.hap&&hap("jackpot")}catch(_){}
+  setTimeout(()=>{o.querySelectorAll(".cd:not(.pk)").forEach((c,q)=>setTimeout(()=>c.classList.add("on","ms"),q*140));o.querySelector(".go").hidden=false},900)});
+ o.querySelector(".go").onclick=()=>{o.remove();reveal(picks[ch],"TOUR DE KRALL · ÉTAGE "+n);const w=()=>{if(document.getElementById("tlrv")){setTimeout(w,400);return}cdNext()};setTimeout(w,400)}};
+const cst=document.createElement("style");cst.textContent=`
+#tlcd{position:fixed;inset:0;z-index:9600;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:20px;background:radial-gradient(circle at 50% 40%,#5a1030 0,#14051a 70%);font-family:Nunito,system-ui,sans-serif;font-weight:900;color:#fff;text-align:center;animation:cnIn .3s}
+#tlcd.bn{background:radial-gradient(circle at 50% 40%,#7a5a10 0,#1a0f05 70%)}
+#tlcd>small{letter-spacing:.14em;color:#ff9fb0;font-size:.75rem}#tlcd.bn>small{color:#ffd84a}
+#tlcd h2{margin:0;font-size:1.7rem;text-shadow:0 3px 0 #000}#tlcd p{margin:0 0 10px;color:#f3c9d3;font-size:.9rem}
+#tlcd .cds{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;max-width:420px}
+#tlcd .cd{position:relative;width:96px;height:140px;margin:0;padding:0;border:0;background:none;box-shadow:none;perspective:600px;animation:cdIn .5s cubic-bezier(.2,1.4,.4,1) both}
+#tlcd.bn .cds{flex-wrap:nowrap;gap:8px}#tlcd.bn .cd{width:80px;height:120px}
+@keyframes cdIn{from{transform:translateY(60px) rotate(-8deg);opacity:0}}
+#tlcd .fc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border-radius:14px;backface-visibility:hidden;-webkit-backface-visibility:hidden;transition:transform .6s cubic-bezier(.3,1.3,.5,1)}
+#tlcd .bk{background:repeating-linear-gradient(45deg,#0000 0 8px,#ffffff10 8px 10px),linear-gradient(#a0142f,#4a0818);box-shadow:inset 0 0 0 3px #ffd84a,inset 0 0 0 6px #4a0818,0 6px 0 #000a}
+#tlcd .bk i{font-size:2.2rem}#tlcd .bk b{font-size:1.6rem;color:#ffd84a}
+#tlcd .cd:not(.on) .bk{animation:cdW 1.6s ease-in-out infinite}#tlcd .cd:nth-child(2):not(.on) .bk{animation-delay:.3s}#tlcd .cd:nth-child(3):not(.on) .bk{animation-delay:.6s}
+@keyframes cdW{50%{transform:translateY(-6px)}}
+#tlcd .fr{transform:rotateY(180deg);background:radial-gradient(circle at 50% 35%,color-mix(in srgb,var(--rc) 55%,#fff0),#1a1030 70%);box-shadow:inset 0 0 0 3px var(--rc),0 0 24px var(--rc)}
+#tlcd .fr i{font-size:2.4rem;filter:drop-shadow(0 3px 0 #0008)}#tlcd .fr b{font-size:.78rem;line-height:1.1;padding:0 4px}#tlcd .fr em{font-style:normal;font-size:.62rem;color:var(--rc);text-transform:uppercase;letter-spacing:.06em}
+#tlcd .cd.on .bk{transform:rotateY(180deg)}#tlcd .cd.on .fr{transform:rotateY(0)}
+#tlcd .cd.pk{transform:scale(1.12);z-index:2}#tlcd .cd.ms{opacity:.55;filter:saturate(.5)}
+#tlcd .go{margin-top:16px;min-width:200px;min-height:52px;border:0;border-radius:16px;background:linear-gradient(#ffe27a,#ffb02e);color:#3a2300;font:900 1.05rem Nunito,system-ui,sans-serif;box-shadow:0 5px 0 #9a5a00}`;document.head.append(cst);
 const tank=$("tank");let box=null;
 const spawn=()=>{if(box&&box.isConnected)return;box=document.createElement("button");box.id="tlbx";box.textContent="🧰";const w=tank.clientWidth,h=tank.clientHeight;box.style.setProperty("--x",(w*(Math.random()<.5?.16:.84)).toFixed(0)+"px");box.style.setProperty("--y",(h*(.2+Math.random()*.25)).toFixed(0)+"px");tank.append(box);snd("chime");
  box.onclick=e=>{e.stopPropagation();box.remove();box=null;reveal(roll())};setTimeout(()=>{if(box){box.remove();box=null}},25000)};
 
-let lastTw=S.tw||0;setInterval(()=>{const t=S.tw||0;if(t>lastTw){for(let n=lastTw+1;n<=t;n++)setTimeout(()=>{window.toolBox("TOUR DE KRALL · ÉTAGE "+n,n%5==0?1:0)},900+(n-lastTw-1)*400);lastTw=t}},1200);
+let lastTw=S.tw||0;setInterval(()=>{const t=S.tw||0;if(t>lastTw){for(let n=lastTw+1;n<=t;n++)setTimeout(()=>{window.toolCards(n,n%5==0?1:0)},700+(n-lastTw-1)*600);lastTw=t}},1200);
 
 const upBadge=()=>{const c=$("coin");if(!c)return;c.querySelector(".tlb")?.remove();return;let b=c.querySelector(".tlb");const k=S.tl.eq||0;if(!k){b&&b.remove();return}if(!b){b=document.createElement("span");b.className="tlb";c.append(b)}b.style.setProperty("--rc",RC[TL[k][4]]);const ic=TL[k][1];if(b.textContent!==ic)b.textContent=ic};upBadge();
 let tlp=null,flt="all",sel=null;
@@ -4673,5 +4710,49 @@ new MutationObserver(ms=>{for(const m of ms){if(m.type==="characterData")doNode(
 </script><script>
 // ================= SOURCES UNIQUES : reliques via Forge parfaite =================
 (function(){try{const g0=window.giveRelic;if(typeof g0!=="function")return;window.giveRelic=function(){if(!window.__rlOK&&!window.DEV_RL)return "";return g0.apply(this,arguments)}}catch(e){console.error(e)}})();
-</script></body>
+</script><style>
+/* Tour : coups critiques */
+.dm.crt{color:#ffd84a!important;font-size:1.5rem!important;text-shadow:0 0 12px #ff8a3d,0 3px 0 #000!important}
+.crs{animation:crS .25s}@keyframes crS{25%{transform:translate(4px,-3px)}50%{transform:translate(-4px,3px)}75%{transform:translate(3px,2px)}}
+</style><style>
+/* ===== Frappe éclair : orage ===== */
+#fgm.storm{background:linear-gradient(#05061a,#12104a 55%,#241a6a)!important}
+#fgm.storm .fsky{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 60% 18% at 20% 8%,#3a3f7a,#0000 70%),radial-gradient(ellipse 50% 16% at 75% 5%,#2c3170,#0000 70%),radial-gradient(ellipse 70% 20% at 50% 0,#1c1f55,#0000 70%)}
+#fgm.storm .frainy{position:absolute;inset:-40px 0 0;pointer-events:none;opacity:.35;background:repeating-linear-gradient(105deg,#0000 0 14px,#9fb0ff55 14px 15px,#0000 15px 38px);animation:rnF .5s linear infinite}
+@keyframes rnF{to{transform:translate(-11px,40px)}}
+#fgm.storm .fbig{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:0}
+#fgm.storm .fbig path{fill:none;stroke:#fff6c8;stroke-width:.8;filter:drop-shadow(0 0 2px #ffe86a)}
+#fgm.storm.thd .fbig{animation:thB .5s ease-out}
+#fgm.storm.thd::after{content:"";position:absolute;inset:0;pointer-events:none;background:#cfd8ff;animation:thF .5s ease-out forwards}
+@keyframes thB{0%,40%{opacity:1}20%{opacity:.2}100%{opacity:0}}@keyframes thF{0%{opacity:.35}15%{opacity:0}25%{opacity:.25}100%{opacity:0}}
+#fgm.storm .fbt{background:none!important;border:0!important;border-radius:0!important;overflow:visible}
+#fgm.storm .fbt circle{fill:#1b2a8a;stroke:#ffd84a;stroke-width:3}
+#fgm.storm .fbt path{fill:#ffe86a;stroke:#fff;stroke-width:1.5;stroke-linejoin:round}
+#fgm.storm .tg.c .fbt{filter:drop-shadow(0 0 10px #ffd84a)}
+#fgm.storm .tg.p .fbt circle,#fgm.storm .lg.pp .fbt circle{fill:#5a1a8a;stroke:#ff9af0}
+#fgm.storm .tg.p .fbt path,#fgm.storm .lg.pp .fbt path{fill:#ffb8f5}
+#fgm.storm .tg.p .fbt{filter:drop-shadow(0 0 14px #ff7ad9)}
+#fgm.storm .fstk{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
+#fgm.storm .fstk path{fill:none;stroke-width:3;filter:drop-shadow(0 0 6px #fff6a8);animation:stk .26s ease-out forwards}
+@keyframes stk{to{opacity:0;stroke-width:1}}
+/* ===== Fusion : la collection de pièces ===== */
+#fum .ucol{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;padding:4px 10px 6px;margin:0 auto;max-width:440px}
+#fum .ucol i{width:22px;height:22px;opacity:.22;filter:grayscale(1) brightness(.6);transition:.3s}
+#fum .ucol i svg{width:100%;height:100%;display:block}
+#fum .ucol i.on{opacity:1;filter:none}
+#fum .ucol i.cur{transform:scale(1.35);filter:drop-shadow(0 0 6px #ffd84a)}
+#fum{background:radial-gradient(ellipse at 50% 40%,#5a4210 0%,#2a1c08 50%,#0c0804 100%)!important}
+#fum .ut svg.fcs,#fum .unxi svg,#fum .ubi svg,#fum .ubi2 svg{background:none!important;border:0!important}
+/* ===== Forge parfaite : les reliques ===== */
+#ffo.relic .oshf{display:flex;flex-wrap:wrap;justify-content:center;gap:3px;padding:2px 10px 6px;margin:0 auto;max-width:440px}
+#ffo.relic .oshf i{width:24px;height:24px;display:grid;place-items:center;font-size:.95rem;border-radius:7px;background:#0005;font-style:normal;filter:grayscale(1) brightness(.35)}
+#ffo.relic .oshf i.ow{filter:none;background:#ffffff14}
+#ffo.relic .oshf i.cur{filter:none;background:#ffd84a55;box-shadow:0 0 0 2px #ffd84a;transform:scale(1.2)}
+#ffo.relic .oco{display:grid;place-items:center}
+#ffo.relic .orl,#ffo .orl2{display:grid;place-items:center;width:150px;height:150px;border-radius:50%;font-size:5.2rem;font-style:normal;background:radial-gradient(circle,color-mix(in srgb,var(--m) 55%,#fff0) 0,#0000 68%);filter:drop-shadow(0 0 calc(14px + 26px * var(--ht,0)) var(--m)) drop-shadow(0 8px 6px #000a)}
+#ffo.relic .orl.in{animation:orlI .45s cubic-bezier(.2,1.5,.4,1)}@keyframes orlI{from{transform:scale(.3) rotate(-30deg);opacity:0}}
+#ffo .orl2{width:96px;height:96px;font-size:3.4rem;margin:0 auto}
+#ffo.relic .orr{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;margin-top:2px}
+</style>
+</body>
 </html>
