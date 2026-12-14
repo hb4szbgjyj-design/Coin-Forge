@@ -129,6 +129,8 @@ const tabLk=i=>(i>=18&&i<23&&S.p<1)||(i>=23&&S.p<2);
 const locked=i=>tabLk(i)||(REQ[i]!==undefined&&S.o[REQ[i][0]]<REQ[i][1]);
 const lockTxt=i=>tabLk(i)?"Usine "+(i>=23?3:2):U[REQ[i][0]][0]+" niv. "+REQ[i][1];
 const T=[["Charbon","#3a3a40"],["Bois","#8a5a2b"],["Cuivre","#d26a3c"],["Bronze","#b0833a"],["Fer","#7d858f"],["Argent","#c3ccd6"],["Or","#ffc71f"],["Platine","#a9d6cf"],["Titane","#6c7fa8"],["Rubis","#e5314f"],["Émeraude","#1fae66"],["Diamant","#35d0e8"],["Saphir","#2f6bff"],["Améthyste","#a24dff"],["Opale","#ff9ee0"],["Obsidienne","#5a4a8f"],["Mithril","#8fe3ff"],["Orichalque","#ff8a3d"],["Adamantium","#ff3df0"],["Éther","#f4f0ff"]];
+(()=>{const CN=["Nébuleuse","Comète","Pulsar","Quasar","Nova","Magnétar","Supernova","Galaxie","Singularité","Néant"],RM=n=>{const v=[[10,"X"],[9,"IX"],[5,"V"],[4,"IV"],[1,"I"]];let r="";for(const[a,b]of v)while(n>=a){r+=b;n-=a}return r},hx=(h,s,l)=>{s/=100;l/=100;const k=n=>(n+h/30)%12,a=s*Math.min(l,1-l),c=n=>Math.round(255*(l-a*Math.max(-1,Math.min(k(n)-3,9-k(n),1)))).toString(16).padStart(2,"0");return "#"+c(0)+c(8)+c(4)};
+for(let k=0;k<280;k++){const c=Math.floor(k/CN.length);T.push([CN[k%CN.length]+(c?" "+RM(c+1):""),hx((200+k*37)%360,75,62),1])}})();
 const AK="usine_acc";let ACC;try{ACC=JSON.parse(localStorage.getItem(AK))}catch(e){}
 if(!ACC||!ACC.list||!ACC.list.length)ACC={cur:"main",list:[{id:"main",name:"Joueur",emoji:"🧑‍🔧",color:"#2ec4b6",photo:"",created:Date.now()}]};
 if(!ACC.list.some(a=>a.id==ACC.cur))ACC.cur=ACC.list[0].id;
@@ -138,10 +140,10 @@ try{const d=JSON.parse(localStorage.getItem(SK));if(d&&d.o&&d.v==5){S=Object.ass
 S.gs=S.gs||[];while(S.gs.length<13)S.gs.push(0);if(S.qv!==4){S.qo=[];S.qv=4}S.qo=S.qo||[];S.cr=S.cr||0;
 const $=id=>document.getElementById(id);
 const F=(x,d)=>(+(x/d).toFixed(1)).toLocaleString("fr-FR");
-const f=c=>{if(c<1e3&&c!=Math.floor(c))return (+c.toFixed(c<10?2:1)).toLocaleString("fr-FR");const x=Math.floor(c+1e-6);return x>=1e24?F(x,1e24)+" Qd":x>=1e21?F(x,1e21)+" Trd":x>=1e18?F(x,1e18)+" Tn":x>=1e15?F(x,1e15)+" Brd":x>=1e12?F(x,1e12)+" Bn":x>=1e9?F(x,1e9)+" Md":x>=1e6?F(x,1e6)+" M":x>=1e4?F(x,1e3)+" K":x.toLocaleString("fr-FR")};
+const f=c=>{if(c<1e3&&c!=Math.floor(c))return (+c.toFixed(c<10?2:1)).toLocaleString("fr-FR");const x=Math.floor(c+1e-6);if(x>=1e27){const SU=["Qrd","Qt","Qtd","Sx","Sxd","Sp","Spd","Oc","Ocd","No","Nod","Dc","Dcd"],e=Math.floor(Math.log10(x)/3)-9;if(e<SU.length)return F(x,10**(27+3*e))+" "+SU[e];const E=Math.floor(Math.log10(x));return (+(x/10**E).toFixed(2)).toLocaleString("fr-FR")+"e"+E}return x>=1e24?F(x,1e24)+" Qd":x>=1e21?F(x,1e21)+" Trd":x>=1e18?F(x,1e18)+" Tn":x>=1e15?F(x,1e15)+" Brd":x>=1e12?F(x,1e12)+" Bn":x>=1e9?F(x,1e9)+" Md":x>=1e6?F(x,1e6)+" M":x>=1e4?F(x,1e3)+" K":x.toLocaleString("fr-FR")};
 const R=x=>{const p=10**Math.max(0,Math.floor(Math.log10(x))-1);return Math.round(x/p)*p};
 const RBv=[0,0,0,0,0,0,0,0],RB=i=>RBv[i];
-const price=i=>R(U[i][2]*GW[i]**S.o[i]*.97**S.o[24]*.97**S.gs[11]*(1-Math.min(.5,RB(3)))),G=[4e3,8e5,1e8,2e10,5e12,3e13,1e14,3e14,6e14,2e15,5e15,12e15,3e16,9e16,25e16,6e17,15e17,4e18,12e18],goal=()=>G[Math.min(S.p,G.length-1)];
+const price=i=>R(U[i][2]*GW[i]**S.o[i]*.97**S.o[24]*.97**S.gs[11]*(1-Math.min(.5,RB(3)))),G=[4e3,8e5,1e8,2e10,5e12,3e13,1e14,3e14,6e14,2e15,5e15,12e15,3e16,9e16,25e16,6e17,15e17,4e18,12e18],goal=()=>G[Math.min(S.p,G.length-1)];while(G.length<T.length-1)G.push(G[G.length-1]*2.2);
 const gemAt=n=>Math.round(1e4*1.4**n),mult=()=>(Date.now()<end?2:1)*(1+.05*S.o[18])*(1+.1*S.o[21])*(1+.25*S.o[22])*2**S.p*(1+.02*S.a.length)*(1+.9*S.gs[0])*(1+RB(0))*(Date.now()<lk?7:1)*(Date.now()<tb?3:1),TF=()=>{const n=Date.now();return (n<end?2:1)*(n<lk?7:1)*(n<tb?3:1)},NR=v=>{if(!(v>0))return 0;const e=10**Math.floor(Math.log10(v)),m=v/e;return e*(m<1.414?1:m<3.162?2:m<7.071?5:10)},CV=[.05,.2,1,5,20],AV=[.02,.2,2,10,50,200,2000,10000,50000],ACV=[.5,1,2,4],
 clickS=()=>{const M=mult()/TF()*(1+.9*S.gs[4])*(1+RB(1));let x=M;for(let i=0;i<5;i++)x+=S.o[i]*CV[i]*M;return x},click=()=>clickS()*TF(),
 autoS=()=>{const M=mult()/TF()*(1+.9*S.gs[5])*(1+RB(2)),c=clickS();let x=0;for(let i=0;i<9;i++)x+=S.o[9+i]*AV[i]*M;for(let i=0;i<4;i++)x+=S.o[5+i]*ACV[i]*c;return x},auto=()=>autoS()*TF();
@@ -180,12 +182,12 @@ if(view=="t")P.innerHTML=`<p>Clics : ${S.k}</p><p>Total gagné : \u{1FA99}${f(S.
 [["p","Prestige"],["t","Stats"]].forEach(m=>{const b=document.createElement("button");b.textContent=m[1];b.onclick=()=>{view=view==m[0]?"":m[0];panel()};$("menu").append(b)});
 const star=()=>{const d=Math.min(120000,Math.max(1000,(20000+70000*Math.random())/(1+.1*S.gs[1])/(1+RB(5))*.95**S.o[23]));setTimeout(function show(){if(document.body.classList.contains("pg")||view!==""||document.hidden||S.p<1){setTimeout(show,1500);return}const g=$("gold");g.style.left=10+Math.random()*70+"%";g.style.top=5+Math.random()*70+"%";g.hidden=false;try{window.starSnd&&starSnd()}catch(_){}setTimeout(()=>{g.hidden=true;star()},10000)},d)};star();
 $("gold").onclick=()=>{const r=Math.random();S.g+=1+S.o[26];S.b++;if(r<.45){const x=Math.max(50,auto()*60,click()*30)*(1+.5*S.gs[7]);gain(x);toast("Pluie de pièces : +\u{1FA99}"+f(x))}else if(r<.8){lk=Date.now()+15000;toast("Ruée vers l’or : gains x7 pendant 15 s")}else{S.g+=3;toast("Trésor : +4 \u{1F48E}")}$("gold").hidden=true;draw()};
-if(S.ts){const away=Math.min(7200*(1+S.gs[2])*(1+(S.p||0)*.25)+(S.lgo||0)*3600,(Date.now()-S.ts)/1000),x=auto()*away*(.5+.1*S.o[25]+.1*S.gs[8]+RB(4));if(away>60&&x>=1){gain(x);window.__away={x,away}}}
+if(S.ts){const away=Math.min(7200*(1+S.gs[2])*(1+Math.min(S.p||0,19)*.25)+(S.lgo||0)*3600,(Date.now()-S.ts)/1000),x=auto()*away*(.5+.1*S.o[25]+.1*S.gs[8]+RB(4));if(away>60&&x>=1){gain(x);window.__away={x,away}}}
 $("coin").onclick=e=>{cmb=Math.min(50,cmb+1);cl=Date.now();if(cmb>=50)S.cm=1;const crit=Math.random()<1-.95**S.o[19]+RB(6),x=click()*(crit?5+S.o[20]:1)*(1+cmb/50*(1+.25*S.gs[10]));if(crit)S.cr=(S.cr||0)+1;S.k++;gain(x);const p=document.createElement("span"),r=(window.__tr&&performance.now()-window.__trt<800)?window.__tr:(window.__trt=performance.now(),window.__tr=$("tank").getBoundingClientRect());p.className="pop";p.textContent=(crit?"💥 ":"")+"+"+f(x);
 p.style.left=(e.detail?e.clientX-r.left-30:r.width/2)+"px";p.style.top=(e.detail?e.clientY-r.top-50:60)+"px";$("tank").append(p);setTimeout(()=>p.remove(),800);window.dq()};
 $("boost").onclick=()=>{if(Date.now()>=end&&S.g>=5){S.g-=5;end=Date.now()+30000;draw()}};
 let t=Date.now();
-setInterval(()=>{const n=Date.now(),dt=(n-t)/1000;if(dt>10){const away=Math.min(7200*(1+S.gs[2])*(1+(S.p||0)*.25)+(S.lgo||0)*3600,dt),x=autoS()*away*(.5+.1*S.o[25]+.1*S.gs[8]+RB(4));if(x>0){gain(x);if(dt>60&&x>=1&&!document.getElementById("awy")){window.__away={x,away};try{window.showAway&&showAway()}catch(_){}}}}else{gain(auto()*dt);if(n<frz)gain(click()*10*dt)}t=n;S.ts=n;draw();if(++window.__sv>=25){window.__sv=0;window.saveNow()}},200);window.__sv=0;window.saveNow=()=>{try{localStorage.setItem(SK,JSON.stringify(S))}catch(e){}};addEventListener("pagehide",()=>window.saveNow());document.addEventListener("visibilitychange",()=>{if(document.hidden)window.saveNow()});
+setInterval(()=>{const n=Date.now(),dt=(n-t)/1000;if(dt>10){const away=Math.min(7200*(1+S.gs[2])*(1+Math.min(S.p||0,19)*.25)+(S.lgo||0)*3600,dt),x=autoS()*away*(.5+.1*S.o[25]+.1*S.gs[8]+RB(4));if(x>0){gain(x);if(dt>60&&x>=1&&!document.getElementById("awy")){window.__away={x,away};try{window.showAway&&showAway()}catch(_){}}}}else{gain(auto()*dt);if(n<frz)gain(click()*10*dt)}t=n;S.ts=n;draw();if(++window.__sv>=25){window.__sv=0;window.saveNow()}},200);window.__sv=0;window.saveNow=()=>{try{localStorage.setItem(SK,JSON.stringify(S))}catch(e){}};addEventListener("pagehide",()=>window.saveNow());document.addEventListener("visibilitychange",()=>{if(document.hidden)window.saveNow()});
 draw();
 </script>
 <style>
@@ -784,7 +786,7 @@ const slots=()=>SLOTU.filter(p=>S.p>=p).length;
 const eqd=()=>{S.re=(S.re||[0]).filter((i,k,a)=>own().includes(i)&&a.indexOf(i)==k).slice(0,slots());return S.re};
 const SETS=[[0,"Gains",.10],[1,"Clic",.15],[2,"Production",.20],[3,"Gains",.30],[4,"Production",.5],[5,"Gains",.8]],setT=[0,1,2,0,2,0];
 const setDone=r=>RL.every((q,i)=>own().includes(i)&&rar(i)>=r),setCnt=r=>[RL.filter((q,i)=>own().includes(i)&&rar(i)>=r).length,RL.length];
-window.relBonus=()=>{const b=Array(NT).fill(0);eqd().forEach(i=>{b[i%NT]+=RV[rar(i)]/100});b[0]+=.003*own().length;SETS.forEach((st,r)=>{if(setDone(r))b[setT[r]]+=st[2]});RBv.splice(0,NT,...b);return b};
+window.relBonus=()=>{const b=Array(NT).fill(0);eqd().forEach(i=>{b[i%NT]+=RV[rar(i)]/100*(1+.25*((S.rs||{})[i]||0))});b[0]+=.003*own().length;SETS.forEach((st,r)=>{if(setDone(r))b[setT[r]]+=st[2]});RBv.splice(0,NT,...b);return b};
 window.relEq=i=>{const e=eqd(),k=e.indexOf(i);if(k>=0)e.splice(k,1);else if(e.length<slots())e.push(i);else return false;relBonus();return true};
 const cp=i=>(S.rd=S.rd||{})[i]||0;window.relCp=cp;
 window.relCost=r=>r>=MR?0:[5e6,5e8,5e10,5e13,5e16][r];
@@ -1207,7 +1209,7 @@ const mark=()=>{ini();const R=window.RLX,sn=S.sn;
  if(view=="rel"&&R){sn.rel=R.own().length;sn.sl=R.slots()}
  if(view=="t")sn.ach=(S.a||[]).length;
  if(view=="a")sn.fr=S.p||0};
-const run=()=>{try{mark();[...mn.querySelectorAll("button")].forEach(b=>{if(b.textContent.includes("●"))b.childNodes.forEach(n=>{if(n.nodeType==3&&n.data.includes("●"))n.data=n.data.replace(/\s*●/g,"")})});const f=flags(),ch=[...mn.children].filter(b=>b.id!="storyBtn"),K=["p","b","q","t","r"];
+const run=()=>{try{mark();[...mn.querySelectorAll("button")].forEach(b=>{if(b.textContent.includes("●"))b.childNodes.forEach(n=>{if(n.nodeType==3&&n.data.includes("●"))n.data=n.data.replace(/\s*●/g,"")})});const f=flags(),ch=[...mn.children].filter(b=>b.id!="storyBtn"&&b.id!="egBtn"),K=["p","b","q","t","r"];
  ch.forEach((b,i)=>{let on=false;if(K[i]&&f[K[i]])on=true;if(b.id=="relBtn"&&f.rel)on=true;if(b.id=="accBtn"&&(f.acc||f.t))on=true;b.classList.toggle("nd2",on)});
  window.nwB=ch.some(b=>b.classList.contains("nd2"))||!!(window.storyAlert&&storyAlert());
  document.getElementById("avtop").classList.toggle("nd",!!(f.acc||f.t));window.__nf=f}catch(e){}};
@@ -1288,7 +1290,7 @@ setInterval(upd,300);upd();
 })()</script>
 <script>(()=>{
 const st=document.createElement("style");st.textContent=`
-#menu>button:nth-child(4),#menu>button:nth-child(5){display:none!important}
+#menu>button:nth-child(5),#menu>button:nth-child(6){display:none!important}
 #menu{width:250px!important;padding:10px!important;gap:6px!important}
 #menu button{background:#1d2a70!important;border-radius:14px!important;padding:8px 10px!important;min-height:54px!important;gap:10px!important;text-shadow:none!important}
 #menu button.on{background:#2b3a8f!important}
@@ -3506,6 +3508,175 @@ window.bossFight=id=>{const B=BOSS[id];if(!B)return;document.getElementById("bos
 setInterval(()=>{const sr=document.getElementById("story");if(!sr)return;const avail=[[9,1],[15,2]].filter(([i,id])=>S.p>=i&&S.boss[id]!==undefined);let b=sr.querySelector(".bossb");if(!avail.length){b&&b.remove();return}
  if(!b){b=document.createElement("button");b.className="bossb";b.style.cssText="position:absolute;left:14px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:3;height:50px;padding:0 16px;border:0;border-radius:25px;background:#e5314f;color:#fff;font:900 .95rem Nunito,system-ui,sans-serif;box-shadow:0 4px 0 #6a0f1f,0 6px 16px #000a";sr.append(b);b.onclick=()=>{const a=avail.map(x=>x[1]),nb=a.find(id=>!S.boss[id])||a[a.length-1];sr.remove();bossFight(nb)}}
  const nb=avail.find(([i,id])=>!S.boss[id]);b.textContent=nb?"⚔️ Boss à battre !":"⚔️ Revanche";if(sr.classList.contains("chm"))b.style.display="none";else b.style.display=""},800);
+}catch(e){console.error(e)}})();
+</script>
+<script>
+// ================= AU-DELÀ : endgame infini (Cosmos, Tour de Krall, Expéditions, Étoiles) =================
+(function(){try{
+S.sd=S.sd||0;S.rs=S.rs||{};S.tw=S.tw||0;S.ex=Array.isArray(S.ex)?S.ex:[];if(S.cz==null)S.cz=Math.max(19,S.p||0);
+const ON=()=>(S.p||0)>=19||!!window.EG_FORCE,EC="\u{1F48E}",SDI="✨";
+const cos=p=>Math.max(0,p-19);
+const sdCos=p=>6+2*cos(p);
+const R=()=>window.RLX;
+const stars=i=>S.rs[i]||0;
+const totStars=()=>Object.values(S.rs).reduce((a,b)=>a+b,0);
+const force=()=>(1+.05*cos(S.p||0))*(1+.08*totStars());
+const fl=n=>{const g=n%5==0;return {n,g,hp:Math.round(25*1.1**(n-1)*(g?1.6:1)),t:g?25:20,sh:Math.max(1.8,4.6-.05*n),ec:2+Math.floor(n/3),sd:2+Math.floor(n/4)+(g?10:0)}};
+const slots=()=>2+(S.tw>=10?1:0)+(S.tw>=30?1:0);
+const EX=[{k:"mine",ic:"⛏️",n:"Mine abandonnée",h:1,d:"Des pièces : 8 % de l’objectif actuel"},{k:"ruin",ic:"🧭",n:"Ruines oubliées",h:4,d:"Des éclairs et de la poussière d’étoile"},{k:"rift",ic:"🌌",n:"Faille cosmique",h:8,d:"2 reliques et beaucoup de poussière"}];
+const exRw=e=>e.k=="mine"?{c:goal()*.08}:e.k=="ruin"?{g:6+Math.floor(cos(S.p)/2),sd:6}:{rl:2,sd:15};
+const exDone=e=>Date.now()>=e.s+e.h*3600e3;
+const readyN=()=>S.ex.filter(e=>e&&exDone(e)).length;
+const starCost=n=>({c:1+Math.floor(n/3),sd:Math.round(20*(n+1)**1.6)});
+const snd=k=>{try{window.SFX&&SFX[k]&&SFX[k]()}catch(_){}};
+const hp=k=>{try{window.hap&&hap(k)}catch(_){}};
+const coinS=(c,r=22)=>`<circle r="${r}" fill="${c}" stroke="#0b0d24" stroke-width="${r*.12}"/><circle r="${r*.78}" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="${r*.07}"/><ellipse cx="${-r*.3}" cy="${-r*.35}" rx="${r*.35}" ry="${r*.18}" fill="#fff" opacity=".35" transform="rotate(-30)"/>`;
+
+// ---------- récompenses des usines cosmiques
+const grantCos=()=>{let tot=0,rl=0;while(S.cz<S.p){S.cz++;tot+=sdCos(S.cz);if(cos(S.cz)%5==0){rl++;try{giveRelic(1)}catch(_){}}}if(tot){S.sd+=tot;try{saveNow()}catch(_){}}return {tot,rl}};
+const _lv=window.lvUp;window.lvUp=(p,cb)=>{_lv(p,cb);if(p<20)return;const g=p>S.cz?grantCos():{tot:sdCos(p),rl:0};setTimeout(()=>{const o=document.getElementById("lvu");if(!o)return;const chp=o.querySelector(".chp");if(chp){chp.querySelectorAll("span").forEach(x=>{if(/Chapitre/.test(x.textContent))x.remove()});chp.insertAdjacentHTML("afterbegin",`<span style="background:linear-gradient(#b9a6ff,#6a4dff)!important;color:#fff!important">${SDI} +${g.tot} poussière d’étoile</span>`)}const sm=o.querySelector(".tx small");if(sm)sm.textContent="USINE COSMIQUE "+cos(p);const b1=o.querySelector(".b1");if(b1){const nb=b1.cloneNode(false);nb.className="b1x";nb.textContent="🌌 Au-delà";nb.style.cssText=b1.style.cssText;b1.replaceWith(nb);nb.onclick=e=>{e.stopPropagation();o.remove();openEG("cos")}}},40)};
+setTimeout(()=>{if(S.p>S.cz)grantCos()},2000);
+
+// ---------- styles
+const st=document.createElement("style");st.textContent=`
+#egBtn{order:1}
+#eg{position:fixed;inset:0;bottom:calc(0px - var(--gap,0px));z-index:80;display:flex;flex-direction:column;font-family:Nunito,system-ui,sans-serif;font-weight:900;color:#fff;background:radial-gradient(ellipse at 50% 0%,#3a2a8a 0%,#14103f 45%,#05061a 100%);animation:egIn .3s ease-out;text-shadow:none}
+@keyframes egIn{from{opacity:0;transform:translateY(12px)}}
+#eg .stx{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+#eg .stx i{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;opacity:.6;animation:egTw var(--d) ease-in-out infinite}
+@keyframes egTw{50%{opacity:.1}}
+#eg .eh{position:relative;flex:none;display:flex;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top,0px)) 14px 8px}
+#eg .eh button{width:40px;height:40px;border-radius:50%;border:0;background:#ffffff1a;color:#fff;font-size:1.1rem;padding:0;margin:0;box-shadow:none}
+#eg .eh .tt{flex:1;text-align:center}
+#eg .eh .tt b{display:block;font-size:1.2rem;letter-spacing:.04em}
+#eg .eh .tt small{font-size:.75rem;color:#c9bcff}
+#eg .sdp{min-width:40px;height:30px;padding:0 10px;border-radius:15px;background:#ffffff14;font-size:.82rem;line-height:30px;white-space:nowrap}
+#eg .tb{position:relative;flex:none;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:4px 12px 8px;padding:4px;border-radius:16px;background:#0008}
+#eg .tb button{position:relative;height:44px;border:0;border-radius:12px;background:none;color:#aab;font:900 .72rem Nunito,system-ui,sans-serif;padding:0;margin:0;box-shadow:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}
+#eg .tb button span{font-size:1.05rem;line-height:1}
+#eg .tb button.on{background:linear-gradient(#6a4dff,#4a2fd0);color:#fff;box-shadow:0 2px 0 #2a1880}
+#eg .tb button.nd::after{content:"";position:absolute;top:5px;right:12px;width:9px;height:9px;border-radius:50%;background:#ff4d6d;box-shadow:0 0 0 2px #14103f}
+#eg .bd{position:relative;flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:4px 14px calc(24px + env(safe-area-inset-bottom,0px))}
+#eg .cd{background:#ffffff0f;border:1px solid #ffffff14;border-radius:18px;padding:14px;margin-bottom:12px}
+#eg h4{margin:4px 2px 8px;font-size:.78rem;letter-spacing:.12em;color:#c9bcff;text-transform:uppercase}
+#eg p{margin:0;font-size:.86rem;line-height:1.45;color:#dcd6ff;font-weight:700}
+#eg .hero{display:flex;align-items:center;gap:14px}
+#eg .hero svg{flex:none;width:86px;height:86px;filter:drop-shadow(0 0 18px var(--c))}
+#eg .hero b{display:block;font-size:1.35rem;line-height:1.15}
+#eg .hero small{display:block;font-size:.75rem;color:#c9bcff;letter-spacing:.08em}
+#eg .pb{position:relative;height:16px;border-radius:8px;background:#0009;overflow:hidden;margin:12px 0 6px}
+#eg .pb u{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,#6a4dff,#c48bff,#ffd1ff);border-radius:8px}
+#eg .pb span{position:absolute;inset:0;text-align:center;font-size:.68rem;line-height:16px;text-shadow:0 1px 2px #000}
+#eg .row{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid #ffffff10}
+#eg .row:first-of-type{border-top:0}
+#eg .row svg{flex:none;width:34px;height:34px}
+#eg .row .m{flex:1;min-width:0;text-align:left}#eg .egx .hd .m{text-align:left}
+#eg .row .m b{display:block;font-size:.92rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#eg .row .m small{display:block;font-size:.72rem;color:#b8b0e8;font-weight:800}
+#eg .chip{flex:none;padding:4px 9px;border-radius:10px;background:#ffffff14;font-size:.72rem;white-space:nowrap}
+#eg .big{display:block;width:100%;min-height:52px;margin-top:12px;border:0;border-radius:14px;font:900 1.02rem Nunito,system-ui,sans-serif;color:#fff;background:linear-gradient(#ff5a6e,#d12a46);box-shadow:0 4px 0 #6a0f1f;padding:0}
+#eg .big:active,#eg .sm:active{transform:translateY(2px);box-shadow:none}
+#eg .big.v{background:linear-gradient(#8a6dff,#5a3de0);box-shadow:0 4px 0 #2a1880}
+#eg .big.g{background:linear-gradient(#3ee0a0,#1fae66);color:#06241a;box-shadow:0 4px 0 #0a5c3a}
+#eg .sm{flex:none;min-width:96px;height:40px;border:0;border-radius:12px;font:900 .78rem Nunito,system-ui,sans-serif;background:linear-gradient(#8a6dff,#5a3de0);color:#fff;box-shadow:0 3px 0 #2a1880;padding:0 10px;margin:0}
+#eg .sm:disabled,#eg .big:disabled{background:#ffffff14;color:#8a86b0;box-shadow:none}
+#eg .kp{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+#eg .kp div{background:#0006;border-radius:12px;padding:8px 4px;text-align:center}
+#eg .kp b{display:block;font-size:1rem}
+#eg .kp small{font-size:.66rem;color:#b8b0e8;font-weight:800}
+#eg .twr{display:flex;align-items:flex-end;gap:14px}
+#eg .twr svg{flex:none;width:92px;height:130px}
+#eg .twr .m b{display:block;font-size:1.5rem}
+#eg .twr .m small{display:block;font-size:.75rem;color:#ffb8c4;letter-spacing:.08em}
+#eg .egx{display:block;width:100%;box-sizing:border-box;background:#ffffff0f;border:1px solid #ffffff14;border-radius:18px;padding:12px;margin-bottom:10px}
+#eg .egx .hd{display:flex;align-items:center;gap:10px}
+#eg .egx .hd .ic{flex:none;width:44px;height:44px;border-radius:12px;background:#0007;font-size:1.5rem;display:flex;align-items:center;justify-content:center}
+#eg .egx .opt{display:flex;align-items:center;gap:10px;width:100%;margin:6px 0 0;padding:10px;border:0;border-radius:14px;background:#0006;color:#fff;text-align:left;font:inherit;box-shadow:none}
+#eg .egx .opt .ic{flex:none;font-size:1.4rem}
+#eg .egx .opt b{display:block;font-size:.9rem}
+#eg .egx .opt small{display:block;font-size:.72rem;color:#b8b0e8;font-weight:800}
+#eg .egx .opt i{margin-left:auto;font-style:normal;flex:none;padding:4px 8px;border-radius:9px;background:#6a4dff;font-size:.74rem}
+#eg .egx.lk{opacity:.55;text-align:center;font-size:.82rem;color:#c9bcff}
+#eg .rl{font-size:1.6rem;flex:none;width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:#0007;box-shadow:inset 0 0 0 2px var(--rc)}
+#eg .m small .rr{display:inline!important;position:static!important;padding:0!important;margin:0!important;background:none!important;box-shadow:none!important;border:0!important;font:inherit!important;width:auto!important;height:auto!important;transform:none!important}#eg .m small .egs{color:#ffd84a!important;letter-spacing:.05em}
+#eg .fx{position:fixed;left:50%;top:45%;z-index:90;font-size:1.3rem;pointer-events:none;transform:translate(-50%,-50%);animation:egFx 1.1s ease-out forwards;white-space:nowrap;text-shadow:0 2px 6px #000}
+@keyframes egFx{0%{opacity:0;transform:translate(-50%,-30%) scale(.7)}20%{opacity:1;transform:translate(-50%,-50%) scale(1.1)}100%{opacity:0;transform:translate(-50%,-140%) scale(1)}}
+#boss.tw{background:radial-gradient(circle at 50% 40%,#3a1460,#0a0418 70%)}
+#boss.tw .fl2{position:absolute;left:0;right:0;top:calc(env(safe-area-inset-top,0px) + 96px);font-size:.8rem;color:#d9c2ff;letter-spacing:.12em}
+`;document.head.append(st);
+
+// ---------- bouton du menu
+const menu=document.getElementById("menu");const mb=document.createElement("button");mb.id="egBtn";mb.innerHTML=`<span class="mi">🌌</span><span class="mt"><b>Au-delà</b><small></small></span><span class="mch">›</span>`;menu.append(mb);
+mb.onclick=e=>{e.stopPropagation();openEG()};
+const sub=()=>{const r=readyN();return r?`${r} expédition${r>1?"s":""} terminée${r>1?"s":""}`:`Tour : étage ${S.tw+1} · ${S.sd} ${SDI}`};
+let wasOn=ON();
+setInterval(()=>{const on=ON();mb.style.display=on?"":"none";if(on){const s=mb.querySelector("small"),t=sub();if(s.textContent!==t)s.textContent=t;mb.classList.toggle("nd2",readyN()>0)}if(on&&!wasOn){try{toast("🌌 Au-delà débloqué : Cosmos, Tour de Krall, Expéditions !")}catch(_){}}wasOn=on;if(root)tick()},1000);
+
+// ---------- écran
+let root=null,tab="cos";
+const openEG=t=>{if(t)tab=t;root?.remove();root=document.createElement("div");root.id="eg";let sx="";for(let k=0;k<50;k++)sx+=`<i style="left:${(Math.random()*100).toFixed(1)}%;top:${(Math.random()*100).toFixed(1)}%;--d:${(2+Math.random()*4).toFixed(1)}s;animation-delay:-${(Math.random()*4).toFixed(1)}s;${Math.random()<.2?"width:3px;height:3px;":""}"></i>`;
+ root.innerHTML=`<div class="stx">${sx}</div><div class="eh"><button class="x">✕</button><div class="tt"><b>AU-DELÀ</b><small>L’aventure ne s’arrête jamais</small></div><span class="sdp"></span></div><div class="tb">${[["cos","🪐","Cosmos"],["tow","🗼","Tour"],["exp","🧭","Expéditions"],["sta","⭐","Étoiles"]].map(([k,i,n])=>`<button data-t="${k}"><span>${i}</span>${n}</button>`).join("")}</div><div class="bd"></div>`;
+ document.body.append(root);root.querySelector(".x").onclick=()=>{root.remove();root=null};
+ root.querySelector(".tb").onclick=e=>{const b=e.target.closest("button");if(!b)return;tab=b.dataset.t;snd("tap");render();root.querySelector(".bd").scrollTop=0};
+ root.querySelector(".bd").addEventListener("click",act);render()};
+window.openEG=openEG;
+const tick=()=>{if(!root||!root.isConnected){root=null;return}root.querySelector(".sdp").textContent=f(S.sd)+" "+SDI;root.querySelector('[data-t="exp"]').classList.toggle("nd",readyN()>0);
+ if(tab=="cos"){const u=root.querySelector(".pb u"),sp=root.querySelector(".pb span");if(u&&S.p<T.length-1){const v=Math.min(1,S.t/goal());u.style.width=(v*100).toFixed(1)+"%";sp.textContent=f(S.t)+" / "+f(goal())}}
+ if(tab=="exp")root.querySelectorAll("[data-tm]").forEach(x=>{const e=S.ex[+x.dataset.tm];if(!e)return;const left=e.s+e.h*3600e3-Date.now();if(left<=0){render();return}x.querySelector("span").textContent=fmtL(left);x.querySelector("u").style.width=(100*(1-left/(e.h*3600e3))).toFixed(1)+"%"})};
+const fmtL=ms=>{const s=Math.ceil(ms/1000),h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return h?h+" h "+String(m).padStart(2,"0")+" min":m?m+" min "+String(x).padStart(2,"0")+" s":x+" s"};
+const fx=t=>{const e=document.createElement("div");e.className="fx";e.innerHTML=t;document.body.append(e);try{conv(e)}catch(_){}setTimeout(()=>e.remove(),1200)};
+
+const vCos=()=>{const p=S.p||0;if(p<19)return `<div class="cd"><p>🔒 Atteins l’<b>Éther</b> (usine 20) pour ouvrir le Cosmos. Au-delà, les usines ne s’arrêtent plus jamais.</p></div>`;
+ const m=T[p],nx=T[p+1],c=cos(p);let rows="";for(let k=1;k<=5&&p+k<T.length;k++){const q=p+k,t=T[q];rows+=`<div class="row"><svg viewBox="-26 -26 52 52">${coinS(t[1],20)}</svg><div class="m"><b>${t[0]}</b><small>Usine cosmique ${cos(q)} · gains ×2</small></div><span class="chip">+${sdCos(q)} ${SDI}${cos(q)%5==0?" · 🏺":""}</span></div>`}
+ return `<div class="cd" style="--c:${m[1]}"><div class="hero"><svg viewBox="-30 -30 60 60">${coinS(m[1],26)}</svg><div><small>${c?"USINE COSMIQUE "+c:"DERNIÈRE USINE DE L’HISTOIRE"}</small><b>${m[0]}</b><small>Gains ×${f(2**p)}</small></div></div>
+ ${nx?`<div class="pb"><u style="width:${(100*Math.min(1,S.t/goal())).toFixed(1)}%"></u><span>${f(S.t)} / ${f(goal())}</span></div><p>Prochaine : <b>${nx[0]}</b> · gains ×2 · +${sdCos(p+1)} ${SDI}</p>`:`<p>Tu as atteint le bout de l’univers connu.</p>`}</div>
+ <h4>Prochaines étoiles</h4><div class="cd">${rows}</div>
+ <div class="cd"><p>🪐 Après l’Éther, chaque usine cosmique double tes gains et donne de la <b>poussière d’étoile</b> ${SDI}. Une relique boostée toutes les 5 usines. Chaque usine demande un peu plus que la précédente : le farming ne s’arrête jamais.</p></div>`};
+
+const towSvg=n=>{let s="";for(let k=0;k<6;k++){const y=118-k*19,w=70-k*7,on=k<Math.min(6,n);s+=`<rect x="${-w/2}" y="${y-17}" width="${w}" height="17" rx="2" fill="${on?"#6a2a5a":"#2a1a3a"}" stroke="#0b0618" stroke-width="2"/><rect x="-4" y="${y-13}" width="8" height="9" rx="4" fill="${on?"#ffd84a":"#4a3a5a"}"/>`}return `<svg viewBox="-46 0 92 130">${s}<path d="M-14,4 L0,-8 L14,4Z" fill="#ff4d6d"/><rect x="-1" y="-14" width="2" height="10" fill="#ddd"/></svg>`};
+const vTow=()=>{const n=S.tw+1,F=fl(n),fo=force(),tp=Math.ceil(F.hp/fo);
+ return `<div class="cd"><div class="twr">${towSvg(S.tw)}<div class="m"><small>TOUR DE KRALL</small><b>Étage ${n}</b><p>${F.g?"👑 <b>Gardien de Krall</b> : plus de vie, bouclier plus rapide.":"Les sbires de Krall gardent l’étage."}</p></div></div>
+ <div class="kp"><div><b>${F.hp}</b><small>Vie</small></div><div><b>${F.t} s</b><small>Temps</small></div><div><b>×${fo.toFixed(2)}</b><small>Ta force</small></div></div>
+ <p style="margin-top:10px">≈ <b>${tp} taps</b> nécessaires · Récompense : +${F.ec} ${EC} · +${F.sd} ${SDI} · <b>+2 % de gains pour toujours</b>${F.g?" · 🏺 relique boostée":""}</p>
+ <button class="big" data-a="fight">⚔️ Monter à l’étage ${n}</button></div>
+ <h4>Ta progression</h4><div class="cd"><div class="kp"><div><b>${S.tw}</b><small>Record</small></div><div><b>+${S.tw*2} %</b><small>Bonus tour</small></div><div><b>${slots()}</b><small>Expéditions</small></div></div>
+ <p style="margin-top:10px">💪 Ta force grandit avec chaque usine cosmique (+5 %) et chaque étoile de relique (+8 %).<br>🎒 Étage 10 et 30 : un emplacement d’expédition en plus.</p></div>`};
+
+const vExp=()=>{let h="";for(let k=0;k<4;k++){const e=S.ex[k];if(k>=slots()){h+=`<div class="egx lk">🔒 Emplacement ${k+1} · étage ${k==2?10:30} de la Tour</div>`;continue}
+ if(!e){h+=`<div class="egx"><h4 style="margin:0 2px 4px">Équipe ${k+1} · libre</h4>${EX.map((x,j)=>`<button class="opt" data-ex="${k}" data-k="${j}"><span class="ic">${x.ic}</span><span><b>${x.n}</b><small>${x.d}</small></span><i>${x.h} h</i></button>`).join("")}</div>`;continue}
+ const X=EX.find(x=>x.k==e.k),dn=exDone(e),rw=exRw(e),rt=[rw.c?"+"+f(rw.c)+" \u{1FA99}":"",rw.g?"+"+rw.g+" "+EC:"",rw.rl?"+"+rw.rl+" 🏺":"",rw.sd?"+"+rw.sd+" "+SDI:""].filter(Boolean).join(" · ");
+ h+=`<div class="egx"><div class="hd"><span class="ic">${X.ic}</span><div class="m" style="flex:1;min-width:0"><b style="display:block">${X.n}</b><small style="color:#b8b0e8;font-size:.74rem">${e.d} · ${rt}</small></div></div>${dn?`<button class="big g" data-col="${k}">🎁 Récupérer</button>`:`<div class="pb" data-tm="${k}"><u style="width:0"></u><span></span></div>`}</div>`}
+ return h+`<div class="cd"><p>🧭 Envoie tes ouvriers dans tes anciennes usines et au-delà. Ils travaillent même quand le jeu est fermé.</p></div>`};
+
+const vSta=()=>{const X=R();if(!X)return "";const o=X.own().slice().sort((a,b)=>(X.rar(b)-X.rar(a))||(stars(b)-stars(a)));const eq=X.eqd();
+ const rows=o.map(i=>{const r=X.rar(i),dv=r>=X.MR,n=stars(i),c=starCost(n),ok=dv&&X.cp(i)>=c.c&&S.sd>=c.sd,val=Math.round(X.RV[r]*(1+.25*n));
+  return `<div class="row"><span class="rl" style="--rc:${X.RC[r]}">${X.RL[i][0]}</span><div class="m"><b>${X.RL[i][1]}${eq.includes(i)?" · ✓":""}</b><small><span class="rr" style="color:${X.RC[r]}">${X.RN[r]}</span> · +${val} % ${X.RT[i%X.NT]}${n?` · <span class="rr egs">${"★".repeat(Math.min(n,5))}${n>5?"+"+(n-5):""}</span>`:""}</small></div>${dv?`<button class="sm" data-star="${i}" ${ok?"":"disabled"}>★ ${c.c} copie${c.c>1?"s":""} · ${c.sd} ${SDI}</button>`:`<span class="chip" style="opacity:.6">Divin requis</span>`}</div>`}).join("");
+ return `<div class="cd"><p>⭐ Les reliques <b style="color:#3df5e6">Divines</b> peuvent dépasser leur limite. Chaque étoile donne <b>+25 %</b> à leur effet et <b>+8 %</b> de force dans la Tour. Elles agissent sur tes reliques <b>équipées</b> (✓). Il faut des copies de la relique et de la poussière d’étoile.</p><div class="kp"><div><b>${totStars()}</b><small>Étoiles</small></div><div><b>${f(S.sd)}</b><small>Poussière</small></div><div><b>${o.filter(i=>X.rar(i)>=X.MR).length}</b><small>Divines</small></div></div></div><div class="cd">${rows}</div>`};
+
+const render=()=>{if(!root)return;root.querySelectorAll(".tb button").forEach(b=>b.classList.toggle("on",b.dataset.t==tab));const bd=root.querySelector(".bd");bd.innerHTML=tab=="cos"?vCos():tab=="tow"?vTow():tab=="exp"?vExp():vSta();try{conv(bd)}catch(_){}tick()};
+
+function act(e){const b=e.target.closest("button");if(!b||b.disabled)return;
+ if(b.dataset.a=="fight"){root.remove();root=null;towerFight(S.tw+1);return}
+ if(b.dataset.ex!=null){const k=+b.dataset.ex,x=EX[+b.dataset.k],pool=T.slice(0,Math.min(S.p,T.length-1)+1);const d=x.k=="rift"?"Vers "+T[Math.min(T.length-1,S.p+1+Math.floor(Math.random()*3))][0]:(x.k=="mine"?"Mine de ":"Ruines de ")+pool[Math.floor(Math.random()*pool.length)][0];S.ex[k]={k:x.k,h:x.h,s:Date.now(),d};snd("buy");hp("tap");try{saveNow()}catch(_){}render();return}
+ if(b.dataset.col!=null){const k=+b.dataset.col,ex=S.ex[k];if(!ex||!exDone(ex))return;const rw=exRw(ex);S.ex[k]=null;let t=[];if(rw.c){gain(rw.c);t.push("+"+f(rw.c)+" \u{1FA99}")}if(rw.g){S.g+=rw.g;t.push("+"+rw.g+" "+EC)}if(rw.sd){S.sd+=rw.sd;t.push("+"+rw.sd+" "+SDI)}if(rw.rl){for(let j=0;j<rw.rl;j++)try{giveRelic(1)}catch(_){}t.push("+"+rw.rl+" 🏺")}snd("chime");hp("jackpot");fx(t.join("  "));try{saveNow()}catch(_){}try{draw()}catch(_){}render();return}
+ if(b.dataset.star!=null){const i=+b.dataset.star,X=R(),n=stars(i),c=starCost(n);if(X.rar(i)<X.MR||X.cp(i)<c.c||S.sd<c.sd)return;S.sd-=c.sd;S.rd=S.rd||{};S.rd[i]-=c.c;if(!S.rd[i])delete S.rd[i];S.rs[i]=n+1;try{relBonus()}catch(_){}snd("cascade");hp("jackpot");fx(`<span style="color:#ffd84a">★ ${X.RL[i][1]} · étoile ${n+1}</span>`);try{saveNow()}catch(_){}render();return}}
+
+// ---------- combat de la tour
+window.towerFight=n=>{const F=fl(n),fo=force();document.getElementById("boss")?.remove();const o=document.createElement("div");o.id="boss";o.className="tw";
+ let kr="";try{kr=`<svg viewBox="-80 -200 160 210">${window.storyChar({w:F.g?"krall":"worker",x:0,y:0,s:1.15,f:"angry",p:F.g?"fist":"cross"})}</svg>`}catch(_){}
+ o.innerHTML=`<div class="bh"><b>🗼 Étage ${n}${F.g?" · Gardien":""}</b><div class="hp"><u style="width:100%"></u><span>${F.hp} / ${F.hp}</span></div><div class="tm">${F.t}</div></div><div class="fl2">FORCE ×${fo.toFixed(2)}</div><div class="kr">${kr}<div class="sh2"></div></div><div class="hint">Tape vite ! Pas sur le bouclier doré…</div><div class="red"></div>`;document.body.append(o);
+ let hpv=F.hp,t=F.t,shield=0,over=0;const hu=o.querySelector(".hp u"),hs=o.querySelector(".hp span"),tm=o.querySelector(".tm"),k=o.querySelector(".kr"),red=o.querySelector(".red");
+ const tk=setInterval(()=>{if(over)return;t-=.1;tm.textContent=Math.max(0,Math.ceil(t));if(t<=0)end(false)},100);
+ const shT=setInterval(()=>{if(over)return;shield=1;o.classList.add("shield");setTimeout(()=>{shield=0;o.classList.remove("shield")},1000)},F.sh*1000);
+ o.addEventListener("pointerdown",e=>{if(over||e.target.closest(".res"))return;if(shield){t-=1.5;red.classList.remove("on");void red.offsetWidth;red.classList.add("on");snd("deny");hp("bad");return}
+  hpv=Math.max(0,hpv-fo);hu.style.width=(100*hpv/F.hp)+"%";hs.textContent=Math.ceil(hpv)+" / "+F.hp;k.classList.remove("hit");void k.offsetWidth;k.classList.add("hit");const d=document.createElement("i");d.className="dm";d.textContent="-"+(+fo.toFixed(1)).toLocaleString("fr-FR");d.style.left=(e.clientX-10)+"px";d.style.top=(e.clientY-30)+"px";o.append(d);setTimeout(()=>d.remove(),700);
+  try{window.SFX&&SFX.tap(Math.random()<.15)}catch(_){}hp("tap");if(hpv<=0)end(true)});
+ const end=win=>{if(over)return;over=1;clearInterval(tk);clearInterval(shT);o.classList.remove("shield");
+  if(win&&n>S.tw){S.tw=n;S.g+=F.ec;S.sd+=F.sd;S.lgb=(S.lgb||0)+.02;try{relBonus()}catch(_){}if(F.g)try{giveRelic(1)}catch(_){}try{saveNow()}catch(_){}snd("fanfare")}
+  const nx=fl(n+1),r=document.createElement("div");r.className="res";
+  r.innerHTML=win?`<h2>ÉTAGE ${n} !</h2><p>+${F.ec} ${EC} · +${F.sd} ${SDI} · <b>+2 % de gains pour toujours</b>${F.g?" · une relique":""}${n==10||n==30?"<br>🎒 Nouvel emplacement d’expédition !":""}</p><button class="r2">⚔️ Étage ${n+1} (${nx.hp} PV)</button><button>Retour</button>`:`<h2>Raté…</h2><p>Il restait ${Math.ceil(hpv)} PV. Gagne en force avec les usines cosmiques et les étoiles de reliques, ou tape plus vite !</p><button class="r2">Réessayer</button><button>Retour</button>`;
+  r.style.pointerEvents="none";setTimeout(()=>r.style.pointerEvents="",700);o.append(r);try{conv(r)}catch(_){}
+  r.querySelectorAll("button").forEach(b=>b.onclick=()=>{o.remove();if(b.classList.contains("r2"))towerFight(win?n+1:n);else openEG("tow")})}};
 }catch(e){console.error(e)}})();
 </script>
 </body>
