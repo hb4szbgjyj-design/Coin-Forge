@@ -2807,7 +2807,7 @@ const st=document.createElement("style");st.textContent=`
 p1.innerHTML=`<canvas class="smc"></canvas><canvas class="wsp"></canvas><div class="vg2"></div>
 <div class="shk"><div class="nav"><picture><source srcset="nlk-mask.webp" type="image/webp"><img alt="NLK" src="nlk-mask.png"></picture></div></div>
 <div class="nls">NLK STUDIO</div><div class="fdb"></div>`;
-setTimeout(()=>{const b=p1.querySelector(".fdb");if(b)b.classList.add("out")},5650);
+setTimeout(()=>{try{const sk=p1.querySelector(".shk"),nv=p1.querySelector(".nav"),a=sk.getBoundingClientRect(),b=nv.getBoundingClientRect();sk.style.transformOrigin=((b.left-a.left)+b.width*.382).toFixed(1)+"px "+((b.top-a.top)+b.height*.427).toFixed(1)+"px"}catch(_){}p1.classList.add("zoom")},5150);setTimeout(()=>{const b=p1.querySelector(".fdb");if(b)b.classList.add("out")},6150);
 const img=p1.querySelector("img");img.onerror=()=>{img.closest("picture").remove();p1.querySelector(".nav").insertAdjacentHTML("beforeend",'<div class="fb">NLK</div>')};
 // fumée naturelle : bouffées qui partent de derrière le masque (canevas basse résolution)
 try{const cv=p1.querySelector(".smc"),SC=3,W=Math.ceil(innerWidth/SC),H=Math.ceil(innerHeight/SC);cv.width=W;cv.height=H;const x=cv.getContext("2d");
@@ -3281,7 +3281,11 @@ svg.tk2.tk3{display:inline-block;width:2.5em;height:1.25em;overflow:visible;back
 @keyframes nlsIn{from{opacity:0;letter-spacing:.8em;filter:blur(6px)}to{opacity:1;letter-spacing:.42em;filter:blur(0)}}
 #ph1 .fdb{position:absolute;inset:0;z-index:10;background:#000;pointer-events:none;opacity:1;animation:fdbIn 1s ease-out .05s forwards}
 @keyframes fdbIn{to{opacity:0}}
-#ph1 .fdb.out{animation:fdbOut .7s ease-in forwards}
+#ph1 .fdb.out{animation:fdbOut .25s ease-in forwards}
+#ph1 .shk{transform-origin:42.4% 41.8%;transition:transform 1.15s cubic-bezier(.55,0,.85,.35)}
+#ph1.zoom .shk{transform:scale(34)}
+#ph1 .smc,#ph1 .wsp,#ph1 .nls,#ph1 .vg2{transition:opacity .55s ease}
+#ph1.zoom .smc,#ph1.zoom .wsp,#ph1.zoom .nls{opacity:0!important}
 @keyframes fdbOut{from{opacity:0}to{opacity:1}}
 #intro #ph2{transition:opacity .9s ease .45s}
 #intro #ph1{transition:opacity .5s ease .2s}
