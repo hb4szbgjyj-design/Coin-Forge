@@ -2803,7 +2803,8 @@ const st=document.createElement("style");st.textContent=`
 // page éditeur
 p1.innerHTML=`<canvas class="smc"></canvas><canvas class="wsp"></canvas><div class="vg2"></div>
 <div class="shk"><div class="nav"><picture><source srcset="nlk-mask.webp" type="image/webp"><img alt="NLK" src="nlk-mask.png"></picture></div></div>
-<div class="ttl"><div class="nm"><s></s>NLK<s></s></div><div class="stu">STUDIO</div><div class="prs">présente</div></div>`;
+<div class="nls">NLK STUDIO</div><div class="fdb"></div>`;
+setTimeout(()=>{const b=p1.querySelector(".fdb");if(b)b.classList.add("out")},5650);
 const img=p1.querySelector("img");img.onerror=()=>{img.closest("picture").remove();p1.querySelector(".nav").insertAdjacentHTML("beforeend",'<div class="fb">NLK</div>')};
 // fumée naturelle : bouffées qui partent de derrière le masque (canevas basse résolution)
 try{const cv=p1.querySelector(".smc"),SC=3,W=Math.ceil(innerWidth/SC),H=Math.ceil(innerHeight/SC);cv.width=W;cv.height=H;const x=cv.getContext("2d");
@@ -3268,6 +3269,19 @@ svg.tk2.tk3{display:inline-block;width:2.5em;height:1.25em;overflow:visible;back
 #themes button .ub{min-width:10px!important;width:10px;height:10px!important;padding:0!important;top:4px!important;right:6px!important;font-size:0!important;box-shadow:0 0 0 2px #14205a!important}
 #gmb .gtc i{right:-8px!important}
 #ctr{top:-4px!important}
+</style>
+<style>
+/* --- éditeur : titre unique + fondus propres */
+#intro{background:#000}
+#ph1 .nav{margin-bottom:0!important}
+#ph1 .nls{position:relative;z-index:3;margin-top:min(-2vh,-8px);font:700 clamp(1.1rem,5.4vw,1.45rem)/1 "Cinzel","Trajan Pro","Didot","Baskerville","Georgia",serif;letter-spacing:.42em;text-indent:.42em;color:#f4f4f6;text-shadow:0 2px 0 #000,0 4px 14px #000,0 0 24px #000;opacity:0;animation:nlsIn 1.2s cubic-bezier(.2,.8,.2,1) 1.6s forwards}
+@keyframes nlsIn{from{opacity:0;letter-spacing:.8em;filter:blur(6px)}to{opacity:1;letter-spacing:.42em;filter:blur(0)}}
+#ph1 .fdb{position:absolute;inset:0;z-index:10;background:#000;pointer-events:none;opacity:1;animation:fdbIn 1s ease-out .05s forwards}
+@keyframes fdbIn{to{opacity:0}}
+#ph1 .fdb.out{animation:fdbOut .7s ease-in forwards}
+@keyframes fdbOut{from{opacity:0}to{opacity:1}}
+#intro #ph2{transition:opacity .9s ease .45s}
+#intro #ph1{transition:opacity .5s ease .2s}
 </style>
 </body>
 </html>
