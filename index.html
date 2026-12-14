@@ -1455,7 +1455,7 @@ window.showAway=()=>away();function away(){const a=window.__away;if(!a)return;wi
 // --- tutoriel
 const TS=[{s:null,ic:"🏭",t:"Bienvenue, forgeron !",p:"Tu es Élias. Ton grand-père t’a laissé une vieille presse. Fais revivre sa forge, une pièce à la fois."},
 {s:"#coin",t:"Frappe ta première pièce",p:"Touche la pièce pour gagner des pièces. Tape vite, sans t’arrêter : le combo augmente tes gains.",tap:5,r:"50%"},
-{s:"#top",t:"Ta fortune",p:"À gauche, tes pièces. À droite, tes éclairs : la monnaie rare des inventions. Dessous, ce que tu gagnes chaque seconde."},
+{s:"#top",t:"Ta fortune",p:"À gauche, tes pièces. À droite, tes éclairs : la monnaie rare des inventions de Lina."},
 {s:"#bar",t:"Ta progression",p:"Remplis la barre pour ouvrir l’usine suivante. Chaque usine double tous tes gains."},
 {s:"#dock",t:"Ton atelier",p:"🗺️ Aventure (ou glisse vers le haut), ⚒️ Améliorer et 🎮 Jeux. L’Établi et les Reliques s’ouvriront plus tard."},
 {s:"#bur",t:"Le menu",p:"Ton profil, tes statistiques et les réglages."},
@@ -5098,7 +5098,8 @@ const build=()=>{const hd=[...P.querySelectorAll("h3")].find(h=>/^Sauvegarde/.te
   if(x=="code"){const c=await encode();ta.value=c;try{await navigator.clipboard.writeText(c);msg("Code copié ! Colle-le sur ton autre appareil.")}catch(_){ta.select();msg("Code créé : copie-le à la main.")}}
   if(x=="share"){const c=await encode();await navigator.share({title:"Coin Forge · ma partie",text:c})}
   if(x=="imp"){const d=await decode(ta.value);if(await ask("Importer cette partie ?\n"+desc(d)+"\n\nTa partie actuelle sera remplacée."))apply(d)}
-  if(x=="dl"){const c=JSON.stringify(S),a=document.createElement("a"),dt=new Date();a.href=URL.createObjectURL(new Blob([c],{type:"application/json"}));a.download="coin-forge-"+dt.getFullYear()+"-"+String(dt.getMonth()+1).padStart(2,"0")+"-"+String(dt.getDate()).padStart(2,"0")+".json";document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);msg("Fichier téléchargé.")}
+  if(x=="dl"){const c=JSON.stringify(S),dt=new Date(),fn="coin-forge-"+dt.getFullYear()+"-"+String(dt.getMonth()+1).padStart(2,"0")+"-"+String(dt.getDate()).padStart(2,"0")+".json";let dlc=null;try{dlc=window.claude&&await claude.use("downloads")}catch(_){}
+   if(dlc){await dlc.save({filename:fn,data:new Blob([c],{type:"application/json"})});msg("Fichier enregistré.")}else{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([c],{type:"application/json"}));a.download=fn;document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);msg("Fichier téléchargé.")}}
   if(x=="up")fi.click();
   if(x=="bk"){const B=backups()[+b.dataset.i];if(B&&await ask("Revenir à cette sauvegarde ?\n"+desc(B)))apply(JSON.parse(B.d))}
   if(x=="cpush"){window.saveNow();await window.CLOUD.push();box.querySelector(".cl").textContent="Dernière synchro : "+ago(window.CLOUD.last);msg("Partie sauvegardée dans ton compte.")}
@@ -5157,7 +5158,7 @@ window.openEvent=(first)=>{document.getElementById("evt")?.remove();const e=cur(
  o.innerHTML=`<div class="bx"><small>${first?"NOUVEAU JOUR · ":""}ÉVÉNEMENT DU JOUR</small><div class="big">${e.ic}</div><h2>${e.n}</h2><p>${e.t}</p><p style="font-size:.78rem;opacity:.75">Se termine dans ${left()}</p><div class="wk">${[1,2,3,4,5,6,0].map(d=>`<span class="${d==e.d?"on":""}"><i>${EV[d].ic}</i>${DN[d]}</span>`).join("")}</div><button>${first?"C’est parti !":"OK"}</button></div>`;
  document.body.append(o);o.querySelector("button").onclick=()=>o.remove();o.onclick=ev=>{if(ev.target===o)o.remove()};try{window.SFX&&SFX.chime()}catch(_){}};
 // première connexion du jour : annonce (+ tickets le samedi)
-setInterval(()=>{if(!S.tut||(S.p||0)<1)return;if(S.evd===day())return;const B=["intro","tutO","lvx","lvx2","lvu","bdc","story","dly","awy","utip","rpop","g3fu","g3ff","g3tw","fgm","gmp","tlcd","tlrv","rnx"];if(B.some(id=>{const x=document.getElementById(id);return x&&x.isConnected&&!x.hidden&&getComputedStyle(x).display!="none"}))return;
+setInterval(()=>{if(!S.tut||(S.p||0)<1)return;if(S.evd===day())return;if(document.body.classList.contains("pg")||(typeof view!="undefined"&&view))return;const B=["intro","tutO","lvx","lvx2","lvu","bdc","story","dly","awy","utip","rpop","g3fu","g3ff","g3tw","fgm","gmp","tlcd","tlrv","rnx"];if(B.some(id=>{const x=document.getElementById(id);return x&&x.isConnected&&!x.hidden&&getComputedStyle(x).display!="none"}))return;
  S.evd=day();if(cur().k=="tk"){try{["fe","fu","ff","tw"].forEach(k=>{addTickets(k);addTickets(k)})}catch(_){}}try{saveNow()}catch(_){}openEvent(true)},2500);
 
 // ================= RENAISSANCE (nouvelle partie +) =================
@@ -5228,5 +5229,78 @@ h.querySelector("button").onclick=e=>{e.stopPropagation();try{window.SFX&&SFX.ta
 #fgm.storm .tg.p .fbt{filter:drop-shadow(0 0 14px #ff5cc0) drop-shadow(0 3px 0 #5a0a3a)!important;transform:scale(1.45)}
 #fgm{padding-top:env(safe-area-inset-top,0px)!important;padding-bottom:env(safe-area-inset-bottom,0px)!important;box-sizing:border-box}
 #fgm .fh{position:relative;z-index:6}
+</style><style>
+/* ===== Lot B : DA ===== */
+/* compteur /s sans fond */
+#cps{background:none!important;border:0!important;box-shadow:none!important;padding:0!important}
+/* bouton cadeau : même DA que le reste, en haut à droite */
+#gift{position:fixed!important;left:auto!important;top:calc(env(safe-area-inset-top,0px) + 10px)!important;right:max(12px,calc(50vw - 218px))!important;z-index:30!important;height:46px!important;min-height:46px!important;min-width:46px!important;padding:0 12px!important;border-radius:14px!important;
+ background:linear-gradient(color-mix(in srgb,var(--t1,#3a4aa0) 55%,#26357f),color-mix(in srgb,var(--t3,#16205a) 70%,#0b0f26))!important;border:2px solid color-mix(in srgb,var(--t4,#5a6acf) 80%,#fff)!important;color:#fff!important;font:900 .8rem Nunito,system-ui,sans-serif!important;box-shadow:0 4px 0 #0007!important;animation:none!important;text-shadow:none!important}
+#gift:not(.wt){border-color:#ffd84a!important;box-shadow:0 0 0 3px #ffd84a33,0 0 18px #ffd84a88,0 4px 0 #0007!important;animation:gfB 1.4s ease-in-out infinite!important}
+@keyframes gfB{50%{translate:0 -3px}}
+#gift.wt{min-width:46px!important;color:#c5d0ff!important}
+body.pg #gift{display:none!important}
+/* notifications : en bas, au-dessus du dock, discrètes */
+#nt{top:auto!important;bottom:calc(env(safe-area-inset-bottom,0px) + 104px)!important;transform:translate(-50%,14px) scale(.96)!important;padding:7px 14px!important;font-size:.82rem!important;border-width:2px!important;border-color:color-mix(in srgb,var(--t4,#ffd84a) 60%,#ffd84a)!important;background:linear-gradient(color-mix(in srgb,var(--t2,#26357f) 70%,#14205a),#0e1440)!important;border-radius:16px!important}
+#nt.on{transform:translate(-50%,0) scale(1)!important}
+/* bonus de la pièce rose : pastille discrète + gros effet visuel */
+#bnr{width:auto!important;max-width:min(80vw,300px)!important;padding:6px 12px!important;gap:8px!important;border-radius:30px!important;flex-wrap:nowrap!important;box-shadow:0 0 16px var(--c),0 4px 0 #05080f!important;border-width:2px!important}
+#bnr .bi{font-size:1.5rem!important}#bnr .bt b{font-size:.85rem!important}#bnr .bt span{font-size:.72rem!important;margin:0!important}#bnr .bb{display:none!important}
+body.bfx::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:40;box-shadow:inset 0 0 70px 16px var(--bc);animation:bfxP .9s ease-in-out infinite alternate}
+@keyframes bfxP{from{opacity:.55}to{opacity:1}}
+body.bfx #coin{filter:drop-shadow(0 0 26px var(--bc)) drop-shadow(0 0 8px var(--bc))!important}
+body.bfx #tank::before{content:"";position:absolute;left:50%;top:50%;width:120%;aspect-ratio:1;translate:-50% -50%;pointer-events:none;background:repeating-conic-gradient(color-mix(in srgb,var(--bc) 40%,#0000) 0 8deg,#0000 8deg 22deg);animation:bfxR 3s linear infinite;opacity:.5;border-radius:50%;mask:radial-gradient(circle,#000 30%,#0000 70%);-webkit-mask:radial-gradient(circle,#000 30%,#0000 70%)}
+@keyframes bfxR{to{rotate:360deg}}
+body.pg::after{display:none}
+</style>
+<script>
+(function(){try{const C={d:"#ffd84a",r:"#ff6a1f",t:"#29d3ff",f:"#ff5cc0"};setInterval(()=>{const n=Date.now();let c=null;try{if(n<lk)c=C.r;else if(n<tb)c=C.t;else if(n<frz)c=C.f;else if(n<end)c=C.d}catch(_){}document.body.classList.toggle("bfx",!!c);if(c)document.body.style.setProperty("--bc",c)},300)}catch(e){}})();
+</script><style>
+/* ===== pop-ups : une seule DA, aux couleurs de l’usine ===== */
+#utip .uc,#tutO .tc,#awy .ac,#dly>div,#evt .bx,#rnx .bx,#cfask>div,#gmp .ginc,.g3ec{
+ background:radial-gradient(120% 60% at 50% 0%,color-mix(in srgb,var(--t1,#5a4fd0) 45%,#0000),#0000 70%),linear-gradient(170deg,color-mix(in srgb,var(--t2,#2a2f86) 55%,#1c2160),#0c1036 85%)!important;
+ border:1.5px solid color-mix(in srgb,var(--t4,#ffd84a) 55%,#ffffff55)!important;border-radius:26px!important;
+ box-shadow:0 24px 60px #000c,inset 0 1px 0 #ffffff26,0 0 0 1px #0006!important}
+#utip .uc h3,#awy h2,#dly h2,#tutO .tc h3{background:linear-gradient(#fff6c8,#ffc23a);-webkit-background-clip:text;background-clip:text;color:transparent!important}
+#utip .uc button,#tutO .tb .nx,#awy .g1,#dly button.dok{background:linear-gradient(#ffe27a,#ffb02e)!important;color:#3a2300!important;box-shadow:0 4px 0 #9a5a00!important;border:0!important}
+#awy .g2{background:#ffffff1a!important;color:#fff!important}
+#utip .ub2{background:color-mix(in srgb,var(--t4,#ffd84a) 70%,#ffd84a)!important}
+/* déblocage : carte en bas, au-dessus du dock, jamais sur l’élément montré */
+#utip .uc{top:auto!important;bottom:calc(env(safe-area-inset-bottom,0px) + 98px)!important;translate:-50% 0!important;animation:upIn .4s cubic-bezier(.2,1.3,.4,1)!important}
+#utip .uc .ui{font-size:3rem!important;filter:drop-shadow(0 0 16px color-mix(in srgb,var(--t4,#ffd84a) 70%,#fff0))}
+@keyframes upIn{from{opacity:0;transform:translateY(40px)}}
+/* tuto : même carte, en bas */
+#tutO .tc{animation:upIn .35s cubic-bezier(.2,1.3,.4,1)}
+#tutO .tpr i{background:linear-gradient(90deg,#ffe27a,#ffb02e)!important}
+#tutO .bk{background:#ffffff1a!important;color:#fff!important}
+/* retour hors ligne */
+#awy{background:radial-gradient(circle at 50% 40%,color-mix(in srgb,var(--t1,#3a2f9a) 40%,#05061a),#05061ae8)!important}
+#awy .ac{border-width:1.5px!important}
+#awy .ac i{display:block;font-size:3.6rem!important;animation:awZ 2s ease-in-out infinite}
+@keyframes awZ{50%{transform:translateY(-6px) rotate(-6deg)}}
+#awy .ax{font-size:2.4rem!important;background:linear-gradient(#fff6c8,#ffc23a);-webkit-background-clip:text;background-clip:text;color:transparent!important;filter:drop-shadow(0 2px 0 #6a3a00)}
+/* pastille d’événement à gauche, cadeau à droite */
+#evp{right:auto!important;left:10px!important}
+</style><style>
+/* cinématiques : rien n’est coupé en bas (zone --gap) */
+#bdc .stg,#bdc .ec,#bdc .tc2,#bdc .shd{bottom:var(--gap,0px)!important}
+#bdc .hn{bottom:calc(env(safe-area-inset-bottom,0px) + 22px + var(--gap,0px))!important}
+#bdc .nxa{bottom:calc(env(safe-area-inset-bottom,0px) + 18px + var(--gap,0px))!important}
+#lvx2>*{max-height:calc(100% - var(--gap,0px))}
+#utip .uc h3,#awy h2,#dly h2,#tutO .tc h3{text-shadow:none!important;filter:drop-shadow(0 2px 0 #0009)}
+</style><style>
+/* page éditeur : masque propre, sans bords ni restes de fond */
+#ph1 .nav img,#ph1 .nav picture img{-webkit-mask-image:radial-gradient(ellipse 46% 52% at 50% 46%,#000 62%,#0000 100%)!important;mask-image:radial-gradient(ellipse 46% 52% at 50% 46%,#000 62%,#0000 100%)!important;filter:saturate(.7) contrast(1.08) drop-shadow(0 0 30px #c0201833)!important}
+#ph1 .nav::before{display:none!important}
+#ph1 .nls{letter-spacing:.42em!important;padding-left:.42em}
+</style><style>
+/* thème de l’usine en cours partout */
+body.up main>#upsh{background:linear-gradient(color-mix(in srgb,var(--t2,#18215f) 70%,#121848),color-mix(in srgb,var(--t3,#10184a) 80%,#080b26))!important;border-top:2px solid color-mix(in srgb,var(--t4,#5a6acf) 70%,#fff3)!important}
+#shop .col .card{background:linear-gradient(color-mix(in srgb,var(--t2,#26357f) 55%,#22306f),color-mix(in srgb,var(--t3,#1c2766) 65%,#141c55))!important;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--t4,#5a6acf) 45%,#ffffff22)!important}
+body.pg{background:linear-gradient(color-mix(in srgb,var(--t3,#0b0f26) 60%,#0b0f26),#070a1e)!important}
+body.pg:not(.up) #pghead{background:linear-gradient(color-mix(in srgb,var(--t3,#0b0f26) 60%,#0b0f26) 0%,color-mix(in srgb,var(--t3,#0b0f26) 60%,#0b0f26) 80%,#0000 100%)!important}
+#nm .nb{background:linear-gradient(color-mix(in srgb,var(--t2,#16205e) 55%,#16205e),color-mix(in srgb,var(--t3,#0e1440) 70%,#0b0f30))!important}
+#nm .tl{background:linear-gradient(color-mix(in srgb,var(--c) 30%,var(--t2,#26357f)),color-mix(in srgb,var(--t3,#16205a) 80%,#0b0f30))!important}
+#tlp,#tlp .wb{background-color:color-mix(in srgb,var(--t3,#120c08) 40%,#120c08)}
 </style></body>
 </html>
