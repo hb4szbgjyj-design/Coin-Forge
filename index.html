@@ -2077,7 +2077,7 @@ addEventListener("pagehide",()=>{try{push(true)}catch(e){}});document.addEventLi
 
 <script>(()=>{
 const bar=document.createElement("div");bar.id="swh";document.body.append(bar);
-const hint=document.createElement("div");hint.id="uph";hint.innerHTML="⌃<small>Glisse vers le haut</small>";themes.before(hint);
+const hint=document.createElement("div");hint.id="uph";hint.innerHTML="⌃<small>Glisse vers le haut : Aventure</small>";themes.before(hint);
 const m=document.querySelector("main"),pgOn=()=>document.body.classList.contains("pg");
 // --- instantané de l'écran courant (pour le fondu enchaîné)
 const PR="display position top left right bottom width height min-width min-height max-width max-height margin padding box-sizing flex flex-direction flex-wrap align-items align-self justify-content gap order overflow z-index color background-color background-image background-size background-position background-repeat border border-radius box-shadow text-shadow opacity transform filter font-family font-size font-weight font-style line-height letter-spacing text-align text-decoration white-space visibility fill stroke stroke-width stroke-dasharray stop-color stop-opacity grid-template-columns grid-column grid-row object-fit".split(" ");
@@ -2123,8 +2123,8 @@ const down=(x,y,t)=>{if(gest||t.closest("input,textarea,select,#menu,#bur,#avtop
  sx=x;sy=y;t0=performance.now();on=1;mode="";hdr=!!t.closest("#pghead");canV=view=="u"&&(!t.closest("#upsh")?!t.closest("#coin"):(t.closest("#shop")?document.getElementById("shop").scrollTop<=2:true))};
 const move=(x,y,ev)=>{if(!on)return;const dx=x-sx,dy=y-sy,pg=pgOn();
  if(!mode){const H=Math.abs(dx)>Math.abs(dy)*1.4,V=Math.abs(dy)>Math.abs(dx)*1.1;
-  if(pg&&dx>12&&H)mode="h";
-  else if(!pg&&dy<-12&&V)mode="up";
+  if(false&&H)mode="h";
+  else if(!pg&&view==""&&V&&dy<-12){if(dy>-45)return;on=0;try{window.SFX&&SFX.tap()}catch(_){}try{window.hap&&hap("tap")}catch(_){}const sb=document.getElementById("storyBtn");if(sb){blockT=0;sb.click()}blockT=performance.now()+450;return}
   else if(canV&&V&&dy>12)mode="down";
   else if(view=="u"&&hdr&&V&&dy<-12)mode="upH";
   else if(Math.abs(dx)>12||Math.abs(dy)>12){on=0;return}
@@ -4342,7 +4342,7 @@ document.addEventListener("touchstart",e=>{const t=e.touches[0];tsx=t.clientX;ts
 document.addEventListener("touchend",e=>{const t=e.changedTouches[0];if(Math.hypot(t.clientX-tsx,t.clientY-tsy)>14)supUntil=performance.now()+650},{passive:true,capture:true});
 document.addEventListener("click",e=>{if(performance.now()<supUntil&&!(e.target.closest&&e.target.closest("#coin"))){e.stopPropagation();e.preventDefault()}},true);
 // ---------- balayer vers la droite pour quitter une page
-const OV=[["nm",null],["story",".bk"],["gmp",".gx"],["eg",".x"],["tlp",".x"]];
+const OV=[];
 const vis=e=>e&&e.isConnected&&!e.hidden&&getComputedStyle(e).display!="none";
 let sw=null;
 document.addEventListener("touchstart",e=>{sw=null;if(document.getElementById("bdc")||document.getElementById("boss")||document.getElementById("lvx"))return;let top=null;for(const [id,b] of OV){const el=$(id);if(vis(el))top=[el,b]}if(!top)return;const t=e.touches[0];sw={el:top[0],btn:top[1],x:t.clientX,y:t.clientY,on:0,dx:0}},{passive:true});
