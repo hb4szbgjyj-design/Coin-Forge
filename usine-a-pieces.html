@@ -1682,12 +1682,12 @@ function startFf(){if(document.getElementById("ffo"))return;
 // --- tickets de mini-jeux (un type par jeu)
 const TKR=8*3600000,TKP=5,TKM=20,TK=[{k:"fe",ic:"⚡",n:"Frappe",c:"#ffd84a"},{k:"fu",ic:"🧩",n:"Fusion",c:"#7ed3ff"},{k:"ff",ic:"🔨",n:"Reliques",c:"#ff8a3d"},{k:"tw",ic:"🗼",n:"Tour",c:"#ff5a6e"}];if(S.tk&&typeof S.tk=="object"&&S.tk.tw==null)S.tk.tw=2;
 if(typeof S.tk!="object"||!S.tk){const n=typeof S.tk=="number"?S.tk:2;S.tk={fe:n,fu:n,ff:n,tw:n};S.tkt=Date.now()}
-const tkTot=()=>TK.reduce((a,t)=>a+(S.tk[t.k]||0),0),tkRnd=()=>{const UL={fe:1,fu:2,ff:3,tw:4},L=TK.filter(t=>(S.p||0)>=UL[t.k]);if(!L.length)return null;return L[Math.floor(Math.random()*L.length)].k};
+const tkTot=()=>TK.reduce((a,t)=>a+(S.tk[t.k]||0),0),tkRnd=()=>{const UL={fe:2,fu:3,ff:4,tw:6},L=TK.filter(t=>(S.p||0)>=UL[t.k]);if(!L.length)return null;return L[Math.floor(Math.random()*L.length)].k};
 const tkI=k=>tkH(k);
 let tkNew=[];
-const tkRegen=()=>{const n=Date.now(),UL={fe:1,fu:2,ff:3,tw:4};S.tkg=S.tkg||{};for(const t of TK){const k=t.k;if((S.p||0)<UL[k]){S.tkg[k]=n;continue}if((S.tk[k]||0)>=TKP){S.tkg[k]=n;continue}S.tkg[k]=S.tkg[k]||n;while((S.tk[k]||0)<TKP&&n-S.tkg[k]>=TKR){S.tk[k]=(S.tk[k]||0)+1;tkNew.push(k);S.tkg[k]+=TKR}if((S.tk[k]||0)>=TKP)S.tkg[k]=n}
+const tkRegen=()=>{const n=Date.now(),UL={fe:2,fu:3,ff:4,tw:6};S.tkg=S.tkg||{};for(const t of TK){const k=t.k;if((S.p||0)<UL[k]){S.tkg[k]=n;continue}if((S.tk[k]||0)>=TKP){S.tkg[k]=n;continue}S.tkg[k]=S.tkg[k]||n;while((S.tk[k]||0)<TKP&&n-S.tkg[k]>=TKR){S.tk[k]=(S.tk[k]||0)+1;tkNew.push(k);S.tkg[k]+=TKR}if((S.tk[k]||0)>=TKP)S.tkg[k]=n}
  if(tkNew.length){const c={};tkNew.forEach(k=>c[k]=(c[k]||0)+1);tkNew=[];try{toast("Ticket offert : "+Object.keys(c).map(k=>"+"+c[k]+" "+TK.find(t=>t.k==k).n).join(", "))}catch(_){}}};
-window.addTickets=(k,q=1)=>{const UL={fe:1,fu:2,ff:3,tw:4};let kk=k=="rnd"?tkRnd():k;if(kk&&(S.p||0)<UL[kk])kk=tkRnd();if(!kk)return "";S.tk[kk]=(S.tk[kk]||0)+q;try{gmUpd()}catch(e){}return TK.find(t=>t.k==kk).n};
+window.addTickets=(k,q=1)=>{const UL={fe:2,fu:3,ff:4,tw:6};let kk=k=="rnd"?tkRnd():k;if(kk&&(S.p||0)<UL[kk])kk=tkRnd();if(!kk)return "";S.tk[kk]=(S.tk[kk]||0)+q;try{gmUpd()}catch(e){}return TK.find(t=>t.k==kk).n};
 ["fe","fu","ffb"].forEach(id=>{const e=document.getElementById(id);if(e)e.style.display="none"});
 const gmb=document.createElement("button");gmb.id="gmb";document.getElementById("acts")?.append(gmb);
 const mmss2=l=>{const t=Math.max(0,Math.ceil(l/1000));return Math.floor(t/60)+":"+String(t%60).padStart(2,"0")};
@@ -1707,7 +1707,7 @@ const gmOpen=()=>{tkRegen();gp.innerHTML=`<div class="gbx"><button class="gx">�
  <div class="gw"><i class="gwi">🎁</i><div><b>Le cadeau</b><small>La roulette peut donner un ticket, ou un lot avec un ticket de chaque jeu</small></div></div><div class="gw"><i class="gwi">📅</i><div><b>L’événement du samedi</b><small>2 tickets de chaque jeu offerts</small></div></div><button class="gok">Compris !</button></div></div></div>`;
  gp.hidden=false;gmUpd();
  gp.querySelector(".gx").onclick=()=>{gp.hidden=true};{const gi=gp.querySelector(".gin");gp.querySelector(".ginb").onclick=()=>{gi.hidden=false};gi.onclick=e=>{if(e.target===gi||e.target.closest(".gok"))gi.hidden=true}}gp.onclick=e=>{if(e.target===gp)gp.hidden=true};
- gp.querySelectorAll(".gpl").forEach(b=>b.onclick=()=>{const g=GMS[+b.dataset.i];{const UL={fe:1,fu:2,ff:3,tw:4};if((S.p||0)<UL[g.k]){try{toast("🔒 "+g.n+" s’ouvre à l’usine "+(UL[g.k]+1)+" ("+T[UL[g.k]][0]+")")}catch(_){}return}}if((S.tk[g.k]||0)<1){try{toast("Plus de ticket "+g.n)}catch(_){}return}const full=(S.tk[g.k]||0)>=TKP;S.tk[g.k]--;if(full){S.tkg=S.tkg||{};S.tkg[g.k]=Date.now()}gp.hidden=true;gmUpd();try{window.saveNow()}catch(_){}g.go()})};
+ gp.querySelectorAll(".gpl").forEach(b=>b.onclick=()=>{const g=GMS[+b.dataset.i];{const UL={fe:2,fu:3,ff:4,tw:6};if((S.p||0)<UL[g.k]){try{toast("🔒 "+g.n+" s’ouvre à l’usine "+(UL[g.k]+1)+" ("+T[UL[g.k]][0]+")")}catch(_){}return}}if((S.tk[g.k]||0)<1){try{toast("Plus de ticket "+g.n)}catch(_){}return}const full=(S.tk[g.k]||0)>=TKP;S.tk[g.k]--;if(full){S.tkg=S.tkg||{};S.tkg[g.k]=Date.now()}gp.hidden=true;gmUpd();try{window.saveNow()}catch(_){}g.go()})};
 gmb.onclick=gmOpen;setInterval(gmUpd,1000);gmUpd();
 // --- réglages : volumes, tutoriel, installation
 let inst=null;addEventListener("beforeinstallprompt",e=>{e.preventDefault();inst=e});
@@ -2916,6 +2916,7 @@ const O="#1d1a26",SKIN="#f2c79f";
 const CH={
  nolan:{shirt:"#e8dcc0",pants:"#2f5fa8",hair:"#5a3a1e",extra:"scarf",ov:"#2f5fa8"},
  lina:{shirt:"#2e9e6a",pants:"#3a3550",hair:"#b5482b",extra:"goggles",hf:.93,skin:"#f7d4b5"},
+ sacha:{shirt:"#18a0b8",pants:"#2a3048",hair:"#1a1a22",extra:"goggles",hf:1.02,skin:"#c98d63"},
  krall:{shirt:"#3b2747",pants:"#2a2030",hair:"#777",extra:"hat",hf:1.16,wf:.9,skin:"#e8c3a3"},
  masque:{cloak:"#15151c"},
  emile:{shirt:"#7a5a3a",pants:"#4a3a2a",hair:"#eee",extra:"beard",hf:.94,wf:1.08,skin:"#e9b98f"},
@@ -3322,7 +3323,7 @@ const openChOld=i=>{mode="ch";cur=i;root.classList.add("chm");const c=STORY[i],y
  const step=()=>{if(shown<all.length){pl.insertAdjacentHTML("beforeend",pnl(all[shown],i,shown%2?.6:-.6));shown++;try{window.pocSnd&&pocSnd()}catch(_){}nx.textContent=shown<all.length?"Suite ▸":"Terminer le chapitre ✓";setTimeout(()=>{const l=pl.lastElementChild;l&&l.scrollIntoView({behavior:"smooth",block:"end"})},60)}else finish(i)};nx.onclick=step;step()};
 
 // ---------- LECTEUR PLEIN ÉCRAN : cinématique BD (caméra, bulles, récitatifs)
-const NMS={grand:["Le Grand Krall","#8b1e3f"],nolan:["Élias","#2f6bd8"],lina:["Lina","#1f9e66"],krall:["Baron","#7a3a9a"],masque:["Le Masque","#2a2a38"],emile:["Émile","#8a5a2b"],villager:["Villageois","#5a6a8a"],worker:["Ouvrier","#5a6a8a"],queen:["La Reine","#b0306a"],kid:["L’enfant","#d2691e"],monk:["Le moine","#a06a2a"],banker:["Le banquier","#3a6a4a"]};
+const NMS={sacha:["Sacha","#18a0b8"],grand:["Le Grand Krall","#8b1e3f"],nolan:["Élias","#2f6bd8"],lina:["Lina","#1f9e66"],krall:["Le Baron","#8b1e2a"],masque:["Le Masque","#2a2a38"],emile:["Émile","#8a5a2b"],villager:["Villageois","#5a6a8a"],worker:["Bastien","#d07a2a"],queen:["La Reine","#b0306a"],kid:["L’enfant","#d2691e"],monk:["Le moine","#a06a2a"],banker:["Le banquier","#3a6a4a"]};
 const bdScene=(P,mc)=>bdPanel(Object.assign({},P,{cap:null,say:[]}),mc).replace(/<rect x="1\.5" y="1\.5"[^>]*\/>/,"").replace('class="bdp"','preserveAspectRatio="none"');
 const headOf=sp=>{const zz=sp.z,s=(zz?2.3:(sp.s||1))*1.02*((CH[sp.w]||{}).small?.72:1);return {x:sp.x,y:(sp.y!=null?sp.y:(zz?505:290))-(zz?150:162)*s}};
 const bdCss=document.createElement("style");bdCss.textContent=`
@@ -3523,9 +3524,9 @@ const S2=[
  o:P("ruins",[c1(LI,130,"det","idle"),c1(N,290,"det","fist",{flip:1})],[[0,"Il ne reste que deux usines, Élias."],[1,"Alors finissons ce qu’Émile a commencé."]])},
 // 19 ─ L’épreuve d’adamantium
 {p:[
- P("night",[c1(N,120,"shock","idle"),c1(KR,290,"sad","idle",{flip:1})],[[0,"Krall ?! Qu’est-ce que vous faites ici ?"],[1,"Je… je n’ai plus rien. Ni usine, ni nom."],[1,"J’étais l’élève d’Émile, autrefois. Il m’a refusé le masque. Je l’ai haï toute ma vie."]],{cap:"Un orage terrible. Quelqu’un frappe à la porte."}),
- P("factory",[c1(N,130,"neutral","idle"),c1(KR,290,"sad","think",{flip:1})],[[0,"Grand-père aurait voulu qu’on t’offre une seconde chance."],[1,"Après tout ce que je t’ai fait ?"],[0,"Une pièce à la fois, le monde change. Même toi."]])],
- o:P("factory",[c1(N,120,"det","fist"),c1(KR,290,"det","fist",{flip:1})],[[1,"Alors frappons l’adamantium ensemble !"],[0,"Ensemble !"]],{fx:"lines",sfx:["CLANG !",200,110,"#ff3df0"]})},
+ P("night",[c1(N,120,"shock","idle"),c1(G,290,"sad","idle",{flip:1})],[[0,"Le Grand Krall ?! Qu’est-ce que vous faites ici ?"],[1,"Je… je n’ai plus rien. Ni usine, ni nom."],[1,"J’étais l’élève d’Émile, autrefois. Il m’a refusé le masque. Je l’ai haï toute ma vie."]],{cap:"Un orage terrible. Quelqu’un frappe à la porte."}),
+ P("factory",[c1(N,130,"neutral","idle"),c1(G,290,"sad","think",{flip:1})],[[0,"Grand-père aurait voulu qu’on t’offre une seconde chance."],[1,"Après tout ce que je t’ai fait ?"],[0,"Une pièce à la fois, le monde change. Même toi."]])],
+ o:P("factory",[c1(N,120,"det","fist"),c1(G,290,"det","fist",{flip:1})],[[1,"Alors frappons l’adamantium ensemble !"],[0,"Ensemble !"]],{fx:"lines",sfx:["CLANG !",200,110,"#ff3df0"]})},
 // 20 ─ La Forge céleste
 {p:[
  P("sky",[c1(N,120,"shock","shock"),c1(LI,280,"shock","idle",{flip:1})],[[0,"Elle existe vraiment… la Forge céleste."],[1,"Au-dessus des nuages… Élias, regarde l’enclume."]],{cap:"Au-delà des nuages."}),
@@ -3534,9 +3535,93 @@ const S2=[
  o:P("sky",[c1(MQ,280,"happy","give",{flip:1}),c1(N,120,"shock","shock")],[[0,"Le masque est à toi. La Guilde NLK a un nouveau gardien."],[1,"Grand-père… on l’a fait."]],{pr:[["mask",200,200]]})}
 ];
 S2.forEach((x,i)=>{const c=STORY[i];if(!c)return;c.p=x.p;c.o=x.o;delete c.post;delete c.fin});
+// ================= HISTOIRE v3 : chaque chapitre en 3 parties =================
+const SA="sacha";
+const PARTS=[
+// 1 · Bois
+[[P("night",[c1(N,150,"sad","hold",{hold:L()})],[[0,"« Avis d’expulsion. Loyer impayé. Vous avez trente jours pour quitter les lieux. »"],[0,"Trente jours… Sans travail, je ne pourrai jamais payer."]],{cap:"Une semaine plus tard."}),
+  P("attic",[c1(N,140,"det","think")],[[0,"Si je vends mes pièces au marché… une centaine par jour…"],[0,"Ce n’est pas grand-chose. Mais c’est un début. Allez, on frappe !"]],{pr:[["press",300,260]]})],
+ [P("attic",[c1(N,130,"shock","hold",{hold:L()})],[[0,"Un carnet de grand-père, coincé derrière la presse !"],[0,"« Ne te contente jamais d’un atelier. Bâtis une maison qui fera vivre les autres. »"]]),
+  P("attic",[c1(N,150,"grin","fist"),c1(EM,300,"happy","idle",{flip:1})],[[1,"Une entreprise, petit. Pas un simple atelier."],[0,"Une entreprise… Grand-père, je vais reprendre ton projet. Pour de vrai."]],{cap:"Comme s’il était là.",fx:"focus"})]],
+// 2 · Pierre
+[[P("street",[c1(N,120,"happy","wave"),c1(W,300,"sad","idle",{flip:1})],[[1,"Élias ? C’est moi, Bastien ! On s’est fait virer le même jour aux Forges."],[0,"Bastien ! Qu’est-ce que tu deviens ?"],[1,"Rien. Personne n’embauche. Krall Industrie a tout racheté."]]),
+  P("workshop",[c1(N,120,"grin","point"),c1(W,290,"shock","shock",{flip:1})],[[0,"Viens travailler avec moi. Je ne peux pas te payer beaucoup… mais je te paierai."],[1,"…Tu es sérieux ? Patron, je commence quand ?"]],{cap:"Ton premier employé."})],
+ [P("workshop",[c1(N,150,"happy","cheer"),c1(W,300,"grin","cheer",{flip:1})],[[0,"Le loyer est payé ! On garde la maison !"],[1,"Et il reste de quoi acheter du charbon. On peut viser plus gros."]]),
+  P("office",[c1(N,150,"shock","hold",{hold:L()})],[[0,"Une lettre… « Krall Industrie souhaite racheter votre presse. Prix généreux. »"],[0,"Signée d’un simple K. Comment savent-ils, pour la presse de grand-père ?"]],{fx:"focus"})]],
+// 3 · Charbon
+[[P("factory",[c1(LI,150,"grin","hold",{hold:PR.gear(0,0,14,"#ffd84a")}),c1(N,300,"shock","idle",{flip:1})],[[0,"Tu vois ces bocaux ? Je capture la foudre des orages."],[1,"La foudre… dans des bocaux ?!"],[0,"Les éclairs alimentent mes machines. Il faut les frapper au moment exact où ils jaillissent."]],{cap:"Le jour de l’orage."}),
+  P("sky",[c1(LI,130,"det","fist"),c1(N,290,"det","fist",{flip:1})],[[0,"Ça, c’est Frappe éclair. Chaque éclair attrapé finit dans ma réserve."],[1,"Et avec ces éclairs, tu fais quoi ?"],[0,"Des inventions. Tu vas voir."]],{fx:"lines"})],
+ [P("workshop",[c1(LI,140,"happy","give",{hold:PR.gear(0,0,14,"#d9b13b")}),c1(N,300,"happy","idle",{flip:1})],[[0,"Un soufflet turbo, des lunettes de précision… Payés en éclairs, pas en pièces."],[1,"Et ils restent même quand on change d’usine ?"],[0,"Une bonne invention, ça ne se jette pas."]]),
+  P("workshop",[c1(N,150,"grin","cheer"),c1(LI,300,"grin","cheer",{flip:1})],[[0,"Lina… tu veux rejoindre l’entreprise ?"],[1,"À une condition : je garde mes bocaux. Et tu ne touches jamais à mes plans."]],{cap:"Une ingénieure rejoint l’aventure."})]],
+// 4 · Cuivre
+[[P("port",[c1(SA,150,"grin","wave"),c1(N,300,"neutral","idle",{flip:1})],[[0,"Sacha, marchand de métaux ! Ici, on ne vend pas des pièces : on les fusionne."],[1,"On les… fusionne ?"],[0,"Trois pièces identiques, un coup de chalumeau, et pouf : une pièce plus précieuse."]],{cap:"Le marché du Vieux Port."}),
+  P("port",[c1(SA,140,"happy","point"),c1(N,300,"grin","cheer",{flip:1})],[[0,"Gagne le concours de Fusion et le port achètera tes pièces."],[1,"Montre-moi comment on fait !"]])],
+ [P("port",[c1(KR,150,"angry","point"),c1(SA,300,"grin","cross",{flip:1})],[[0,"Je suis le Baron ! Le Baron Krall, héritier de Krall Industrie !"],[1,"Il s’appelle Titouan. L’an dernier, il a pleuré en perdant au concours."],[0,"C’ÉTAIT DE LA POUSSIÈRE DANS L’ŒIL !"]]),
+  P("sea",[c1(KR,200,"shock","shock")],[[0,"Personne ne se moque du Ba… AAAH !"]],{cap:"PLOUF.",fx:"lines",sfx:["PLOUF !",250,160,"#2f6bd8"]}),
+  P("port",[c1(N,130,"grin","cheer"),c1(SA,300,"happy","give",{flip:1})],[[1,"Concours gagné ! Je suis de ton côté, forgeron. La Fusion, c’est mon rayon."]])]],
+// 5 · Bronze
+[[P("factory",[c1(W,140,"sad","idle"),c1(N,300,"shock","shock",{flip:1})],[[0,"Patron… il faut que je te dise. Ce n’était pas la crise, le jour où on nous a virés."],[0,"L’ordre venait d’en haut. Une lettre signée d’un K. Ils ne voulaient que toi dehors."],[1,"Moi ? Pourquoi moi ?"]],{cap:"Le soir, aux Forges."})],
+ [P("mine",[c1(N,140,"shock","think"),c1(LI,300,"neutral","point",{flip:1})],[[1,"Sous les Forges, il y a une salle scellée. Les mêmes trois lettres : N, L, K."],[0,"Des reliques… sombres, froides. Elles ne ressemblent à rien de ce que je connais."]],{pr:[["mask",210,190]]}),
+  P("mine",[c1(N,150,"det","fist")],[[0,"Les reliques d’un vieux clan. Si je retrouve leurs paires sans me tromper… elles se réveillent."],[0,"La Forge des reliques. Chaque erreur coûte cher, alors concentre-toi."]],{fx:"focus"})]],
+// 6 · Fer
+[[P("office",[c1(KR,150,"grin","give",{hold:PR.sack?PR.sack(0,0):""}),c1(B,300,"neutral","idle",{flip:1})],[[0,"Un petit cadeau, monsieur le banquier. Pour oublier ce contrat."],[0,"Je le pose discrètement… OUPS."]],{sfx:["CLING CLING !",200,240,"#b8860b"],pr:[["coins",200,260]]}),
+  P("office",[c1(B,150,"angry","cross"),c1(KR,300,"shock","shock",{flip:1})],[[0,"Titouan, vous venez de renverser votre pot-de-vin sur mon bureau."],[1,"Ce… ce n’est pas à moi. C’est… à un ami."]])],
+ [P("city",[c1(N,150,"shock","shock"),c1(LI,300,"det","point",{flip:1})],[[1,"Regarde le journal. Krall Industrie, cotée en bourse. Première fortune du pays."],[0,"Et son patron… « le Grand Krall ». Personne n’a jamais vu son visage."]],{cap:"Le soir même."}),
+  P("night",[c1(G,200,"angry","cross",{z:1})],[[0,"Le petit-fils d’Émile frappe des pièces… Il a les mêmes mains que son grand-père."],[0,"Il faut l’arrêter avant qu’il ne trouve la Forge."]],{cap:"Ailleurs, très haut, dans une tour noire.",fx:"focus"})]],
+// 7 · Argent
+[[P("night",[c1(N,150,"sad","idle"),c1(W,300,"sad","idle",{flip:1})],[[1,"Les gars dorment dehors, patron. Plus d’usine, plus de salaire."],[0,"C’est ma faute. J’ai voulu aller trop vite."]]),
+  P("night",[c1(LI,140,"neutral","give"),c1(N,300,"sad","idle",{flip:1})],[[0,"Arrête. Ce n’est pas toi qui as allumé le feu."],[0,"Demain, on reconstruit. Et on fait une usine que personne ne pourra brûler."]])],
+ [P("city",[c1(KR,150,"grin","point"),c1(N,300,"angry","fist",{flip:1})],[[0,"Viens te battre dans MA tour, petit forgeron ! La Tour de Krall ! Étage après étage !"],[1,"Si je gagne ?"],[0,"Tu gagnes des outils. Si tu perds… tu pleures. Comme moi l’an dernier. Enfin, NON."]],{cap:"Devant la Tour de Krall."}),
+  P("city",[c1(N,150,"det","fist")],[[0,"Une tour rouge et noire, comme un vieux château japonais. Chaque étage, un combat."],[0,"Très bien, Titouan. On monte."]],{fx:"lines"})]],
+// 8 · Or
+[[P("factory",[c1(N,150,"grin","cheer"),c1(K,300,"grin","cheer",{flip:1})],[[1,"La pièce d’or ! C’est elle sur votre enseigne, monsieur ?"],[0,"Oui. À partir d’aujourd’hui, c’est le symbole de notre entreprise."]],{pr:[["bigcoin",200,150]]})],
+ [P("office",[c1(N,150,"shock","hold")],[[0,"Allô ?"],[0,"« Tu as les yeux d’Émile. C’est dommage. Lui aussi croyait pouvoir changer le monde. »"]],{cap:"Un appel, en pleine nuit.",fx:"focus"}),
+  P("office",[c1(N,150,"det","fist")],[[0,"Il a raccroché. Mais cette voix… je ne l’oublierai pas."]])]],
+// 9 · Platine
+[[P("desert",[c1(KR,200,"grin","point")],[[0,"Je suis un BANDIT redoutable ! Donnez-moi ce train !"],[0,"…Pourquoi personne ne s’arrête ? AH. Je suis sur les rails."]],{sfx:["TCHOU !",280,150,"#555"],pr:[["train",320,240]]})],
+ [P("office",[c1(N,140,"shock","hold",{hold:L()}),c1(LI,300,"neutral","idle",{flip:1})],[[0,"L’acte de rachat des Forges de Ferbourg… daté du jour où on m’a viré."],[1,"Le Grand Krall a acheté une usine entière… juste pour te mettre dehors ?"],[0,"Non. Pour empêcher l’héritier d’Émile de toucher à une presse."]],{fx:"focus"})]],
+// 10 · Améthyste
+[[P("desert",[c1(LI,140,"grin","give",{hold:PR.gear(0,0,14,"#7ad0ff")}),c1(N,300,"sad","idle",{flip:1})],[[0,"Ma dernière invention : une gourde qui condense la rosée."],[1,"Lina, je pourrais t’embrasser."],[0,"Bois d’abord. Tu dis des bêtises quand tu as soif."]]),
+  P("mine",[c1(N,150,"grin","cheer")],[[0,"Une grotte entière d’améthyste. La violette, comme dans les contes de grand-père."]])],
+ [P("ruins",[c1(N,150,"sad","hold")],[[0,"Ce masque… J’ai déjà vu ce dessin. Sur une photo, dans le grenier."],[0,"Grand-père, jeune, avec ce masque à la main."]],{pr:[["photo",300,180]]})]],
+// 11 · Opale
+[[P("jungle",[c1(SA,150,"shock","shock"),c1(N,300,"grin","point",{flip:1})],[[0,"Je suis un marchand ! Pas un aventurier ! Il y a des araignées partout !"],[1,"C’est une liane, Sacha."],[0,"…Une liane avec des pattes."]])],
+ [P("factory",[c1(SA,150,"grin","point"),c1(N,300,"happy","idle",{flip:1})],[[0,"Avec l’opale, je peux construire mon labo de fusion. Des machines, des écrans, de la lumière !"],[1,"Ta fusion devient futuriste ?"],[0,"La fusion du futur, patron. Prépare-toi."]],{cap:"Le labo de Sacha ouvre ses portes."})]],
+// 12 · Émeraude
+[[P("palace",[c1(KR,150,"det","fist"),c1(N,300,"det","fist",{flip:1})],[[0,"Cette fois, j’ai triché… euh, JE ME SUIS ENTRAÎNÉ."],[1,"Que le meilleur gagne, Titouan."]],{cap:"Le concours royal.",fx:"lines"})],
+ [P("palace",[c1(Q,150,"happy","give"),c1(N,300,"grin","cheer",{flip:1})],[[0,"Vos pièces sont parfaites. Votre entreprise est désormais fournisseur de la Couronne."],[1,"Merci, Majesté !"]],{pr:[["trophy",200,200]]}),
+  P("palace",[c1(KR,200,"sad","idle")],[[0,"Papa va encore dire que je suis un raté…"]],{cap:"Dans un couloir, seul."})]],
+// 13 · Saphir
+[[P("sea",[c1(N,150,"shock","shock"),c1(LI,300,"det","point",{flip:1})],[[1,"Fuite au compartiment 3 ! Ferme la vanne !"],[0,"Laquelle ?! Il y en a vingt !"],[1,"LA ROUGE !"]],{sfx:["PSHHH !",200,150,"#2f6bd8"]})],
+ [P("sea",[c1(N,130,"det","give"),c1(KR,300,"shock","shock",{flip:1})],[[1,"Mon sous-marin est coincé… Au secours !"],[0,"Attrape ma main, Titouan !"]]),
+  P("sea",[c1(KR,150,"sad","idle"),c1(N,300,"neutral","idle",{flip:1})],[[0,"Pourquoi tu m’as aidé ? Mon père dit que tu es notre ennemi."],[1,"Je ne suis l’ennemi de personne. Je fais juste des pièces."]])]],
+// 14 · Rubis
+[[P("mountain",[c1(MQ,150,"neutral","idle"),c1(N,300,"det","fist",{flip:1})],[[0,"Frappe cette pierre mille fois. Pas pour la casser. Pour l’écouter."],[1,"L’écouter ?"],[0,"Un vrai forgeron entend le métal avant de le frapper."]],{cap:"L’entraînement du monastère."})],
+ [P("mountain",[c1(MQ,150,"sad","idle"),c1(N,300,"shock","shock",{flip:1})],[[0,"Le Grand Krall était l’élève d’Émile. Le plus doué. Émile lui a refusé le masque."],[0,"Il voulait des pièces pour posséder le monde. Pas pour le faire vivre."],[1,"Alors toute cette haine… vient de là."]],{fx:"focus"})]],
+// 15 · Diamant
+[[P("city",[c1(N,150,"angry","fist"),c1(W,300,"det","fist",{flip:1})],[[1,"Toute l’équipe est prête, patron. Même ceux qui n’ont jamais tenu une arme."],[0,"On ne va pas se battre. On va chercher Lina."]])],
+ [P("night",[c1(KR,150,"sad","give",{hold:L()}),c1(N,300,"shock","idle",{flip:1})],[[0,"Tiens. Le plan du volcan. Mon père va trop loin."],[1,"Titouan… pourquoi ?"],[0,"Parce que tu m’as sorti de l’eau. Deux fois."]],{cap:"Au milieu de la nuit."})]],
+// 16 · Obsidienne
+[[P("volcano",[c1(N,130,"angry","fist"),c1(G,300,"angry","point",{flip:1})],[[1,"Tu es exactement comme lui. Têtu. Naïf."],[0,"Et vous, vous êtes seul. Même votre fils vous a quitté."]],{fx:"lines",sfx:["BOUM !",200,120,"#b8202a"]})],
+ [P("city",[c1(N,150,"shock","hold",{hold:L()}),c1(LI,300,"grin","point",{flip:1})],[[1,"Krall Industrie s’effondre en bourse. Ses fausses pièces ont été découvertes."],[0,"Et le Grand Krall ?"],[1,"Disparu."]],{cap:"Le lendemain."})]],
+// 17 · Mithril
+[[P("mine",[c1(N,150,"sad","idle")],[[0,"Grand-père… tu me manques. Il y a des jours où je ne sais plus pourquoi je frappe."],[0,"Puis j’entends le métal sonner. Et je me souviens."]],{cap:"Seul, au fond de la mine."})],
+ [P("mine",[c1(N,150,"grin","cheer"),c1(W,300,"grin","cheer",{flip:1})],[[1,"Le mithril tient ! On peut produire !"],[0,"Toute l’équipe, ce soir : repas offert par l’entreprise !"]])]],
+// 18 · Orichalque
+[[P("ruins",[c1(N,150,"neutral","think"),c1(LI,300,"neutral","point",{flip:1})],[[1,"Les fresques racontent la Guilde : elle frappait des pièces pour les villes pauvres."],[0,"Pas pour devenir riche. Pour faire vivre les autres. C’est ça, NLK."]])],
+ [P("workshop",[c1(KR,150,"grin","wave"),c1(N,300,"shock","idle",{flip:1})],[[0,"Je voudrais être apprenti. Je sais faire le café. Et tomber dans l’eau."],[1,"Bienvenue dans l’entreprise, Titouan."]],{cap:"Une recrue inattendue."})]],
+// 19 · Adamantium
+[[P("mountain",[c1(G,150,"sad","idle"),c1(N,300,"det","idle",{flip:1})],[[0,"Je n’ai plus rien. Ni tour, ni nom, ni fils."],[1,"Vous avez encore vos mains. Grand-père disait que ça suffisait pour recommencer."]])],
+ [P("mountain",[c1(G,150,"sad","give"),c1(N,300,"neutral","idle",{flip:1})],[[0,"Prends ça. Le marteau d’Émile. Je le lui avais volé il y a cinquante ans."],[1,"…Merci."]],{fx:"focus"})]],
+// 20 · Éther
+[[P("sky",[c1(N,150,"det","fist"),c1(LI,300,"det","fist",{flip:1})],[[1,"Toute l’équipe est derrière toi. Bastien, Sacha, même Titouan."],[0,"Alors on frappe ensemble."]])],
+ [P("sky",[c1(N,200,"grin","cheer")],[[0,"La pièce ultime. Du petit forgeron viré… au maître de la pièce."],[0,"Et ce n’est que le début : au-delà des nuages, d’autres usines nous attendent."]],{fx:"lines",pr:[["bigcoin",300,140]],cap:"L’Au-delà s’ouvre."})]]
+];
+window.STORY_PARTS=PARTS;
+
 }catch(e){console.error("story2",e)}})();
 
-const bdPlay=(i,o={})=>{window.__heroLv=i;const c=STORY[i];if(!c)return;const all=[...c.p,c.o].concat(c.fin?[c.fin]:[]).concat(c.post||[]),mc=T[i][1],done=!!o.done;
+const bdPlay=(i,o={})=>{window.__heroLv=i;const c=STORY[i];if(!c)return;const all=o.part?o.part.slice():[...c.p,c.o].concat(c.fin?[c.fin]:[]).concat(c.post||[]),mc=T[i][1],done=!!o.done;
  if(S.bdAuto==null)S.bdAuto=1;
  document.getElementById("bdc")?.remove();const R=document.createElement("div");R.id="bdc";
  R.innerHTML=`<div class="stg"></div><div class="shd"></div><div class="ui"><div class="seg">${all.map(()=>"<i><u></u></i>").join("")}</div><div class="ctl"><small>${o.kick?o.title:"CH. "+(i+1)+" · "+c.t.toUpperCase()}</small><span><button class="au">Auto</button><button class="sk">${done?"✕":"Passer ›"}</button></span></div></div><div class="cap"></div><div class="bbl"></div><div class="nxa">▸</div><div class="hn">TOUCHE POUR CONTINUER</div>
@@ -3670,14 +3755,14 @@ const FEAT=[
  {k:"pink",p:0,s:null,ic:"\u{1F496}",t:"La pièce rose",d:"De temps en temps, une pièce rose apparaît : touche-la vite ! Elle donne une pluie de pièces ou une ruée vers l’or."},
  {k:"prod",p:1,s:"#dock [data-d=up]",ic:"🏭",t:"Onglet Usine",d:"Ta forge s’agrandit : cabanon, chalet, garage… Ils produisent des pièces chaque seconde, même quand tu ne frappes pas."},
  {k:"gift",p:1,s:"#gift",ic:"🎁",t:"Le cadeau",d:"Toutes les 15 minutes, fais tourner la roue du cadeau. Reviens aussi chaque jour pour le bonus du jour !"},
- {k:"mg",p:1,s:"#dock [data-d=gm]",ic:"🎮",t:"Les mini-jeux",d:"Chaque jeu rapporte quelque chose d’unique : éclairs, pièces, reliques ou outils. Un nouveau jeu s’ouvre à chaque usine."},
+ {k:"mg",p:2,s:"#dock [data-d=gm]",ic:"🎮",t:"Frappe éclair de Lina",d:"La salle de jeux ouvre avec Frappe éclair : attrape les éclairs des bocaux d’orage de Lina. C’est la seule façon de gagner des éclairs. 3 tickets par jour."},
  {k:"bonus",p:2,s:"#dock [data-d=up]",ic:"💡",t:"Les inventions de Lina",d:"Dans Améliorer : des inventions qui se paient en éclairs. Les éclairs se gagnent uniquement à Frappe éclair."},
- {k:"rel",p:3,s:"#dock [data-d=rel]",ic:"🏺",t:"Les reliques",d:"Les objets de l’ancienne Guilde. On les gagne uniquement à la Forge des reliques (usine 4) : équipe-les et fusionne les doublons."},
- {k:"mg2",p:2,s:"#dock [data-d=gm]",ic:"🧩",t:"Fusion de pièces",d:"Un nouveau mini-jeu est ouvert !"},
- {k:"gold",p:3,s:"#coin",ic:"🌟",t:"Frappe d’or et pièces filantes",d:"Toutes les 100 frappes, ta frappe vaut ×10 : le cercle doré autour de la pièce te montre où tu en es."},
- {k:"mg3",p:3,s:"#dock [data-d=gm]",ic:"🔨",t:"Forge des reliques",d:"Un nouveau mini-jeu est ouvert !"},
- {k:"tower",p:4,s:"#dock [data-d=gm]",ic:"🗼",t:"La Tour de Krall",d:"Monte les étages du Grand Krall. Chaque nouvel étage donne une caisse à outils pour l’Établi et +1 % de gains pour toujours."},
- {k:"ctr",p:4,s:"#tank",ic:"🎯",t:"Contrats express",d:"De petits défis chronométrés apparaissent en haut de l’écran. Et ⚡ Achat malin / 🤖 Auto-achat sont disponibles."},
+ {k:"rel",p:4,s:"#dock [data-d=rel]",ic:"🏺",t:"Les reliques",d:"Les objets de l’ancienne Guilde. On les gagne uniquement à la Forge des reliques (usine 4) : équipe-les et fusionne les doublons."},
+ {k:"mg2",p:3,s:"#dock [data-d=gm]",ic:"🧩",t:"Fusion de Sacha",d:"Sacha t’apprend la fusion : aligne 3 pièces identiques pour en faire une plus précieuse. Rapporte des pièces."},
+ {k:"gold",p:5,s:"#coin",ic:"🌟",t:"Frappe d’or et pièces filantes",d:"Toutes les 100 frappes, ta frappe vaut ×10 : le cercle doré autour de la pièce te montre où tu en es."},
+ {k:"mg3",p:4,s:"#dock [data-d=gm]",ic:"🏺",t:"Forge des reliques",d:"Retrouve les paires des reliques du vieux clan, sans trop te tromper : c’est la seule source de reliques."},
+ {k:"tower",p:6,s:"#dock [data-d=gm]",ic:"🏯",t:"La Tour de Krall",d:"Titouan, le Baron, t’attend dans sa tour : bats-le étage après étage. Chaque nouvel étage donne une caisse à outils pour l’Établi et +1 % de gains pour toujours."},
+ {k:"ctr",p:7,s:"#tank",ic:"🎯",t:"Contrats express",d:"De petits défis chronométrés apparaissent en haut de l’écran. Et ⚡ Achat malin / 🤖 Auto-achat sont disponibles."},
  {k:"cos",p:19,s:"#bur",ic:"🌌",t:"L’Au-delà",d:"Cosmos, expéditions, reliques étoilées : l’aventure continue dans le menu ☰ › Au-delà."}];
 S.unl=S.unl||null;if(!S.unl){S.unl={};if(S.tut)FEAT.forEach(f=>{if(S.p>=f.p)S.unl[f.k]=1})}
 const st=document.createElement("style");st.textContent=`.flk{position:relative;filter:grayscale(.85) brightness(.75)}
@@ -4446,7 +4531,7 @@ const main=document.querySelector("main");const dock=document.createElement("div
 dock.innerHTML=`<button data-d="tl"><span class="i">🔨</span>Établi</button><button data-d="rel"><span class="i">🏺</span>Reliques</button><button class="adv" data-d="adv"><span class="i">🗺️</span>Aventure</button><button data-d="up"><span class="i">⚒️</span>Améliorer</button><button data-d="gm"><span class="i">🎮</span>Jeux</button>`;
 main.append(dock);
 const gift=$("gift");if(gift)tank.append(gift);
-const lockOf=d=>d=="tl"?((S.p||0)<4?5:0):d=="rel"?((S.p||0)<3?4:0):d=="gm"?((S.p||0)<1?2:0):d=="up"?0:0;
+const lockOf=d=>d=="tl"?((S.p||0)<6?7:0):d=="rel"?((S.p||0)<4?5:0):d=="gm"?((S.p||0)<2?3:0):d=="up"?0:0;
 dock.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset.d,lk=lockOf(d);try{window.SFX&&SFX.tap()}catch(_){}
  if(lk){try{toast("🔒 Se débloque à l’usine "+lk+" ("+T[lk-1][0]+")")}catch(_){}return}
  if(d=="tl")openTools();else if(d=="rel")$("relBtn")?.click();else if(d=="adv")$("storyBtn")?.click();else if(d=="gm")$("gmb")?.click();else if(d=="up"){const t=document.querySelector("#themes button");t&&t.click()}});
@@ -4490,7 +4575,7 @@ const st=document.createElement("style");st.textContent=`
 #fum::before,#ffo::before{content:"";position:absolute;inset:0;background-image:radial-gradient(#ffffff40 1px,#0000 1.6px);background-size:42px 42px;animation:gmSt 40s linear infinite;pointer-events:none;z-index:0}
 #fgm .frays,#fum .frays,#ffo .frays{opacity:.9}
 `;document.head.append(st);
-const gp=$("gmp");if(gp){new MutationObserver(()=>{const b=gp.querySelector(".gbx");if(!b||b.querySelector(".ggr"))return;const cs=[...b.querySelectorAll(".gcd")];if(!cs.length)return;const g=document.createElement("div");g.className="ggr";cs[0].before(g);cs.forEach(c=>g.append(c));const h=b.querySelector("h2");if(h)h.textContent="SALLE DE JEUX";[1,2,3,4].forEach((u,k)=>{const tc=cs[k];if(tc&&(S.p||0)<u){tc.classList.add("flk");tc.dataset.lk="Usine "+(u+1);tc.dataset.lp=u;tc.dataset.lw="Ce mini-jeu"}});const sb=b.querySelector(".gsb");if(sb)sb.textContent="Un ticket = une partie"}).observe(gp,{childList:true,subtree:true})}
+const gp=$("gmp");if(gp){new MutationObserver(()=>{const b=gp.querySelector(".gbx");if(!b||b.querySelector(".ggr"))return;const cs=[...b.querySelectorAll(".gcd")];if(!cs.length)return;const g=document.createElement("div");g.className="ggr";cs[0].before(g);cs.forEach(c=>g.append(c));const h=b.querySelector("h2");if(h)h.textContent="SALLE DE JEUX";[2,3,4,6].forEach((u,k)=>{const tc=cs[k];if(tc&&(S.p||0)<u){tc.classList.add("flk");tc.dataset.lk="Usine "+(u+1);tc.dataset.lp=u;tc.dataset.lw="Ce mini-jeu"}});const sb=b.querySelector(".gsb");if(sb)sb.textContent="Un ticket = une partie"}).observe(gp,{childList:true,subtree:true})}
 
 // ---------- profil : portraits, couleurs, titres
 const POR=[["nolan","Élias",0],["lina","Lina",2],["emile","Émile",0],["worker","Ouvrier",4],["villager","Villageois",1],["kid","L’enfant",3],["banker","Banquier",5],["krall","Baron",3],["queen","La Reine",11],["monk","Le moine",13],["masque","Le Masque",13],["grand","Grand Krall",3]];
@@ -5982,7 +6067,7 @@ const rep=t=>{const n=heroName();if(n=="Élias")return t;const v=VOW.test(n);ret
 const fixNode=nd=>{if(nd.nodeType==3){if(nd.nodeValue&&/Élias|ÉLIAS/.test(nd.nodeValue)){const r=rep(nd.nodeValue);if(r!==nd.nodeValue)nd.nodeValue=r}return}if(nd.nodeType!=1||nd.id=="hname")return;const tc=nd.textContent;if(!tc||!/Élias|ÉLIAS/.test(tc))return;const w=document.createTreeWalker(nd,NodeFilter.SHOW_TEXT);let x;while(x=w.nextNode())if(/Élias|ÉLIAS/.test(x.nodeValue)){const r=rep(x.nodeValue);if(r!==x.nodeValue)x.nodeValue=r}};
 new MutationObserver(ms=>{if(heroName()=="Élias")return;for(const m of ms){if(m.type=="characterData")fixNode(m.target);else m.addedNodes.forEach(fixNode)}}).observe(document.body,{childList:true,subtree:true,characterData:true});
 const once=()=>{if(heroName()!="Élias")fixNode(document.body)};setInterval(once,3000);
-}catch(e){console.warn(e)}})();</script><script>(()=>{const UL={fe:1,fu:2,ff:3,tw:4};const san=()=>{try{if(!S.tk||typeof S.tk!="object")return;S.tkS=S.tkS||{};if(!S.tkC){S.tkC=1;for(const k in UL)if((S.tk[k]||0)>12)S.tk[k]=3}for(const k in UL)if((S.tk[k]||0)>5)S.tk[k]=5;for(const k in UL){if((S.p||0)<UL[k]){S.tk[k]=0}else if(!S.tkS[k]){S.tkS[k]=1;S.tk[k]=Math.max(S.tk[k]||0,2)}}}catch(_){}};san();setInterval(san,1000)})();</script><style>
+}catch(e){console.warn(e)}})();</script><script>(()=>{const UL={fe:2,fu:3,ff:4,tw:6};const san=()=>{try{if(!S.tk||typeof S.tk!="object")return;S.tkS=S.tkS||{};if(!S.tkC){S.tkC=1;for(const k in UL)if((S.tk[k]||0)>12)S.tk[k]=3}for(const k in UL)if((S.tk[k]||0)>5)S.tk[k]=5;for(const k in UL){if((S.p||0)<UL[k]){S.tk[k]=0}else if(!S.tkS[k]){S.tkS[k]=1;S.tk[k]=Math.max(S.tk[k]||0,2)}}}catch(_){}};san();setInterval(san,1000)})();</script><style>
 /* écrans de fin des mini-jeux : tout tient à l'écran, bouton toujours visible */
 .g3who svg,#fgm .g3who svg,.g3end .g3who svg{width:min(90px,13vh)!important;height:min(110px,16vh)!important;max-width:none!important}
 .g3who{flex:none!important;max-height:17vh}
@@ -6030,5 +6115,37 @@ window.liveCps=()=>{const n=performance.now();while(Q.length&&n-Q[0][0]>W)Q.shif
 #ph1 .nls .ch{animation:fdIn .9s ease 1.2s forwards!important;filter:none!important;transform:none!important}
 #ph1 .nls::before,#ph1 .nls::after{display:none!important}
 #ph1 .shk{animation:none!important}
-</style></body>
+</style><script>(()=>{
+/* Parties 2 et 3 de chaque chapitre : se lancent au tiers et aux deux tiers de la barre de l'usine */
+const BUSY="#intro,#bdc,#hname,#tutO,#awy,#dly,#utip,#rpop,#evt,#lvx,#lvx2,#lvu,#chest:not([hidden]),#rlt:not([hidden]),#gmp:not([hidden]),#fgm,#fum,#ffo,#g3fu,#g3ff,#g3tw,#boss,#nm:not([hidden]),#tlp,#tld,#tlrv,#story,#ent";
+const TH=[.35,.7];
+const chk=()=>{try{if(!S.tut||!S.cin1||document.hidden)return;const P=window.STORY_PARTS;if(!P)return;const i=S.p||0;if(i>=P.length)return;
+ if(document.body.classList.contains("pg")||document.body.classList.contains("up"))return;if(document.querySelector(BUSY))return;
+ S.sp=S.sp||{};const done=S.sp[i]||0;if(done>=P[i].length)return;const fr=S.t/goal();if(fr<TH[done])return;
+ S.sp[i]=done+1;try{saveNow()}catch(_){}
+ const n=done+2;bdPlay(i,{part:P[i][done],kick:"CHAPITRE "+(i+1)+" · PARTIE "+n,title:T[i][0]+" · partie "+n,sub:"La suite de l’histoire",tcMs:1600,onEnd:()=>{try{window.afterPart&&afterPart(i,n)}catch(_){}}})}catch(e){console.warn(e)}};
+setInterval(chk,1500);
+window.replayPart=(i,k)=>{const P=window.STORY_PARTS;if(P&&P[i]&&P[i][k])bdPlay(i,{part:P[i][k],kick:"CHAPITRE "+(i+1)+" · PARTIE "+(k+2),title:T[i][0]+" · partie "+(k+2),done:1,onEnd:()=>{}})};
+})();</script><style>
+#gd{position:fixed;inset:0;z-index:9400;display:grid;align-items:end;justify-items:center;padding:0 12px calc(110px + env(safe-area-inset-bottom,0px));background:#03051a99;animation:fdIn .25s}
+#gd .gc{position:relative;width:min(94vw,420px);padding:24px 16px 14px;border-radius:22px;background:linear-gradient(170deg,color-mix(in srgb,var(--t2,#2a2f86) 70%,#2a2f86),#12164a);border:2px solid #ffd84a;box-shadow:0 10px 30px #000a;color:#fff;text-align:center;animation:popIn .4s cubic-bezier(.2,1.5,.4,1)}
+#gd .ga{position:absolute;left:14px;top:-40px;width:66px;height:66px;border-radius:50%;overflow:hidden;border:3px solid #ffd84a;background:radial-gradient(circle at 50% 35%,#ffe9b0,#d9a24a 70%,#7a4a10)}
+#gd .ga svg{width:100%;height:100%}
+#gd small{display:block;margin-left:62px;text-align:left;font:900 .65rem Nunito,system-ui,sans-serif;letter-spacing:.2em;color:#ffd84a}
+#gd h3{margin:6px 0 6px;font:900 1.15rem Nunito,system-ui,sans-serif}
+#gd p{margin:0 0 12px;font:700 .9rem/1.35 Nunito,system-ui,sans-serif;color:#dfe5ff}
+#gd .row{display:flex;gap:8px}#gd button{flex:1;height:48px;border:0;border-radius:14px;font:900 .95rem Nunito,system-ui,sans-serif}
+#gd .go{background:linear-gradient(#ffe27a,#ffb02e);color:#3a2300;box-shadow:0 4px 0 #7a4a00}#gd .lt{flex:.6;background:#ffffff18;color:#fff}
+</style>
+<script>(()=>{
+const G={"1-2":{w:"worker",t:"Tes employés",p:"Bastien travaille pour toi : l’onglet Usine d’Améliorer produit des pièces chaque seconde, même quand tu ne frappes pas.",go:()=>{document.querySelector("#dock [data-d=up]")?.click();setTimeout(()=>document.querySelectorAll("#themes button")[1]?.click(),500)}},
+"2-2":{w:"lina",t:"Frappe éclair",p:"Mes bocaux d’orage ! Touche les éclairs au moment où ils jaillissent. C’est la seule façon de gagner des éclairs ⚡.",go:()=>document.querySelector("#dock [data-d=gm]")?.click()},
+"2-3":{w:"lina",t:"Mes inventions",p:"Dans Améliorer › Inventions, dépense tes éclairs. Mes inventions restent quand tu changes d’usine !",go:()=>{document.querySelector("#dock [data-d=up]")?.click();setTimeout(()=>document.querySelectorAll("#themes button")[2]?.click(),500)}},
+"3-2":{w:"sacha",t:"La Fusion",p:"Aligne 3 pièces identiques : elles fusionnent en une plus précieuse. Enchaîne les combos pour gagner un max de pièces !",go:()=>document.querySelector("#dock [data-d=gm]")?.click()},
+"4-3":{w:"masque",t:"Les reliques du vieux clan",p:"Retrouve les paires sans te tromper : plus tu es rapide et précis, plus la relique est rare. Équipe-les ensuite dans Reliques.",go:()=>document.querySelector("#dock [data-d=gm]")?.click()},
+"6-3":{w:"krall",t:"La Tour de Krall",p:"Je t’attends dans ma tour ! Chaque étage gagné te donne des outils pour l’Établi. …Mais tu ne gagneras pas. Normalement.",go:()=>document.querySelector("#dock [data-d=gm]")?.click()}};
+window.afterPart=(i,n)=>{const g=G[i+"-"+n];if(!g)return;setTimeout(()=>{document.getElementById("gd")?.remove();const d=document.createElement("div");d.id="gd";let av="";try{av=`<svg viewBox="-40 -176 80 80">${storyChar({w:g.w,x:0,y:0,s:1,f:"happy"})}</svg>`}catch(_){}
+ d.innerHTML=`<div class="gc"><div class="ga">${av}</div><small>NOUVEAU</small><h3>${g.t}</h3><p>${g.p}</p><div class="row"><button class="lt">Plus tard</button><button class="go">Montre-moi</button></div></div>`;document.body.append(d);
+ d.querySelector(".lt").onclick=()=>d.remove();d.querySelector(".go").onclick=()=>{d.remove();try{g.go()}catch(_){}}},700)};
+})();</script></body>
 </html>
