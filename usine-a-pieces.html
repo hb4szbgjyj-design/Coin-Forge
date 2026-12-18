@@ -6408,49 +6408,89 @@ const collect=(x,el)=>{const b=B(x.k),n=Math.floor(b.pg||0);if(n<1)return;b.pg-=
  else if(x.k=="rl"){window.__rlOK=1;for(let k=0;k<n;k++){try{giveRelic()}catch(_){}}window.__rlOK=0;t="+"+n+" relique"+(n>1?"s":"")}
  else if(x.k=="ou"){for(let k=0;k<n;k++){try{toolBox("Établi de l’entreprise",0)}catch(_){}}t="+"+n+" caisse"+(n>1?"s":"")}
  fx(t,el);try{window.SFX&&SFX.chime&&SFX.chime()}catch(_){}try{saveNow()}catch(_){}render()};
-/* ===== LA MINE DE L'ENTREPRISE (style Idle Miner) : une ligne par usine terminée ===== */
+/* ===== LE BUILDING DE L'ENTREPRISE : un étage par usine terminée, chacun dans la DA de sa matière ===== */
+const RAR=["Commun","Rare","Épique","Légendaire","Mythique","Divin"],RCOL=["#b8c2d0","#4d8bff","#b05cff","#ffb02e","#ff3d6e","#7ef0ff"],RBON=[.2,.5,1.2,3,8,20],RPR=[1,3,9,30,100,400],RW=[52,27,13,6,1.7,.3];
+const JOBS2=["Apprenti","Ouvrier qualifié","Contremaître","Ingénieur","Maître artisan","Légende de la Guilde"];
+const FN=["Léa","Hugo","Inès","Tom","Jade","Nathan","Lou","Malo","Rose","Enzo","Zoé","Gabin","Alma","Noé","Lina","Paul","Ambre","Yanis","Mia","Sam","Elsa","Basile","Iris","Oscar","Nour","Victor","Lila","Rayan","Clara","Arthur"];
+const SLOTS=3;
+const SF=()=>{const e=E();e.stf=e.stf||[];return e.stf};
+const onFl=i=>SF().filter(x=>x.f===i);
+const flBon=i=>onFl(i).reduce((a,x)=>a+RBON[x.r],0);
 const LN=i=>{const e=E();e.ln=e.ln||{};return e.ln[i]};
-const lnRate=(i,l)=>goal()*.00004*(1+.25*i)*1.3**((l.lv||1)-1)*(l.tb&&Date.now()<l.tb?3:1);
-const lnCap=(i,l)=>goal()*.00004*(1+.25*i)*1.3**((l.lv||1)-1)*900;
-const lnBuild=i=>Math.round(goal()*.01*(1+.3*i)),lnUp=(i,l)=>Math.round(goal()*.008*(1+.3*i)*1.45**((l.lv||1)-1)),lnMg=i=>Math.round(goal()*.04*(1+.3*i));
-const lnSync=()=>{const e=E();e.ln=e.ln||{};if(!e.lnm){(e.bat||[]).forEach(i=>{e.ln[i]=e.ln[i]||{lv:1,st:0}});e.lnm=1}e.bat=Object.keys(e.ln).map(Number)};
+const staffed=i=>onFl(i).length>0;
+const lnBase=(i,l)=>goal()*.00004*(1+.25*i)*1.3**((l.lv||1)-1);
+const lnRate=(i,l)=>lnBase(i,l)*(1+flBon(i))*(l.tb&&Date.now()<l.tb?3:1);
+const lnCap=(i,l)=>lnBase(i,l)*(1+flBon(i))*900;
+const lnBuild=i=>Math.round(goal()*.01*(1+.3*i)),lnUp=(i,l)=>Math.round(goal()*.008*(1+.3*i)*1.45**((l.lv||1)-1));
+const stPrice=r=>Math.round(goal()*.012*RPR[r]);
+const rid=()=>Math.random().toString(36).slice(2,8);
+const mkCand=()=>{let x=Math.random()*100,r=0;for(;r<5;r++){if(x<RW[r])break;x-=RW[r]}r=Math.min(r,5);return {id:rid(),n:FN[Math.floor(Math.random()*FN.length)],r,sk:Math.floor(Math.random()*6),hc:Math.floor(Math.random()*6)}};
+const SHOPN=6,SHOPT=20*60000;
+const shop=()=>{const e=E();if(!e.sh||Date.now()-e.sh.t>SHOPT||!Array.isArray(e.sh.l)){e.sh={t:Date.now(),l:Array.from({length:SHOPN},mkCand)}}return e.sh};
+const lnSync=()=>{const e=E();e.ln=e.ln||{};if(!e.lnm){(e.bat||[]).forEach(i=>{e.ln[i]=e.ln[i]||{lv:1,st:0}});e.lnm=1}
+ if(!e.stm){for(const k in e.ln){if(e.ln[k].mg){SF().push({id:rid(),n:FN[(+k*7)%FN.length],r:0,sk:+k%6,hc:+k%6,f:+k});delete e.ln[k].mg}}e.stm=1}
+ e.bat=Object.keys(e.ln).map(Number)};
 const lnTick=()=>{const e=E();if(!e.ln)return;const n=Date.now(),dt=Math.min(7200,Math.max(0,(n-(e.lt||n))/1000));e.lt=n;let auto=0;
- for(const k in e.ln){const i=+k,l=e.ln[k],v=lnRate(i,l)*dt;if(l.mg)auto+=v;else l.st=Math.min(lnCap(i,l),(l.st||0)+v)}
+ for(const k in e.ln){const i=+k,l=e.ln[k],v=lnRate(i,l)*dt;if(staffed(i))auto+=v;else l.st=Math.min(lnCap(i,l),(l.st||0)+v)}
  if(auto>0){try{gain(auto)}catch(_){S.c+=auto}}};
 setInterval(()=>{try{lnTick();if(!R.hidden)lnSoft()}catch(_){}},1000);
+const SKC=["#f2c79f","#e0a878","#c68a5a","#9a6a44","#6e4a30","#f6dcc0"],HC=["#3a2414","#7a4a22","#d9a020","#1a1a20","#b84a2a","#e8e8f0"];
+const ava=(p,sz)=>{const c=RCOL[p.r];return `<svg class="eav" viewBox="0 0 40 40" width="${sz||40}" height="${sz||40}"><circle cx="20" cy="20" r="19" fill="${c}" opacity=".25"/><path d="M6 40 Q6 27 20 27 Q34 27 34 40Z" fill="${c}" stroke="#1a1420" stroke-width="2"/><path d="M15 27 L20 33 L25 27" fill="#fff" stroke="#1a1420" stroke-width="1.5"/><circle cx="20" cy="17" r="8.5" fill="${SKC[p.sk||0]}" stroke="#1a1420" stroke-width="2"/><path d="M11.5 16 Q12 7 20 7.5 Q28 7 28.5 16 Q25 11.5 20 12 Q15 11.5 11.5 16Z" fill="${HC[p.hc||0]}" stroke="#1a1420" stroke-width="1.6"/><circle cx="17" cy="18" r="1.3" fill="#1a1420"/><circle cx="23" cy="18" r="1.3" fill="#1a1420"/><path d="M17.5 21.5 Q20 23.5 22.5 21.5" stroke="#1a1420" stroke-width="1.4" fill="none"/>${p.r>=3?`<path d="M14 6 L16 2 L18 5 L20 1 L22 5 L24 2 L26 6Z" fill="${p.r>=5?"#7ef0ff":"#ffc71f"}" stroke="#1a1420" stroke-width="1.2"/>`:""}</svg>`};
 const lnSoft=()=>{R.querySelectorAll("[data-lst]").forEach(el=>{const i=+el.dataset.lst,l=LN(i);if(!l)return;const c=lnCap(i,l);el.querySelector("u").style.width=Math.min(100,(l.st||0)/c*100)+"%";el.querySelector("s").textContent=f(l.st||0)+" / "+f(c)});
- R.querySelectorAll("[data-ltb]").forEach(el=>{const l=LN(+el.dataset.ltb);if(!l)return;const n=Date.now();if(l.tb&&n<l.tb){el.disabled=true;el.innerHTML="⚡ "+Math.ceil((l.tb-n)/1000)+" s"}else if(l.tc&&n<l.tc){el.disabled=true;el.innerHTML="⏳ "+Math.ceil((l.tc-n)/60000)+" min"}else{el.disabled=false;el.innerHTML="⚡ Turbo ×3"}});
+ R.querySelectorAll("[data-ltb]").forEach(el=>{const l=LN(+el.dataset.ltb);if(!l)return;const n=Date.now();if(l.tb&&n<l.tb){el.disabled=true;el.innerHTML="<span>⚡ Turbo</span><small>"+Math.ceil((l.tb-n)/1000)+" s</small>"}else if(l.tc&&n<l.tc){el.disabled=true;el.innerHTML="<span>⏳ Recharge</span><small>"+Math.ceil((l.tc-n)/60000)+" min</small>"}else{el.disabled=false;el.innerHTML="<span>⚡ Turbo</span><small>×3 · 1 min</small>"}});
  R.querySelectorAll("[data-lrt]").forEach(el=>{const i=+el.dataset.lrt,l=LN(i);if(l)el.textContent=f(lnRate(i,l))+"/s"});
- const tot=R.querySelector(".mtot b");if(tot){let t=0;const e=E();for(const k in (e.ln||{}))t+=lnRate(+k,e.ln[k]);tot.textContent=f(t)+"/s"}};
+ const tot=R.querySelector(".btot b");if(tot){let t=0;const e=E();for(const k in (e.ln||{}))t+=lnRate(+k,e.ln[k]);tot.textContent=f(t)+"/s"}
+ const sr=R.querySelector(".shrt");if(sr){const l=SHOPT-(Date.now()-shop().t);sr.textContent=Math.max(0,Math.ceil(l/60000))+" min"}};
+const coinSvg=(i,u)=>{try{return `<svg viewBox="0 0 100 100">${coinArt(i,u)}</svg>`}catch(_){return ""}};
 const shaft=()=>{lnSync();const e=E(),P=S.p||0,n=Math.min(P,29);let rows="",t=0;for(const k in e.ln)t+=lnRate(+k,e.ln[k]);
- for(let i=0;i<=n;i++){const l=LN(i),ca=(()=>{try{return `<svg viewBox="0 0 100 100">${coinArt(i,"ml"+i)}</svg>`}catch(_){return ""}})(),c=T[i][1];
-  if(i>=P){rows+=`<div class="mln lk" style="--mc:${c}"><div class="mlv">${i+1}</div><div class="mco">${ca}</div><div class="min"><b>Usine ${i+1} · ${T[i][0]}</b><small>🔒 Termine cette usine pour ouvrir sa ligne</small></div></div>`;continue}
-  if(!l){rows+=`<div class="mln nb" style="--mc:${c}"><div class="mlv">${i+1}</div><div class="mco">${ca}</div><div class="min"><b>Usine ${i+1} · ${T[i][0]}</b><small>${BAT[i]?BAT[i][0]+" "+BAT[i][1]:""}</small></div><button class="bt mb" data-lnb="${i}" data-cost="${lnBuild(i)}"><span>⛏️ Ouvrir la ligne</span><small><em class="mc"></em>${f(lnBuild(i))}</small></button></div>`;continue}
-  rows+=`<div class="mln on ${l.mg?"mg":""}" style="--mc:${c}"><div class="mlv">${i+1}</div><div class="mco">${ca}${l.mg?'<span class="mgr">👷</span>':""}</div>
-  <div class="min"><b>Usine ${i+1} · ${T[i][0]} <small>niv. ${l.lv||1}</small></b><small class="mrt">⛏️ <span data-lrt="${i}">${f(lnRate(i,l))}/s</span>${l.mg?" · directeur : récolte auto":""}</small>
-  ${l.mg?"":`<button class="mst" data-lcol="${i}" data-lst="${i}"><u style="width:${Math.min(100,(l.st||0)/lnCap(i,l)*100)}%"></u><s>${f(l.st||0)} / ${f(lnCap(i,l))}</s><i>Récolter</i></button>`}</div>
-  <div class="mbt"><button class="bt mb" data-lnu="${i}" data-cost="${lnUp(i,l)}"><span>⬆ Améliorer</span><small><em class="mc"></em>${f(lnUp(i,l))}</small></button>${l.mg?`<button class="bt b2 mb" data-ltb="${i}">⚡ Turbo ×3</button>`:`<button class="bt b2 mb" data-lmg="${i}" data-cost="${lnMg(i)}"><span>👷 Directeur</span><small><em class="mc"></em>${f(lnMg(i))}</small></button>`}</div></div>`}
- return `<div class="mine"><div class="mhd"><b>⛏️ LA MINE</b><span class="mtot">Production <b>${f(t)}/s</b></span></div><details class="mhint"><summary>Comment ça marche ?</summary>Une ligne par usine terminée. <b>Améliore</b> pour produire plus, engage un <b>directeur</b> pour récolter tout seul (même absent), puis lance son <b>turbo ×3</b>. Sans directeur, le stock se remplit jusqu’à 15 min de production : pense à récolter !</details><button class="bt mall" data-lall="1">🧺 Tout récolter</button><div class="msh">${rows}</div></div>
- <div class="row mrow" data-at="1"><span class="mteam">👷 ${e.emp} employé${e.emp>1?"s":""} pour les ateliers · places ${maxEmp()}</span><button class="bt b2 hire" data-cost="${hireC()}" ${e.emp>=maxEmp()?"disabled":""}>Recruter · <em class="mc"></em>${f(hireC())}</button></div>`};
+ for(let i=n;i>=0;i--){const l=LN(i),c=T[i][1],ca=coinSvg(i,"bl"+i),nm=(BAT[i]?BAT[i][1]:T[i][0]),st=`--mc:${c}`;
+  if(i>=P){rows+=`<div class="fl lk" style="${st}"><div class="fwin"></div><div class="fno">ÉTAGE ${i+1}</div><div class="fco">${ca}</div><div class="fin"><b>${T[i][0]}</b><small>🔒 Termine l’usine ${i+1} pour ouvrir cet étage</small></div></div>`;continue}
+  if(!l){rows+=`<div class="fl nb" style="${st}"><div class="fwin"></div><div class="fno">ÉTAGE ${i+1}</div><div class="fco">${ca}</div><div class="fin"><b>${nm}</b><small>${T[i][0]} · étage vide</small></div><button class="bt fb fbw" data-lnb="${i}" data-cost="${lnBuild(i)}"><span>🏗️ Aménager l’étage</span><small><em class="mc"></em>${f(lnBuild(i))}</small></button></div>`;continue}
+  const ws=onFl(i);let sl="";for(let k=0;k<SLOTS;k++){const w=ws[k];sl+=w?`<button class="fsl on" data-asg="${i}" style="--rc:${RCOL[w.r]}">${ava(w,30)}</button>`:`<button class="fsl" data-asg="${i}">+</button>`}
+  rows+=`<div class="fl on ${ws.length?"st":""}" style="${st}"><div class="fwin"></div><div class="fno">ÉTAGE ${i+1}</div><div class="fco">${ca}</div>
+  <div class="fin"><b>${nm} <small>niv. ${l.lv||1}</small></b><small class="frt">${T[i][0]} · <span data-lrt="${i}">${f(lnRate(i,l))}/s</span>${ws.length?` · <em>+${Math.round(flBon(i)*100)} %</em>`:""}</small>
+  <div class="fsls">${sl}<span class="fslt">${ws.length?"Équipe : récolte auto":"Aucun employé"}</span></div>
+  ${ws.length?"":`<button class="mst" data-lcol="${i}" data-lst="${i}"><u style="width:${Math.min(100,(l.st||0)/lnCap(i,l)*100)}%"></u><s>${f(l.st||0)} / ${f(lnCap(i,l))}</s><i>Récolter</i></button>`}</div>
+  <div class="fbt"><button class="bt fb" data-lnu="${i}" data-cost="${lnUp(i,l)}"><span>⬆ Améliorer</span><small><em class="mc"></em>${f(lnUp(i,l))}</small></button><button class="bt b2 fb" data-asg="${i}"><span>👔 Employés</span><small>${ws.length}/${SLOTS}</small></button>${ws.length?`<button class="bt b2 fb" data-ltb="${i}"><span>⚡ Turbo</span><small>×3 · 1 min</small></button>`:""}</div></div>`}
+ return `<div class="bld"><div class="roof"><div class="ant"></div><div class="sign">${(e.name||"Mon entreprise").toUpperCase()}</div><span class="btot">Production <b>${f(t)}/s</b></span></div>
+ <details class="mhint"><summary>Comment ça marche ?</summary>Chaque usine terminée ouvre un <b>étage</b> à sa couleur. <b>Améliore</b> l’étage pour produire plus, et place jusqu’à 3 <b>employés</b> (onglet Recrutement) : ils récoltent tout seuls, même quand tu es absent, et augmentent la production selon leur rareté. Avec une équipe, lance le <b>turbo ×3</b> !</details>
+ <button class="bt mall" data-lall="1">🧺 Tout récolter</button><div class="flrs">${rows}</div><div class="lobby"><span>🚪 HALL D’ENTRÉE</span></div></div>`};
+const recr=()=>{const sh=shop(),me=SF();const free=me.filter(x=>x.f==null).length;
+ return `<div class="rec"><div class="rech"><b>👔 AGENCE DE RECRUTEMENT</b><small>Nouveaux candidats dans <span class="shrt">${Math.max(0,Math.ceil((SHOPT-(Date.now()-sh.t))/60000))} min</span></small><button class="bt b2 rrl" data-rrl="1">🔄 Nouveaux candidats · ⚡ 5</button></div>
+ <div class="cands">${sh.l.map((p,k)=>p.got?`<div class="cand got"><span>✓ Embauché</span></div>`:`<div class="cand" style="--rc:${RCOL[p.r]}"><div class="crar">${RAR[p.r]}</div>${ava(p,56)}<b>${p.n}</b><small>${JOBS2[p.r]}</small><em>+${Math.round(RBON[p.r]*100)} % de production</em><button class="bt hc" data-hc="${k}" data-cost="${stPrice(p.r)}"><em class="mc"></em>${f(stPrice(p.r))}</button></div>`).join("")}</div>
+ <h4>MON ÉQUIPE · ${me.length} employé${me.length>1?"s":""}${free?` · ${free} sans étage`:""}</h4>
+ <div class="team2">${me.length?me.slice().sort((a,b)=>b.r-a.r).map(p=>`<button class="tm" data-pick0="${p.id}" style="--rc:${RCOL[p.r]}">${ava(p,40)}<b>${p.n}</b><small>${RAR[p.r]} · ${p.f!=null?"Étage "+(p.f+1):"sans étage"}</small></button>`).join(""):`<p class="hint">Embauche tes premiers employés ci-dessus, puis place-les dans les étages.</p>`}</div></div>`};
+const picker=i=>{const me=SF(),on=onFl(i),fr=me.filter(x=>x.f==null).sort((a,b)=>b.r-a.r);const d=document.createElement("div");d.className="epk";
+ d.innerHTML=`<div class="epc" style="--mc:${T[i][1]}"><div class="eph"><b>ÉTAGE ${i+1} · ${T[i][0]}</b><button class="epx">✕</button></div>
+ <h5>Dans l’étage (${on.length}/${SLOTS})</h5><div class="epl">${on.length?on.map(p=>`<button class="tm" data-un="${p.id}" style="--rc:${RCOL[p.r]}">${ava(p,40)}<b>${p.n}</b><small>${RAR[p.r]} · +${Math.round(RBON[p.r]*100)} %</small><i>Retirer</i></button>`).join(""):`<p class="hint">Personne pour l’instant.</p>`}</div>
+ <h5>Disponibles</h5><div class="epl">${fr.length?fr.map(p=>`<button class="tm" data-pk="${p.id}" ${on.length>=SLOTS?"disabled":""} style="--rc:${RCOL[p.r]}">${ava(p,40)}<b>${p.n}</b><small>${RAR[p.r]} · +${Math.round(RBON[p.r]*100)} %</small><i>Placer</i></button>`).join(""):`<p class="hint">Aucun employé libre. Va dans l’onglet <b>Recrutement</b> pour en embaucher.</p><button class="bt b2 gorec">👔 Aller au recrutement</button>`}</div></div>`;
+ d.addEventListener("click",ev=>{const t=ev.target.closest("button")||ev.target;if(t===d||t.classList.contains("epx")){d.remove();return}
+  if(t.classList.contains("gorec")){d.remove();R.dataset.tab="rec";render();return}
+  if(t.dataset.pk){const p=me.find(x=>x.id==t.dataset.pk);if(!p||onFl(i).length>=SLOTS)return;const l=LN(i);if(l&&l.st){gain(l.st);l.st=0}p.f=i;fx(p.n+" rejoint l’étage "+(i+1),t);try{SFX.chime&&SFX.chime()}catch(_){}d.remove();render();picker(i);return}
+  if(t.dataset.un){const p=me.find(x=>x.id==t.dataset.un);if(!p)return;delete p.f;p.f=undefined;d.remove();render();picker(i);return}});
+ R.append(d)};
 const render=soft=>{const e=E();if(soft){R.querySelectorAll("[data-pg]").forEach(el=>{const x=BL.find(y=>y.k==el.dataset.pg),b=B(x.k),v=(b.pg||0)/x.prod.cap*100;el.querySelector("u").style.width=v+"%";el.querySelector("s").textContent=Math.floor(b.pg||0)+" / "+x.prod.cap+" "+x.prod.u+(x.prod.cap>1?"s":"")});R.querySelectorAll("[data-col]").forEach(el=>{const b=B(el.dataset.col);el.disabled=(b.pg||0)<1});R.querySelectorAll("[data-sp]").forEach(el=>{const b=B("b"+el.dataset.sp);el.querySelector("u").style.width=(b.pg||0)/8*100+"%";el.querySelector("s").textContent=Math.floor(b.pg||0)+" / 8 lots"});R.querySelectorAll("[data-cs]").forEach(el=>{el.disabled=(B("b"+el.dataset.cs).pg||0)<1});R.querySelector(".rc b").textContent=f(S.c);R.querySelector(".rg b").textContent=S.g||0;R.querySelectorAll("[data-cost]").forEach(el=>el.disabled=S.c<+el.dataset.cost);return}
  const nb=Math.min(9,2+e.hq);let sky="";for(let k=0;k<nb;k++){const h=30+Math.round(Math.sin(k*1.7+e.hq)*18+18+k%3*8);sky+=`<i style="--w:${18+(k%2)*8}px;--h:${h+e.hq*3}px;--d:${k*.05}s"></i>`}
  const free=maxEmp()-e.emp;
  R.innerHTML=`<div class="eh"><div class="lg">🏢</div><div><b>${e.name||"Mon entreprise"}</b><small>PDG : ${window.heroName?heroName():"Élias"} · ${Object.keys(e.ln||{}).length} ligne${Object.keys(e.ln||{}).length>1?"s":""} de production</small></div><button class="x" aria-label="Fermer">✕</button></div>
  <div class="res"><span class="rc"><em class="mc"></em><b>${f(S.c)}</b></span><span class="rg">⚡<b>${S.g||0}</b></span></div>
- <div class="etabs"><button data-etab="mine" class="${(R.dataset.tab||"mine")=="mine"?"on":""}">⛏️ La mine</button><button data-etab="at" class="${R.dataset.tab=="at"?"on":""}">🏭 Ateliers</button><button data-etab="pol" class="${R.dataset.tab=="pol"?"on":""}">📜 Politique</button></div>
- <section class="etp" data-p="mine">${shaft()}</section>
- <section class="etp" data-p="at"><h4>LES ATELIERS</h4>${BL.map(x=>{const b=B(x.k),o=open(x.k);if(!o)return `<div class="bd lk"><i>🔒</i><b>${x.n}</b><span class="d">Se débloque à l’usine ${x.p+1} (${T[x.p][0]}).</span></div>`;
+ <div class="etabs"><button data-etab="mine" class="${(R.dataset.tab||"mine")=="mine"?"on":""}">🏢 Building</button><button data-etab="rec" class="${R.dataset.tab=="rec"?"on":""}">👔 Recrutement</button><button data-etab="at" class="${R.dataset.tab=="at"?"on":""}">🏭 Ateliers</button><button data-etab="pol" class="${R.dataset.tab=="pol"?"on":""}">📜</button></div>
+ <section class="etp" data-p="mine">${shaft()}</section><section class="etp" data-p="rec">${recr()}</section>
+ <section class="etp" data-p="at"><h4>LES ATELIERS</h4><div class="row mrow"><span class="mteam">🔧 ${e.emp} technicien${e.emp>1?"s":""} pour les ateliers · places ${maxEmp()}</span><button class="bt b2 hire" data-cost="${hireC()}" ${e.emp>=maxEmp()?"disabled":""}>Recruter · <em class="mc"></em>${f(hireC())}</button></div>${BL.map(x=>{const b=B(x.k),o=open(x.k);if(!o)return `<div class="bd lk"><i>🔒</i><b>${x.n}</b><span class="d">Se débloque à l’usine ${x.p+1} (${T[x.p][0]}).</span></div>`;
   return `<div class="bd"><i>${x.ic}</i><b>${x.n}<small>niv. ${b.lv||1}</small></b><span class="d">${x.d}</span>${x.prod?`<div class="pr" data-pg="${x.k}"><u style="width:${(b.pg||0)/x.prod.cap*100}%"></u><s></s></div>`:""}
   <div class="ct"><div class="em"><button data-m="${x.k}">−</button><span>👷 ${b.e||0}</span><button data-p="${x.k}" ${used()>=e.emp?"disabled":""}>+</button></div>${x.prod?`<button class="bt b2 col" data-col="${x.k}">Récolter</button>`:""}${x.k=="ou"?`<button class="bt b2" data-tools="1">Voir</button>`:""}${x.k=="rl"?`<button class="bt b2" data-rels="1">Voir</button>`:""}<button class="bt up" data-up="${x.k}" data-cost="${upC(b)}">⬆ <em class="mc"></em>${f(upC(b))}</button></div></div>`}).join("")}</section>
  <section class="etp" data-p="pol">${(S.p||0)>=8?`<h4>POLITIQUE DE L’ENTREPRISE</h4><div class="pol">${POL.map(p=>`<button data-pol="${p[0]}" class="${e.pol==p[0]?"on":""}">${p[1]}<small>${p[2]}</small></button>`).join("")}</div>`:`<div class="hint">🔒 La politique d’entreprise s’ouvre à l’usine 8.</div>`}</section>`;
- try{const hr=R.querySelector('[data-at]'),at=R.querySelector('[data-p=at] h4');if(hr&&at)at.after(hr)}catch(_){}try{conv(R)}catch(_){}render(1)};
+ try{conv(R)}catch(_){}render(1)};
 R.addEventListener("click",ev=>{const t=ev.target.closest("button");if(!t)return;const e=E();try{window.SFX&&SFX.tap()}catch(_){}
  if(t.classList.contains("x")){R.hidden=true;return}
  if(t.dataset.etab){R.dataset.tab=t.dataset.etab;R.querySelectorAll("[data-etab]").forEach(b=>b.classList.toggle("on",b===t));R.scrollTop=0;return}
  if(t.dataset.lall){let v=0;for(const k in (e.ln||{})){const l=e.ln[k];if(!l.mg&&l.st>0){v+=l.st;l.st=0}}if(v>0){gain(v);fx("+"+f(v),t);try{SFX.chime&&SFX.chime()}catch(_){}}lnSoft();return}
  if(t.dataset.lnb!=null){const i=+t.dataset.lnb,c=lnBuild(i);if(S.c<c||LN(i))return;S.c-=c;e.ln=e.ln||{};e.ln[i]={lv:1,st:0};lnSync();fx("Ligne "+(i+1)+" ouverte !",t);try{tutBoom(innerWidth/2,innerHeight/2,50);SFX.fanfare&&SFX.fanfare()}catch(_){}rb();render();return}
  if(t.dataset.lnu!=null){const i=+t.dataset.lnu,l=LN(i),c=lnUp(i,l);if(!l||S.c<c)return;S.c-=c;l.lv=(l.lv||1)+1;fx("Niveau "+l.lv,t);render();return}
- if(t.dataset.lmg!=null){const i=+t.dataset.lmg,l=LN(i),c=lnMg(i);if(!l||l.mg||S.c<c)return;S.c-=c;if(l.st){gain(l.st);l.st=0}l.mg=1;fx("Directeur engagé !",t);try{SFX.fanfare&&SFX.fanfare()}catch(_){}render();return}
+ if(t.dataset.asg!=null){picker(+t.dataset.asg);return}
+ if(t.dataset.hc!=null){const sh=shop(),p=sh.l[+t.dataset.hc];if(!p||p.got)return;const c=stPrice(p.r);if(S.c<c)return;S.c-=c;p.got=1;SF().push({id:rid(),n:p.n,r:p.r,sk:p.sk,hc:p.hc});fx(p.n+" embauché·e !",t);try{(p.r>=3?SFX.fanfare:SFX.chime)()}catch(_){}try{if(p.r>=2)tutBoom(innerWidth/2,innerHeight/2,30+p.r*12)}catch(_){}render();return}
+ if(t.dataset.rrl){if((S.g||0)<5){fx("Il faut 5 éclairs",t);return}S.g-=5;const e2=E();e2.sh={t:Date.now(),l:Array.from({length:SHOPN},mkCand)};render();return}
+ if(t.dataset.pick0){const p=SF().find(x=>x.id==t.dataset.pick0);if(!p)return;if(p.f!=null){picker(p.f)}else{const P0=S.p||0;let best=-1;for(let q=Math.min(P0-1,29);q>=0;q--){if(LN(q)&&onFl(q).length<SLOTS){best=q;break}}if(best<0){fx("Aménage d’abord un étage",t);return}picker(best)}return}
  if(t.dataset.ltb!=null){const l=LN(+t.dataset.ltb),n=Date.now();if(!l||(l.tc&&n<l.tc))return;l.tb=n+60000;l.tc=n+600000;fx("Turbo ×3 !",t);lnSoft();return}
  if(t.dataset.lcol!=null){const i=+t.dataset.lcol,l=LN(i);if(!l||!(l.st>0))return;const v=l.st;l.st=0;gain(v);fx("+"+f(v),t);try{SFX.chime&&SFX.chime()}catch(_){}lnSoft();return}
  if(t.classList.contains("hire")){const c=hireC();if(S.c<c||e.emp>=maxEmp())return;S.c-=c;e.emp++;const nm=newStaff();fx("Bienvenue "+nm.n+" !",t);rb();render();return}
@@ -6962,7 +7002,7 @@ const st=document.createElement("style");st.textContent=`.cfo{display:inline-fle
 #ent .etabs button{flex:1;min-height:40px;margin:0;border:0;border-radius:12px;background:none;color:color-mix(in srgb,var(--t1) 55%,#fff);font:900 .8rem Nunito,system-ui,sans-serif}
 #ent .etabs button.on{background:linear-gradient(#fff3c0,var(--t1));color:var(--t4);box-shadow:0 3px 0 color-mix(in srgb,var(--t3) 80%,#000)}
 #ent .etp{display:none;animation:stgIn .3s ease-out}
-#ent:not([data-tab]) .etp[data-p=mine],#ent[data-tab=mine] .etp[data-p=mine],#ent[data-tab=at] .etp[data-p=at],#ent[data-tab=pol] .etp[data-p=pol]{display:block}
+#ent:not([data-tab]) .etp[data-p=mine],#ent[data-tab=mine] .etp[data-p=mine],#ent[data-tab=rec] .etp[data-p=rec],#ent[data-tab=at] .etp[data-p=at],#ent[data-tab=pol] .etp[data-p=pol]{display:block}
 #ent .mhint summary{cursor:pointer;color:var(--t1);font-weight:900;list-style:none}#ent .mhint summary::before{content:"❔ "}
 #ent .mall{width:100%;min-height:42px;margin:0 0 10px}
 @keyframes stgIn{from{opacity:0;transform:translateY(6px)}}
@@ -7047,5 +7087,57 @@ let pend=0;new MutationObserver(()=>{if(pend)return;pend=1;requestAnimationFrame
 const st=document.createElement("style");st.textContent=`.cfu{display:block;width:36px!important;height:36px!important;margin:auto;line-height:0}.cfu svg{width:36px!important;height:36px!important;overflow:visible;filter:drop-shadow(0 2px 1px #0008)}
 #shop .card>i:not(.cpb),.card>i:not(.cpb){display:grid!important;place-items:center;background:radial-gradient(circle at 50% 40%,color-mix(in srgb,var(--t1) 35%,#0000),#0000 70%),linear-gradient(160deg,color-mix(in srgb,var(--t2) 70%,#14141c),color-mix(in srgb,var(--t4) 92%,#000))!important;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--t1) 40%,#0000),0 3px 0 #0008!important}`;document.head.append(st);
 })();
-</script><style>#shop .card>span{white-space:normal;max-width:100%;font-size:.86rem!important;letter-spacing:-.015em;line-height:1.15}</style></body>
+</script><style>#shop .card>span{white-space:normal;max-width:100%;font-size:.86rem!important;letter-spacing:-.015em;line-height:1.15}</style><style>
+/* ===== BUILDING ===== */
+#ent .bld{position:relative;margin:0 2px 12px}
+#ent .roof{position:relative;margin:0 14px;padding:26px 12px 10px;border-radius:14px 14px 0 0;text-align:center;background:linear-gradient(#2a2a34,#16161c);box-shadow:inset 0 0 0 2px #0008,0 -2px 0 #ffffff14 inset}
+#ent .roof .ant{position:absolute;left:50%;top:-26px;width:4px;height:28px;margin-left:-2px;background:#5a616b;box-shadow:0 0 0 1px #000}
+#ent .roof .ant::after{content:"";position:absolute;left:-4px;top:-6px;width:12px;height:12px;border-radius:50%;background:#ff3b5c;box-shadow:0 0 12px #ff3b5c;animation:antB 1.4s ease-in-out infinite}
+@keyframes antB{50%{opacity:.3}}
+#ent .roof .sign{display:inline-block;padding:6px 14px;border-radius:8px;background:linear-gradient(#fff3c0,var(--t1));color:var(--t4);font:900 .9rem Nunito,system-ui,sans-serif;letter-spacing:.14em;box-shadow:0 0 18px color-mix(in srgb,var(--t1) 60%,#0000),0 3px 0 #0008}
+#ent .btot{display:block;margin-top:8px;font:800 .72rem Nunito,system-ui,sans-serif;color:#fff9}#ent .btot b{color:var(--t1);font-size:.9rem}
+#ent .bld .mhint{margin:10px 4px}
+#ent .flrs{display:flex;flex-direction:column;gap:0;border-radius:0;overflow:hidden;box-shadow:0 8px 20px #000a}
+#ent .fl{position:relative;display:grid;grid-template-columns:48px 1fr;grid-template-areas:"c i" "b b";gap:8px 10px;align-items:center;padding:30px 12px 12px 12px;
+ background:linear-gradient(180deg,color-mix(in srgb,var(--mc) 55%,#fff) 0 3px,color-mix(in srgb,var(--mc) 45%,#14141a) 3px,color-mix(in srgb,var(--mc) 22%,#0c0c10) 100%);
+ border-bottom:6px solid color-mix(in srgb,var(--mc) 35%,#000);box-shadow:inset 6px 0 0 color-mix(in srgb,var(--mc) 30%,#000),inset -6px 0 0 color-mix(in srgb,var(--mc) 30%,#000)}
+#ent .fl .fwin{position:absolute;inset:0;pointer-events:none;opacity:.22;background:linear-gradient(90deg,#0000 0 70%,#0000 70%),repeating-linear-gradient(90deg,#0000 0 22px,#ffffff12 22px 24px)}
+#ent .fno{position:absolute;left:12px;top:7px;padding:2px 8px;border-radius:6px;background:#0008;color:color-mix(in srgb,var(--mc) 60%,#fff);font:900 .62rem Nunito,system-ui,sans-serif;letter-spacing:.14em;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--mc) 60%,#0000)}
+#ent .fco{grid-area:c;width:48px;height:48px;filter:drop-shadow(0 3px 2px #0009)}#ent .fco svg{width:100%;height:100%}
+#ent .fin{grid-area:i;min-width:0;display:flex;flex-direction:column;gap:4px}
+#ent .fin>b{font:900 .92rem Nunito,system-ui,sans-serif;color:#fff;text-shadow:0 1px 2px #000}#ent .fin>b small{color:color-mix(in srgb,var(--mc) 50%,#fff);font-size:.7rem}
+#ent .fin>small{font:800 .7rem Nunito,system-ui,sans-serif;color:#ffffffb8}#ent .frt span{color:#fff}#ent .frt em{font-style:normal;color:#7ee8c0}
+#ent .fsls{display:flex;align-items:center;gap:6px}
+#ent .fsl{width:36px;height:36px;margin:0;padding:0;border-radius:50%;display:grid;place-items:center;border:2px dashed color-mix(in srgb,var(--mc) 55%,#fff8);background:#0006;color:#fff9;font:900 1.1rem Nunito,system-ui,sans-serif}
+#ent .fsl.on{border:2.5px solid var(--rc);background:#000a;box-shadow:0 0 10px color-mix(in srgb,var(--rc) 50%,#0000)}
+#ent .fslt{font:800 .66rem Nunito,system-ui,sans-serif;color:#ffffffa0}
+#ent .fbt{grid-area:b;display:flex;gap:6px}#ent .fbt .bt{flex:1}
+#ent .fb{min-height:42px!important;display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:1px;line-height:1.05;padding:0 4px!important}
+#ent .fb span{font-size:.76rem}#ent .fb small{font-size:.68rem;display:flex;align-items:center;gap:3px;color:var(--t4)!important;font-weight:900}#ent .fb.b2 small{color:#062a30!important}
+#ent .fl.nb{grid-template-areas:"c i" "b b"}#ent .fl .fbw{grid-area:b}
+#ent .fl.lk{filter:grayscale(.7) brightness(.7)}
+#ent .fl.st{box-shadow:inset 6px 0 0 color-mix(in srgb,var(--mc) 30%,#000),inset -6px 0 0 color-mix(in srgb,var(--mc) 30%,#000),inset 0 0 22px color-mix(in srgb,var(--mc) 30%,#0000)}
+#ent .lobby{margin:0 -2px;padding:10px;text-align:center;border-radius:0 0 14px 14px;background:linear-gradient(#3a3a46,#1a1a22);font:900 .7rem Nunito,system-ui,sans-serif;letter-spacing:.16em;color:#fff9;box-shadow:0 6px 0 #0008}
+/* recrutement */
+#ent .rec{display:flex;flex-direction:column;gap:12px}
+#ent .rech{display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px;border-radius:18px;background:linear-gradient(160deg,color-mix(in srgb,var(--t2) 60%,#14141c),color-mix(in srgb,var(--t4) 92%,#000));box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--t1) 35%,#0000)}
+#ent .rech b{font:900 .95rem Nunito,system-ui,sans-serif;letter-spacing:.1em;color:var(--t1)}#ent .rech small{font:800 .72rem Nunito,system-ui,sans-serif;color:#fffa}#ent .rech .rrl{margin-top:6px;min-height:38px;padding:0 14px}
+#ent .cands{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+#ent .cand{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;padding:20px 8px 10px;border-radius:16px;text-align:center;background:radial-gradient(circle at 50% 30%,color-mix(in srgb,var(--rc) 30%,#0000),#0000 65%),linear-gradient(170deg,#1e1e28,#0c0c12);box-shadow:inset 0 0 0 2px var(--rc),0 4px 0 #0008}
+#ent .cand .crar{position:absolute;top:-1px;left:50%;transform:translateX(-50%);padding:2px 10px;border-radius:0 0 10px 10px;background:var(--rc);color:#10101a;font:900 .6rem Nunito,system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase}
+#ent .cand b{font:900 .95rem Nunito,system-ui,sans-serif;color:#fff}#ent .cand small{font:800 .66rem Nunito,system-ui,sans-serif;color:#fffa}#ent .cand>em{font:900 .7rem Nunito,system-ui,sans-serif;font-style:normal;color:var(--rc)}
+#ent .cand .hc{margin-top:6px;width:100%;min-height:36px;display:flex;align-items:center;justify-content:center;gap:4px}
+#ent .cand.got{justify-content:center;min-height:120px;opacity:.5;box-shadow:inset 0 0 0 2px #fff3}#ent .cand.got span{font:900 .85rem Nunito,system-ui,sans-serif;color:#7ee8c0}
+#ent .team2,#ent .epl{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+#ent .tm{display:grid;grid-template-columns:40px 1fr;grid-template-areas:"a n" "a s" "a i";column-gap:8px;align-items:center;text-align:left;margin:0;padding:8px;border:0;border-radius:14px;background:#0007;box-shadow:inset 0 0 0 1.5px var(--rc)}
+#ent .tm .eav{grid-area:a}#ent .tm b{grid-area:n;font:900 .82rem Nunito,system-ui,sans-serif;color:#fff}#ent .tm small{grid-area:s;font:800 .62rem Nunito,system-ui,sans-serif;color:#fffa}#ent .tm i{grid-area:i;font:900 .62rem Nunito,system-ui,sans-serif;font-style:normal;color:var(--rc)}
+#ent .tm:disabled{opacity:.4}
+#ent .epk{position:fixed;inset:0;z-index:30;display:flex;align-items:flex-end;background:#000b;animation:stgIn .2s ease-out}
+#ent .epc{width:100%;max-height:78vh;overflow:auto;padding:14px 12px calc(16px + env(safe-area-inset-bottom,0px));border-radius:22px 22px 0 0;background:linear-gradient(180deg,color-mix(in srgb,var(--mc) 40%,#16161c),#0c0c10 60%);box-shadow:inset 0 2px 0 color-mix(in srgb,var(--mc) 60%,#fff)}
+#ent .eph{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}#ent .eph b{font:900 .95rem Nunito,system-ui,sans-serif;letter-spacing:.08em;color:#fff}
+#ent .epx{width:40px;height:40px;border-radius:12px;border:0;background:#0008;color:#fff;font-size:1.1rem}
+#ent .epc h5{margin:12px 2px 6px;font:900 .72rem Nunito,system-ui,sans-serif;letter-spacing:.12em;color:color-mix(in srgb,var(--mc) 50%,#fff);text-transform:uppercase}
+#ent .epc .gorec{width:100%;margin-top:8px;min-height:42px}
+</style>
+<style>#ent .fin{text-align:left;align-items:flex-start}#ent .fl.on .fco,#ent .fl.st .fco{animation:fcoB 3s ease-in-out infinite}@keyframes fcoB{50%{transform:translateY(-2px) rotate(-4deg)}}</style></body>
 </html>
