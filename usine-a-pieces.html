@@ -149,7 +149,7 @@ window.M30=[0,2,3,5,7,8,10,12,13,14,16,18,19,21,22,23,25,26,27,29];window.OLDP=n
 try{const mk=SK+"_m30";if(!localStorage.getItem(mk)){const mp=o=>o<20?M30[o]:o+10,rk=ob=>{if(!ob||typeof ob!="object")return ob;const r={};Object.keys(ob).forEach(k=>{r[isNaN(+k)?k:mp(+k)]=ob[k]});return r};
  if(S.t>0||(S.p||0)>0){const op=S.p||0;S.p=mp(op);if(S.cz!=null)S.cz=Math.max(29,mp(S.cz));S.sp=rk(S.sp);if(S.lgd)S.lgd=rk(S.lgd);
   if(S.sty){["r","b","g","dn"].forEach(k=>{S.sty[k]=rk(S.sty[k])});for(let n=0;n<S.p;n++)if(!M30.includes(n)){S.sty.dn[n]=1;S.sty.r[n]=1;S.sp=S.sp||{};S.sp[n]=2}}
-  if(S.ent&&Array.isArray(S.ent.bat))S.ent.bat.forEach(b=>{if(b&&typeof b=="object"&&typeof b.i=="number")b.i=mp(b.i)})}
+  if(S.ent&&Array.isArray(S.ent.bat))S.ent.bat=S.ent.bat.map(b=>typeof b=="number"?mp(b):b)}
  localStorage.setItem(mk,"1")}}catch(e){console.warn("m30",e)}
 while(S.o.length<U.length)S.o.push(0);
 S.gs=S.gs||[];while(S.gs.length<13)S.gs.push(0);if(S.qv!==4){S.qo=[];S.qv=4}S.qo=S.qo||[];S.cr=S.cr||0;
@@ -796,7 +796,7 @@ const RL=[["💰","Sac d’or",0],["🔨","Marteau",0],["⚙️","Engrenage",0],
 ["🏦","Banque royale",0],["💪","Bras d’acier",0],["🏗️","Grue géante",0],["🤝","Pacte du marchand",0],["⏰","Réveil enchanté",0],["🦩","Flamant rose",0],["💥","Coup fatal",0],["🗺️","Carte au trésor",0]];
 const RN=["Commune","Rare","Épique","Légendaire","Mythique","Divin"],RC=["#aeb9ee","#4da3ff","#b06bff","#ffc71f","#ff4d6d","#3df5e6"],MR=5;
 const own=()=>(S.rl=S.rl&&S.rl.length?S.rl:[0]);
-const RT=["Gains","Frappe","Production","Remise","Hors ligne","Pièce rose","Critique","Trésor"],NT=8,RV=[4,10,20,40,70,110],MAXL=1,SLOTU=[0,2,4,7,10,14,18],SH=[],UPC=[1,1,1,1,1];
+const RT=["Gains","Frappe","Production","Remise","Hors ligne","Pièce rose","Critique","Trésor"],NT=8,RV=[4,10,20,40,70,110],MAXL=1,SLOTU=[0,3,7,12,16,22,27],SH=[],UPC=[1,1,1,1,1];
 const lv=i=>1,rar=i=>(S.rr=S.rr||{})[i]||0;
 const slots=()=>SLOTU.filter(p=>S.p>=p).length;
 const eqd=()=>{S.re=(S.re||[0]).filter((i,k,a)=>own().includes(i)&&a.indexOf(i)==k).slice(0,slots());return S.re};
@@ -2422,7 +2422,7 @@ const st=document.createElement("style");st.textContent=`#smartb,#autob{display:
 body.up #smartb,body.up #autob{display:block}
 #autob{background:#26357f;color:#c5d0ff;box-shadow:0 3px 0 #0a0f33}#autob.on{background:linear-gradient(#ffd84a,#ff9f1c);color:#14205a;box-shadow:0 3px 0 #7a4a00}#autob.lk{opacity:.55}
 #acts{gap:8px!important}`;document.head.append(st);
-const CAND=[...Array(18).keys()].filter(i=>!BOOST.includes(i)),UNL=19;
+const CAND=[...Array(18).keys()].filter(i=>!BOOST.includes(i)),UNL=29;
 const tot=()=>autoS()+3*clickS();
 const best=()=>{const b0=tot();let bi=-1,bv=0;for(const i of CAND){if(typeof locked=="function"&&locked(i))continue;const p=price(i);if(p>S.c)continue;S.o[i]++;const v=(tot()-b0)/p;S.o[i]--;if(v>bv){bv=v;bi=i}}return bi};
 const smart=cap=>{let n=0;while(n<cap){const i=best();if(i<0)break;const p=price(i);if(p>S.c)break;S.c-=p;S.o[i]++;S.nb=(S.nb||0)+1;n++}if(n)try{draw()}catch(_){}return n};
@@ -3855,9 +3855,9 @@ const toastLk=(n,what)=>{try{toast("🔒 "+what+" : se débloque à l’usine "+
 // frappes bloquées sur les éléments verrouillés
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest(".flk");if(!b)return;e.stopPropagation();e.preventDefault();toastLk(+b.dataset.lp,b.dataset.lw)},true);
 const lockEl=(el,on,p,what)=>{if(!el)return;el.classList.toggle("flk",on);if(on){el.dataset.lk="Usine "+(p+1);el.dataset.lp=p;el.dataset.lw=what}};
-const apply=()=>{const th=document.querySelectorAll("#themes button");lockEl(th[1],S.p<2,1,"Onglet Usine");lockEl(th[2],S.p<3,2,"Inventions");
- lockEl($$("#gift"),S.p<2,1,"Le cadeau");lockEl($$("#gmb"),S.p<2,1,"Les mini-jeux");
- [["Reliques",3],["Quêtes",999],["Boutique",999]].forEach(([t,p])=>{const b=menuBtn(t);if(b)b.classList.toggle("hid-lk",S.p<p)});
+const apply=()=>{const th=document.querySelectorAll("#themes button");lockEl(th[1],S.p<2,2,"Onglet Usine");lockEl(th[2],S.p<3,3,"Inventions");
+ lockEl($$("#gift"),S.p<2,2,"Le cadeau");lockEl($$("#gmb"),S.p<3,3,"Les mini-jeux");
+ [["Reliques",5],["Quêtes",999],["Boutique",999]].forEach(([t,p])=>{const b=menuBtn(t);if(b)b.classList.toggle("hid-lk",S.p<p)});
  ["#smartb"].forEach(q=>{const e=$$(q);if(e)e.classList.toggle("hid-lk",S.p<7)});
  const ab=$$("#autob");if(ab)ab.classList.toggle("hid-lk",S.p<7);
  // améliorations : on ne montre que la prochaine à débloquer
@@ -4028,7 +4028,7 @@ window.bossFight=id=>{const B=BOSS[id];if(!B)return;document.getElementById("bos
   r.querySelectorAll("button").forEach(b=>b.onclick=()=>{o.remove();if(b.classList.contains("r2"))bossFight(id)})};
 };
 // accès aux boss depuis la carte de l’histoire
-setInterval(()=>{const sr=document.getElementById("story");if(!sr)return;const avail=[[9,1],[15,2]].filter(([i,id])=>S.p>=i&&S.boss[id]!==undefined);let b=sr.querySelector(".bossb");if(!avail.length){b&&b.remove();return}
+setInterval(()=>{const sr=document.getElementById("story");if(!sr)return;const avail=[[14,1],[23,2]].filter(([i,id])=>S.p>=i&&S.boss[id]!==undefined);let b=sr.querySelector(".bossb");if(!avail.length){b&&b.remove();return}
  if(!b){b=document.createElement("button");b.className="bossb";b.style.cssText="position:absolute;left:14px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:3;height:50px;padding:0 16px;border:0;border-radius:25px;background:#e5314f;color:#fff;font:900 .95rem Nunito,system-ui,sans-serif;box-shadow:0 4px 0 #6a0f1f,0 6px 16px #000a";sr.append(b);b.onclick=()=>{const a=avail.map(x=>x[1]),nb=a.find(id=>!S.boss[id])||a[a.length-1];sr.remove();bossFight(nb)}}
  const nb=avail.find(([i,id])=>!S.boss[id]);b.textContent=nb?"⚔️ Boss à battre !":"⚔️ Revanche";if(sr.classList.contains("chm"))b.style.display="none";else b.style.display=""},800);
 }catch(e){console.error(e)}})();
@@ -4649,7 +4649,7 @@ const st=document.createElement("style");st.textContent=`
 const gp=$("gmp");if(gp){new MutationObserver(()=>{const b=gp.querySelector(".gbx");if(!b||b.querySelector(".ggr"))return;const cs=[...b.querySelectorAll(".gcd")];if(!cs.length)return;const g=document.createElement("div");g.className="ggr";cs[0].before(g);cs.forEach(c=>g.append(c));const h=b.querySelector("h2");if(h)h.textContent="SALLE DE JEUX";[3,5,7,10].forEach((u,k)=>{const tc=cs[k];if(tc&&(S.p||0)<u){tc.classList.add("flk");tc.dataset.lk="Usine "+(u+1);tc.dataset.lp=u;tc.dataset.lw="Ce mini-jeu"}});const sb=b.querySelector(".gsb");if(sb)sb.textContent="Un ticket = une partie"}).observe(gp,{childList:true,subtree:true})}
 
 // ---------- profil : portraits, couleurs, titres
-const POR=[["nolan","Élias",0],["lina","Lina",2],["emile","Émile",0],["worker","Ouvrier",4],["villager","Villageois",1],["kid","L’enfant",3],["banker","Banquier",5],["krall","Baron",3],["queen","La Reine",11],["monk","Le moine",13],["masque","Le Masque",13],["grand","Grand Krall",3]];
+const POR=[["nolan","Élias",0],["lina","Lina",3],["emile","Émile",0],["worker","Ouvrier",7],["villager","Villageois",2],["kid","L’enfant",5],["banker","Banquier",8],["krall","Baron",5],["queen","La Reine",18],["monk","Le moine",21],["masque","Le Masque",21],["grand","Grand Krall",5]];
 const EMO=["🧑‍🔧","👷","🧙","🦊","🐉","🤖","👑","🦉","🐺","🦁","🐼","👻"];
 const COL=["#2ec4b6","#3b4aa0","#ff5a6e","#ffb02e","#b06bff","#1fae66","#ff5cc0","#5a6acf","#e5314f","#0b0d24"];
 const TIT=[["Apprenti",()=>true],["Forgeron",()=>S.p>=3],["Maître forgeron",()=>S.p>=8],["Forgeron Royal",()=>S.p>=18],["Pourfendeur de Krall",()=>S.boss&&S.boss[2]>0],["Grimpeur de tour",()=>(S.tw||0)>=10],["Collectionneur",()=>window.RLX&&RLX.own().length>=15],["Maître de l’établi",()=>S.tl&&Object.keys(S.tl.o||{}).length>=6],["Gardien du masque",()=>S.p>=29],["Voyageur cosmique",()=>S.p>=35]];
@@ -6349,12 +6349,12 @@ window.afterPart=(i,n)=>{const g=G[i+"-"+n];if(!g)return;setTimeout(()=>{documen
 <script>(()=>{try{
 const E=()=>{S.ent=S.ent||{hq:1,emp:0,bl:{},pol:"",ts:Date.now()};S.ent.bl=S.ent.bl||{};return S.ent};
 const BL=[
- {k:"fr",ic:"🔨",n:"Atelier de frappe",p:1,d:"Les employés préparent tes coups : +6 % de gains par frappe par employé."},
- {k:"pd",ic:"🏭",n:"Chaîne de production",p:1,d:"Les employés font tourner l’usine : +8 % de gains par seconde par employé."},
- {k:"lb",ic:"⚗️",n:"Labo de Lina",p:2,d:"Des bocaux d’orage en série : produit des éclairs ⚡ avec le temps.",prod:{u:"éclair",h:4,cap:10}},
- {k:"cp",ic:"🏪",n:"Comptoir de Sacha",p:3,d:"Sacha vend tes pièces au port : des pièces s’accumulent, même absent.",prod:{u:"pièces",h:1,cap:8}},
- {k:"rl",ic:"🏺",n:"Atelier des reliques",p:4,d:"Restaure les reliques du vieux clan : une relique de temps en temps.",prod:{u:"relique",h:18,cap:3}},
- {k:"ou",ic:"🧰",n:"Établi des outils",p:6,d:"Fabrique des caisses à outils pour l’Établi.",prod:{u:"caisse",h:12,cap:3}}];
+ {k:"fr",ic:"🔨",n:"Atelier de frappe",p:2,d:"Les employés préparent tes coups : +6 % de gains par frappe par employé."},
+ {k:"pd",ic:"🏭",n:"Chaîne de production",p:2,d:"Les employés font tourner l’usine : +8 % de gains par seconde par employé."},
+ {k:"lb",ic:"⚗️",n:"Labo de Lina",p:3,d:"Des bocaux d’orage en série : produit des éclairs ⚡ avec le temps.",prod:{u:"éclair",h:4,cap:10}},
+ {k:"cp",ic:"🏪",n:"Comptoir de Sacha",p:5,d:"Sacha vend tes pièces au port : des pièces s’accumulent, même absent.",prod:{u:"pièces",h:1,cap:8}},
+ {k:"rl",ic:"🏺",n:"Atelier des reliques",p:7,d:"Restaure les reliques du vieux clan : une relique de temps en temps.",prod:{u:"relique",h:18,cap:3}},
+ {k:"ou",ic:"🧰",n:"Établi des outils",p:10,d:"Fabrique des caisses à outils pour l’Établi.",prod:{u:"caisse",h:12,cap:3}}];
 const NAMES=["Bastien","Nora","Yanis","Chloé","Malik","Inès","Théo","Lou","Sami","Jade","Hugo","Maya","Rayan","Zoé","Léon","Anaïs","Kenzo","Lila","Nathan","Rose","Oscar","Sofia","Ethan","Mila"];
 const JOBS=[["🔨","Frappeur"],["🔧","Mécano"],["📦","Logisticien"],["🧪","Chimiste"],["📈","Vendeur"],["🧹","Polisseur"]];
 const newStaff=()=>{const e=E();e.staff=e.staff||[];const used=new Set(e.staff.map(x=>x.n));const pool=NAMES.filter(n=>!used.has(n));const n=!e.staff.length?"Bastien":pool.length?pool[Math.floor(Math.random()*pool.length)]:"Recrue "+(e.staff.length+1);const j=Math.floor(Math.random()*JOBS.length);const x={n,j};e.staff.push(x);return x};
@@ -6657,5 +6657,24 @@ header #bur{position:absolute!important;left:10px!important;top:10px!important;m
 #hset{position:absolute;right:10px;top:10px;width:44px;height:44px;border:0;border-radius:14px;background:linear-gradient(var(--t2),var(--t3));box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--t1) 40%,#0000),0 3px 0 #0008;font-size:1.3rem;display:grid;place-items:center;padding:0}
 #hset img,#hset span{pointer-events:none}
 </style><script>(()=>{const mk=()=>{const h=document.querySelector("header"),b=document.getElementById("bur");if(!h||!b)return setTimeout(mk,500);if(b.parentElement!==h)h.append(b);if(!document.getElementById("hset")){const g=document.createElement("button");g.id="hset";g.setAttribute("aria-label","Profil et réglages");g.innerHTML="<span>👤</span>";h.append(g);
- g.onclick=()=>{try{b.click();setTimeout(()=>{const t=document.querySelector('#nm [data-k="acc"]');t&&t.click()},250)}catch(_){}}}};mk();setInterval(mk,2000)})();</script><style>#hlv{position:relative!important;justify-self:stretch!important;margin:0 52px!important;justify-content:center!important;gap:0!important}#hcoin{position:absolute;left:calc(50% - var(--hnw,60px) - 52px);top:calc(50% - 22px)}#hnm{text-align:center}</style><script>setInterval(()=>{const n=document.getElementById("hnm"),l=document.getElementById("hlv");if(n&&l)l.style.setProperty("--hnw",(n.offsetWidth/2)+"px")},400)</script></body>
+ g.onclick=()=>{try{b.click();setTimeout(()=>{const t=document.querySelector('#nm [data-k="acc"]');t&&t.click()},250)}catch(_){}}}};mk();setInterval(mk,2000)})();</script><style>#hlv{position:relative!important;justify-self:stretch!important;margin:0 52px!important;justify-content:center!important;gap:0!important}#hcoin{position:absolute;left:calc(50% - var(--hnw,60px) - 52px);top:calc(50% - 22px)}#hnm{text-align:center}</style><script>setInterval(()=>{const n=document.getElementById("hnm"),l=document.getElementById("hlv");if(n&&l)l.style.setProperty("--hnw",(n.offsetWidth/2)+"px")},400)</script><style>
+/* pages : pas de doublon du bandeau du haut ni de l'astuce */
+body.pg main>header,body.pg #nt,body.up #nt{display:none!important}
+/* reliques : l'essentiel d'abord */
+body.rel #relpg:not([hidden]){display:flex!important;flex-direction:column}
+#relpg>.cardx:nth-child(2){order:1}#relpg>.cardx:nth-child(4){order:2}#relpg>.cardx:nth-child(3){order:3}#relpg>.cardx:nth-child(5){order:4}#relpg>.cardx:nth-child(1){order:5}#relpg>.cardx:nth-child(n+6){order:6}
+/* nouveaux cadenas */
+.flk::after{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 28'%3E%3Cpath d='M6 12V8a6 6 0 0 1 12 0v4' fill='none' stroke='%23ffe39a' stroke-width='3' stroke-linecap='round'/%3E%3Crect x='2' y='11' width='20' height='16' rx='4' fill='%23ffc71f' stroke='%237a4a00' stroke-width='1.5'/%3E%3Crect x='4' y='13' width='16' height='3' rx='1.5' fill='%23fff3' /%3E%3Ccircle cx='12' cy='19' r='2.4' fill='%237a4a00'/%3E%3Crect x='11' y='19' width='2' height='5' rx='1' fill='%237a4a00'/%3E%3C/svg%3E") 50% 30%/22px 26px no-repeat,radial-gradient(circle at 50% 30%,color-mix(in srgb,var(--lkc,#ffc71f) 35%,#0000) 0,#0000 45%),linear-gradient(160deg,color-mix(in srgb,var(--t2) 60%,#1a1a22),color-mix(in srgb,var(--t4) 92%,#000))!important;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--lkc,#ffc71f) 55%,#0000)!important;border-radius:inherit;font:900 .58rem Nunito,system-ui,sans-serif!important;letter-spacing:.08em;text-transform:uppercase;color:#ffe9a8!important;animation:lkG 3.2s ease-in-out infinite}
+@keyframes lkG{50%{box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--lkc,#ffc71f) 90%,#0000),0 0 12px color-mix(in srgb,var(--lkc,#ffc71f) 35%,#0000)}}
+#gift.flk::after,#gmb.flk::after{background-position:12px 50%,0 0,0 0!important;background-size:18px 21px,auto,auto!important}
+/* établi : filtres sur une seule ligne défilante */
+body #tlp .fl{justify-content:flex-start!important;flex-wrap:nowrap!important;overflow-x:auto!important;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+</style><script>setInterval(()=>{document.querySelectorAll(".flk").forEach(e=>{const i=+e.dataset.lp;if(!isNaN(i)&&T[i])e.style.setProperty("--lkc",T[i][1])})},700)</script><style>
+body.rel #relpg .cardx{background:linear-gradient(160deg,color-mix(in srgb,var(--t2) 55%,#14141c),color-mix(in srgb,var(--t4) 88%,#000))!important;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--t1) 28%,#0000),0 6px 16px #0006!important;border:0!important}
+body.rel #relpg .cardx h3{color:var(--t1)!important}
+body.rel #relpg .cardx button:not(.auto):not(.on):not(.sl){background:color-mix(in srgb,var(--t3) 70%,#000)!important;color:#fff!important;border-color:color-mix(in srgb,var(--t1) 25%,#0000)!important}
+body.rel #relpg .cardx button.on{background:var(--t1)!important;color:var(--t4)!important}
+body.rel #relpg .cardx .sh{background:color-mix(in srgb,var(--t4) 70%,#000)!important;color:var(--t1)!important}
+body.rel #relpg .sl{background:color-mix(in srgb,var(--t4) 75%,#000)!important}
+</style></body>
 </html>
