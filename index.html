@@ -4531,13 +4531,13 @@ const main=document.querySelector("main");const dock=document.createElement("div
 dock.innerHTML=`<button data-d="tl"><span class="i">🔨</span>Établi</button><button data-d="rel"><span class="i">🏺</span>Reliques</button><button class="adv" data-d="adv"><span class="i">🗺️</span>Aventure</button><button data-d="up"><span class="i">⚒️</span>Améliorer</button><button data-d="gm"><span class="i">🎮</span>Jeux</button>`;
 main.append(dock);
 const gift=$("gift");if(gift)tank.append(gift);
-const lockOf=d=>d=="tl"?((S.p||0)<1?2:0):d=="rel"?((S.p||0)<4?5:0):d=="gm"?((S.p||0)<2?3:0):d=="up"?0:0;
+const lockOf=d=>d=="tl"?((S.p||0)<6?7:0):d=="rel"?((S.p||0)<4?5:0):d=="gm"?((S.p||0)<2?3:0):d=="up"?0:0;
 dock.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset.d,lk=lockOf(d);try{window.SFX&&SFX.tap()}catch(_){}
  if(lk){try{toast("🔒 Se débloque à l’usine "+lk+" ("+T[lk-1][0]+")")}catch(_){}return}
  if(d=="tl")openTools();else if(d=="rel")$("relBtn")?.click();else if(d=="adv")$("storyBtn")?.click();else if(d=="gm")$("gmb")?.click();else if(d=="up"){const t=document.querySelector("#themes button");t&&t.click()}});
 const bg=(b,t,y)=>{let e=b.querySelector(".bg");if(!t){e&&e.remove();return}if(!e){e=document.createElement("span");e.className="bg";b.append(e)}e.classList.toggle("y",!!y);if(e.textContent!==t)e.textContent=t};
 setInterval(()=>{const B=k=>dock.querySelector(`[data-d="${k}"]`);
- ["tl","rel","gm"].forEach(d=>{const lk=lockOf(d),b=B(d);b.classList.toggle("flk",!!lk);if(lk){b.dataset.lk="Usine "+lk;b.dataset.lp=lk-1;b.dataset.lw=d=="tl"?"L’entreprise":d=="rel"?"Les reliques":"Les mini-jeux"}});
+ ["tl","rel","gm"].forEach(d=>{const lk=lockOf(d),b=B(d);b.classList.toggle("flk",!!lk);if(lk){b.dataset.lk="Usine "+lk;b.dataset.lp=lk-1;b.dataset.lw=d=="tl"?"L’établi":d=="rel"?"Les reliques":"Les mini-jeux"}});
  const sa=!!(window.storyAlert&&storyAlert());B("adv").classList.toggle("al",sa);bg(B("adv"),sa?"!":"");
  let n=0;try{cards.forEach(c=>{if(!c.disabled)n++})}catch(_){}bg(B("up"),n?String(n):"",1);
  const tk=S.tk?Object.values(S.tk).reduce((a,b)=>a+(+b||0),0):0;bg(B("gm"),lockOf("gm")?"":tk?String(Math.min(99,tk)):"",1);
@@ -6211,6 +6211,19 @@ window.afterPart=(i,n)=>{const g=G[i+"-"+n];if(!g)return;setTimeout(()=>{documen
 @keyframes canP{50%{box-shadow:inset 0 0 0 2px #fff,0 0 22px #ffd84a99,0 4px 0 #05080f}}
 #ent .bt3 .bt{min-height:34px;font-size:.68rem;width:100%;margin-top:auto}
 #ent .bt3.lk{opacity:.55}
+#ent .bt3.site{grid-column:1/3;align-items:stretch;text-align:left;padding:10px 12px}
+#ent .bt3.site i{position:absolute;left:12px;top:10px;font-size:1.5rem}
+#ent .bt3.site>b,#ent .bt3.site>small{padding-left:40px}
+#ent .bt3.site>small{font-size:.68rem;color:#dfe5ff}
+#ent .bt3.site .pr{height:12px;border-radius:7px;background:#0b1246;overflow:hidden;margin-top:6px;position:relative}
+#ent .bt3.site .pr u{display:block;height:100%;background:linear-gradient(90deg,var(--t1,#ffd84a),#fff6c2);border-radius:7px;transition:width .4s}
+#ent .bt3.site .pr s{position:absolute;inset:0;text-decoration:none;font-size:.6rem;font-weight:900;display:grid;place-items:center;text-shadow:0 1px 1px #000}
+#ent .bt3.site .em{display:flex;align-items:center;gap:4px;background:#0e1440;border-radius:12px;padding:3px;margin-top:6px;align-self:flex-start}
+#ent .bt3.site .em button{width:34px;height:34px;border:0;border-radius:10px;background:#2a3790;color:#fff;font:900 1.1rem Nunito,system-ui,sans-serif}
+#ent .bt3.site .em span{min-width:44px;text-align:center;font-weight:900;font-size:.85rem}
+#ent .bt3.site .row2{display:flex;gap:6px;margin-top:6px}#ent .bt3.site .row2 .bt{min-height:38px;font-size:.75rem;flex:1}
+#ent .bt3.on.site::after{display:none}
+
 
 .entfx{position:fixed;z-index:95;pointer-events:none;font:900 1.1rem Nunito,system-ui,sans-serif;color:#ffd84a;text-shadow:0 2px 0 #000;animation:entUp 1.2s ease-out forwards}
 @keyframes entUp{to{transform:translateY(-70px);opacity:0}}
@@ -6240,6 +6253,7 @@ const JOBS=[["🔨","Frappeur"],["🔧","Mécano"],["📦","Logisticien"],["🧪
 const newStaff=()=>{const e=E();e.staff=e.staff||[];const used=new Set(e.staff.map(x=>x.n));const pool=NAMES.filter(n=>!used.has(n));const n=!e.staff.length?"Bastien":pool.length?pool[Math.floor(Math.random()*pool.length)]:"Recrue "+(e.staff.length+1);const j=Math.floor(Math.random()*JOBS.length);const x={n,j};e.staff.push(x);return x};
 const BAT=[["🪚","Scierie"],["⛏️","Carrière"],["🔥","Puits de charbon"],["🔩","Atelier du cuivre"],["🔔","Fonderie de bronze"],["🏭","Haut-fourneau"],["🥈","Monnaie d’argent"],["🏦","Chambre forte d’or"],["🚂","Gare de platine"],["💜","Mine d’améthyste"],["🌈","Serre d’opale"],["💚","Joaillerie royale"],["⚓","Port de saphir"],["⛩️","Temple de rubis"],["💎","Tour de diamant"],["🌋","Forge d’obsidienne"],["🪨","Galerie de mithril"],["🏛️","Temple d’orichalque"],["🛡️","Citadelle d’adamantium"],["🔭","Observatoire d’éther"]];
 const batC=i=>Math.round(G[Math.min(i,G.length-1)]*2);
+const siteVal=(i,b)=>Math.max(5,goal()*.006*(1+.12*i)*lvM(b));
 window.entBat=()=>(S.ent&&S.ent.bat||[]).length;
 const POL=[["fr","Qualité","+15 % par frappe"],["pd","Cadence","+15 % par seconde"],["rs","Recherche","+30 % de vitesse des ateliers"]];
 const lvM=b=>1+.25*((b.lv||1)-1);
@@ -6257,7 +6271,7 @@ const _rb=window.relBonus;if(_rb){window.relBonus=function(){const b=_rb.apply(t
 const rb=()=>{try{relBonus()}catch(_){}};rb();
 /* production des ateliers (aussi hors ligne) */
 const tick=()=>{const e=E(),n=Date.now(),dt=Math.min(48*3600e3,Math.max(0,n-(e.ts||n)));e.ts=n;const sp=e.pol=="rs"?1.3:1;
- for(const x of BL){if(!x.prod||!open(x.k))continue;const b=B(x.k);if(!b.e)continue;const rate=b.e*lvM(b)*sp/(x.prod.h*3600e3);b.pg=Math.min(x.prod.cap,(b.pg||0)+dt*rate)}};
+ for(const x of BL){if(!x.prod||!open(x.k))continue;const b=B(x.k);if(!b.e)continue;const rate=b.e*lvM(b)*sp/(x.prod.h*3600e3);b.pg=Math.min(x.prod.cap,(b.pg||0)+dt*rate)}for(const i of (e.bat||[])){const b=B("b"+i);if(!b.e)continue;const rate=b.e*lvM(b)*sp/3600e3;b.pg=Math.min(8,(b.pg||0)+dt*rate)}};
 setInterval(()=>{tick();if(!R.hidden)render(1)},1000);
 const R=document.getElementById("ent");
 const fx=(t,el)=>{try{const r=el.getBoundingClientRect();const d=document.createElement("div");d.className="entfx";d.textContent=t;d.style.left=(r.left+r.width/2-30)+"px";d.style.top=(r.top-10)+"px";document.body.append(d);setTimeout(()=>d.remove(),1300)}catch(_){}};
@@ -6267,7 +6281,7 @@ const collect=(x,el)=>{const b=B(x.k),n=Math.floor(b.pg||0);if(n<1)return;b.pg-=
  else if(x.k=="rl"){window.__rlOK=1;for(let k=0;k<n;k++){try{giveRelic()}catch(_){}}window.__rlOK=0;t="+"+n+" relique"+(n>1?"s":"")}
  else if(x.k=="ou"){for(let k=0;k<n;k++){try{toolBox("Établi de l’entreprise",0)}catch(_){}}t="+"+n+" caisse"+(n>1?"s":"")}
  fx(t,el);try{window.SFX&&SFX.chime&&SFX.chime()}catch(_){}try{saveNow()}catch(_){}render()};
-const render=soft=>{const e=E();if(soft){R.querySelectorAll("[data-pg]").forEach(el=>{const x=BL.find(y=>y.k==el.dataset.pg),b=B(x.k),v=(b.pg||0)/x.prod.cap*100;el.querySelector("u").style.width=v+"%";el.querySelector("s").textContent=Math.floor(b.pg||0)+" / "+x.prod.cap+" "+x.prod.u+(x.prod.cap>1?"s":"")});R.querySelectorAll("[data-col]").forEach(el=>{const b=B(el.dataset.col);el.disabled=(b.pg||0)<1});R.querySelector(".rc b").textContent=f(S.c);R.querySelector(".rg b").textContent=S.g||0;R.querySelectorAll("[data-cost]").forEach(el=>el.disabled=S.c<+el.dataset.cost);return}
+const render=soft=>{const e=E();if(soft){R.querySelectorAll("[data-pg]").forEach(el=>{const x=BL.find(y=>y.k==el.dataset.pg),b=B(x.k),v=(b.pg||0)/x.prod.cap*100;el.querySelector("u").style.width=v+"%";el.querySelector("s").textContent=Math.floor(b.pg||0)+" / "+x.prod.cap+" "+x.prod.u+(x.prod.cap>1?"s":"")});R.querySelectorAll("[data-col]").forEach(el=>{const b=B(el.dataset.col);el.disabled=(b.pg||0)<1});R.querySelectorAll("[data-sp]").forEach(el=>{const b=B("b"+el.dataset.sp);el.querySelector("u").style.width=(b.pg||0)/8*100+"%";el.querySelector("s").textContent=Math.floor(b.pg||0)+" / 8 lots"});R.querySelectorAll("[data-cs]").forEach(el=>{el.disabled=(B("b"+el.dataset.cs).pg||0)<1});R.querySelector(".rc b").textContent=f(S.c);R.querySelector(".rg b").textContent=S.g||0;R.querySelectorAll("[data-cost]").forEach(el=>el.disabled=S.c<+el.dataset.cost);return}
  const nb=Math.min(9,2+e.hq);let sky="";for(let k=0;k<nb;k++){const h=30+Math.round(Math.sin(k*1.7+e.hq)*18+18+k%3*8);sky+=`<i style="--w:${18+(k%2)*8}px;--h:${h+e.hq*3}px;--d:${k*.05}s"></i>`}
  const free=maxEmp()-e.emp;
  R.innerHTML=`<div class="eh"><div class="lg">🏢</div><div><b>${e.name||"Mon entreprise"}</b><small>PDG : ${window.heroName?heroName():"Élias"} · QG niveau ${e.hq}</small></div><button class="x" aria-label="Fermer">✕</button></div>
@@ -6276,8 +6290,8 @@ const render=soft=>{const e=E();if(soft){R.querySelectorAll("[data-pg]").forEach
  <div class="row"><button class="bt b2 hire" data-cost="${hireC()}" ${e.emp>=maxEmp()?"disabled":""}>👷 Recruter · <em class="mc"></em>${f(hireC())}</button><button class="bt hq" data-cost="${hqC()}">🏢 Agrandir · <em class="mc"></em>${f(hqC())}</button></div>
  ${e.emp>=maxEmp()?'<div class="hint">QG plein : agrandis-le pour recruter plus.</div>':""}</div>
  ${(e.staff&&e.staff.length)?`<h4>L’ÉQUIPE</h4><div class="team">${e.staff.map(x=>`<span><i>${JOBS[x.j][0]}</i><b>${x.n}</b><small>${JOBS[x.j][1]}</small></span>`).join("")}</div>`:""}
- <h4>LA CITÉ DE L’ENTREPRISE · ${(e.bat||[]).length}/${BAT.length}</h4><div class="hint">Chaque usine terminée débloque un bâtiment à construire : +5 % de gains chacun, et 1 place d’employé tous les 3 bâtiments.</div><div class="city">${BAT.map((b,i)=>{const built=(e.bat||[]).includes(i),ok=(S.p||0)>i;let ca="";try{ca=`<svg viewBox="0 0 100 100">${coinArt(i,"bt"+i)}</svg>`}catch(_){}
-  return built?`<div class="bt3 on"><i>${b[0]}</i><em>${ca}</em><b>${b[1]}</b></div>`:ok?`<div class="bt3 can"><i>${b[0]}</i><em>${ca}</em><b>${b[1]}</b><button class="bt" data-bat="${i}" data-cost="${batC(i)}">Construire · <em class="mc"></em>${f(batC(i))}</button></div>`:`<div class="bt3 lk"><i>🔒</i><b>${b[1]}</b><small>Usine ${i+1} à terminer</small></div>`}).join("")}</div>
+ <h4>LA CITÉ DE L’ENTREPRISE · ${(e.bat||[]).length}/${BAT.length}</h4><div class="hint">Chaque usine terminée devient un site à construire : il donne +5 % de gains, produit les pièces de son matériau avec tes employés (récolte jusqu’à 8 lots, même absent) et s’améliore. 1 place d’employé en plus tous les 3 sites.</div><div class="city">${BAT.map((b,i)=>{const built=(e.bat||[]).includes(i),ok=(S.p||0)>i;let ca="";try{ca=`<svg viewBox="0 0 100 100">${coinArt(i,"bt"+i)}</svg>`}catch(_){}
+  const sb=B("b"+i);return built?`<div class="bt3 on site"><i>${b[0]}</i><em>${ca}</em><b>${b[1]}<small> · niv. ${sb.lv||1}</small></b><small>Pièces de ${T[i][0]} : ${f(siteVal(i,sb))}/h par employé</small><div class="pr" data-sp="${i}"><u style="width:${(sb.pg||0)/8*100}%"></u><s>${Math.floor(sb.pg||0)} / 8 lots</s></div><div class="em"><button data-m="b${i}">−</button><span>👷 ${sb.e||0}</span><button data-p="b${i}" ${used()>=e.emp?"disabled":""}>+</button></div><div class="row2"><button class="bt b2" data-cs="${i}" ${(sb.pg||0)<1?"disabled":""}>Récolter</button><button class="bt" data-up="b${i}" data-cost="${upC(sb)}">⬆ <em class="mc"></em>${f(upC(sb))}</button></div></div>`:ok?`<div class="bt3 can"><i>${b[0]}</i><em>${ca}</em><b>${b[1]}</b><button class="bt" data-bat="${i}" data-cost="${batC(i)}">Construire · <em class="mc"></em>${f(batC(i))}</button></div>`:`<div class="bt3 lk"><i>🔒</i><b>${b[1]}</b><small>Usine ${i+1} à terminer</small></div>`}).join("")}</div>
  <h4>LES ATELIERS</h4>${BL.map(x=>{const b=B(x.k),o=open(x.k);if(!o)return `<div class="bd lk"><i>🔒</i><b>${x.n}</b><span class="d">Se débloque à l’usine ${x.p+1} (${T[x.p][0]}).</span></div>`;
   return `<div class="bd"><i>${x.ic}</i><b>${x.n}<small>niv. ${b.lv||1}</small></b><span class="d">${x.d}</span>${x.prod?`<div class="pr" data-pg="${x.k}"><u style="width:${(b.pg||0)/x.prod.cap*100}%"></u><s></s></div>`:""}
   <div class="ct"><div class="em"><button data-m="${x.k}">−</button><span>👷 ${b.e||0}</span><button data-p="${x.k}" ${used()>=e.emp?"disabled":""}>+</button></div>${x.prod?`<button class="bt b2 col" data-col="${x.k}">Récolter</button>`:""}${x.k=="ou"?`<button class="bt b2" data-tools="1">Voir</button>`:""}${x.k=="rl"?`<button class="bt b2" data-rels="1">Voir</button>`:""}<button class="bt up" data-up="${x.k}" data-cost="${upC(b)}">⬆ <em class="mc"></em>${f(upC(b))}</button></div></div>`}).join("")}
@@ -6292,6 +6306,7 @@ R.addEventListener("click",ev=>{const t=ev.target.closest("button");if(!t)return
  if(t.dataset.m){const b=B(t.dataset.m);if(!b.e)return;b.e--;rb();render();return}
  if(t.dataset.up){const b=B(t.dataset.up),c=upC(b);if(S.c<c)return;S.c-=c;b.lv=(b.lv||1)+1;fx("Niveau "+b.lv,t);rb();render();return}
  if(t.dataset.col){collect(BL.find(x=>x.k==t.dataset.col),t);return}
+ if(t.dataset.cs){const i=+t.dataset.cs,b=B("b"+i),n=Math.floor(b.pg||0);if(n<1)return;b.pg-=n;let v=siteVal(i,b)*n;v=Math.min(v,goal()*.25);gain(v);fx("+"+f(v),t);try{SFX.chime&&SFX.chime()}catch(_){}render();return}
  if(t.dataset.tools){R.hidden=true;setTimeout(()=>window.openTools&&openTools(),50);return}if(t.dataset.rels){R.hidden=true;setTimeout(()=>document.querySelector('#dock [data-d="rel"]')?.click(),50);return}
  if(t.dataset.pol){e.pol=e.pol==t.dataset.pol?"":t.dataset.pol;rb();render();return}});
 window.openEnt=()=>{if((S.p||0)<1){try{toast("🔒 L’entreprise se fonde à l’usine 2")}catch(_){}return}if(!E().name){askCompany(()=>openEnt());return}tick();R.hidden=false;render()};
@@ -6431,17 +6446,16 @@ setInterval(()=>{const t=document.querySelector("#tutO .tic");if(t&&t.textConten
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest('#nm [data-k="eg"]');if(!b)return;if((S.p||0)>=19)return;e.stopImmediatePropagation();e.preventDefault();
  document.getElementById("gd")?.remove();const d=document.createElement("div");d.id="gd";d.innerHTML=`<div class="gc"><small>BIENTÔT</small><h3>🌌 L’Au-delà</h3><p>Quand tes 20 usines seront terminées, la Forge céleste ouvrira l’Au-delà : des usines cosmiques extrêmement dures, des expéditions et des reliques étoilées. C’est la fin du jeu… pour les meilleurs forgerons.</p><div class="row"><button class="go">Compris</button></div></div>`;document.body.append(d);d.querySelector(".go").onclick=()=>d.remove()},true);
 })();</script><style>
-#dock [data-d="tl"]{display:none!important}
 #hubsw{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 8px);translate:-50% 0;z-index:200;display:flex;gap:4px;padding:4px;border-radius:16px;background:color-mix(in srgb,var(--t4,#0b0f26) 92%,#0000);box-shadow:0 0 0 2px color-mix(in srgb,var(--t1,#ffd84a) 45%,#0000),0 6px 16px #0008;font-family:Nunito,system-ui,sans-serif}
 #hubsw[hidden]{display:none}
 #hubsw button{border:0;border-radius:12px;padding:8px 14px;background:transparent;color:#dfe5ff;font:900 .82rem Nunito,system-ui,sans-serif;white-space:nowrap}
 #hubsw button.on{background:linear-gradient(var(--t1,#ffd84a),color-mix(in srgb,var(--t1,#ffd84a) 60%,#000));color:#1a1206;box-shadow:0 3px 0 #0008}
 #hubsw button:disabled{opacity:.45}
-body.hubA #story,body.hubA #ent{padding-top:calc(env(safe-area-inset-top,0px) + 58px)!important}
-body.hubC #tlp{padding-top:calc(env(safe-area-inset-top,0px) + 52px)!important}
-body.hubC #relpg{padding-top:46px!important}
+
+
+
 </style>
-<div id="hubsw" hidden></div>
+<div id="hubsw" hidden style="display:none!important"></div>
 <script>(()=>{const H=document.getElementById("hubsw");
 const vis=sel=>{const e=document.querySelector(sel);return e&&e.isConnected&&!e.hidden&&getComputedStyle(e).display!="none"&&(e.offsetParent!==null||getComputedStyle(e).position=="fixed")};
 const closeAll=()=>{const st=document.getElementById("story");if(st&&vis("#story")){const x=st.querySelector(".x,.sx,[aria-label=Fermer],button.cl");x?x.click():st.remove()}const en=document.getElementById("ent");if(en)en.hidden=true;document.getElementById("tlp")?.remove();if(vis("#relpg")){try{view="";panel();draw()}catch(_){}}};
@@ -6458,7 +6472,7 @@ const upd=()=>{let m="";if(vis("#ent")||vis("#story"))m="A";else if(vis("#tlp")|
 setInterval(upd,250);
 H.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||b.disabled||b.classList.contains("on"))return;try{window.SFX&&SFX.tap()}catch(_){}const h=b.dataset.h;if(h=="s")goStory();else if(h=="e")goEnt();else if(h=="r")goRel();else if(h=="t")goTl();mode=""});
 /* dock : Reliques devient Collection */
-const lab=()=>{const b=document.querySelector('#dock [data-d="rel"]');if(!b)return;for(const n of b.querySelectorAll("*"))if(!n.children.length&&/^Reliques$/.test(n.textContent.trim()))n.textContent="Collection";for(const n of b.childNodes)if(n.nodeType==3&&/Reliques/.test(n.nodeValue))n.nodeValue=n.nodeValue.replace("Reliques","Collection")};setInterval(lab,1500);lab();
+const lab=()=>{return;const b=document.querySelector('#dock [data-d="rel"]');if(!b)return;for(const n of b.querySelectorAll("*"))if(!n.children.length&&/^Reliques$/.test(n.textContent.trim()))n.textContent="Collection";for(const n of b.childNodes)if(n.nodeType==3&&/Reliques/.test(n.nodeValue))n.nodeValue=n.nodeValue.replace("Reliques","Collection")};setInterval(lab,1500);lab();
 })();</script><style>
 #relpg>*{order:5}
 #relpg .relq{order:1}#relpg .relb{order:2}#relpg .relc{order:3}#relpg .relf{order:4}
@@ -6494,5 +6508,19 @@ let lc=-1;setInterval(()=>{const c=document.querySelector("#top span");if(!c)ret
 #shop .card small{color:color-mix(in srgb,var(--t1) 45%,#fff)!important}
 #qty,#smartb,#autob{background:linear-gradient(color-mix(in srgb,var(--t2) 80%,#fff 5%),var(--t3))!important;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--t1) 35%,#0000),0 3px 0 #0008!important;color:#fff!important}
 #nm .tl:not(.lk){background:linear-gradient(160deg,color-mix(in srgb,var(--c) 35%,var(--t2)),var(--t3))!important}
-</style></body>
+</style><style>
+#dock{gap:4px!important;flex-wrap:nowrap!important;grid-template-columns:repeat(6,minmax(0,1fr))!important;grid-auto-flow:column!important}
+#dock button{flex:1 1 0!important;min-width:0!important}
+#dock button .di{width:28px!important;height:28px!important}
+#dock .adv .di{width:34px!important;height:34px!important}
+#dock button{font-size:.6rem!important;letter-spacing:0!important}
+#dock .adv{transform:none!important}
+</style><script>(()=>{
+const ICO='<svg class="di" viewBox="0 0 48 48"><path d="M8 42V18l10-6v8l10-6v8l12-7v27z" fill="#ffd84a" stroke="#1d1a26" stroke-width="3" stroke-linejoin="round"/><path d="M14 26h4M14 33h4M24 28h4M24 35h4M33 26h3M33 33h3" stroke="#1d1a26" stroke-width="3" stroke-linecap="round"/><path d="M4 42h40" stroke="#1d1a26" stroke-width="3" stroke-linecap="round"/></svg>';
+const setup=()=>{const d=document.getElementById("dock");if(!d||!d.querySelector('[data-d="adv"]'))return setTimeout(setup,500);
+ let e=d.querySelector('[data-d="ent"]');if(!e){e=document.createElement("button");e.dataset.d="ent";e.innerHTML=ICO+"Entreprise";d.prepend(e)}
+ const ord=["ent","adv","up","rel","tl","gm"];ord.forEach(k=>{const b=d.querySelector(`[data-d="${k}"]`);if(b)d.append(b)})};
+setup();setInterval(()=>{const d=document.getElementById("dock");if(!d)return;const ks=[...d.children].map(b=>b.dataset.d).join();if(ks!=="ent,adv,up,rel,tl,gm")setup();const e=d.querySelector('[data-d="ent"]');if(e){const lk=(S.p||0)<1;e.classList.toggle("flk",lk);if(lk){e.dataset.lk="Usine 2";e.dataset.lp=1;e.dataset.lw="L’entreprise"}}},1000);
+document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.closest('#dock [data-d="ent"]');if(!b||b.classList.contains("flk"))return;ev.stopImmediatePropagation();ev.preventDefault();try{window.SFX&&SFX.tap()}catch(_){}openEnt()},true);
+})();</script></body>
 </html>
