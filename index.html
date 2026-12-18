@@ -2174,7 +2174,7 @@ const STORY=[
 {t:"Le grenier d’Émile",bg:"attic",m:["k",300,"Frappe 300 pièces à la main"],
 p:[{bg:"night",cap:"Ferbourg. La ville où toutes les usines ont fermé.",c:[{w:N,x:200,f:"sad",p:"idle"}],say:[[0,"Licencié… encore. Qu’est-ce que je vais faire ?"]]},
 {bg:"attic",cap:"Dans le grenier de son grand-père Émile, ancien forgeron de pièces…",c:[{w:N,x:110,f:"shock",p:"shock"}],pr:[["press",290,270]],say:[[0,"La vieille presse de grand-père ! Elle marche encore ?"]]},
-{bg:"attic",c:[{w:N,x:140,f:"neutral",p:"hold",hold:PR.letter(0,0)}],pr:[["photo",320,190]],say:[[0,"Une lettre… scellée d’une couronne. « Une pièce à la fois, le monde change. — NLK »"]]}],
+{bg:"attic",c:[{w:N,x:140,f:"neutral",p:"hold",hold:PR.letter(0,0)}],pr:[["photo",320,190]],say:[[0,"Une lettre… scellée d’une couronne. « Une pièce à la fois, le monde change. — La Couronne »"]]}],
 o:{bg:"attic",fx:"lines",c:[{w:N,x:150,f:"grin",p:"cheer"}],pr:[["bigcoin",300,140]],say:[[0,"Ma première vraie pièce ! Grand-père, je vais faire revivre ta forge !"]],sfx:["CLING!",320,250,"#2f5fa8"]}},
 {t:"L’atelier de pierre",bg:"workshop",m:["nb",20,"Achète 20 améliorations"],
 p:[{bg:"workshop",cap:"Élias construit son premier atelier avec les pierres d’un vieux mur.",c:[{w:N,x:150,f:"det",p:"fist"}],pr:[["press",310,250]],say:[[0,"Pas grand-chose… mais c’est MON atelier."]]},
@@ -2190,7 +2190,7 @@ o:{bg:"factory",fx:"lines",c:[{w:LI,x:110,f:"grin",p:"cheer"},{w:N,x:290,f:"grin
 p:[{bg:"port",cap:"Les affaires grandissent : place au port.",c:[{w:N,x:120,f:"happy",p:"point"},{w:LI,x:250,f:"happy",p:"idle",flip:1}],say:[[0,"D’ici, nos pièces partiront dans tout le pays !"]]},
 {bg:"port",c:[{w:KR,x:300,f:"angry",p:"cross",flip:1},{w:N,x:110,f:"neutral",p:"idle"}],say:[[0,"Bonjour… vous êtes ?"],[1,"Baron. Krall Industrie. Cette ville m’appartient."]]},
 {bg:"port",c:[{w:KR,x:280,f:"angry",p:"point",flip:1},{w:N,x:120,f:"det",p:"fist"}],say:[[0,"Personne n’est propriétaire de la monnaie, Baron."],[1,"Tu le regretteras, petit forgeron."]]}],
-o:{bg:"port",c:[{w:N,x:160,f:"det",p:"hold",hold:PR.letter(0,0)},{w:LI,x:300,f:"shock",p:"idle",flip:1}],say:[[0,"Encore une lettre NLK… « Ne crains pas le Baron. »"]]}},
+o:{bg:"port",c:[{w:N,x:160,f:"det",p:"hold",hold:PR.letter(0,0)},{w:LI,x:300,f:"shock",p:"idle",flip:1}],say:[[0,"Encore une lettre à la couronne… « Ne crains pas le Baron. »"]]}},
 {t:"Les Forges de Ferbourg",bg:"factory",m:["k",1500,"Frappe 1 500 pièces à la main"],
 p:[{bg:"street",cap:"L’usine où Élias travaillait autrefois… à vendre.",c:[{w:N,x:200,f:"sad",p:"think"}],say:[[0,"C’est ici qu’on m’a mis à la porte."]]},
 {bg:"factory",c:[{w:N,x:130,f:"det",p:"point"},{w:"worker",x:300,f:"shock",p:"shock",flip:1}],say:[[0,"Je rachète l’usine. Et je vous réembauche tous !"],[1,"C’est vrai ?!"]]},
@@ -2199,7 +2199,7 @@ o:{bg:"factory",c:[{w:N,x:200,f:"happy",p:"wave"}],pr:[["press",80,270],["press"
 {t:"La Banque de fer",bg:"office",m:["cr",40,"Réussis 40 coups critiques (Coup précis, onglet Boosts)"],
 p:[{bg:"office",cap:"La Grande Banque veut des pièces de fer, solides et sûres.",c:[{w:"banker",x:290,f:"happy",p:"give",flip:1,hold:""},{w:N,x:110,f:"happy",p:"idle"}],pr:[["contract",200,210]],say:[[0,"Un contrat avec la Banque ?!"],[1,"Signez ici, jeune homme."]]},
 {bg:"night",cap:"Le soir même…",c:[{w:KR,x:130,f:"det",p:"give"},{w:"banker",x:290,f:"shock",p:"idle",flip:1}],pr:[["sack",210,280]],say:[[0,"Annulez ce contrat… et ce sac est à vous."]]},
-{bg:"office",c:[{w:N,x:150,f:"det",p:"hold",hold:PR.letter(0,0)}],say:[[0,"« Le banquier est acheté. Prouve que tes pièces sont parfaites. — NLK »"]]}],
+{bg:"office",c:[{w:N,x:150,f:"det",p:"hold",hold:PR.letter(0,0)}],say:[[0,"« Le banquier est acheté. Prouve que tes pièces sont parfaites. — La Couronne »"]]}],
 o:{bg:"office",c:[{w:"banker",x:290,f:"shock",p:"shock",flip:1},{w:N,x:110,f:"det",p:"give"}],pr:[["bigcoin",200,150]],say:[[1,"Une pièce… parfaite. Le contrat est à vous !"]],sfx:["TING!",320,250,"#2f5fa8"]}},
 {t:"L’Hôtel de la Monnaie d’argent",bg:"city",m:["gk",2,"Réussis 2 frappes d’or (toutes les 100 touches)"],
 p:[{bg:"city",cap:"L’âge d’or. Les pièces d’Élias sont partout.",c:[{w:N,x:120,f:"grin",p:"cheer"},{w:LI,x:280,f:"grin",p:"wave",flip:1}],say:[[1,"On a ouvert notre Hôtel de la Monnaie !"]]},
@@ -2219,7 +2219,7 @@ o:{bg:"mountain",c:[{w:N,x:200,f:"happy",p:"wave"}],say:[[0,"Le pays entier util
 {t:"Les mines du désert rouge",bg:"desert",m:["ct",1,"Réussis 1 contrat express (ils apparaissent en haut de l’écran)"],
 p:[{bg:"desert",cap:"Au-delà des dunes, une légende parle de mines d’améthyste.",c:[{w:N,x:120,f:"sad",p:"think"},{w:LI,x:280,f:"neutral",p:"idle",flip:1}],say:[[0,"De l’eau… on aurait dû prendre plus d’eau."]]},
 {bg:"mine",c:[{w:N,x:150,f:"shock",p:"shock"}],say:[[0,"Des améthystes ! Toute la grotte en est remplie !"]],sfx:["WOW",310,130]},
-{bg:"mine",c:[{w:N,x:130,f:"det",p:"hold",hold:PR.mask(0,0)}],say:[[0,"Un masque gravé « NLK »… quelqu’un est passé ici avant nous."]]}],
+{bg:"mine",c:[{w:N,x:130,f:"det",p:"hold",hold:PR.mask(0,0)}],say:[[0,"Un masque gravé d’une couronne… quelqu’un est passé ici avant nous."]]}],
 o:{bg:"desert",c:[{w:N,x:130,f:"happy",p:"wave"},{w:LI,x:290,f:"happy",p:"point",flip:1}],say:[[1,"Ouvrons une usine ici même !"]]}},
 {t:"La forêt d’opale",bg:"jungle",m:["b",8,"Attrape 8 pièces roses"],
 p:[{bg:"jungle",cap:"Une opale géante, gardée par la forêt.",c:[{w:N,x:120,f:"shock",p:"point"}],say:[[0,"Regarde ce temple !"]]},
@@ -2235,10 +2235,10 @@ o:{bg:"palace",c:[{w:"queen",x:290,f:"happy",p:"give",flip:1},{w:N,x:110,f:"grin
 p:[{bg:"sea",cap:"Sous la mer, une veine de saphir.",c:[{w:N,x:140,f:"shock",p:"shock"}],say:[[0,"On respire bien dans ces casques de Lina !"]]},
 {bg:"sea",c:[{w:LI,x:130,f:"det",p:"point"},{w:N,x:290,f:"happy",p:"idle",flip:1}],say:[[0,"Une usine sous-marine. Personne n’a jamais fait ça."]]},
 {bg:"sea",fx:"lines",c:[{w:N,x:200,f:"grin",p:"cheer"}],say:[[0,"Ça marche !"]],sfx:["BLOUP!",320,130,"#2f6bff"]}],
-o:{bg:"sea",c:[{w:N,x:200,f:"det",p:"hold",hold:PR.letter(0,0)}],say:[[0,"« Monte au monastère rouge. Je t’y attends. — NLK »"]]}},
+o:{bg:"sea",c:[{w:N,x:200,f:"det",p:"hold",hold:PR.letter(0,0)}],say:[[0,"« Monte au monastère rouge. Je t’y attends. — La Couronne »"]]}},
 {t:"Le monastère rouge",bg:"mountain",m:["gk",5,"Réussis 5 frappes d’or"],
 p:[{bg:"mountain",cap:"Au sommet du monde, le monastère de rubis.",c:[{w:"monk",x:280,f:"happy",p:"idle",flip:1},{w:N,x:110,f:"neutral",p:"idle"}],say:[[1,"On t’attendait, forgeron."]]},
-{bg:"mountain",c:[{w:MQ,x:280,f:"neutral",p:"point",flip:1},{w:N,x:110,f:"shock",p:"shock"}],say:[[0,"C’est… VOUS ! NLK !"],[1,"Il existe une Forge céleste. Seul un vrai forgeron peut l’atteindre."]]},
+{bg:"mountain",c:[{w:MQ,x:280,f:"neutral",p:"point",flip:1},{w:N,x:110,f:"shock",p:"shock"}],say:[[0,"C’est… VOUS ! La Couronne !"],[1,"Il existe une Forge céleste. Seul un vrai forgeron peut l’atteindre."]]},
 {bg:"night",c:[{w:MQ,x:200,f:"neutral",p:"wave"}],say:[[0,"Continue de monter, Élias. Usine après usine."]]}],
 o:{bg:"mountain",c:[{w:N,x:200,f:"det",p:"fist"}],say:[[0,"La Forge céleste… j’irai jusqu’au bout."]]}},
 {t:"La cité de diamant",bg:"night",m:["nb",200,"Achète 200 améliorations"],
@@ -2257,8 +2257,8 @@ p:[{bg:"mine",cap:"Le mithril : un métal que personne n’a jamais frappé.",c:
 {bg:"mine",fx:"lines",c:[{w:N,x:200,f:"det",p:"fist"}],say:[[0,"Maintenant !"]],sfx:["TINNG!",310,120,"#8fe3ff"]}],
 o:{bg:"mine",c:[{w:N,x:200,f:"grin",p:"hold",hold:PR.bigcoin(0,0,"#8fe3ff")}],say:[[0,"La frappe parfaite !"]]}},
 {t:"La cité engloutie",bg:"ruins",m:["b",15,"Attrape 15 pièces roses"],
-p:[{bg:"ruins",cap:"Les ruines d’une civilisation qui frappait l’orichalque.",c:[{w:LI,x:130,f:"shock",p:"point"},{w:N,x:290,f:"shock",p:"idle",flip:1}],say:[[0,"Regarde les fresques : des masques NLK !"]]},
-{bg:"ruins",c:[{w:N,x:200,f:"think",p:"think"}],say:[[0,"La Guilde NLK protège la monnaie depuis des siècles…"]]},
+p:[{bg:"ruins",cap:"Les ruines d’une civilisation qui frappait l’orichalque.",c:[{w:LI,x:130,f:"shock",p:"point"},{w:N,x:290,f:"shock",p:"idle",flip:1}],say:[[0,"Regarde les fresques : des masques à la couronne !"]]},
+{bg:"ruins",c:[{w:N,x:200,f:"think",p:"think"}],say:[[0,"La Guilde de la Couronne protège la monnaie depuis des siècles…"]]},
 {bg:"ruins",c:[{w:N,x:150,f:"det",p:"hold",hold:PR.photo(0,0)}],say:[[0,"Grand-père était… un membre de la Guilde ?"]]}],
 o:{bg:"ruins",c:[{w:N,x:130,f:"det",p:"fist"},{w:LI,x:290,f:"happy",p:"wave",flip:1}],say:[[1,"Il ne reste que deux usines, Élias."]]}},
 {t:"L’épreuve d’adamantium",bg:"mountain",m:["ct",3,"Réussis 3 contrats express (ils apparaissent en haut de l’écran)"],
@@ -2270,12 +2270,12 @@ o:{bg:"factory",fx:"lines",c:[{w:KR,x:110,f:"grin",p:"fist"},{w:N,x:290,f:"grin"
 p:[{bg:"sky",cap:"Au-delà des nuages : la Forge céleste.",c:[{w:N,x:120,f:"shock",p:"shock"},{w:LI,x:280,f:"shock",p:"idle",flip:1}],say:[[0,"Elle existe vraiment…"]]},
 {bg:"sky",c:[{w:MQ,x:280,f:"neutral",p:"idle",flip:1},{w:N,x:110,f:"det",p:"idle"}],say:[[1,"Frappe la pièce d’éther, Élias. La dernière."]]},
 {bg:"sky",fx:"lines",c:[{w:N,x:200,f:"det",p:"fist"}],pr:[["bigcoin",320,150]],say:[[0,"Une pièce à la fois…"]],sfx:["CLIIING",100,120,"#f4f0ff"]}],
-o:{bg:"sky",c:[{w:MQ,x:200,f:"neutral",p:"give"}],say:[[0,"Le masque est à toi. La Guilde NLK a un nouveau gardien."]]},
+o:{bg:"sky",c:[{w:MQ,x:200,f:"neutral",p:"give"}],say:[[0,"Le masque est à toi. La Guilde de la Couronne a un nouveau gardien."]]},
 fin:{bg:"sky",fx:"lines",c:[{w:MQ,x:200,f:"neutral",p:"cheer"}],cap:"Élias devint le gardien du masque. Et la forge ne s’arrêta jamais. FIN… pour l’instant.",say:[[0,"Une pièce à la fois, le monde change."]]}}
 ];
 const E="nolan",Z=(w,x,f,p,o)=>Object.assign({w,x,f,p:p||"idle",z:1},o||{});
 const XTRA={
-0:[[1,{bg:"night",fx:"focus",cap:"Ses économies : trois pièces.",c:[Z(E,200,"sad","hold",{hold:PR.coins(0,0,"#3a3a40")})],say:[[0,"Avec ça, je tiens une semaine. Peut-être deux."]]}],[4,{bg:"attic",c:[Z(E,140,"det","think")],say:[[0,"NLK… Qui peut bien signer comme ça ?","think"]]}]],
+0:[[1,{bg:"night",fx:"focus",cap:"Ses économies : trois pièces.",c:[Z(E,200,"sad","hold",{hold:PR.coins(0,0,"#3a3a40")})],say:[[0,"Avec ça, je tiens une semaine. Peut-être deux."]]}],[4,{bg:"attic",c:[Z(E,140,"det","think")],say:[[0,"La Couronne… Qui peut bien signer comme ça ?","think"]]}]],
 1:[[1,{bg:"workshop",cap:"Toute la nuit, Élias frappe.",c:[{w:E,x:130,f:"det",p:"fist"}],pr:[["press",300,270]],say:[[0,"Encore une… et encore une !"]],sfx:["TAC TAC",310,110]}],[4,{bg:"street",c:[{w:"villager",x:120,f:"grin",p:"give"},{w:E,x:290,f:"shock",p:"shock",flip:1}],say:[[0,"Finalement, j’en prends dix !"],[1,"DIX ?!"]]}]],
 2:[[2,{bg:"factory",fx:"focus",c:[Z(LI,200,"det","point")],say:[[0,"Les gens frappent trop fort. La précision, c’est tout."]]}],[4,{bg:"factory",c:[{w:LI,x:130,f:"happy",p:"give"},{w:E,x:280,f:"happy",p:"give",flip:1}],say:[[0,"Associés ?"],[1,"Associés."]]}]],
 3:[[1,{bg:"port",cap:"Les premières caisses partent par bateau.",c:[{w:"worker",x:100,f:"happy",p:"hold",hold:PR.sack(0,20)},{w:"worker",x:300,f:"grin",p:"wave",flip:1}],say:[[1,"Direction la capitale !"]]}],[4,{bg:"night",fx:"focus",c:[Z(E,200,"angry","think")],say:[[0,"Krall… je ne me laisserai pas faire."]]}]],
@@ -2549,7 +2549,7 @@ const S2=[
 P("night",[c1(N,200,"sad","idle")],[[0,"Licencié. Encore. Dix ans aux Forges de Ferbourg… et on me met dehors comme un vieux boulon."]],{cap:"Ferbourg. Autrefois la ville des forgerons. Aujourd’hui, toutes les cheminées sont froides."}),
 P("night",[c1(N,140,"sad","think"),c1(V,300,"sad","idle",{flip:1})],[[1,"Toi aussi, Élias ? Plus une seule usine ne tourne en ville."],[0,"Il paraît que Krall Industrie rachète tout. Et ferme tout."],[1,"Les pièces viennent d’ailleurs maintenant. Plus personne ne frappe ici."]]),
 P("attic",[c1(N,110,"shock","shock")],[[0,"Le grenier de grand-père Émile… Je n’étais pas monté ici depuis l’enterrement."],[0,"Attends… sa vieille presse à pièces ! Elle est encore là !"]],{cap:"Le soir même, chez lui.",pr:[["press",290,270]]}),
-P("attic",[c1(N,140,"neutral","hold",{hold:L()})],[[0,"Une lettre cachée sous la presse. Scellée d’une couronne et de trois lettres : N, L, K."],[0,"« Une pièce à la fois, le monde change. » Qu’est-ce que ça veut dire, grand-père ?"]],{pr:[["photo",320,190]]}),
+P("attic",[c1(N,140,"neutral","hold",{hold:L()})],[[0,"Une lettre cachée sous la presse. Scellée d’une couronne d’or, sans aucun nom."],[0,"« Une pièce à la fois, le monde change. » Qu’est-ce que ça veut dire, grand-père ?"]],{pr:[["photo",320,190]]}),
 P("attic",[c1(N,150,"det","fist")],[[0,"Bon. La presse a l’air solide. Je n’ai pas d’outil… alors je frapperai à la main."],[0,"Une frappe. Puis une autre. Comme tu me l’as appris quand j’étais petit."]],{fx:"focus"}),
 P("attic",[c1(N,130,"det","fist")],[[0,"Toute la nuit s’il le faut… Allez, frappe !"]],{act:1})],
 o:P("attic",[c1(N,150,"grin","cheer")],[[0,"Ma première vraie pièce, en bois ! Grand-père… je vais faire revivre ta forge !"]],{fx:"lines",pr:[["bigcoin",300,140]],sfx:["CLING !",320,250,"#2f5fa8"]})},
@@ -2572,10 +2572,10 @@ P("port",[c1(N,120,"happy","point"),c1(LI,260,"happy","idle",{flip:1})],[[0,"D�
 P("port",[c1(N,110,"neutral","idle"),c1(KR,300,"angry","cross",{flip:1})],[[0,"Bonjour… Vous cherchez quelqu’un ?"],[1,"Baron. Krall Industrie. Toutes les pièces de ce pays sortent de MES presses."],[0,"Plus maintenant, on dirait."]]),
 P("port",[c1(N,120,"det","fist"),c1(KR,280,"angry","point",{flip:1})],[[1,"Ferme ta petite forge, garçon. Ou je la fermerai pour toi."],[0,"Personne n’est propriétaire de la monnaie, Baron."],[1,"Tu le regretteras. Les Krall n’oublient jamais."]]),
 P("port",[c1(LI,130,"sad","think"),c1(N,280,"neutral","idle",{flip:1})],[[0,"Élias… Krall a racheté mon labo, puis il l’a fermé. Il fait ça partout."],[1,"Alors on fera l’inverse. On ouvrira partout."]],{cap:"Le soir, sur les quais."})],
-o:P("port",[c1(N,160,"det","hold",{hold:L()}),c1(LI,300,"shock","idle",{flip:1})],[[0,"Encore une lettre NLK, glissée sous notre porte… « Ne crains pas le Baron. Les vieilles reliques te guideront. »"],[1,"Des reliques ? Quelqu’un nous surveille…"]])},
+o:P("port",[c1(N,160,"det","hold",{hold:L()}),c1(LI,300,"shock","idle",{flip:1})],[[0,"Encore une lettre à la couronne, glissée sous notre porte… « Ne crains pas le Baron. Les vieilles reliques te guideront. »"],[1,"Des reliques ? Quelqu’un nous surveille…"]])},
 {p:[
 P("street",[c1(N,200,"sad","think")],[[0,"Les Forges de Ferbourg. C’est ici qu’on m’a mis à la porte."],[0,"Et maintenant… elles sont à vendre."]],{cap:"Devant l’usine où Élias travaillait autrefois."}),
-P("attic",[c1(N,120,"shock","hold",{hold:PR.mask(0,0)}),c1(LI,290,"shock","shock",{flip:1})],[[0,"Dans les cartons de grand-père : des objets marqués NLK. Des dizaines !"],[1,"Ce sont des reliques ! Regarde, elles vont par paires."],[0,"Si on retrouve les paires, elles se réveillent… La Forge des reliques, c’est comme ça qu’il l’appelait."]],{cap:"Dans le grenier, une caisse oubliée."}),
+P("attic",[c1(N,120,"shock","hold",{hold:PR.mask(0,0)}),c1(LI,290,"shock","shock",{flip:1})],[[0,"Dans les cartons de grand-père : des objets marqués d’une couronne. Des dizaines !"],[1,"Ce sont des reliques ! Regarde, elles vont par paires."],[0,"Si on retrouve les paires, elles se réveillent… La Forge des reliques, c’est comme ça qu’il l’appelait."]],{cap:"Dans le grenier, une caisse oubliée."}),
 P("factory",[c1(N,130,"det","point"),c1(W,300,"shock","shock",{flip:1})],[[0,"J’ai racheté l’usine. Et je vous réembauche. Tous."],[1,"C’est… c’est vrai ?! Même le vieux Marcel ?"],[0,"Même Marcel. Personne ne reste dehors."]]),
 P("factory",[c1(W,90,"grin","cheer"),c1(N,200,"grin","cheer"),c1(W,310,"grin","cheer",{flip:1})],[[0,"Les Forges de Ferbourg sont de retour !"],[2,"Vive le patron !"]],{fx:"lines"}),
 P("night",[c1(G,200,"angry","cross",{s:1.15})],[[0,"Alors c’est lui, le petit forgeron dont mon fils se plaint ?"],[0,"Qu’il vienne grimper ma Tour. Étage par étage. On verra s’il tient debout face à un Krall."]],{cap:"Pendant ce temps, au sommet de la Tour de Krall…",fx:"focus"})],
@@ -2584,7 +2584,7 @@ o:P("factory",[c1(N,200,"happy","wave")],[[0,"Toute la ville refrappe enfin ! Et
 P("office",[c1(N,110,"happy","idle"),c1(B,290,"happy","give",{flip:1})],[[1,"La Grande Banque veut des pièces de fer. Solides, sûres, impossibles à copier."],[0,"Un contrat avec la Banque ?! Vous êtes sérieux ?"],[1,"Signez ici, jeune homme."]],{cap:"Le siège de la Grande Banque.",pr:[["contract",200,210]]}),
 P("night",[c1(KR,120,"det","give"),c1(B,290,"shock","idle",{flip:1})],[[0,"Annulez ce contrat… et ce sac est à vous."],[1,"Baron… c’est très… généreux."]],{cap:"Le soir même, dans une ruelle…",pr:[["sack",210,280]]}),
 P("office",[c1(B,280,"neutral","cross",{flip:1}),c1(N,110,"shock","shock")],[[0,"Désolé, Élias. Vos pièces ne passent pas le contrôle. Contrat annulé."],[1,"Pardon ?! Elles sont parfaites !"]]),
-P("workshop",[c1(N,130,"det","hold",{hold:L()}),c1(LI,290,"det","idle",{flip:1})],[[0,"« Le banquier est acheté. Prouve que tes pièces sont parfaites. — NLK »"],[1,"Alors frappe-les parfaitement. Chaque coup précis compte."]])],
+P("workshop",[c1(N,130,"det","hold",{hold:L()}),c1(LI,290,"det","idle",{flip:1})],[[0,"« Le banquier est acheté. Prouve que tes pièces sont parfaites. — La Couronne »"],[1,"Alors frappe-les parfaitement. Chaque coup précis compte."]])],
 o:P("office",[c1(B,290,"shock","shock",{flip:1}),c1(N,110,"det","give")],[[0,"Une pièce parfaite. Testez-la devant tout le conseil."],[1,"…Aucun défaut. Le contrat est à vous. Et Krall peut garder son sac."]],{pr:[["bigcoin",200,150]],sfx:["TING !",320,250,"#2f5fa8"]})},
 {p:[
 P("city",[c1(N,120,"grin","cheer"),c1(LI,280,"grin","wave",{flip:1})],[[1,"Notre propre Hôtel de la Monnaie ! Tu te rends compte ?"],[0,"Grand-père aurait pleuré de joie."]],{cap:"L’âge d’argent. Les pièces d’Élias sont partout."}),
@@ -2605,7 +2605,7 @@ o:P("mountain",[c1(N,150,"happy","wave"),c1(LI,300,"grin","cheer",{flip:1})],[[0
 {p:[
 P("desert",[c1(N,120,"sad","idle"),c1(LI,290,"neutral","think",{flip:1})],[[0,"De l’eau… on aurait dû prendre plus d’eau."],[1,"La légende parle de mines d’améthyste derrière cette dune. On y est presque."]],{cap:"Au-delà des dunes rouges."}),
 P("mine",[c1(N,130,"shock","shock"),c1(LI,280,"grin","cheer",{flip:1})],[[0,"Des améthystes ! Toute la grotte en est remplie !"],[1,"Il y en a assez pour mille ans de pièces !"]]),
-P("mine",[c1(N,150,"shock","hold",{hold:PR.mask(0,0)})],[[0,"Un masque gravé « NLK »… quelqu’un est passé ici bien avant nous."],[0,"Grand-père… tu étais venu jusqu’ici ?"]],{fx:"focus"})],
+P("mine",[c1(N,150,"shock","hold",{hold:PR.mask(0,0)})],[[0,"Un masque gravé d’une couronne… quelqu’un est passé ici bien avant nous."],[0,"Grand-père… tu étais venu jusqu’ici ?"]],{fx:"focus"})],
 o:P("desert",[c1(LI,130,"grin","point"),c1(N,290,"det","idle",{flip:1})],[[0,"On ouvre une usine ici même ! Au milieu du désert !"],[1,"Une usine d’améthyste. Grand-père aurait adoré."]])},
 {p:[
 P("jungle",[c1(N,120,"shock","point"),c1(LI,280,"happy","idle",{flip:1})],[[0,"Regarde ce temple ! Couvert de lianes !"],[1,"L’opale géante doit être à l’intérieur."]],{cap:"Une opale géante, gardée par la forêt."}),
@@ -2621,10 +2621,10 @@ o:P("palace",[c1(Q,280,"happy","give",{flip:1}),c1(N,120,"grin","cheer")],[[0,"S
 P("sea",[c1(N,120,"grin","idle"),c1(LI,280,"happy","point",{flip:1})],[[0,"On respire bien dans tes casques, Lina !"],[1,"Évidemment. La veine de saphir est juste là, sous le corail."]],{cap:"Sous la mer, une veine de saphir."}),
 P("sea",[c1(LI,130,"det","hold",{hold:PR.gear(0,0,14,"#2f6bff")}),c1(N,290,"shock","shock",{flip:1})],[[0,"Une usine sous-marine. Personne n’a jamais fait ça."],[1,"Et si l’eau entre ?"],[0,"Alors on nagera vite."]]),
 P("sea",[c1(N,200,"grin","cheer")],[[0,"Ça marche !"]],{fx:"lines",sfx:["BLOUP !",200,110,"#2f6bff"]})],
-o:P("sea",[c1(N,160,"shock","hold",{hold:L()})],[[0,"Une lettre dans une bouteille, scellée NLK. « Monte au monastère rouge. Je t’y attends. »"]])},
+o:P("sea",[c1(N,160,"shock","hold",{hold:L()})],[[0,"Une lettre dans une bouteille, scellée d’une couronne. « Monte au monastère rouge. Je t’y attends. »"]])},
 {p:[
 P("mountain",[c1(N,120,"neutral","idle"),c1(MK,290,"neutral","idle",{flip:1})],[[1,"On t’attendait, forgeron."],[0,"Vous… m’attendiez ?"],[1,"Depuis que ton grand-père est passé ici, il y a cinquante ans."]],{cap:"Au sommet du monde, le monastère de rubis."}),
-P("mountain",[c1(N,120,"shock","shock"),c1(MQ,290,"neutral","idle",{flip:1})],[[0,"C’est… VOUS ! Le Masque ! NLK !"],[1,"Il existe une Forge céleste. Seul un vrai forgeron peut l’atteindre."],[1,"Émile en était presque digne. Toi, tu peux l’être."]]),
+P("mountain",[c1(N,120,"shock","shock"),c1(MQ,290,"neutral","idle",{flip:1})],[[0,"C’est… VOUS ! Le Masque ! La Couronne !"],[1,"Il existe une Forge céleste. Seul un vrai forgeron peut l’atteindre."],[1,"Émile en était presque digne. Toi, tu peux l’être."]]),
 P("night",[c1(MQ,200,"neutral","idle")],[[0,"Continue de monter, Élias. Usine après usine. Pièce après pièce."]],{fx:"focus"})],
 o:P("mountain",[c1(N,200,"det","fist")],[[0,"La Forge céleste… j’irai jusqu’au bout."]])},
 {p:[
@@ -2643,8 +2643,8 @@ P("mine",[c1(N,130,"det","idle"),c1(EM,290,"happy","idle",{flip:1})],[[1,"Ne fra
 P("mine",[c1(N,200,"det","fist")],[[0,"Maintenant !"]],{fx:"lines",sfx:["TCHING !",200,110,"#8fe3ff"]})],
 o:P("mine",[c1(N,150,"grin","cheer"),c1(LI,300,"grin","cheer",{flip:1})],[[0,"La frappe parfaite !"],[1,"Du mithril ! Tu l’as fait !"]],{pr:[["bigcoin",300,140]]})},
 {p:[
-P("ruins",[c1(LI,130,"shock","point"),c1(N,290,"shock","idle",{flip:1})],[[0,"Regarde les fresques : des masques NLK partout !"],[1,"Ils frappaient l’orichalque… il y a mille ans."]],{cap:"Les ruines d’une civilisation engloutie."}),
-P("ruins",[c1(N,200,"neutral","think")],[[0,"N, L, K… « Nous Libérons le Kopeck » ? Non… La Guilde protège la monnaie depuis des siècles."],[0,"Et cette fresque… ce visage… c’est grand-père. Il était membre de la Guilde."]],{fx:"focus"})],
+P("ruins",[c1(LI,130,"shock","point"),c1(N,290,"shock","idle",{flip:1})],[[0,"Regarde les fresques : des masques à la couronne partout !"],[1,"Ils frappaient l’orichalque… il y a mille ans."]],{cap:"Les ruines d’une civilisation engloutie."}),
+P("ruins",[c1(N,200,"neutral","think")],[[0,"Une couronne sur chaque fresque… La Guilde de la Couronne protège la monnaie depuis des siècles."],[0,"Et cette fresque… ce visage… c’est grand-père. Il était membre de la Guilde."]],{fx:"focus"})],
 o:P("ruins",[c1(LI,130,"det","idle"),c1(N,290,"det","fist",{flip:1})],[[0,"Il ne reste que deux usines, Élias."],[1,"Alors finissons ce qu’Émile a commencé."]])},
 {p:[
 P("night",[c1(N,120,"shock","idle"),c1(G,290,"sad","idle",{flip:1})],[[0,"Le Grand Krall ?! Qu’est-ce que vous faites ici ?"],[1,"Je… je n’ai plus rien. Ni usine, ni nom."],[1,"J’étais l’élève d’Émile, autrefois. Il m’a refusé le masque. Je l’ai haï toute ma vie."]],{cap:"Un orage terrible. Quelqu’un frappe à la porte."}),
@@ -2654,7 +2654,7 @@ o:P("factory",[c1(N,120,"det","fist"),c1(G,290,"det","fist",{flip:1})],[[1,"Alor
 P("sky",[c1(N,120,"shock","shock"),c1(LI,280,"shock","idle",{flip:1})],[[0,"Elle existe vraiment… la Forge céleste."],[1,"Au-dessus des nuages… Élias, regarde l’enclume."]],{cap:"Au-delà des nuages."}),
 P("sky",[c1(N,120,"det","idle"),c1(MQ,290,"neutral","idle",{flip:1})],[[1,"Frappe la pièce d’éther, Élias. La dernière."],[0,"Et si je rate ?"],[1,"Ton grand-père a raté. Il a recommencé. C’est ça, un forgeron."]]),
 P("sky",[c1(N,200,"det","fist")],[[0,"Une pièce à la fois…"]],{fx:"lines",sfx:["DONG !",200,100,"#f4f0ff"]})],
-o:P("sky",[c1(MQ,280,"happy","give",{flip:1}),c1(N,120,"shock","shock")],[[0,"Le masque est à toi. La Guilde NLK a un nouveau gardien."],[1,"Grand-père… on l’a fait."]],{pr:[["mask",200,200]]})}
+o:P("sky",[c1(MQ,280,"happy","give",{flip:1}),c1(N,120,"shock","shock")],[[0,"Le masque est à toi. La Guilde de la Couronne a un nouveau gardien."],[1,"Grand-père… on l’a fait."]],{pr:[["mask",200,200]]})}
 ];
 S2.forEach((x,i)=>{const c=STORY[i];if(!c)return;c.p=x.p;c.o=x.o;delete c.post;delete c.fin});
 const SA="sacha";
@@ -2677,7 +2677,7 @@ P("port",[c1(SA,140,"happy","point"),c1(N,300,"grin","cheer",{flip:1})],[[0,"Gag
 P("sea",[c1(KR,200,"shock","shock")],[[0,"Personne ne se moque du Ba… AAAH !"]],{cap:"PLOUF.",fx:"lines",sfx:["PLOUF !",250,160,"#2f6bd8"]}),
 P("port",[c1(N,130,"grin","cheer"),c1(SA,300,"happy","give",{flip:1})],[[1,"Concours gagné ! Je suis de ton côté, forgeron. La Fusion, c’est mon rayon."]])]],
 [[P("factory",[c1(W,140,"sad","idle"),c1(N,300,"shock","shock",{flip:1})],[[0,"Patron… il faut que je te dise. Ce n’était pas la crise, le jour où on nous a virés."],[0,"L’ordre venait d’en haut. Une lettre signée d’un K. Ils ne voulaient que toi dehors."],[1,"Moi ? Pourquoi moi ?"]],{cap:"Le soir, aux Forges."})],
-[P("mine",[c1(N,140,"shock","think"),c1(LI,300,"neutral","point",{flip:1})],[[1,"Sous les Forges, il y a une salle scellée. Les mêmes trois lettres : N, L, K."],[0,"Des reliques… sombres, froides. Elles ne ressemblent à rien de ce que je connais."]],{pr:[["mask",210,190]]}),
+[P("mine",[c1(N,140,"shock","think"),c1(LI,300,"neutral","point",{flip:1})],[[1,"Sous les Forges, il y a une salle scellée. La même couronne, gravée dans la pierre."],[0,"Des reliques… sombres, froides. Elles ne ressemblent à rien de ce que je connais."]],{pr:[["mask",210,190]]}),
 P("mine",[c1(N,150,"det","fist")],[[0,"Les reliques d’un vieux clan. Si je retrouve leurs paires sans me tromper… elles se réveillent."],[0,"La Forge des reliques. Chaque erreur coûte cher, alors concentre-toi."]],{fx:"focus"})]],
 [[P("office",[c1(KR,150,"grin","give",{hold:PR.sack?PR.sack(0,0):""}),c1(B,300,"neutral","idle",{flip:1})],[[0,"Un petit cadeau, monsieur le banquier. Pour oublier ce contrat."],[0,"Je le pose discrètement… OUPS."]],{sfx:["CLING CLING !",200,240,"#b8860b"],pr:[["coins",200,260]]}),
 P("office",[c1(B,150,"angry","cross"),c1(KR,300,"shock","shock",{flip:1})],[[0,"Titouan, vous venez de renverser votre pot-de-vin sur mon bureau."],[1,"Ce… ce n’est pas à moi. C’est… à un ami."]])],
@@ -2711,7 +2711,7 @@ P("sea",[c1(KR,150,"sad","idle"),c1(N,300,"neutral","idle",{flip:1})],[[0,"Pourq
 [P("city",[c1(N,150,"shock","hold",{hold:L()}),c1(LI,300,"grin","point",{flip:1})],[[1,"Krall Industrie s’effondre en bourse. Ses fausses pièces ont été découvertes."],[0,"Et le Grand Krall ?"],[1,"Disparu."]],{cap:"Le lendemain."})]],
 [[P("mine",[c1(N,150,"sad","idle")],[[0,"Grand-père… tu me manques. Il y a des jours où je ne sais plus pourquoi je frappe."],[0,"Puis j’entends le métal sonner. Et je me souviens."]],{cap:"Seul, au fond de la mine."})],
 [P("mine",[c1(N,150,"grin","cheer"),c1(W,300,"grin","cheer",{flip:1})],[[1,"Le mithril tient ! On peut produire !"],[0,"Toute l’équipe, ce soir : repas offert par l’entreprise !"]])]],
-[[P("ruins",[c1(N,150,"neutral","think"),c1(LI,300,"neutral","point",{flip:1})],[[1,"Les fresques racontent la Guilde : elle frappait des pièces pour les villes pauvres."],[0,"Pas pour devenir riche. Pour faire vivre les autres. C’est ça, NLK."]])],
+[[P("ruins",[c1(N,150,"neutral","think"),c1(LI,300,"neutral","point",{flip:1})],[[1,"Les fresques racontent la Guilde : elle frappait des pièces pour les villes pauvres."],[0,"Pas pour devenir riche. Pour faire vivre les autres. C’est ça, la Guilde de la Couronne."]])],
 [P("workshop",[c1(KR,150,"grin","wave"),c1(N,300,"shock","idle",{flip:1})],[[0,"Je voudrais être apprenti. Je sais faire le café. Et tomber dans l’eau."],[1,"Bienvenue dans l’entreprise, Titouan."]],{cap:"Une recrue inattendue."})]],
 [[P("mountain",[c1(G,150,"sad","idle"),c1(N,300,"det","idle",{flip:1})],[[0,"Je n’ai plus rien. Ni tour, ni nom, ni fils."],[1,"Vous avez encore vos mains. Grand-père disait que ça suffisait pour recommencer."]])],
 [P("mountain",[c1(G,150,"sad","give"),c1(N,300,"neutral","idle",{flip:1})],[[0,"Prends ça. Le marteau d’Émile. Je le lui avais volé il y a cinquante ans."],[1,"…Merci."]],{fx:"focus"})]],
@@ -2747,7 +2747,7 @@ parts:[[P("factory",[c1(KR,150,"sad","idle"),c1(N,300,"neutral","idle",{flip:1})
 p:[P("mountain",[c1(N,130,"neutral","think"),c1(LI,300,"neutral","point",{flip:1})],[[1,"Le Palais de la Monnaie veut des pièces de prestige. Du marbre blanc, veiné de gris."],[0,"Du marbre ? Ça se taille, ça ne se frappe pas !"],[1,"Sauf si on invente la presse qui le fait."]],{cap:"La vieille carrière du nord."}),
 P("mountain",[c1(N,150,"det","fist")],[[0,"Un coup trop fort, ça éclate. Trop faible, rien ne marque."],[0,"Il faut la frappe parfaite. Comme une frappe d’or."]],{fx:"focus"})],
 o:P("city",[c1(N,150,"grin","cheer"),c1(B,300,"shock","shock",{flip:1})],[[1,"Des pièces de marbre ! La banque n’a jamais rien vu d’aussi élégant !"],[0,"Et ce n’est pas fini : prochaine étape, l’or."]],{pr:[["bigcoin",220,130]]}),
-parts:[[P("mountain",[c1(N,150,"shock","hold",{hold:L()})],[[0,"Gravé dans la roche, au fond de la carrière : une couronne… et N, L, K."],[0,"La Guilde est passée par ici !"]],{cap:"Une découverte."})],
+parts:[[P("mountain",[c1(N,150,"shock","hold",{hold:L()})],[[0,"Gravé dans la roche, au fond de la carrière : une couronne… la même que sur les lettres."],[0,"La Guilde est passée par ici !"]],{cap:"Une découverte."})],
 [P("mountain",[c1(N,130,"det","think"),c1(LI,300,"grin","point",{flip:1})],[[1,"Les marques continuent vers le sud. Vers les anciennes mines d’or."],[0,"Alors on suit la piste de la Guilde."]])]]},
 15:{t:"La route du jade",bg:"jungle",m:["k",2500,"Frappe 2 500 pièces à la main"],
 p:[P("jungle",[c1(N,130,"neutral","idle"),c1(LI,300,"grin","point",{flip:1})],[[1,"Le jade est la pierre la plus dure à travailler. Les anciens disaient qu’elle porte chance."],[0,"Chaque pièce me prend des heures. Mes bras vont tomber."]],{cap:"Sur la vieille route des caravanes."}),
@@ -2777,7 +2777,7 @@ parts:[[P("mine",[c1(N,150,"sad","idle"),c1(LI,300,"neutral","idle",{flip:1})],[
 p:[P("night",[c1(N,130,"shock","shock"),c1(LI,300,"shock","point",{flip:1})],[[1,"Regarde le ciel ! Une météorite vient de tomber derrière la colline !"],[0,"Un métal venu des étoiles… La dernière pièce avant l’Éther."]],{cap:"Une nuit sans lune.",fx:"lines",sfx:["BOUM !",200,120,"#ff8a3d"]}),
 P("night",[c1(G,150,"neutral","idle"),c1(N,300,"neutral","idle",{flip:1})],[[0,"Ce métal est trop chaud pour une seule main, jeune homme."],[1,"Alors aidez-moi. Il y a de la place à l’enclume."]],{cap:"Au bord du cratère, une silhouette."})],
 o:P("night",[c1(N,140,"grin","cheer"),c1(G,300,"grin","idle",{flip:1})],[[0,"Des pièces de météorite, noires et piquées d’étoiles."],[1,"Émile aurait été fier de toi. Et… de moi aussi, peut-être."]],{pr:[["bigcoin",220,130]],fx:"lines"}),
-parts:[[P("night",[c1(N,150,"neutral","hold",{hold:L()})],[[0,"Dans le cœur de la météorite : la même couronne. N, L, K."],[0,"La Guilde l’attendait depuis des siècles…"]],{fx:"focus"})],
+parts:[[P("night",[c1(N,150,"neutral","hold",{hold:L()})],[[0,"Dans le cœur de la météorite : la même couronne, gravée dans le métal."],[0,"La Guilde l’attendait depuis des siècles…"]],{fx:"focus"})],
 [P("sky",[c1(N,150,"det","fist"),c1(LI,300,"det","fist",{flip:1})],[[1,"Le ciel s’ouvre. Le chemin vers l’Éther est là."],[0,"Toute l’entreprise est prête. On y va."]],{cap:"À l’aube."})]]}
 };
 Object.keys(NEWCH).map(Number).sort((a,b)=>a-b).forEach(n=>{const c=NEWCH[n];STORY.splice(n,0,{t:c.t,bg:c.bg,m:c.m,p:c.p,o:c.o});PARTS.splice(n,0,c.parts)});
@@ -4829,7 +4829,7 @@ if(t.dataset.pol){e.pol=e.pol==t.dataset.pol?"":t.dataset.pol;rb();render();retu
 window.openEnt=()=>{if((S.p||0)<2){try{toast("🔒 L’entreprise se fonde à l’usine 3")}catch(_){}return}if(!E().name){askCompany(()=>openEnt());return}tick();R.hidden=false;render()};
 /* nom de l'entreprise */
 window.askCompany=cb=>{if(document.getElementById("cname"))return;const d=document.createElement("div");d.id="cname";const hn=window.heroName?heroName():"Élias";
-const SG=["Forges "+hn,hn+" & Cie","La Monnaie d’Émile","Pièces d’Or "+hn,"NLK Frappe"];
+const SG=["Forges "+hn,hn+" & Cie","La Monnaie d’Émile","Pièces d’Or "+hn,"Couronne Frappe"];
 d.innerHTML=`<div class="cc"><div class="ic">🏢</div><h2>Fonde ton entreprise</h2><p>Comme le voulait grand-père : pas un simple atelier, une vraie maison. Quel sera son nom ?</p><input maxlength="24" placeholder="Nom de l’entreprise" autocomplete="off"><div class="sg">${SG.map(x=>`<button>${x}</button>`).join("")}</div><button class="ok" disabled>Fonder l’entreprise</button></div>`;
 document.body.append(d);const I=d.querySelector("input"),O=d.querySelector(".ok");const v=()=>{O.disabled=I.value.trim().length<2};I.oninput=v;
 d.querySelectorAll(".sg button").forEach(b=>b.onclick=()=>{I.value=b.textContent;v()});
