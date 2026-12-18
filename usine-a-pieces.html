@@ -5086,34 +5086,40 @@ window.startFu=function(){if(document.getElementById("g3fu"))return;
 // 2. FORGE DES RELIQUES : memory, trouve les paires de reliques
 // ==================================================================================
 window.startFf=function(){if(document.getElementById("g3ff"))return;
- const Rx=window.RLX,RLL=Rx?Rx.RL:[["🏺","Relique"]],OWN=new Set(Rx?Rx.own():[]),DUR=60000,best=S.ffb||0,NP=8;
+ S.mgl=S.mgl||{};const LV=S.mgl.ff||1;
+ const Rx=window.RLX,RLL=Rx?Rx.RL:[["🏺","Relique"]],OWN=new Set(Rx?Rx.own():[]),DUR=Math.max(38000,62000-2000*(LV-1)),best=S.ffb||0,NP=8,MAXE=Math.max(5,10-Math.floor((LV-1)/2)),PEEK=Math.max(700,1700-120*(LV-1));
  const pick=RLL.map((_,k)=>k).sort(()=>Math.random()-.5).slice(0,NP),deck=[...pick,...pick].sort(()=>Math.random()-.5);
- const o=document.createElement("div");o.id="g3ff";o.className="g3";document.body.append(o);
+ const o=document.createElement("div");o.id="g3ff";o.className="g3 ffx";document.body.append(o);
  head(o,"Forge des reliques","🏺");
  const shelf=document.createElement("div");shelf.className="g3shf";shelf.innerHTML=RLL.map((r,k)=>`<i data-k="${k}" class="${OWN.has(k)?"ow":""} ${pick.includes(k)?"in":""}">${r[0]}</i>`).join("");o.append(shelf);
- const info=document.createElement("div");info.className="g3inf";info.innerHTML=`Retourne deux cartes : trouve les <b>8 paires</b> de reliques. Moins d’essais = plus d’étoiles !`;o.append(info);
- const bd=document.createElement("div");bd.className="g3mem";bd.innerHTML=deck.map((k,i)=>`<button class="g3c" data-i="${i}" style="animation-delay:${(i*.04).toFixed(2)}s"><span class="fc bk"><i>⚒️</i></span><span class="fc fr"><i>${RLL[k][0]}</i><small>${RLL[k][1]}</small></span></button>`).join("");o.append(bd);
- const mv=document.createElement("div");mv.className="g3mv";mv.innerHTML=`Essais : <b class="g3tr">0</b> · Paires : <b class="g3pr">0</b> / ${NP}`;o.append(mv);
+ const info=document.createElement("div");info.className="g3inf";info.innerHTML=`Niveau <b>${LV}</b> · Trouve les <b>8 paires</b>. Chaque erreur coûte des points, <b>${MAXE} erreurs</b> = échec. Vite et précis = relique plus rare !`;o.append(info);
+ const bd=document.createElement("div");bd.className="g3mem";bd.innerHTML=deck.map((k,i)=>`<button class="g3c" data-i="${i}" style="animation-delay:${(i*.04).toFixed(2)}s"><span class="fc bk"><i>⚙️</i></span><span class="fc fr"><i>${RLL[k][0]}</i><small>${RLL[k][1]}</small></span></button>`).join("");o.append(bd);
+ const mv=document.createElement("div");mv.className="g3mv";mv.innerHTML=`Erreurs : <b class="g3tr">0</b> / ${MAXE} · Paires : <b class="g3pr">0</b> / ${NP}`;o.append(mv);
  const sE=o.querySelector(".g3s"),tE=o.querySelector(".g3time"),trE=mv.querySelector(".g3tr"),prE=mv.querySelector(".g3pr");
- let run=0,end=0,first=null,lock=0,tries=0,pairs=0,sc=0,combo=0;
+ let run=0,end=0,t0=0,first=null,lock=0,err=0,pairs=0,sc=0,combo=0;
  const btn=[...bd.querySelectorAll(".g3c")];
  bd.addEventListener("click",e=>{const b=e.target.closest(".g3c");if(!b||!run||lock||b.classList.contains("on"))return;b.classList.add("on");ping(700,900,.06,"triangle",.08);HP("tap");
-  if(first==null){first=b;return}const a=first;first=null;tries++;trE.textContent=tries;
-  if(deck[+a.dataset.i]==deck[+b.dataset.i]){pairs++;combo++;const g0=100*combo;sc+=g0;sE.textContent=f(sc);prE.textContent=pairs;end+=2000;
-   if(combo==3&&pairs<NP){first=null;setTimeout(()=>{const eye=document.createElement("div");eye.className="g3eye";eye.innerHTML="👁️<b>L’œil de la Guilde</b><small>Toutes les cartes se dévoilent…</small>";o.append(eye);btn.forEach(x=>{if(!x.classList.contains("ok"))x.classList.add("on","peek")});lock=1;setTimeout(()=>{btn.forEach(x=>{if(x.classList.contains("peek")){x.classList.remove("on","peek")}});lock=0;eye.remove()},1100)},300)}
+  if(first==null){first=b;return}const a=first;first=null;
+  if(deck[+a.dataset.i]==deck[+b.dataset.i]){pairs++;combo++;const g0=100*combo;sc+=g0;sE.textContent=f(sc);prE.textContent=pairs;
    setTimeout(()=>{a.classList.add("ok");b.classList.add("ok");ping(600,1500,.11,"triangle",.3);HP("double");const sk=shelf.querySelector(`[data-k="${deck[+a.dataset.i]}"]`);try{window.ffFx&&ffFx(o,a,b,sk,RLL[deck[+a.dataset.i]][0])}catch(_){}setTimeout(()=>sk?.classList.add("got"),650)},250);
    const p=document.createElement("span");p.className="g3pop big";p.textContent=(combo>1?"Combo ×"+combo+" ! ":"")+"+"+g0;p.style.left="50%";p.style.top="45%";bd.append(p);setTimeout(()=>p.remove(),900);
    if(pairs>=NP){run=0;setTimeout(()=>fin(true),700)}}
-  else{combo=0;lock=1;setTimeout(()=>{a.classList.add("no");b.classList.add("no")},420);setTimeout(()=>{a.classList.remove("on","no");b.classList.remove("on","no");lock=0;ping(260,180,.06,"sine",.1)},750)}});
- const tick=()=>{if(!run||!o.isConnected)return;const l=Math.max(0,end-performance.now());tE.textContent=Math.ceil(l/1000);tE.parentNode.classList.toggle("low",l<10000);if(l<=0){run=0;fin(false);return}requestAnimationFrame(tick)};
+  else{combo=0;err++;sc=Math.max(0,sc-60);sE.textContent=f(sc);trE.textContent=err;mv.classList.toggle("dng",err>=MAXE-2);lock=1;
+   const p=document.createElement("span");p.className="g3pop bad";p.textContent="−60";p.style.left="50%";p.style.top="45%";bd.append(p);setTimeout(()=>p.remove(),800);
+   setTimeout(()=>{a.classList.add("no");b.classList.add("no")},420);setTimeout(()=>{a.classList.remove("on","no");b.classList.remove("on","no");lock=0;ping(260,180,.06,"sine",.1)},750);
+   if(err>=MAXE){run=0;setTimeout(()=>fin(false,"err"),800)}}});
+ const tick=()=>{if(!run||!o.isConnected)return;const l=Math.max(0,end-performance.now());tE.textContent=Math.ceil(l/1000);tE.parentNode.classList.toggle("low",l<10000);if(l<=0){run=0;fin(false,"time");return}requestAnimationFrame(tick)};
  S.ff=Date.now();
- // aperçu : toutes les cartes visibles 1,5 s
- setTimeout(()=>{btn.forEach(b=>b.classList.add("on"));setTimeout(()=>{btn.forEach(b=>b.classList.remove("on"));count(o,"FORGE !",()=>{run=1;end=performance.now()+DUR;tick()})},1600)},500);
- function fin(done){const left=Math.max(0,end-performance.now());if(done)sc+=Math.round(left/1000)*10;sE.textContent=f(sc);
-  const st=!done?0:tries<=12?3:tries<=16?2:1,rec=sc>best&&sc>0;if(rec)S.ffb=sc;
-  let rl="";if(Math.random()<Math.min(1,[0,.4,.75,1][st]+(st?((window.evMul&&evMul("ff"))||1)-1:0))){try{window.__rlOK=1;const m=giveRelic(st>=3?1:0);rl="<b>🏺 +1 relique</b>"+(m?"<br><small>"+m+"</small>":"")}catch(e){}window.__rlOK=0}
-  HP(st>=3?"jackpot":"double");SF(st>=2?"fanfare":"chime");
-  endCard(o,`<small>${done?"TOUTES LES PAIRES !":"TEMPS ÉCOULÉ"}</small><h2>${st==3?"Maître forgeron !":st==2?"Bien joué !":st==1?"Pas mal !":"Terminé"}</h2>${stars(st)}<div class="g3pts">${f(sc)}<small> pts</small></div>${rec?'<div class="g3rec">🏆 Nouveau record !</div>':best?`<div class="g3bst">Record : ${f(best)} pts</div>`:""}<div class="g3sts"><div><b>${pairs}/${NP}</b><small>Paires</small></div><div><b>${tries}</b><small>Essais</small></div></div><div class="g3rw">Récompense<br>${rl||"<b>Pas de relique cette fois</b>"}</div><small class="g3hint">Toutes les paires : ★ · 16 essais max : ★★ · 12 essais max : ★★★<br>Chance de relique : 40 % · 75 % · 100 %</small>`)}};
+ setTimeout(()=>{btn.forEach(b=>b.classList.add("on"));setTimeout(()=>{btn.forEach(b=>b.classList.remove("on"));count(o,"FORGE !",()=>{run=1;t0=performance.now();end=t0+DUR;tick()})},PEEK)},500);
+ function fin(done,why){const el=(performance.now()-t0)/1000,left=Math.max(0,end-performance.now());if(done)sc+=Math.round(left/1000)*10;sE.textContent=f(sc);
+  const k=1+.08*(LV-1);let st=0;if(done){st=5;st-=Math.floor(err/2);if(el>22/k)st--;if(el>32/k)st--;if(el>44/k)st--;st=Math.max(1,Math.min(5,st))}
+  const rec=sc>best&&sc>0;if(rec)S.ffb=sc;
+  const RN=["Commune","Rare","Épique","Légendaire","Mythique"];
+  let rl="";if(done){try{window.__rlOK=1;const m=giveRelic(String(st-1));rl=`<b>🏺 Relique ${RN[st-1]}</b>`+(m?"<br><small>"+m+"</small>":"")}catch(e){}window.__rlOK=0;
+   S.mgx=S.mgx||{};S.mgx.ff=(S.mgx.ff||0)+st;if(S.mgx.ff>=4+LV*2){S.mgx.ff=0;S.mgl.ff=LV+1;rl+=`<div class="g3lvup">⬆ Niveau ${LV+1} débloqué : plus dur, plus précieux !</div>`}}
+  HP(st>=4?"jackpot":"double");SF(st>=3?"fanfare":"chime");
+  const stars5=n=>`<div class="g3st5">${[1,2,3,4,5].map(i=>`<i class="${i<=n?"on":""}" style="animation-delay:${(.3+i*.15).toFixed(2)}s">★</i>`).join("")}</div>`;
+  endCard(o,`<small>${done?"TOUTES LES PAIRES !":why=="err"?"TROP D’ERREURS":"TEMPS ÉCOULÉ"}</small><h2>${!done?"Les reliques restent endormies…":st>=5?"Maître du vieux clan !":st>=4?"Superbe !":st>=3?"Bien joué !":"Relique réveillée"}</h2>${stars5(st)}<div class="g3pts">${f(sc)}<small> pts</small></div>${rec?'<div class="g3rec">🏆 Nouveau record !</div>':best?`<div class="g3bst">Record : ${f(best)} pts</div>`:""}<div class="g3sts"><div><b>${pairs}/${NP}</b><small>Paires</small></div><div><b>${err}</b><small>Erreurs</small></div><div><b>${Math.round(el)} s</b><small>Temps</small></div></div><div class="g3rw">Récompense<br>${rl||"<b>Aucune relique</b>"}</div><small class="g3hint">★ = rareté de la relique : 1 Commune → 5 Mythique<br>Moins d’erreurs et plus de vitesse = plus d’étoiles · Niveau ${LV}</small>`)}};
 
 // ==================================================================================
 // 3. TOUR DE KRALL : une pièce par étage, combat 1v1 dans l’arène
@@ -6276,5 +6282,68 @@ document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.clos
 const BUSY="#intro,#bdc,#hname,#tutO,#awy,#dly,#utip,#rpop,#evt,#lvx,#lvx2,#lvu,#gd,#cname,#fgm,#fum,#g3fu,#g3ff,#g3tw,#boss";
 setInterval(()=>{if((S.p||0)>=1&&S.tut&&!E().name&&!document.querySelector(BUSY)&&!document.body.classList.contains("pg")&&!document.body.classList.contains("up"))askCompany(()=>{try{window.afterPart&&0}catch(_){}})},4000);
 }catch(e){console.error("ent",e)}})();</script>
-</body>
+<style>
+/* Forge des reliques : industriel sombre et mystérieux */
+#g3ff.ffx{background:radial-gradient(ellipse at 50% 20%,#2a2f3a 0%,#121419 55%,#07080b 100%)!important}
+#g3ff.ffx::before{content:"";position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(90deg,#ffffff06 0 2px,#0000 2px 64px),repeating-linear-gradient(0deg,#ffffff05 0 2px,#0000 2px 64px);opacity:.8}
+#g3ff.ffx .g3c .fc.bk{background:linear-gradient(160deg,#3a3f4a,#1c1f26)!important;box-shadow:inset 0 0 0 2px #5a6070,inset 0 0 18px #000a,0 4px 0 #000!important;border-radius:12px}
+#g3ff.ffx .g3c .fc.bk i{filter:grayscale(1) brightness(1.4) drop-shadow(0 0 6px #6ad0ff);opacity:.8}
+#g3ff.ffx .g3c .fc.fr{background:linear-gradient(160deg,#1a2a33,#0c1418)!important;box-shadow:inset 0 0 0 2px #6ad0ff,0 0 14px #6ad0ff66!important}
+#g3ff.ffx .g3c.ok .fc.fr{box-shadow:inset 0 0 0 2px #ffd84a,0 0 20px #ffd84a88!important}
+#g3ff.ffx .g3inf,#g3ff.ffx .g3mv{color:#b8c6d6!important}
+#g3ff.ffx .g3mv.dng{color:#ff6a6a!important;animation:dngP .6s ease-in-out infinite alternate}
+@keyframes dngP{to{transform:scale(1.05)}}
+#g3ff.ffx .g3shf i{filter:grayscale(.6) brightness(.7)}#g3ff.ffx .g3shf i.got,#g3ff.ffx .g3shf i.ow{filter:none}
+.g3pop.bad{color:#ff5a5a!important;text-shadow:0 2px 0 #000!important}
+.g3st5{display:flex;justify-content:center;gap:4px;margin:8px 0}
+.g3st5 i{font-style:normal;font-size:1.9rem;color:#3a3f60;animation:popIn .45s both}
+.g3st5 i.on{color:#ffd84a;text-shadow:0 0 12px #ffb02e}
+.g3lvup{margin-top:8px;padding:6px 10px;border-radius:12px;background:#2ec4b622;color:#7ee8c0;font-weight:900;font-size:.85rem}
+</style><script>(()=>{
+/* Niveaux des mini-jeux : plus tu gagnes, plus le niveau monte (gains plus gros) */
+const NM={fe:"Frappe éclair",fu:"Fusion",ff:"Forge des reliques",tw:"Tour de Krall"};
+const lv=k=>{S.mgl=S.mgl||{};return S.mgl[k]||1};
+window.mgLevel=lv;
+const _em=window.evMul;window.evMul=function(k){const b=_em?_em.apply(this,arguments):1;return (k=="fe"||k=="fu")?b*(1+.15*(lv(k)-1)):b};
+const seen=new WeakSet();
+new MutationObserver(()=>{const ec=document.querySelector("#g3fu .g3ec,#g3fu .g3end,#fgm .fr:not([hidden])");if(!ec||seen.has(ec))return;seen.add(ec);
+ const k=ec.closest("#g3fu")?"fu":"fe";let st=ec.querySelectorAll(".g3st span.on").length;
+ if(k=="fe"){const t=ec.textContent;st=/MAÎTRE|Légendaire|Incroyable/i.test(t)?3:/Super|Bien/i.test(t)?2:1}
+ S.mgl=S.mgl||{};S.mgx=S.mgx||{};S.mgx[k]=(S.mgx[k]||0)+st;const need=3+lv(k)*2;let msg=`<div class="g3lvup">Niveau ${lv(k)} · ${S.mgx[k]}/${need} ★ pour le suivant</div>`;
+ if(S.mgx[k]>=need){S.mgx[k]=0;S.mgl[k]=lv(k)+1;msg=`<div class="g3lvup">⬆ ${NM[k]} niveau ${S.mgl[k]} : gains +15 % !</div>`}
+ try{(ec.querySelector(".g3rw")||ec).insertAdjacentHTML("afterend",msg)}catch(_){}}).observe(document.body,{childList:true,subtree:true});
+})();</script><script>(()=>{
+const FU='<svg class="mgi" viewBox="0 0 64 64"><circle cx="22" cy="26" r="15" fill="#7ed3ff" stroke="#0b1d33" stroke-width="3"/><circle cx="42" cy="26" r="15" fill="#ffd84a" stroke="#0b1d33" stroke-width="3"/><path d="M32 14a15 15 0 0 1 0 24a15 15 0 0 1 0-24z" fill="#fff" opacity=".85"/><circle cx="32" cy="48" r="11" fill="#b07aff" stroke="#0b1d33" stroke-width="3"/><path d="M32 41v14M25 48h14" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M22 36l6 7M42 36l-6 7" stroke="#0b1d33" stroke-width="3" stroke-linecap="round"/></svg>';
+const TW='<svg class="mgi" viewBox="0 0 64 64"><path d="M32 3v6" stroke="#1a0a0a" stroke-width="3" stroke-linecap="round"/><path d="M12 18q20-10 40 0l-6 2H18z" fill="#8b1e2a" stroke="#1a0a0a" stroke-width="3" stroke-linejoin="round"/><rect x="22" y="19" width="20" height="8" fill="#2a0e10" stroke="#1a0a0a" stroke-width="2"/><path d="M8 33q24-12 48 0l-7 2H15z" fill="#a3242f" stroke="#1a0a0a" stroke-width="3" stroke-linejoin="round"/><rect x="19" y="34" width="26" height="9" fill="#2a0e10" stroke="#1a0a0a" stroke-width="2"/><path d="M4 48q28-13 56 0l-8 2H12z" fill="#8b1e2a" stroke="#1a0a0a" stroke-width="3" stroke-linejoin="round"/><rect x="16" y="49" width="32" height="11" fill="#2a0e10" stroke="#1a0a0a" stroke-width="2"/><rect x="28" y="52" width="8" height="8" fill="#ffb02e"/><circle cx="32" cy="23" r="2" fill="#ffd84a"/><circle cx="32" cy="38.5" r="2" fill="#ffd84a"/></svg>';
+const MAP={"🧩":FU,"🗼":TW,"🏯":TW};
+const st=document.createElement("style");st.textContent=".mgi{width:1.4em;height:1.4em;vertical-align:middle;display:inline-block;filter:drop-shadow(0 2px 2px #0008)}";document.head.append(st);
+const fix=root=>{root.querySelectorAll("i,span,b,em,div").forEach(e=>{if(e.children.length)return;const t=e.textContent.trim();if(MAP[t])e.innerHTML=MAP[t]})};
+new MutationObserver(ms=>{for(const m of ms)m.addedNodes.forEach(n=>{if(n.nodeType==1&&(n.id=="gmp"||n.closest&&n.closest("#gmp,#g3fu,#g3tw,#nm")||n.id=="g3fu"||n.id=="g3tw"))fix(n.id?n:n.closest("#gmp,#g3fu,#g3tw,#nm")||n)})}).observe(document.body,{childList:true,subtree:true});
+setInterval(()=>{const g=document.getElementById("gmp");if(g&&!g.hidden)fix(g)},1500);
+})();</script><style>
+/* Fusion : labo futuriste de Sacha */
+#g3fu{background:radial-gradient(ellipse at 50% 0%,#12305a 0%,#071225 55%,#02060f 100%)!important}
+#g3fu::before{content:"";position:fixed;inset:0;pointer-events:none;background:linear-gradient(#00e5ff14 1px,#0000 1px) 0 0/100% 28px,linear-gradient(90deg,#00e5ff14 1px,#0000 1px) 0 0/28px 100%;animation:fuGrid 6s linear infinite;-webkit-mask:radial-gradient(ellipse at 50% 60%,#000 30%,#0000 80%);mask:radial-gradient(ellipse at 50% 60%,#000 30%,#0000 80%)}
+@keyframes fuGrid{to{background-position:0 28px,28px 0}}
+#g3fu .g3bw{background:#030a18cc!important;border-radius:18px!important;box-shadow:0 0 0 2px #00e5ff88,0 0 24px #00e5ff55,inset 0 0 30px #00e5ff22!important;border:0!important}
+#g3fu .g3bd{gap:4px!important}
+#g3fu .g3bd>*{border-radius:12px!important;background:#0b1a33!important;box-shadow:inset 0 0 0 1px #00e5ff44!important}
+#g3fu .g3bd img{filter:drop-shadow(0 0 6px #00e5ff88)}
+#g3fu .g3inf,#g3fu .g3lv{color:#9fefff!important;text-shadow:0 0 8px #00e5ff88}
+#g3fu .g3pop{color:#7ff7ff!important;text-shadow:0 0 10px #00e5ff,0 2px 0 #000!important}
+#g3fu .casc{color:#ff5ce0!important;text-shadow:0 0 14px #ff5ce0!important}
+#g3fu .g3pb{background:#06142a!important;box-shadow:0 0 0 1px #00e5ff66!important}
+#g3fu .g3pb u{background:linear-gradient(90deg,#00e5ff,#b07aff,#ff5ce0)!important;box-shadow:0 0 12px #00e5ff}
+/* Frappe éclair : moins arcade, plus orageux */
+#fgm{background:linear-gradient(#0a0d1a 0%,#151a2e 45%,#1d2236 100%)!important}
+#fgm::after{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 30% 10%,#5a6a9a33,#0000 50%),radial-gradient(ellipse at 75% 5%,#5a6a9a26,#0000 45%);animation:feClouds 9s ease-in-out infinite alternate}
+@keyframes feClouds{to{transform:translateX(-20px)}}
+</style><style>
+#rlt .rwin{box-shadow:0 0 0 3px #ffd84a,0 0 30px #ffb02e88,inset 0 0 30px #000a!important;border-radius:18px!important}
+#rlt .rmk{filter:drop-shadow(0 0 8px #fff)}
+#rlt .rres:not(:empty){animation:rrPop .5s cubic-bezier(.2,1.6,.4,1)}
+@keyframes rrPop{from{transform:scale(.4);opacity:0}}
+#rlt .rbox{animation:popIn .4s cubic-bezier(.2,1.5,.4,1)}
+#rlt.win .rbox{box-shadow:0 0 0 3px #ffd84a,0 0 60px #ffd84a!important}
+</style><script>(()=>{const r=document.getElementById("rlt");if(!r)return;let last="";new MutationObserver(()=>{const t=r.querySelector(".rres")?.textContent||"";if(t&&t!==last){last=t;r.classList.add("win");try{const b=r.querySelector(".rwin").getBoundingClientRect();tutBoom(b.left+b.width/2,b.top+b.height/2,45)}catch(_){}setTimeout(()=>r.classList.remove("win"),1500)}if(!t)last=""}).observe(r,{childList:true,subtree:true,characterData:true})})();</script></body>
 </html>
