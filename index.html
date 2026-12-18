@@ -133,10 +133,10 @@ const HDR={0:"Forge · par frappe",5:"Usine · presses",9:"Usine · équipe",14:
 const CAP={18:10,19:10,20:10,21:10,22:10,23:10,24:10,25:10,26:10,33:10};
 const GW=[1.07,1.07,1.07,1.07,1.07,1.08,1.08,1.08,1.08,1.07,1.07,1.07,1.07,1.07,1.07,1.07,1.07,1.07,1.7,1.7,1.7,1.7,1.7,1.7,1.7,1.7,1.7,1.07,1.07,1.07,1.07,1.07,1.07,1.45];
 const REQ={23:[22,1],33:[26,1],27:[4,5],28:[27,5],29:[28,5],30:[29,5],31:[30,5],32:[17,5],1:[0,5],2:[1,5],3:[2,5],4:[3,5],5:[0,10],6:[5,5],7:[6,5],8:[7,5],10:[9,5],11:[10,5],12:[11,5],13:[12,5],14:[13,5],15:[14,5],16:[15,5],17:[16,5],19:[18,1],20:[19,1],21:[20,1],22:[21,1],24:[23,1],25:[24,1],26:[25,1]};
-const tabLk=i=>(i>=5&&i<9)||(USINE.includes(i)&&S.p<1)||(BOOST.includes(i)&&S.p<2);
+const tabLk=i=>(i>=5&&i<9)||(USINE.includes(i)&&S.p<2)||(BOOST.includes(i)&&S.p<3);
 const locked=i=>tabLk(i)||(REQ[i]!==undefined&&S.o[REQ[i][0]]<REQ[i][1]);
 const lockTxt=i=>tabLk(i)?((i>=5&&i<9)?"Retiré":"Usine "+(USINE.includes(i)?2:3)):U[REQ[i][0]][0]+" niv. "+REQ[i][1];
-const T=[["Bois","#8a5a2b"],["Pierre","#8c8f99"],["Charbon","#3a3a40"],["Cuivre","#d26a3c"],["Bronze","#b0833a"],["Fer","#7d858f"],["Argent","#c3ccd6"],["Or","#ffc71f"],["Platine","#a9d6cf"],["Améthyste","#a24dff"],["Opale","#ff9ee0"],["Émeraude","#1fae66"],["Saphir","#2f6bff"],["Rubis","#e5314f"],["Diamant","#35d0e8"],["Obsidienne","#5a4a8f"],["Mithril","#8fe3ff"],["Orichalque","#ff8a3d"],["Adamantium","#ff3df0"],["Éther","#f4f0ff"]];
+const T=[["Bois","#8a5a2b"],["Argile","#c0704a"],["Pierre","#8c8f99"],["Charbon","#3a3a40"],["Plomb","#5f6b7a"],["Cuivre","#d26a3c"],["Étain","#b9c4cc"],["Bronze","#b0833a"],["Fer","#7d858f"],["Acier","#8fa6bb"],["Argent","#c3ccd6"],["Marbre","#e9e4da"],["Or","#ffc71f"],["Platine","#a9d6cf"],["Améthyste","#a24dff"],["Jade","#5cc49a"],["Opale","#ff9ee0"],["Perle","#f3ead6"],["Émeraude","#1fae66"],["Saphir","#2f6bff"],["Topaze","#ffa93a"],["Rubis","#e5314f"],["Diamant","#35d0e8"],["Obsidienne","#5a4a8f"],["Tungstène","#4e5864"],["Mithril","#8fe3ff"],["Orichalque","#ff8a3d"],["Adamantium","#ff3df0"],["Météorite","#7a4e3a"],["Éther","#f4f0ff"]];
 (()=>{const CN=["Nébuleuse","Comète","Pulsar","Quasar","Nova","Magnétar","Supernova","Galaxie","Singularité","Néant"],RM=n=>{const v=[[10,"X"],[9,"IX"],[5,"V"],[4,"IV"],[1,"I"]];let r="";for(const[a,b]of v)while(n>=a){r+=b;n-=a}return r},hx=(h,s,l)=>{s/=100;l/=100;const k=n=>(n+h/30)%12,a=s*Math.min(l,1-l),c=n=>Math.round(255*(l-a*Math.max(-1,Math.min(k(n)-3,9-k(n),1)))).toString(16).padStart(2,"0");return "#"+c(0)+c(8)+c(4)};
 for(let k=0;k<280;k++){const c=Math.floor(k/CN.length);T.push([CN[k%CN.length]+(c?" "+RM(c+1):""),hx((200+k*37)%360,75,62),1])}})();
 const AK="usine_acc";let ACC;try{ACC=JSON.parse(localStorage.getItem(AK))}catch(e){}
@@ -144,14 +144,21 @@ if(!ACC||!ACC.list||!ACC.list.length)ACC={cur:"main",list:[{id:"main",name:"Joue
 if(!ACC.list.some(a=>a.id==ACC.cur))ACC.cur=ACC.list[0].id;
 const accSave=()=>{try{localStorage.setItem(AK,JSON.stringify(ACC))}catch(e){}},accKey=id=>id=="main"?"usine2":"usine2_"+id,SK=accKey(ACC.cur);accSave();
 let S={v:5,c:0,t:0,l:1,g:0,o:U.map(()=>0),p:0,k:0,all:0,b:0,ts:0,a:[],gs:Array(13).fill(0),qo:[],cr:0,nb:0,snd:1,vib:1,st:0,ld:"",dq:null,cm:0,pt:0},end=0,view="";
-try{const d=JSON.parse(localStorage.getItem(SK));if(d&&d.o&&d.v==5){S=Object.assign(S,d)}}catch(e){}while(S.o.length<U.length)S.o.push(0);
+try{const d=JSON.parse(localStorage.getItem(SK));if(d&&d.o&&d.v==5){S=Object.assign(S,d)}}catch(e){}
+window.M30=[0,2,3,5,7,8,10,12,13,14,16,18,19,21,22,23,25,26,27,29];window.OLDP=n=>{if(n>=30)return n-10;let o=0;for(let k=0;k<20;k++)if(M30[k]<=n)o=k;return o};
+try{const mk=SK+"_m30";if(!localStorage.getItem(mk)){const mp=o=>o<20?M30[o]:o+10,rk=ob=>{if(!ob||typeof ob!="object")return ob;const r={};Object.keys(ob).forEach(k=>{r[isNaN(+k)?k:mp(+k)]=ob[k]});return r};
+ if(S.t>0||(S.p||0)>0){const op=S.p||0;S.p=mp(op);if(S.cz!=null)S.cz=Math.max(29,mp(S.cz));S.sp=rk(S.sp);if(S.lgd)S.lgd=rk(S.lgd);
+  if(S.sty){["r","b","g","dn"].forEach(k=>{S.sty[k]=rk(S.sty[k])});for(let n=0;n<S.p;n++)if(!M30.includes(n)){S.sty.dn[n]=1;S.sty.r[n]=1;S.sp=S.sp||{};S.sp[n]=2}}
+  if(S.ent&&Array.isArray(S.ent.bat))S.ent.bat.forEach(b=>{if(b&&typeof b=="object"&&typeof b.i=="number")b.i=mp(b.i)})}
+ localStorage.setItem(mk,"1")}}catch(e){console.warn("m30",e)}
+while(S.o.length<U.length)S.o.push(0);
 S.gs=S.gs||[];while(S.gs.length<13)S.gs.push(0);if(S.qv!==4){S.qo=[];S.qv=4}S.qo=S.qo||[];S.cr=S.cr||0;
 const $=id=>document.getElementById(id);
 const F=(x,d)=>(+(x/d).toFixed(1)).toLocaleString("fr-FR");
 const f=c=>{if(c<1e3&&c!=Math.floor(c))return (+c.toFixed(c<10?2:1)).toLocaleString("fr-FR");const x=Math.floor(c+1e-6);if(x>=1e27){const SU=["Qrd","Qt","Qtd","Sx","Sxd","Sp","Spd","Oc","Ocd","No","Nod","Dc","Dcd"],e=Math.floor(Math.log10(x)/3)-9;if(e<SU.length)return F(x,10**(27+3*e))+" "+SU[e];const E=Math.floor(Math.log10(x));return (+(x/10**E).toFixed(2)).toLocaleString("fr-FR")+"e"+E}return x>=1e24?F(x,1e24)+" Qd":x>=1e21?F(x,1e21)+" Trd":x>=1e18?F(x,1e18)+" Tn":x>=1e15?F(x,1e15)+" Brd":x>=1e12?F(x,1e12)+" Bn":x>=1e9?F(x,1e9)+" Md":x>=1e6?F(x,1e6)+" M":x>=1e4?F(x,1e3)+" K":x.toLocaleString("fr-FR")};
 const R=x=>{const p=10**Math.max(0,Math.floor(Math.log10(x))-1);return Math.round(x/p)*p};
 const RBv=[0,0,0,0,0,0,0,0],RB=i=>RBv[i];
-const price=i=>R(U[i][2]*GW[i]**S.o[i]*.97**S.o[24]*.97**S.gs[11]*(1-Math.min(.5,RB(3)))),G=[5000,3e5,5e6,5e7,2e9,4e10,5e11,25e11,3e13,15e13,4e14,1e15,25e14,8e15,2e16,7e16,2e17,5e17,15e17].map((g,i)=>{const v=g*3*1.12**i,e=10**Math.floor(Math.log10(v));return Math.round(v/e*2)/2*e}),goal=()=>G[Math.min(S.p,G.length-1)];while(G.length<T.length-1)G.push(G[G.length-1]*6);
+const price=i=>R(U[i][2]*GW[i]**S.o[i]*.97**S.o[24]*.97**S.gs[11]*(1-Math.min(.5,RB(3)))),G=[15000,1e+06,6.5e+07,1.5e+09,1.5e+10,1.5e+11,7e+12,3.5e+14,7.5e+15,1e+17,1.5e+18,7.5e+18,4e+19,5.5e+20,3e+21,1e+22,3.5e+22,1e+23,3e+23,9e+23,3e+24,1e+25,3e+25,1e+26,3.5e+26,1e+27,3e+27,1e+28,6e+28],goal=()=>G[Math.min(S.p,G.length-1)];while(G.length<T.length-1)G.push(G[G.length-1]*6);
 const gemAt=n=>Math.round(1e4*2.1**n),mult=()=>(Date.now()<end?2:1)*(1+.05*S.o[18])*(1+.1*S.o[21])*(1+.25*S.o[22])*2**S.p*(1+.02*S.a.length)*(1+.9*S.gs[0])*(1+RB(0))*(Date.now()<lk?4:1)*(Date.now()<tb?3:1),TF=()=>{const n=Date.now();return (n<end?2:1)*(n<lk?4:1)*(n<tb?3:1)},NR=v=>{if(!(v>0))return 0;const e=10**Math.floor(Math.log10(v)),m=v/e;return e*(m<1.414?1:m<3.162?2:m<7.071?5:10)},CV=[.05,.2,1,5,20],CV2=[80,350,1500,7000,30000],AV=[.02,.2,2,10,50,200,2000,10000,50000],ACV=[.5,1,2,4],
 clickS=()=>{const M=mult()/TF()*(1+.9*S.gs[4])*(1+RB(1))*(window.toolM?toolM():1)*(1+.2*(S.o[33]||0));let x=M;for(let i=0;i<5;i++)x+=S.o[i]*CV[i]*M;for(let i=0;i<5;i++)x+=(S.o[27+i]||0)*CV2[i]*M;return x},click=()=>clickS()*TF(),
 autoS=()=>{const M=mult()/TF()*(1+.9*S.gs[5])*(1+RB(2)),c=clickS();let x=0;for(let i=0;i<9;i++)x+=S.o[9+i]*AV[i]*M;x+=(S.o[32]||0)*250000*M;for(let i=0;i<4;i++)x+=S.o[5+i]*ACV[i]*c;return x},auto=()=>autoS()*TF();
@@ -171,7 +178,7 @@ $("coin").style.setProperty("--m",T[Math.min(S.p,T.length-1)][1]);
 tiers.forEach((b,i)=>{const nx=i==S.p+1,h=`<i style="background:${T[i][1]}">⚡</i><span>${T[i][0]} ×${2**i}</span><b>${i<S.p?"✓":i==S.p?"Actuelle":"\u{1FA99} "+f(G[i-1])}</b>`;if(b.dataset.h!==h){b.innerHTML=h;b.dataset.h=h}b.disabled=true})}
 const need=()=>6;
 const tiers=T.map((x,i)=>{const b=document.createElement("button");b.className="tier";b.onclick=()=>{if(i!=S.p+1||S.l<need())return;S.p++;S.c=0;S.t=0;S.l=1;S.o=U.map(()=>0);draw()};$("tiers").append(b);return b});
-const A=[["100 frappes",()=>S.k>=100],["10 000 frappes",()=>S.k>=1e4],["Niveau 25 Main ferme",()=>S.o[0]>=25],["Niveau 25 Cabanon",()=>S.o[9]>=25],["Tout acheter",()=>S.o.every((q,i)=>q>0||(i>=5&&i<9))],["Combo max",()=>S.cm],["50 pièces roses",()=>S.b>=50],["Cuivre",()=>S.p>=3],["Or",()=>S.p>=7],["Diamant",()=>S.p>=14],["1 000 frappes",()=>S.k>=1000],["100 pièces gagnées",()=>S.all>=1e2],["10 000 pièces gagnées",()=>S.all>=1e4],["1 M pièces gagnées",()=>S.all>=1e6],["Deuxième usine",()=>S.p>=1],["Pièce en bronze",()=>S.p>=4],["10 pièces roses",()=>S.b>=10],["100 000 frappes",()=>S.k>=1e5],["Niveau 50 Main ferme",()=>S.o[0]>=50],["Niveau 50 Cabanon",()=>S.o[9]>=50],["100 améliorations",()=>S.o.reduce((a,b)=>a+b,0)>=100],["500 améliorations",()=>S.o.reduce((a,b)=>a+b,0)>=500],["1 Md pièces gagnées",()=>S.all>=1e9],["1 Bn pièces gagnées",()=>S.all>=1e12],["Platine",()=>S.p>=8],["Améthyste",()=>S.p>=9],["Rubis",()=>S.p>=13],["Mithril",()=>S.p>=16],["Éther",()=>S.p>=19],["200 pièces roses",()=>S.b>=200],["Frappe éclair : 100 pts",()=>(S.feb||0)>=100],["Fusion : 1 000 pts",()=>(S.fub||0)>=1000],["Forge des reliques : 50 pts",()=>(S.ffb||0)>=50],["10 cadeaux ouverts",()=>(S.ch||0)>=10],["50 cadeaux ouverts",()=>(S.ch||0)>=50]];
+const A=[["100 frappes",()=>S.k>=100],["10 000 frappes",()=>S.k>=1e4],["Niveau 25 Main ferme",()=>S.o[0]>=25],["Niveau 25 Cabanon",()=>S.o[9]>=25],["Tout acheter",()=>S.o.every((q,i)=>q>0||(i>=5&&i<9))],["Combo max",()=>S.cm],["50 pièces roses",()=>S.b>=50],["Cuivre",()=>S.p>=5],["Or",()=>S.p>=12],["Diamant",()=>S.p>=22],["1 000 frappes",()=>S.k>=1000],["100 pièces gagnées",()=>S.all>=1e2],["10 000 pièces gagnées",()=>S.all>=1e4],["1 M pièces gagnées",()=>S.all>=1e6],["Deuxième usine",()=>S.p>=2],["Pièce en bronze",()=>S.p>=7],["10 pièces roses",()=>S.b>=10],["100 000 frappes",()=>S.k>=1e5],["Niveau 50 Main ferme",()=>S.o[0]>=50],["Niveau 50 Cabanon",()=>S.o[9]>=50],["100 améliorations",()=>S.o.reduce((a,b)=>a+b,0)>=100],["500 améliorations",()=>S.o.reduce((a,b)=>a+b,0)>=500],["1 Md pièces gagnées",()=>S.all>=1e9],["1 Bn pièces gagnées",()=>S.all>=1e12],["Platine",()=>S.p>=13],["Améthyste",()=>S.p>=14],["Rubis",()=>S.p>=21],["Mithril",()=>S.p>=25],["Éther",()=>S.p>=29],["200 pièces roses",()=>S.b>=200],["Frappe éclair : 100 pts",()=>(S.feb||0)>=100],["Fusion : 1 000 pts",()=>(S.fub||0)>=1000],["Forge des reliques : 50 pts",()=>(S.ffb||0)>=50],["10 cadeaux ouverts",()=>(S.ch||0)>=10],["50 cadeaux ouverts",()=>(S.ch||0)>=50]];
 const H=[["L’atelier endormi","Tu hérites d’une vieille presse. Réveille-la.","Faire 200 frappes",()=>S.k,200,3],["Le premier apprenti","Seul, tu n’iras pas loin.","Cabanon niveau 3",()=>S.o[1],3,3],["Le bon geste","La main devient précise.","Main ferme niveau 15",()=>S.o[0],15,5],["Les commandes","La ville reparle de l’atelier.","Gagner 1 500 pièces au total",()=>Math.floor(S.all/100),1500,5],["La chaîne","Les machines tournent jour et nuit.","Cabanon niveau 18",()=>S.o[1],18,6],["Coups de maître","Tes frappes font des étincelles.","Burin niveau 8",()=>S.o[3],8,6],["La pièce rose","On dit qu’elle porte chance.","Attraper 10 pièces roses",()=>S.b,10,8],["Un nouveau matériau","Le bois ne suffit plus.","Passer à la pierre",()=>S.p,1,10],["La frappe royale","La reine veut de l’or.","Atteindre l’or",()=>S.p,6,15],["La pièce parfaite","Le chef-d’œuvre de ta vie.","Atteindre le diamant",()=>S.p,14,30]];
 let frz=0,lk=0,cmb=0,cl=0,tb=0;
 function story(){}
@@ -1558,7 +1565,7 @@ const fuTick=()=>{const l=(S.fu||0)+FCD-Date.now(),t=l>0?"🧩 "+Math.floor(Math
 fu.onclick=()=>{const l=(S.fu||0)+FCD-Date.now();if(l>0){try{toast("Fusion dans "+Math.floor(Math.ceil(l/1000)/60)+" min "+String(Math.ceil(l/1000)%60).padStart(2,"0"))}catch(e){}return}(window.startFu||startFu)()};
 function startFu(){if(document.getElementById("fum"))return;
  const src=document.querySelector("#coin svg.cb"),CS=src?src.outerHTML.replace(/<g clip-path[\s\S]*?<\/g>/,"").replace('class="cb"','class="fcs"'):"";
- const MAT=k=>T[Math.min(k,T.length-1)],N=4,DUR=90000,best=S.fub||0,NM=Math.min(20,T.length);
+ const MAT=k=>T[Math.min(k,T.length-1)],N=4,DUR=90000,best=S.fub||0,NM=Math.min(30,T.length);
  const CA=v=>{v=Math.min(v,T.length-1);try{return '<svg class="fcs" viewBox="0 0 100 100">'+window.coinArt(v,"fuc"+v)+'</svg>'}catch(_){return CS}};
  const o=document.createElement("div");o.id="fum";
  o.innerHTML='<div class="frays"></div><div class="frays b"></div>'+
@@ -1682,12 +1689,12 @@ function startFf(){if(document.getElementById("ffo"))return;
 // --- tickets de mini-jeux (un type par jeu)
 const TKR=8*3600000,TKP=5,TKM=20,TK=[{k:"fe",ic:"⚡",n:"Frappe",c:"#ffd84a"},{k:"fu",ic:"🧩",n:"Fusion",c:"#7ed3ff"},{k:"ff",ic:"🔨",n:"Reliques",c:"#ff8a3d"},{k:"tw",ic:"🗼",n:"Tour",c:"#ff5a6e"}];if(S.tk&&typeof S.tk=="object"&&S.tk.tw==null)S.tk.tw=2;
 if(typeof S.tk!="object"||!S.tk){const n=typeof S.tk=="number"?S.tk:2;S.tk={fe:n,fu:n,ff:n,tw:n};S.tkt=Date.now()}
-const tkTot=()=>TK.reduce((a,t)=>a+(S.tk[t.k]||0),0),tkRnd=()=>{const UL={fe:2,fu:3,ff:4,tw:6},L=TK.filter(t=>(S.p||0)>=UL[t.k]);if(!L.length)return null;return L[Math.floor(Math.random()*L.length)].k};
+const tkTot=()=>TK.reduce((a,t)=>a+(S.tk[t.k]||0),0),tkRnd=()=>{const UL={fe:3,fu:5,ff:7,tw:10},L=TK.filter(t=>(S.p||0)>=UL[t.k]);if(!L.length)return null;return L[Math.floor(Math.random()*L.length)].k};
 const tkI=k=>tkH(k);
 let tkNew=[];
-const tkRegen=()=>{const n=Date.now(),UL={fe:2,fu:3,ff:4,tw:6};S.tkg=S.tkg||{};for(const t of TK){const k=t.k;if((S.p||0)<UL[k]){S.tkg[k]=n;continue}if((S.tk[k]||0)>=TKP){S.tkg[k]=n;continue}S.tkg[k]=S.tkg[k]||n;while((S.tk[k]||0)<TKP&&n-S.tkg[k]>=TKR){S.tk[k]=(S.tk[k]||0)+1;tkNew.push(k);S.tkg[k]+=TKR}if((S.tk[k]||0)>=TKP)S.tkg[k]=n}
+const tkRegen=()=>{const n=Date.now(),UL={fe:3,fu:5,ff:7,tw:10};S.tkg=S.tkg||{};for(const t of TK){const k=t.k;if((S.p||0)<UL[k]){S.tkg[k]=n;continue}if((S.tk[k]||0)>=TKP){S.tkg[k]=n;continue}S.tkg[k]=S.tkg[k]||n;while((S.tk[k]||0)<TKP&&n-S.tkg[k]>=TKR){S.tk[k]=(S.tk[k]||0)+1;tkNew.push(k);S.tkg[k]+=TKR}if((S.tk[k]||0)>=TKP)S.tkg[k]=n}
  if(tkNew.length){const c={};tkNew.forEach(k=>c[k]=(c[k]||0)+1);tkNew=[];try{toast("Ticket offert : "+Object.keys(c).map(k=>"+"+c[k]+" "+TK.find(t=>t.k==k).n).join(", "))}catch(_){}}};
-window.addTickets=(k,q=1)=>{const UL={fe:2,fu:3,ff:4,tw:6};let kk=k=="rnd"?tkRnd():k;if(kk&&(S.p||0)<UL[kk])kk=tkRnd();if(!kk)return "";S.tk[kk]=(S.tk[kk]||0)+q;try{gmUpd()}catch(e){}return TK.find(t=>t.k==kk).n};
+window.addTickets=(k,q=1)=>{const UL={fe:3,fu:5,ff:7,tw:10};let kk=k=="rnd"?tkRnd():k;if(kk&&(S.p||0)<UL[kk])kk=tkRnd();if(!kk)return "";S.tk[kk]=(S.tk[kk]||0)+q;try{gmUpd()}catch(e){}return TK.find(t=>t.k==kk).n};
 ["fe","fu","ffb"].forEach(id=>{const e=document.getElementById(id);if(e)e.style.display="none"});
 const gmb=document.createElement("button");gmb.id="gmb";document.getElementById("acts")?.append(gmb);
 const mmss2=l=>{const t=Math.max(0,Math.ceil(l/1000));return Math.floor(t/60)+":"+String(t%60).padStart(2,"0")};
@@ -1707,7 +1714,7 @@ const gmOpen=()=>{tkRegen();gp.innerHTML=`<div class="gbx"><button class="gx">�
  <div class="gw"><i class="gwi">🎁</i><div><b>Le cadeau</b><small>La roulette peut donner un ticket, ou un lot avec un ticket de chaque jeu</small></div></div><div class="gw"><i class="gwi">📅</i><div><b>L’événement du samedi</b><small>2 tickets de chaque jeu offerts</small></div></div><button class="gok">Compris !</button></div></div></div>`;
  gp.hidden=false;gmUpd();
  gp.querySelector(".gx").onclick=()=>{gp.hidden=true};{const gi=gp.querySelector(".gin");gp.querySelector(".ginb").onclick=()=>{gi.hidden=false};gi.onclick=e=>{if(e.target===gi||e.target.closest(".gok"))gi.hidden=true}}gp.onclick=e=>{if(e.target===gp)gp.hidden=true};
- gp.querySelectorAll(".gpl").forEach(b=>b.onclick=()=>{const g=GMS[+b.dataset.i];{const UL={fe:2,fu:3,ff:4,tw:6};if((S.p||0)<UL[g.k]){try{toast("🔒 "+g.n+" s’ouvre à l’usine "+(UL[g.k]+1)+" ("+T[UL[g.k]][0]+")")}catch(_){}return}}if((S.tk[g.k]||0)<1){try{toast("Plus de ticket "+g.n)}catch(_){}return}const full=(S.tk[g.k]||0)>=TKP;S.tk[g.k]--;if(full){S.tkg=S.tkg||{};S.tkg[g.k]=Date.now()}gp.hidden=true;gmUpd();try{window.saveNow()}catch(_){}g.go()})};
+ gp.querySelectorAll(".gpl").forEach(b=>b.onclick=()=>{const g=GMS[+b.dataset.i];{const UL={fe:3,fu:5,ff:7,tw:10};if((S.p||0)<UL[g.k]){try{toast("🔒 "+g.n+" s’ouvre à l’usine "+(UL[g.k]+1)+" ("+T[UL[g.k]][0]+")")}catch(_){}return}}if((S.tk[g.k]||0)<1){try{toast("Plus de ticket "+g.n)}catch(_){}return}const full=(S.tk[g.k]||0)>=TKP;S.tk[g.k]--;if(full){S.tkg=S.tkg||{};S.tkg[g.k]=Date.now()}gp.hidden=true;gmUpd();try{window.saveNow()}catch(_){}g.go()})};
 gmb.onclick=gmOpen;setInterval(gmUpd,1000);gmUpd();
 // --- réglages : volumes, tutoriel, installation
 let inst=null;addEventListener("beforeinstallprompt",e=>{e.preventDefault();inst=e});
@@ -2170,7 +2177,7 @@ let mg=null,step=0,nt=0,tm=null,started=0;
 const note=(a,m,t,d,type,v)=>{const o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.value=hz(m);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.01);g.gain.exponentialRampToValueAtTime(.0008,t+d);o.connect(g);g.connect(mg);o.start(t);o.stop(t+d+.02)};
 const hit=(a,t,v,hp)=>{const s=a.createBufferSource();s.buffer=noise(a);const f=a.createBiquadFilter(),g=a.createGain();f.type="highpass";f.frequency.value=hp;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0005,t+.05);s.connect(f);f.connect(g);g.connect(mg);s.start(t);s.stop(t+.06)};
 const kick=(a,t)=>{const o=a.createOscillator(),g=a.createGain();o.frequency.setValueAtTime(140,t);o.frequency.exponentialRampToValueAtTime(40,t+.12);g.gain.setValueAtTime(.35,t);g.gain.exponentialRampToValueAtTime(.001,t+.14);o.connect(g);g.connect(mg);o.start(t);o.stop(t+.16)};
-const FAM=()=>{const p=Math.min(S.p||0,19);return p<1?0:p<2?1:p<3?2:p<9?3:p<15?4:p<16?5:p<19?6:7};const TRN=()=>[0,-2,-5,2,5,-4,7,9][FAM()],LTY=()=>["triangle","triangle","sawtooth","square","sine","sawtooth","square","sine"][FAM()],SPD=()=>[.26,.25,.27,.2308,.21,.25,.19,.24][FAM()];
+const FAM=()=>{const p=window.OLDP?OLDP(S.p||0):19;return p<1?0:p<2?1:p<3?2:p<9?3:p<15?4:p<16?5:p<19?6:7};const TRN=()=>[0,-2,-5,2,5,-4,7,9][FAM()],LTY=()=>["triangle","triangle","sawtooth","square","sine","sawtooth","square","sine"][FAM()],SPD=()=>[.26,.25,.27,.2308,.21,.25,.19,.24][FAM()];
 const sched=()=>{const a=AX();if(!a||a.state!="running")return;if(!mg){mg=a.createGain();mg.__m=1;mg.connect(a.destination)}
  mg.gain.value=(S.snd&&!S.nomus&&!document.hidden)?.16*(S.vm==null?1:S.vm):0;
  if(nt<a.currentTime)nt=a.currentTime+.05;
@@ -2351,7 +2358,7 @@ const st=document.createElement("style");st.textContent=`#dly{position:fixed;ins
 #dly .dr{min-height:1.3em;margin-top:10px;color:#7ee8c0;font-size:.95rem}`;document.head.append(st);
 let shown=0;
 const busy=()=>{const i=document.getElementById("intro");if(i&&document.body.contains(i))return 1;return !S.tut||["awy","tutO","rpop","lvu","dly","rlt","chest","gmp"].some(id=>{const e=document.getElementById(id);return e&&e.isConnected&&!e.hidden&&getComputedStyle(e).display!="none"})||document.body.classList.contains("game")};
-const chk=()=>{if(shown)return;const t=day();S.dl=S.dl||{d:"",n:0};if(S.dl.d==t||busy()||S.p<1)return;
+const chk=()=>{if(shown)return;const t=day();S.dl=S.dl||{d:"",n:0};if(S.dl.d==t||busy()||S.p<2)return;
  const y=new Date();y.setDate(y.getDate()-1);const n=S.dl.d==day(y)?S.dl.n%7+1:1;shown=1;
  const o=document.createElement("div");o.id="dly";
  o.innerHTML=`<div class="db"><h2>Bonus du jour</h2><p>${n>1?"Jour "+n+" de suite ! Reviens demain.":"Connecte-toi chaque jour : les cadeaux grossissent jusqu’au jour 7."}</p><div class="dg">${DR.map((r,k)=>`<div class="dd${k+1<n?" dn":""}${k+1==n?" now":""}${k==6?" d7":""}"><b>Jour ${k+1}</b><i>${r.i}</i><span>${r.l()}</span></div>`).join("")}</div><div class="dr"></div><button class="dok">Récupérer</button></div>`;
@@ -2399,7 +2406,7 @@ const rain=()=>{on=1;const N=14,v=val(),vh=innerHeight;let got=0,sum=0;const b=d
   c.addEventListener("pointerdown",hit);c.addEventListener("animationend",()=>c.remove());document.body.append(c)},k*330);
  setTimeout(()=>{b.remove();on=0;if(got)try{toast("Pièces filantes : "+got+"/"+N+" attrapées · +"+f(sum)+" \u{1FA99}")}catch(_){}S.pfc=(S.pfc||0)+got},N*330+4400)};
 window.pfRain=rain;
-setInterval(()=>{if(on||Date.now()<next)return;if(busy()||S.p<3){next=Date.now()+15000;return}next=Date.now()+(6+Math.random()*6)*60000;rain()},2000);
+setInterval(()=>{if(on||Date.now()<next)return;if(busy()||S.p<5){next=Date.now()+15000;return}next=Date.now()+(6+Math.random()*6)*60000;rain()},2000);
 }catch(e){}})();
 </script>
 <script>
@@ -2732,7 +2739,7 @@ body.up #gring{top:calc(50% - 24px)}
 const R=48,C=2*Math.PI*R;tank.insertAdjacentHTML("beforeend",`<svg id="gring" viewBox="0 0 100 100"><circle class="bg" cx="50" cy="50" r="${R}"/><circle class="fg" cx="50" cy="50" r="${R}" stroke-dasharray="${C}" stroke-dashoffset="${C}"/></svg>`);
 const ring=document.getElementById("gring"),fg=ring.querySelector(".fg");
 const upd=()=>{const k=S.gk%100;fg.style.strokeDashoffset=(C*(1-k/100)).toFixed(1);ring.classList.toggle("rdy",k==99);ring.classList.toggle("vis",k>=80)};upd();
-coin.addEventListener("click",()=>{if(S.p<3)return;S.gk=(S.gk||0)+1;if(S.gk%100==0){const x=clickS()*9;gain(x);S.gkd=(S.gkd||0)+1;
+coin.addEventListener("click",()=>{if(S.p<5)return;S.gk=(S.gk||0)+1;if(S.gk%100==0){const x=clickS()*9;gain(x);S.gkd=(S.gkd||0)+1;
  const p=document.createElement("span"),r=tank.getBoundingClientRect();p.className="pop gd";p.textContent="+"+f(x+clickS());p.style.left=(r.width/2-60)+"px";p.style.top=(r.height/2-90)+"px";p.style.setProperty("--dx","0px");tank.append(p);setTimeout(()=>p.remove(),1100);
  coin.classList.remove("gold");void coin.offsetWidth;coin.classList.add("gold");try{const b=coin.getBoundingClientRect();window.fxBurst&&fxBurst(b.left+b.width/2,b.top+b.height/2,18,"#ffd84a",1);window.fxWave&&fxWave(b.left+b.width/2,b.top+b.height/2,"#ffd84aaa")}catch(_){}
  try{window.SFX&&SFX.chime([84,88,91,96,100],.05,.09)}catch(_){}try{window.hap&&hap("jackpot")}catch(_){}}upd()});
@@ -2792,7 +2799,7 @@ const offer=()=>{const t=TY[Math.floor(Math.random()*TY.length)],n=t.n(),rw=rwOf
  el.querySelector(".ok").onclick=e=>{e.stopPropagation();c.st=1;c.b=t.b();c.end=Date.now()+t.d*1000;const tot=t.k=="cmb"?1:n;el.innerHTML=`<div class="r1"><span class="ic">${t.ic}</span><span class="tx"><small>CONTRAT EN COURS</small><b>${t.l(n)}</b></span><span class="rw">+${f(c.rw)} \u{1FA99}</span></div><div class="r2"><span class="bar"><u></u></span><span class="cv">0/${t.k=="earn"?f(tot):tot}</span><span class="tm">${mm(t.d)}</span></div>`;try{conv(el)}catch(_){}try{window.hap&&hap("tap")}catch(_){}}};
 const reward=()=>{gain(c.rw);S.ctw=(S.ctw||0)+1;try{toast("Contrat réussi ! +"+f(c.rw)+" \u{1FA99}")}catch(_){}try{window.SFX&&SFX.cascade(8,84)}catch(_){}try{window.hap&&hap("jackpot")}catch(_){}};
 setInterval(()=>{const n=Date.now();
- if(!c){if(n>=next){if(busy()||S.p<4){next=n+20000;return}const want=window.storyWantsCtr&&storyWantsCtr();next=n+(want?(2.5+Math.random()*2):(10+Math.random()*8))*60000;offer()}return}
+ if(!c){if(n>=next){if(busy()||S.p<7){next=n+20000;return}const want=window.storyWantsCtr&&storyWantsCtr();next=n+(want?(2.5+Math.random()*2):(10+Math.random()*8))*60000;offer()}return}
  if(el)el.style.display=busy()?"none":"";
  if(!c.st){if(n>c.exp)close();return}
  const tot=c.t.k=="cmb"?1:c.n,v=Math.min(tot,c.t.v(c)),left=(c.end-n)/1000;
@@ -3200,7 +3207,7 @@ const st=()=>{S.sty=S.sty||{r:{},b:{},g:{},dn:{}};const y=S.sty;if(!y.dn){y.dn={
 const goalOf=i=>{const c=STORY[i],y=st();if(c.m[0]=="all"){if(!y.g[i])y.g[i]=Math.round(c.m[1]*goal());return y.g[i]}return c.m[1]};
 const prog=i=>{const y=st(),c=STORY[i];if(y.b[i]==null)return 0;return Math.max(0,Math.min(goalOf(i),VAL[c.m[0]]()-y.b[i]))};
 const stateOf=i=>{const y=st();if(y.dn[i])return "done";if(S.p<i)return "mat";return "new"};
-const alerts=()=>{let n=0;for(let i=0;i<=Math.min(S.p,19);i++){const s=stateOf(i);if(s=="new"||s=="ready")n++}return n};window.storyAlert=()=>{try{return alerts()>0}catch(_){return false}};
+const alerts=()=>{let n=0;for(let i=0;i<=Math.min(S.p,29);i++){const s=stateOf(i);if(s=="new"||s=="ready")n++}return n};window.storyAlert=()=>{try{return alerts()>0}catch(_){return false}};
 // bonus permanent : +3 % de gains par chapitre terminé
 const _rb=window.relBonus;if(_rb){window.relBonus=()=>{const b=_rb();b[0]+=(S.lgb||0);RBv[0]=b[0];return b};try{relBonus()}catch(_){}}
 // ---------- interface
@@ -3277,7 +3284,7 @@ const css2=document.createElement("style");css2.textContent=`#story .top{flex:no
 document.body.insertAdjacentHTML("beforeend",`<svg width="0" height="0" style="position:absolute"><defs><pattern id="bdht" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.1" fill="#000"/></pattern></defs></svg>`);
 let root=null,mode="map",cur=-1,shown=0;
 const fac=(c)=>`<svg class="fc" viewBox="0 0 34 30"><path d="M2,29 V12 L10,17 V12 L18,17 V12 L26,17 V4 H31 V29Z" fill="${c}" stroke="${O}" stroke-width="2.5" stroke-linejoin="round"/><rect x="7" y="21" width="5" height="5" fill="#ffe27a"/><rect x="17" y="21" width="5" height="5" fill="#ffe27a"/></svg>`;
-const NS=20,SP=128,top0=90;
+const NS=30,SP=128,top0=90;
 const pos=i=>{const k=NS-1-i;return {x:50+Math.sin(i*1.15)*26,y:top0+k*SP}};
 const ZC={attic:["#5a3e2b","#2a1d14"],workshop:["#7a5530","#3a2614"],street:["#6f8fb8","#3a4f78"],factory:["#7a3b2e","#3a1a14"],port:["#e28a5a","#2f5f98"],office:["#8a7a5a","#3d3424"],city:["#3b417e","#1a1d44"],night:["#1d2250","#0b0d24"],mountain:["#8a8ac0","#4a4a7a"],desert:["#e8a25a","#9a5a2a"],mine:["#3a3048","#18121e"],jungle:["#2e8f5a","#0f3d22"],palace:["#6a3a9a","#2a1440"],sea:["#1f5f9f","#0a2a50"],ruins:["#1f6a7a","#0a2f38"],volcano:["#6a1a14","#2a0808"],sky:["#1a1a5a","#05051a"]};
 const DECO={attic:"house",workshop:"house",street:"house",factory:"chim",port:"wave",office:"bld",city:"bld",night:"bld",mountain:"mnt",desert:"dune",mine:"cry",jungle:"tree",palace:"col",sea:"wave",ruins:"col",volcano:"lava",sky:"star"};
@@ -3617,6 +3624,70 @@ const PARTS=[
 [[P("sky",[c1(N,150,"det","fist"),c1(LI,300,"det","fist",{flip:1})],[[1,"Toute l’équipe est derrière toi. Bastien, Sacha, même Titouan."],[0,"Alors on frappe ensemble."]])],
  [P("sky",[c1(N,200,"grin","cheer")],[[0,"La pièce ultime. Du petit forgeron viré… au maître de la pièce."],[0,"Et ce n’est que le début : au-delà des nuages, d’autres usines nous attendent."]],{fx:"lines",pr:[["bigcoin",300,140]],cap:"L’Au-delà s’ouvre."})]]
 ];
+// ================= 10 NOUVELLES USINES : chapitres intercalés =================
+const NEWCH={
+1:{t:"La glaise du canal",bg:"street",m:["k",800,"Frappe 800 pièces à la main"],
+ p:[P("street",[c1(N,150,"neutral","think")],[[0,"Le bois, ça se fend. Il me faut une matière plus solide… mais je n’ai pas un sou."],[0,"La berge du canal est pleine de glaise. Grand-père y faisait des moules."]],{cap:"Le lendemain matin, au bord du canal."}),
+  P("street",[c1(N,120,"happy","give"),c1(V,300,"neutral","cross",{flip:1})],[[1,"Des pièces en terre cuite ? Tu vas les vendre aux enfants ?"],[0,"Elles sonnent bien, regardez. Et elles ne pourrissent pas."],[1,"…Bon. J’en prends trois. Pour voir."]])],
+ o:P("workshop",[c1(N,170,"grin","cheer")],[[0,"Cuites au four de grand-père : mes pièces d’argile tiennent le coup !"]],{fx:"lines",pr:[["bigcoin",300,140]],sfx:["TOC !",320,250,"#a0522d"]}),
+ parts:[[P("street",[c1(N,150,"sad","hold",{hold:L()})],[[0,"Une affiche sur chaque lampadaire : « Krall Industrie rachète vos vieilles machines. »"],[0,"Ils veulent tout vider, jusqu’aux greniers…"]],{cap:"Sur le chemin du marché."})],
+  [P("workshop",[c1(N,150,"det","fist"),c1(EM,300,"happy","idle",{flip:1})],[[1,"La terre, petit, c’est humble. Mais tout ce qui dure a commencé humble."],[0,"Alors je commence humble. Et je ne m’arrêterai pas."]],{cap:"Un souvenir de grand-père.",fx:"focus"})]]},
+4:{t:"Les toits de plomb",bg:"night",m:["b",2,"Attrape 2 pièces roses"],
+ p:[P("night",[c1(N,130,"neutral","think"),c1(LI,300,"grin","point",{flip:1})],[[1,"Les vieux toits de Ferbourg sont couverts de plomb. Personne n’en veut plus."],[0,"Du plomb… lourd, mou, facile à fondre. Parfait pour s’entraîner aux moules."]],{cap:"Sur les toits, la nuit."}),
+  P("night",[c1(N,150,"shock","shock")],[[0,"Attention, ça glisse !"],[0,"…Ouf. Une pièce rose a filé sous la gouttière. Rattrape-la, vite !"]],{fx:"lines",sfx:["SPLASH !",260,140,"#5f6b7a"]})],
+ o:P("workshop",[c1(N,140,"grin","cheer"),c1(LI,300,"happy","cheer",{flip:1})],[[0,"Des pièces de plomb, lourdes comme des promesses !"],[1,"Et pas une seule ne roule de travers. Bravo, apprenti."]],{pr:[["bigcoin",220,130]]}),
+ parts:[[P("office",[c1(N,150,"shock","hold",{hold:L()})],[[0,"« Le plomb des toits appartient désormais à Krall Industrie. »"],[0,"Ils rachètent même les gouttières !"]],{cap:"Un courrier, au matin."})],
+  [P("night",[c1(N,130,"det","fist"),c1(LI,300,"det","point",{flip:1})],[[1,"Ils prennent tout ce qui brille. Et même ce qui ne brille pas."],[0,"Alors on ira plus vite qu’eux. Prochaine étape : le cuivre."]])]]},
+6:{t:"L’alliage du marché",bg:"city",m:["nb",40,"Achète 40 améliorations"],
+ p:[P("city",[c1(N,130,"neutral","think"),c1(LI,300,"grin","point",{flip:1})],[[1,"Le bronze, c’est du cuivre… plus un peu d’étain. Sans étain, pas de bronze."],[0,"Et où on trouve de l’étain, à Ferbourg ?"],[1,"Au marché aux puces. Dans les vieilles casseroles !"]],{cap:"Le marché du dimanche."}),
+  P("city",[c1(N,110,"happy","give"),c1(SA,300,"grin","cross",{flip:1})],[[1,"Toutes mes vieilles timbales pour une pièce de cuivre ? Marché conclu !"],[0,"Sacha, tu es la meilleure brocanteuse de la ville."]])],
+ o:P("workshop",[c1(N,170,"grin","cheer")],[[0,"L’étain fond à basse température… et ces pièces brillent comme des cuillères neuves !"]],{fx:"lines",pr:[["bigcoin",300,140]],sfx:["TING !",320,250,"#8a9aa6"]}),
+ parts:[[P("city",[c1(KR,150,"grin","point"),c1(N,300,"neutral","cross",{flip:1})],[[0,"Je rachète tout l’étain du marché. Ordre de mon père."],[1,"Trop tard, Baron. Sacha me l’a déjà vendu."],[0,"…Encore raté."]],{cap:"Le Baron arrive en retard."})],
+  [P("workshop",[c1(N,150,"det","hold",{hold:PR.gear(0,0,14,"#b9c4cc")}),c1(SA,300,"happy","idle",{flip:1})],[[1,"Avec ça, tu peux faire ton bronze. Et moi je veux une commission !"],[0,"Promis. Dix pour cent de toutes mes cloches."]])]]},
+9:{t:"La trempe de l’acier",bg:"factory",m:["all",.3,"Gagne de quoi remplir 30 % de la barre du matériau"],
+ p:[P("factory",[c1(N,140,"det","fist"),c1(W,300,"neutral","think",{flip:1})],[[1,"Le fer, c’est bien. Mais trempé dans l’eau froide, à la bonne chaleur… ça devient de l’acier."],[0,"Tu as déjà fait ça, Bastien ?"],[1,"Vingt ans aux Forges. Je sais quand le métal est prêt : il chante."]],{cap:"Dans l’atelier, tard le soir."}),
+  P("factory",[c1(N,150,"shock","shock")],[[0,"PSSSHHH ! …Elle n’a pas cassé !"]],{fx:"lines",sfx:["PSSHH !",230,140,"#8fa6bb"]})],
+ o:P("factory",[c1(N,140,"grin","cheer"),c1(W,300,"grin","cheer",{flip:1})],[[0,"Des pièces d’acier. Dures, nettes, impossibles à tordre."],[1,"Ça, patron, c’est du travail de pro."]],{pr:[["bigcoin",220,130]]}),
+ parts:[[P("factory",[c1(KR,150,"sad","idle"),c1(N,300,"neutral","idle",{flip:1})],[[0,"Mon père dit que l’acier de Krall est le meilleur du pays."],[1,"Et toi, tu en penses quoi ?"],[0,"…Que le vôtre sonne mieux. Mais ne lui répète pas."]],{cap:"Une visite surprise."})],
+  [P("factory",[c1(N,150,"det","fist"),c1(W,300,"det","fist",{flip:1})],[[1,"Les commandes arrivent de toute la région. Il va falloir embaucher."],[0,"Alors on embauche. Personne ne restera sans travail à Ferbourg."]])]]},
+11:{t:"La carrière de marbre",bg:"mountain",m:["gk",3,"Réussis 3 frappes d’or"],
+ p:[P("mountain",[c1(N,130,"neutral","think"),c1(LI,300,"neutral","point",{flip:1})],[[1,"Le Palais de la Monnaie veut des pièces de prestige. Du marbre blanc, veiné de gris."],[0,"Du marbre ? Ça se taille, ça ne se frappe pas !"],[1,"Sauf si on invente la presse qui le fait."]],{cap:"La vieille carrière du nord."}),
+  P("mountain",[c1(N,150,"det","fist")],[[0,"Un coup trop fort, ça éclate. Trop faible, rien ne marque."],[0,"Il faut la frappe parfaite. Comme une frappe d’or."]],{fx:"focus"})],
+ o:P("city",[c1(N,150,"grin","cheer"),c1(B,300,"shock","shock",{flip:1})],[[1,"Des pièces de marbre ! La banque n’a jamais rien vu d’aussi élégant !"],[0,"Et ce n’est pas fini : prochaine étape, l’or."]],{pr:[["bigcoin",220,130]]}),
+ parts:[[P("mountain",[c1(N,150,"shock","hold",{hold:L()})],[[0,"Gravé dans la roche, au fond de la carrière : une couronne… et N, L, K."],[0,"La Guilde est passée par ici !"]],{cap:"Une découverte."})],
+  [P("mountain",[c1(N,130,"det","think"),c1(LI,300,"grin","point",{flip:1})],[[1,"Les marques continuent vers le sud. Vers les anciennes mines d’or."],[0,"Alors on suit la piste de la Guilde."]])]]},
+15:{t:"La route du jade",bg:"jungle",m:["k",2500,"Frappe 2 500 pièces à la main"],
+ p:[P("jungle",[c1(N,130,"neutral","idle"),c1(LI,300,"grin","point",{flip:1})],[[1,"Le jade est la pierre la plus dure à travailler. Les anciens disaient qu’elle porte chance."],[0,"Chaque pièce me prend des heures. Mes bras vont tomber."]],{cap:"Sur la vieille route des caravanes."}),
+  P("jungle",[c1(N,150,"det","fist")],[[0,"Pas de machine pour ça. Juste la main, la patience… et le rythme."],[0,"Une frappe. Puis une autre. Comme au tout début."]],{fx:"focus"})],
+ o:P("jungle",[c1(N,170,"grin","cheer")],[[0,"Une pièce de jade, verte comme la forêt. Grand-père aurait adoré."]],{fx:"lines",pr:[["bigcoin",300,140]],sfx:["TINNG !",320,250,"#2f8f6a"]}),
+ parts:[[P("jungle",[c1(N,130,"shock","shock"),c1(LI,300,"shock","shock",{flip:1})],[[0,"La caravane de jade… pillée !"],[1,"Des caisses marquées d’un K rouge. Krall Industrie était là avant nous."]],{fx:"lines"})],
+  [P("jungle",[c1(N,150,"det","fist"),c1(LI,300,"det","fist",{flip:1})],[[1,"On reconstruit la route. Avec les villages, pas contre eux."],[0,"Et chaque caravane repartira avec sa part. C’est ça, la Guilde."]])]]},
+17:{t:"Le lagon des perles",bg:"sea",m:["b",10,"Attrape 10 pièces roses"],
+ p:[P("sea",[c1(N,130,"neutral","think"),c1(SA,300,"grin","point",{flip:1})],[[1,"Mon oncle est pêcheur de perles. Il dit que le lagon en est plein cette année."],[0,"Une pièce sertie d’une perle… Ce serait la plus belle du royaume."]],{cap:"Le lagon, à l’aube."}),
+  P("sea",[c1(N,150,"shock","shock")],[[0,"Les perles roses ! Elles filent entre les doigts comme les pièces roses de l’atelier !"]],{fx:"lines",sfx:["PLOUF !",260,140,"#2f6bff"]})],
+ o:P("sea",[c1(N,140,"grin","cheer"),c1(SA,300,"happy","cheer",{flip:1})],[[0,"Des pièces de perle, douces et nacrées !"],[1,"Et dix pour cent pour moi, n’oublie pas."]],{pr:[["bigcoin",220,130]]}),
+ parts:[[P("sea",[c1(SA,150,"sad","idle"),c1(N,300,"neutral","idle",{flip:1})],[[0,"Les bateaux de Krall raclent le fond du lagon. Bientôt, il n’y aura plus rien."],[1,"Alors on protège le lagon. On ne prend que ce qu’il donne."]],{cap:"Le soir, sur le ponton."})],
+  [P("sea",[c1(N,150,"det","fist"),c1(SA,300,"grin","cheer",{flip:1})],[[1,"Les pêcheurs ont voté : ils ne vendent qu’à toi !"],[0,"Merci. On sera dignes de leur confiance."]])]]},
+20:{t:"Le phare de topaze",bg:"port",m:["cr",300,"Réussis 300 coups critiques"],
+ p:[P("port",[c1(N,130,"neutral","think"),c1(LI,300,"grin","point",{flip:1})],[[1,"Le vieux phare n’éclaire plus. Sa lentille était taillée dans une topaze géante."],[0,"Si on la répare, les bateaux pourront revenir au port la nuit."]],{cap:"Au bout de la jetée."}),
+  P("port",[c1(N,150,"det","fist")],[[0,"Chaque éclat de topaze doit être frappé avec précision. Pas un coup de travers."]],{fx:"focus"})],
+ o:P("port",[c1(N,140,"grin","cheer"),c1(LI,300,"happy","cheer",{flip:1})],[[0,"Le phare brille à nouveau ! Et ces pièces de topaze ont la couleur du soleil couchant."],[1,"Tout le port est sorti pour regarder."]],{pr:[["bigcoin",220,130]],fx:"lines"}),
+ parts:[[P("port",[c1(KR,150,"shock","shock"),c1(N,300,"neutral","idle",{flip:1})],[[0,"C’est vous qui avez rallumé le phare ? Mon bateau a failli couler cette nuit !"],[1,"Alors on t’a sauvé, Baron."],[0,"…Merci. Mais ne le dis à personne."]],{cap:"Un visiteur trempé."})],
+  [P("port",[c1(N,150,"det","think"),c1(LI,300,"det","point",{flip:1})],[[1,"Depuis le phare, on voit la côte rouge. Le monastère du rubis est là-bas."],[0,"Alors on prend la mer."]])]]},
+24:{t:"Le filament de tungstène",bg:"mine",m:["nb",250,"Achète 250 améliorations"],
+ p:[P("mine",[c1(N,130,"neutral","think"),c1(W,300,"neutral","point",{flip:1})],[[1,"Le tungstène fond à plus de trois mille degrés. Aucun four de la ville ne tient."],[0,"Alors on construit le four qui tient."]],{cap:"Au fond de la mine abandonnée."}),
+  P("mine",[c1(N,150,"shock","shock")],[[0,"La lumière ! Le filament s’allume tout seul !"]],{fx:"lines",sfx:["BZZT !",240,140,"#ffd84a"]})],
+ o:P("mine",[c1(N,140,"grin","cheer"),c1(W,300,"grin","cheer",{flip:1})],[[0,"Des pièces de tungstène : presque indestructibles."],[1,"Et la mine est éclairée pour la première fois depuis cinquante ans."]],{pr:[["bigcoin",220,130]]}),
+ parts:[[P("mine",[c1(N,150,"sad","idle"),c1(LI,300,"neutral","idle",{flip:1})],[[1,"Les anciens mineurs de Krall n’ont plus de travail depuis la chute de l’usine."],[0,"Alors ils travailleront ici. Avec nous."]],{cap:"À la sortie de la mine."})],
+  [P("mine",[c1(N,150,"det","fist"),c1(W,300,"grin","cheer",{flip:1})],[[1,"Trente nouveaux mineurs ce matin, patron !"],[0,"Qu’on leur trouve des casques. Et un vrai salaire."]])]]},
+28:{t:"La pluie d’étoiles",bg:"night",m:["all",.7,"Gagne de quoi remplir 70 % de la barre du matériau"],
+ p:[P("night",[c1(N,130,"shock","shock"),c1(LI,300,"shock","point",{flip:1})],[[1,"Regarde le ciel ! Une météorite vient de tomber derrière la colline !"],[0,"Un métal venu des étoiles… La dernière pièce avant l’Éther."]],{cap:"Une nuit sans lune.",fx:"lines",sfx:["BOUM !",200,120,"#ff8a3d"]}),
+  P("night",[c1(G,150,"neutral","idle"),c1(N,300,"neutral","idle",{flip:1})],[[0,"Ce métal est trop chaud pour une seule main, jeune homme."],[1,"Alors aidez-moi. Il y a de la place à l’enclume."]],{cap:"Au bord du cratère, une silhouette."})],
+ o:P("night",[c1(N,140,"grin","cheer"),c1(G,300,"grin","idle",{flip:1})],[[0,"Des pièces de météorite, noires et piquées d’étoiles."],[1,"Émile aurait été fier de toi. Et… de moi aussi, peut-être."]],{pr:[["bigcoin",220,130]],fx:"lines"}),
+ parts:[[P("night",[c1(N,150,"neutral","hold",{hold:L()})],[[0,"Dans le cœur de la météorite : la même couronne. N, L, K."],[0,"La Guilde l’attendait depuis des siècles…"]],{fx:"focus"})],
+  [P("sky",[c1(N,150,"det","fist"),c1(LI,300,"det","fist",{flip:1})],[[1,"Le ciel s’ouvre. Le chemin vers l’Éther est là."],[0,"Toute l’entreprise est prête. On y va."]],{cap:"À l’aube."})]]}
+};
+Object.keys(NEWCH).map(Number).sort((a,b)=>a-b).forEach(n=>{const c=NEWCH[n];STORY.splice(n,0,{t:c.t,bg:c.bg,m:c.m,p:c.p,o:c.o});PARTS.splice(n,0,c.parts)});
 window.STORY_PARTS=PARTS;
 
 }catch(e){console.error("story2",e)}})();
@@ -3753,17 +3824,17 @@ const ts=document.createElement("style");ts.textContent=`#tutO .tc{width:min(92v
 // ---- verrous visibles
 const FEAT=[
  {k:"pink",p:0,s:null,ic:"\u{1F496}",t:"La pièce rose",d:"De temps en temps, une pièce rose apparaît : touche-la vite ! Elle donne une pluie de pièces ou une ruée vers l’or."},
- {k:"prod",p:1,s:"#dock [data-d=up]",ic:"🏭",t:"Onglet Usine",d:"Ta forge s’agrandit : cabanon, chalet, garage… Ils produisent des pièces chaque seconde, même quand tu ne frappes pas."},
- {k:"gift",p:1,s:"#gift",ic:"🎁",t:"Le cadeau",d:"Toutes les 15 minutes, fais tourner la roue du cadeau. Reviens aussi chaque jour pour le bonus du jour !"},
- {k:"mg",p:2,s:"#dock [data-d=gm]",ic:"🎮",t:"Frappe éclair de Lina",d:"La salle de jeux ouvre avec Frappe éclair : attrape les éclairs des bocaux d’orage de Lina. C’est la seule façon de gagner des éclairs. 3 tickets par jour."},
- {k:"bonus",p:2,s:"#dock [data-d=up]",ic:"💡",t:"Les inventions de Lina",d:"Dans Améliorer : des inventions qui se paient en éclairs. Les éclairs se gagnent uniquement à Frappe éclair."},
- {k:"rel",p:4,s:"#dock [data-d=rel]",ic:"🏺",t:"Les reliques",d:"Les objets de l’ancienne Guilde. On les gagne uniquement à la Forge des reliques (usine 4) : équipe-les et fusionne les doublons."},
- {k:"mg2",p:3,s:"#dock [data-d=gm]",ic:"🧩",t:"Fusion de Sacha",d:"Sacha t’apprend la fusion : aligne 3 pièces identiques pour en faire une plus précieuse. Rapporte des pièces."},
- {k:"gold",p:5,s:"#coin",ic:"🌟",t:"Frappe d’or et pièces filantes",d:"Toutes les 100 frappes, ta frappe vaut ×10 : le cercle doré autour de la pièce te montre où tu en es."},
- {k:"mg3",p:4,s:"#dock [data-d=gm]",ic:"🏺",t:"Forge des reliques",d:"Retrouve les paires des reliques du vieux clan, sans trop te tromper : c’est la seule source de reliques."},
- {k:"tower",p:6,s:"#dock [data-d=gm]",ic:"🏯",t:"La Tour de Krall",d:"Titouan, le Baron, t’attend dans sa tour : bats-le étage après étage. Chaque nouvel étage donne une caisse à outils pour l’Établi et +1 % de gains pour toujours."},
- {k:"ctr",p:7,s:"#tank",ic:"🎯",t:"Contrats express",d:"De petits défis chronométrés apparaissent en haut de l’écran. Et ⚡ Achat malin / 🤖 Auto-achat sont disponibles."},
- {k:"cos",p:19,s:"#bur",ic:"🌌",t:"L’Au-delà",d:"Cosmos, expéditions, reliques étoilées : l’aventure continue dans le menu ☰ › Au-delà."}];
+ {k:"prod",p:2,s:"#dock [data-d=up]",ic:"🏭",t:"Onglet Usine",d:"Ta forge s’agrandit : cabanon, chalet, garage… Ils produisent des pièces chaque seconde, même quand tu ne frappes pas."},
+ {k:"gift",p:2,s:"#gift",ic:"🎁",t:"Le cadeau",d:"Toutes les 15 minutes, fais tourner la roue du cadeau. Reviens aussi chaque jour pour le bonus du jour !"},
+ {k:"mg",p:3,s:"#dock [data-d=gm]",ic:"🎮",t:"Frappe éclair de Lina",d:"La salle de jeux ouvre avec Frappe éclair : attrape les éclairs des bocaux d’orage de Lina. C’est la seule façon de gagner des éclairs. 3 tickets par jour."},
+ {k:"bonus",p:3,s:"#dock [data-d=up]",ic:"💡",t:"Les inventions de Lina",d:"Dans Améliorer : des inventions qui se paient en éclairs. Les éclairs se gagnent uniquement à Frappe éclair."},
+ {k:"rel",p:7,s:"#dock [data-d=rel]",ic:"🏺",t:"Les reliques",d:"Les objets de l’ancienne Guilde. On les gagne uniquement à la Forge des reliques (usine 8) : équipe-les et fusionne les doublons."},
+ {k:"mg2",p:5,s:"#dock [data-d=gm]",ic:"🧩",t:"Fusion de Sacha",d:"Sacha t’apprend la fusion : aligne 3 pièces identiques pour en faire une plus précieuse. Rapporte des pièces."},
+ {k:"gold",p:8,s:"#coin",ic:"🌟",t:"Frappe d’or et pièces filantes",d:"Toutes les 100 frappes, ta frappe vaut ×10 : le cercle doré autour de la pièce te montre où tu en es."},
+ {k:"mg3",p:7,s:"#dock [data-d=gm]",ic:"🏺",t:"Forge des reliques",d:"Retrouve les paires des reliques du vieux clan, sans trop te tromper : c’est la seule source de reliques."},
+ {k:"tower",p:10,s:"#dock [data-d=gm]",ic:"🏯",t:"La Tour de Krall",d:"Titouan, le Baron, t’attend dans sa tour : bats-le étage après étage. Chaque nouvel étage donne une caisse à outils pour l’Établi et +1 % de gains pour toujours."},
+ {k:"ctr",p:12,s:"#tank",ic:"🎯",t:"Contrats express",d:"De petits défis chronométrés apparaissent en haut de l’écran. Et ⚡ Achat malin / 🤖 Auto-achat sont disponibles."},
+ {k:"cos",p:29,s:"#bur",ic:"🌌",t:"L’Au-delà",d:"Cosmos, expéditions, reliques étoilées : l’aventure continue dans le menu ☰ › Au-delà."}];
 S.unl=S.unl||null;if(!S.unl){S.unl={};if(S.tut)FEAT.forEach(f=>{if(S.p>=f.p)S.unl[f.k]=1})}
 const st=document.createElement("style");st.textContent=`.flk{position:relative;filter:grayscale(.85) brightness(.75)}
 .flk::after{content:"🔒 " attr(data-lk);position:absolute;inset:0;display:flex;align-items:center;justify-content:center;border-radius:inherit;background:#141c55e8;color:#c5d0ff;font:900 .78rem Nunito,system-ui,sans-serif;text-shadow:none;pointer-events:none}
@@ -3784,11 +3855,11 @@ const toastLk=(n,what)=>{try{toast("🔒 "+what+" : se débloque à l’usine "+
 // frappes bloquées sur les éléments verrouillés
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest(".flk");if(!b)return;e.stopPropagation();e.preventDefault();toastLk(+b.dataset.lp,b.dataset.lw)},true);
 const lockEl=(el,on,p,what)=>{if(!el)return;el.classList.toggle("flk",on);if(on){el.dataset.lk="Usine "+(p+1);el.dataset.lp=p;el.dataset.lw=what}};
-const apply=()=>{const th=document.querySelectorAll("#themes button");lockEl(th[1],S.p<1,1,"Onglet Usine");lockEl(th[2],S.p<2,2,"Inventions");
- lockEl($$("#gift"),S.p<1,1,"Le cadeau");lockEl($$("#gmb"),S.p<1,1,"Les mini-jeux");
+const apply=()=>{const th=document.querySelectorAll("#themes button");lockEl(th[1],S.p<2,1,"Onglet Usine");lockEl(th[2],S.p<3,2,"Inventions");
+ lockEl($$("#gift"),S.p<2,1,"Le cadeau");lockEl($$("#gmb"),S.p<2,1,"Les mini-jeux");
  [["Reliques",3],["Quêtes",999],["Boutique",999]].forEach(([t,p])=>{const b=menuBtn(t);if(b)b.classList.toggle("hid-lk",S.p<p)});
- ["#smartb"].forEach(q=>{const e=$$(q);if(e)e.classList.toggle("hid-lk",S.p<4)});
- const ab=$$("#autob");if(ab)ab.classList.toggle("hid-lk",S.p<4);
+ ["#smartb"].forEach(q=>{const e=$$(q);if(e)e.classList.toggle("hid-lk",S.p<7)});
+ const ab=$$("#autob");if(ab)ab.classList.toggle("hid-lk",S.p<7);
  // améliorations : on ne montre que la prochaine à débloquer
  if(typeof cards!="undefined")cards.forEach((c,i)=>{const lk=locked(i);let hide=lk&&tabLk(i)&&i<23;c.classList.toggle("hd2",hide);c.classList.toggle("lk3",lk&&!hide)})};
 setInterval(apply,400);apply();
@@ -3806,7 +3877,7 @@ window.unlockPreview=k=>{const f=FEAT.find(x=>x.k==k)||FEAT[0];show(f)};
 <script>
 // ================= CINÉMATIQUE : NOUVELLE USINE =================
 (function(){try{
-const UNL=window.UNLtxt={1:"Onglet Usine · Cadeau · Frappe éclair",2:"Inventions · Fusion de pièces",3:"Forge des reliques · Reliques · Frappe d’or",4:"Tour de Krall · Établi · Contrats · Achat malin",19:"L’Au-delà"};
+const UNL=window.UNLtxt={2:"Onglet Usine · Cadeau · Frappe éclair",3:"Inventions · Fusion de pièces",5:"Forge des reliques · Reliques · Frappe d’or",7:"Tour de Krall · Établi · Contrats · Achat malin",29:"L’Au-delà"};
 const st=document.createElement("style");st.textContent=`#lvu.cin{position:fixed;inset:0;bottom:calc(0px - var(--gap,0px));z-index:9300;overflow:hidden;background:#04040c;font-family:Nunito,system-ui,sans-serif;font-weight:900;color:#fff;text-align:center;animation:cnIn .25s ease-out}
 @keyframes cnIn{from{opacity:0}}
 #lvu.cin .bars::before,#lvu.cin .bars::after{content:"";position:absolute;left:0;right:0;height:11vh;background:#000;z-index:20;animation:barIn .5s cubic-bezier(.2,.8,.2,1) both}
@@ -3907,14 +3978,14 @@ window.openingCin=cb=>{let pans=[];try{pans=window.storyPanelsSvg(0)}catch(_){}
 // ================= FIN DE JEU : grandes récompenses + boss =================
 (function(){try{
 S.lgd=S.lgd||{};S.boss=S.boss||{};
-const LG={5:{ic:"🎟️",t:"3 tickets Forge des reliques",g:()=>{try{for(let q=0;q<3;q++)addTickets("ff")}catch(_){}}},
- 7:{ic:"🌙",t:"Forge de nuit : +4 h de gains hors ligne",g:()=>{S.lgo=(S.lgo||0)+4}},
- 9:{ic:"⚔️",t:"Boss : les gardes du Baron",boss:1},
- 11:{ic:"🎟️",t:"5 tickets Forge des reliques",g:()=>{try{for(let q=0;q<5;q++)addTickets("ff")}catch(_){}}},
- 13:{ic:"🙏",t:"Bénédiction du monastère : +25 % de gains pour toujours",g:()=>{S.lgb=(S.lgb||0)+.25;try{relBonus()}catch(_){}}},
- 15:{ic:"⚔️",t:"Boss final : le Baron",boss:2},
- 17:{ic:"🎟️",t:"Trésor englouti : 5 tickets Frappe éclair",g:()=>{try{for(let q=0;q<5;q++)addTickets("fe")}catch(_){}}},
- 19:{ic:"🎟️",t:"5 tickets de la Tour",g:()=>{try{for(let q=0;q<5;q++)addTickets("tw")}catch(_){}}}};
+const LG={8:{ic:"🎟️",t:"3 tickets Forge des reliques",g:()=>{try{for(let q=0;q<3;q++)addTickets("ff")}catch(_){}}},
+ 12:{ic:"🌙",t:"Forge de nuit : +4 h de gains hors ligne",g:()=>{S.lgo=(S.lgo||0)+4}},
+ 14:{ic:"⚔️",t:"Boss : les gardes du Baron",boss:1},
+ 18:{ic:"🎟️",t:"5 tickets Forge des reliques",g:()=>{try{for(let q=0;q<5;q++)addTickets("ff")}catch(_){}}},
+ 21:{ic:"🙏",t:"Bénédiction du monastère : +25 % de gains pour toujours",g:()=>{S.lgb=(S.lgb||0)+.25;try{relBonus()}catch(_){}}},
+ 23:{ic:"⚔️",t:"Boss final : le Baron",boss:2},
+ 26:{ic:"🎟️",t:"Trésor englouti : 5 tickets Frappe éclair",g:()=>{try{for(let q=0;q<5;q++)addTickets("fe")}catch(_){}}},
+ 29:{ic:"🎟️",t:"5 tickets de la Tour",g:()=>{try{for(let q=0;q<5;q++)addTickets("tw")}catch(_){}}}};
 window.lgInfo=i=>LG[i];
 const grant=i=>{const L=LG[i];if(!L||S.lgd[i])return;S.lgd[i]=1;if(L.boss){S.boss[L.boss]=S.boss[L.boss]||0}else L.g&&L.g();try{window.saveNow()}catch(_){}};
 // rattrapage pour une partie déjà avancée
@@ -3965,15 +4036,15 @@ setInterval(()=>{const sr=document.getElementById("story");if(!sr)return;const a
 <script>
 // ================= AU-DELÀ : endgame infini (Cosmos, Expéditions, Étoiles) =================
 (function(){try{
-S.sd=S.sd||0;S.rs=S.rs||{};S.tw=S.tw||0;S.ex=Array.isArray(S.ex)?S.ex:[];if(S.cz==null)S.cz=Math.max(19,S.p||0);
-const ON=()=>(S.p||0)>=19||!!window.EG_FORCE,EC="\u{1F48E}",SDI="✨";
-const cos=p=>Math.max(0,p-19);
+S.sd=S.sd||0;S.rs=S.rs||{};S.tw=S.tw||0;S.ex=Array.isArray(S.ex)?S.ex:[];if(S.cz==null)S.cz=Math.max(29,S.p||0);
+const ON=()=>(S.p||0)>=29||!!window.EG_FORCE,EC="\u{1F48E}",SDI="✨";
+const cos=p=>Math.max(0,p-29);
 const sdCos=p=>6+2*cos(p);
 const R=()=>window.RLX;
 const stars=i=>S.rs[i]||0;
 const totStars=()=>Object.values(S.rs).reduce((a,b)=>a+b,0);
 const force=()=>(1+.05*(S.p||0))*(1+.08*totStars());
-const fl=n=>{const g=n%5==0;return {n,g,hp:Math.round(30*1.11**(n-1)*(g?1.6:1)),t:g?25:20,sh:Math.max(1.8,4.6-.05*n),ec:0,sd:(S.p||0)>=19?2+Math.floor(n/4)+(g?10:0):0}};
+const fl=n=>{const g=n%5==0;return {n,g,hp:Math.round(30*1.11**(n-1)*(g?1.6:1)),t:g?25:20,sh:Math.max(1.8,4.6-.05*n),ec:0,sd:(S.p||0)>=29?2+Math.floor(n/4)+(g?10:0):0}};
 const slots=()=>2+(S.tw>=10?1:0)+(S.tw>=30?1:0);
 const EX=[{k:"mine",ic:"⛏️",n:"Mine abandonnée",h:1,d:"Des pièces : 8 % de l’objectif actuel"},{k:"ruin",ic:"🧭",n:"Ruines oubliées",h:4,d:"Des pièces et de la poussière d’étoile"},{k:"rift",ic:"🌌",n:"Faille cosmique",h:8,d:"Beaucoup de pièces et de poussière"}];
 const exRw=e=>e.k=="mine"?{c:goal()*.025}:e.k=="ruin"?{c:goal()*.012,sd:10}:{c:goal()*.018,sd:25};
@@ -3986,7 +4057,7 @@ const coinS=(c,r=22)=>`<circle r="${r}" fill="${c}" stroke="#0b0d24" stroke-widt
 
 // ---------- récompenses des usines cosmiques
 const grantCos=()=>{let tot=0,rl=0;while(S.cz<S.p){S.cz++;tot+=sdCos(S.cz);}if(tot){S.sd+=tot;try{saveNow()}catch(_){}}return {tot,rl}};
-const _lv=window.lvUp;window.lvUp=(p,cb)=>{_lv(p,cb);if(p<20)return;const g=p>S.cz?grantCos():{tot:sdCos(p),rl:0};setTimeout(()=>{const o=document.getElementById("lvu");if(!o)return;const chp=o.querySelector(".chp");if(chp){chp.querySelectorAll("span").forEach(x=>{if(/Chapitre/.test(x.textContent))x.remove()});chp.insertAdjacentHTML("afterbegin",`<span style="background:linear-gradient(#b9a6ff,#6a4dff)!important;color:#fff!important">${SDI} +${g.tot} poussière d’étoile</span>`)}const sm=o.querySelector(".tx small");if(sm)sm.textContent="USINE COSMIQUE "+cos(p);const b1=o.querySelector(".b1");if(b1){const nb=b1.cloneNode(false);nb.className="b1x";nb.textContent="🌌 Au-delà";nb.style.cssText=b1.style.cssText;b1.replaceWith(nb);nb.onclick=e=>{e.stopPropagation();o.remove();openEG("cos")}}},40)};
+const _lv=window.lvUp;window.lvUp=(p,cb)=>{_lv(p,cb);if(p<30)return;const g=p>S.cz?grantCos():{tot:sdCos(p),rl:0};setTimeout(()=>{const o=document.getElementById("lvu");if(!o)return;const chp=o.querySelector(".chp");if(chp){chp.querySelectorAll("span").forEach(x=>{if(/Chapitre/.test(x.textContent))x.remove()});chp.insertAdjacentHTML("afterbegin",`<span style="background:linear-gradient(#b9a6ff,#6a4dff)!important;color:#fff!important">${SDI} +${g.tot} poussière d’étoile</span>`)}const sm=o.querySelector(".tx small");if(sm)sm.textContent="USINE COSMIQUE "+cos(p);const b1=o.querySelector(".b1");if(b1){const nb=b1.cloneNode(false);nb.className="b1x";nb.textContent="🌌 Au-delà";nb.style.cssText=b1.style.cssText;b1.replaceWith(nb);nb.onclick=e=>{e.stopPropagation();o.remove();openEG("cos")}}},40)};
 setTimeout(()=>{if(S.p>S.cz)grantCos()},2000);
 
 // ---------- styles
@@ -4069,7 +4140,7 @@ let root=null,tab="cos";
 const openEG=t=>{if(t)tab=t;root?.remove();root=document.createElement("div");root.id="eg";let sx="";for(let k=0;k<50;k++)sx+=`<i style="left:${(Math.random()*100).toFixed(1)}%;top:${(Math.random()*100).toFixed(1)}%;--d:${(2+Math.random()*4).toFixed(1)}s;animation-delay:-${(Math.random()*4).toFixed(1)}s;${Math.random()<.2?"width:3px;height:3px;":""}"></i>`;
  root.innerHTML=`<div class="stx">${sx}</div><div class="eh"><button class="x">✕</button><div class="tt"><b>AU-DELÀ</b><small>L’aventure ne s’arrête jamais</small></div><span class="sdp"></span></div><div class="tb">${[["cos","🪐","Cosmos"],["exp","🧭","Expéditions"],["sta","⭐","Étoiles"]].map(([k,i,n])=>`<button data-t="${k}"><span>${i}</span>${n}</button>`).join("")}</div><div class="bd"></div>`;
  document.body.append(root);root.querySelector(".x").onclick=()=>{root.remove();root=null};
- root.querySelector(".tb").onclick=e=>{const b=e.target.closest("button");if(!b)return;if((S.p||0)<19&&!window.EG_FORCE&&b.dataset.t!="exp"){try{toast("🔒 "+(b.dataset.t=="cos"?"Le Cosmos":"Les étoiles")+" : se débloque à l’usine 20 (Éther)")}catch(_){}return}tab=b.dataset.t;snd("tap");render();root.querySelector(".bd").scrollTop=0};
+ root.querySelector(".tb").onclick=e=>{const b=e.target.closest("button");if(!b)return;if((S.p||0)<29&&!window.EG_FORCE&&b.dataset.t!="exp"){try{toast("🔒 "+(b.dataset.t=="cos"?"Le Cosmos":"Les étoiles")+" : se débloque à l’usine 30 (Éther)")}catch(_){}return}tab=b.dataset.t;snd("tap");render();root.querySelector(".bd").scrollTop=0};
  root.querySelector(".bd").addEventListener("click",act);render()};
 window.openEG=openEG;
 const tick=()=>{if(!root||!root.isConnected){root=null;return}root.querySelector(".sdp").textContent=f(S.sd)+" "+SDI;root.querySelector('[data-t="exp"]').classList.toggle("nd",readyN()>0);
@@ -4078,7 +4149,7 @@ const tick=()=>{if(!root||!root.isConnected){root=null;return}root.querySelector
 const fmtL=ms=>{const s=Math.ceil(ms/1000),h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return h?h+" h "+String(m).padStart(2,"0")+" min":m?m+" min "+String(x).padStart(2,"0")+" s":x+" s"};
 const fx=t=>{const e=document.createElement("div");e.className="fx";e.innerHTML=t;document.body.append(e);try{conv(e)}catch(_){}setTimeout(()=>e.remove(),1200)};
 
-const vCos=()=>{const p=S.p||0;if(p<19)return `<div class="cd"><p>🔒 Atteins l’<b>Éther</b> (usine 20) pour ouvrir le Cosmos. Au-delà, les usines ne s’arrêtent plus jamais.</p></div>`;
+const vCos=()=>{const p=S.p||0;if(p<29)return `<div class="cd"><p>🔒 Atteins l’<b>Éther</b> (usine 30) pour ouvrir le Cosmos. Au-delà, les usines ne s’arrêtent plus jamais.</p></div>`;
  const m=T[p],nx=T[p+1],c=cos(p);let rows="";for(let k=1;k<=5&&p+k<T.length;k++){const q=p+k,t=T[q];rows+=`<div class="row"><svg viewBox="-26 -26 52 52">${coinS(t[1],20)}</svg><div class="m"><b>${t[0]}</b><small>Usine cosmique ${cos(q)} · gains ×2</small></div><span class="chip">+${sdCos(q)} ${SDI}${cos(q)%5==0?" · 🏺":""}</span></div>`}
  return `<div class="cd" style="--c:${m[1]}"><div class="hero"><svg viewBox="-30 -30 60 60">${coinS(m[1],26)}</svg><div><small>${c?"USINE COSMIQUE "+c:"DERNIÈRE USINE DE L’HISTOIRE"}</small><b>${m[0]}</b><small>Gains ×${f(2**p)}</small></div></div>
  ${nx?`<div class="pb"><u style="width:${(100*Math.min(1,S.t/goal())).toFixed(1)}%"></u><span>${f(S.t)} / ${f(goal())}</span></div><p>Prochaine : <b>${nx[0]}</b> · gains ×2 · +${sdCos(p+1)} ${SDI}</p>`:`<p>Tu as atteint le bout de l’univers connu.</p>`}</div>
@@ -4105,7 +4176,7 @@ const vSta=()=>{const X=R();if(!X)return "";const o=X.own().slice().sort((a,b)=>
   return `<div class="row"><span class="rl" style="--rc:${X.RC[r]}">${X.RL[i][0]}</span><div class="m"><b>${X.RL[i][1]}${eq.includes(i)?" · ✓":""}</b><small><span class="rr" style="color:${X.RC[r]}">${X.RN[r]}</span> · +${val} % ${X.RT[i%X.NT]}${n?` · <span class="rr egs">${"★".repeat(Math.min(n,5))}${n>5?"+"+(n-5):""}</span>`:""}</small></div>${dv?`<button class="sm" data-star="${i}" ${ok?"":"disabled"}>★ ${c.c} copie${c.c>1?"s":""} · ${c.sd} ${SDI}</button>`:`<span class="chip" style="opacity:.6">Divin requis</span>`}</div>`}).join("");
  return `<div class="cd"><p>⭐ Les reliques <b style="color:#3df5e6">Divines</b> peuvent dépasser leur limite. Chaque étoile donne <b>+25 %</b> à leur effet et <b>+8 %</b> de force dans la Tour. Elles agissent sur tes reliques <b>équipées</b> (✓). Il faut des copies de la relique et de la poussière d’étoile.</p><div class="kp"><div><b>${totStars()}</b><small>Étoiles</small></div><div><b>${f(S.sd)}</b><small>Poussière</small></div><div><b>${o.filter(i=>X.rar(i)>=X.MR).length}</b><small>Divines</small></div></div></div><div class="cd">${rows}</div>`};
 
-const render=()=>{if(!root)return;if((S.p||0)<19&&!window.EG_FORCE&&tab!="exp")tab="exp";root.querySelectorAll(".tb button").forEach(b=>b.classList.toggle("on",b.dataset.t==tab));const bd=root.querySelector(".bd");bd.innerHTML=tab=="cos"?vCos():tab=="tow"?vTow():tab=="exp"?vExp():vSta();try{conv(bd)}catch(_){}tick()};
+const render=()=>{if(!root)return;if((S.p||0)<29&&!window.EG_FORCE&&tab!="exp")tab="exp";root.querySelectorAll(".tb button").forEach(b=>b.classList.toggle("on",b.dataset.t==tab));const bd=root.querySelector(".bd");bd.innerHTML=tab=="cos"?vCos():tab=="tow"?vTow():tab=="exp"?vExp():vSta();try{conv(bd)}catch(_){}tick()};
 
 function act(e){const b=e.target.closest("button");if(!b||b.disabled)return;
  if(b.dataset.a=="fight"){root.remove();root=null;towerFight(S.tw+1);return}
@@ -4126,7 +4197,7 @@ window.towerFight=n=>{const F=fl(n),fo=force();document.getElementById("boss")?.
  const end=win=>{if(over)return;over=1;clearInterval(tk);clearInterval(shT);o.classList.remove("shield");
   if(win&&n>S.tw){S.tw=n;S.g+=F.ec;S.sd+=F.sd;S.lgb=(S.lgb||0)+.01;try{relBonus()}catch(_){}try{saveNow()}catch(_){}snd("fanfare")}
   const nx=fl(n+1),r=document.createElement("div");r.className="res";
-  const tkn=(S.tk&&S.tk.tw)||0,first=win&&n==S.tw;r.innerHTML=win?`<h2>ÉTAGE ${n} !</h2><p>${first?`${F.ec?`+${F.ec} ${EC} · `:""}${F.sd?`+${F.sd} ${SDI} · `:""}<b>+1 % de gains pour toujours</b><br>🧰 Une caisse à outils${F.g?" rare":""} !${(n==10||n==30)&&S.p>=19?"<br>🎒 Nouvel emplacement d’expédition !":""}`:"Étage déjà conquis."}</p><button class="r2" ${tkn?"":"disabled"}>⚔️ Étage ${n+1} · 🎟️ ${tkn}</button><button>Retour</button>`:`<h2>Raté…</h2><p>Il restait ${Math.ceil(hpv)} PV. Ta force grandit à chaque usine et chaque étoile de relique. Et tape plus vite !</p><button class="r2" ${tkn?"":"disabled"}>Réessayer · 🎟️ ${tkn}</button><button>Retour</button>`;
+  const tkn=(S.tk&&S.tk.tw)||0,first=win&&n==S.tw;r.innerHTML=win?`<h2>ÉTAGE ${n} !</h2><p>${first?`${F.ec?`+${F.ec} ${EC} · `:""}${F.sd?`+${F.sd} ${SDI} · `:""}<b>+1 % de gains pour toujours</b><br>🧰 Une caisse à outils${F.g?" rare":""} !${(n==10||n==30)&&S.p>=29?"<br>🎒 Nouvel emplacement d’expédition !":""}`:"Étage déjà conquis."}</p><button class="r2" ${tkn?"":"disabled"}>⚔️ Étage ${n+1} · 🎟️ ${tkn}</button><button>Retour</button>`:`<h2>Raté…</h2><p>Il restait ${Math.ceil(hpv)} PV. Ta force grandit à chaque usine et chaque étoile de relique. Et tape plus vite !</p><button class="r2" ${tkn?"":"disabled"}>Réessayer · 🎟️ ${tkn}</button><button>Retour</button>`;
   r.style.pointerEvents="none";setTimeout(()=>r.style.pointerEvents="",1300);o.append(r);try{conv(r)}catch(_){}
   r.querySelectorAll("button").forEach(b=>b.onclick=()=>{if(b.disabled)return;o.remove();if(b.classList.contains("r2")){S.tk.tw=Math.max(0,(S.tk.tw||0)-1);try{saveNow()}catch(_){}towerFight(win?n+1:n)}})}};
 }catch(e){console.error(e)}})();
@@ -4200,7 +4271,7 @@ const boom=()=>{const a=AXc();if(!a)return;const t=a.currentTime;const o=a.creat
 const sting=n=>{const a=AXc();if(!a)return;const t=a.currentTime;const q=a.createOscillator(),g=a.createGain();q.type="square";q.frequency.value=n;g.gain.setValueAtTime(.05,t);g.gain.exponentialRampToValueAtTime(.001,t+.12);q.connect(g);g.connect(a.destination);q.start(t);q.stop(t+.13)};
 let lvT=[];const clrT=()=>{lvT.forEach(clearTimeout);lvT=[]};
 const card=(p,m,first)=>{const i=Math.min(p,T.length-1);const C=document.createElement("div");C.id="lvu";C.className="lvb";C.style.setProperty("--n",m[1]);const ttl=window.storyTitle?storyTitle(i):"",un=(window.UNLtxt||{})[i];
- C.innerHTML=`<div class="tx"><small>USINE ${i+1} · GAINS ×${f(2**i)}</small><b>${m[0]}</b></div><div class="chp">${i<20&&ttl?`<span>📖 Chapitre ${i+1} : ${ttl}</span>`:""}${un?`<span>🔓 ${un}</span>`:""}</div><div class="bt">${i<20?`<button class="b1">📖 Lire le chapitre</button>`:""}<button class="b2">OK</button></div>`;
+ C.innerHTML=`<div class="tx"><small>USINE ${i+1} · GAINS ×${f(2**i)}</small><b>${m[0]}</b></div><div class="chp">${i<20&&ttl?`<span>📖 Chapitre ${i+1} : ${ttl}</span>`:""}${un?`<span>🔓 ${un}</span>`:""}</div><div class="bt">${i<30?`<button class="b1">📖 Lire le chapitre</button>`:""}<button class="b2">OK</button></div>`;
  document.body.append(C);try{conv(C)}catch(_){}
  let gone=0;const close=()=>{if(gone)return;gone=1;C.classList.remove("on");setTimeout(()=>C.remove(),500)};
  C.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(b.classList.contains("b1")){close();try{storyOpenCh(i)}catch(_){}}else if(b.classList.contains("b2"))close()});
@@ -4214,7 +4285,7 @@ window.epicLv=(p,cb)=>{clrT();$("lvx")?.remove();$("lvu")?.remove();document.que
  let ck="";for(let k=0;k<7;k++){const a=k/7*6.283+Math.random()*.5;let x=0,y=0,d="M0,0";for(let j=0;j<4;j++){const aa=a+(Math.random()-.5)*.9,st=11+Math.random()*6;x+=Math.cos(aa)*st;y+=Math.sin(aa)*st;d+=` L${x.toFixed(1)},${y.toFixed(1)}`}ck+=`<path d="${d}" style="animation-delay:${(.75+k*.08).toFixed(2)}s"/>`}
  let sd="";for(let k=0;k<26;k++){const a=k/26*6.283+Math.random()*.25,d=R*1.4+Math.random()*R*2.6;sd+=`<i class="sd" style="--s:${(8+Math.random()*18).toFixed(0)}px;--x:${(Math.cos(a)*d).toFixed(0)}px;--y:${(Math.sin(a)*d).toFixed(0)}px;--r:${(Math.random()*900-450).toFixed(0)}deg"></i>`}
  const nm=m[0].toUpperCase();let lt="";[...nm].forEach((c,k)=>lt+=`<i style="animation-delay:${(1.9+k*.06).toFixed(2)}s">${c==" "?"&nbsp;":c}</i>`);
- X.innerHTML=`<div class="vg"></div><div class="pts">${pts}</div><svg class="ck" viewBox="-50 -50 100 100">${ck}</svg><div class="wv"></div><div class="fl"></div><div class="rg" style="--dl:1.5s"></div><div class="rg" style="--dl:1.68s"></div>${sd}<div class="ttl"><small>${first?"TA PREMIÈRE USINE":i>=20?"USINE COSMIQUE "+(i-19):"USINE "+(i+1)+" DÉBLOQUÉE"}</small><b>${lt}</b><span>${first?"La forge est allumée !":"Tous tes gains ×"+f(2**i)}</span></div>`;
+ X.innerHTML=`<div class="vg"></div><div class="pts">${pts}</div><svg class="ck" viewBox="-50 -50 100 100">${ck}</svg><div class="wv"></div><div class="fl"></div><div class="rg" style="--dl:1.5s"></div><div class="rg" style="--dl:1.68s"></div>${sd}<div class="ttl"><small>${first?"TA PREMIÈRE USINE":i>=30?"USINE COSMIQUE "+(i-29):"USINE "+(i+1)+" DÉBLOQUÉE"}</small><b>${lt}</b><span>${first?"La forge est allumée !":"Tous tes gains ×"+f(2**i)}</span></div>`;
  document.body.append(X);const ry=document.createElement("div");ry.className="lvr";ry.style.setProperty("--n",m[1]);$("tank").prepend(ry);
  rumble();hapt([20,40,20,40,30,30,40,20,60]);
  const C=first?null:card(p,m,first);
@@ -4325,13 +4396,13 @@ advb.onclick=e=>{e.stopPropagation();try{window.SFX&&SFX.tap()}catch(_){}ob("sto
 const NM=document.createElement("div");NM.id="nm";NM.hidden=true;document.body.append(NM);
 const closeNM=()=>{NM.hidden=true};
 const tile=(k,ic,n,sub,c,lk,dot)=>`<button class="tl ${lk?"lk":""}" data-k="${k}" ${lk?`data-lp="${lk}"`:""} style="--c:${c}"><span class="i">${ic}</span><b>${n}</b><small>${lk?"Usine "+lk:sub}</small>${dot&&!lk?'<i class="dt"></i>':""}</button>`;
-const openNM=()=>{const p=S.p||0,i=Math.min(p,19),A=(typeof ACC!="undefined"&&ACC.list.find(a=>a.id==ACC.cur))||{name:"Joueur",emoji:"🧑‍🔧",color:"#2ec4b6"};
+const openNM=()=>{const p=S.p||0,i=Math.min(p,29),A=(typeof ACC!="undefined"&&ACC.list.find(a=>a.id==ACC.cur))||{name:"Joueur",emoji:"🧑‍🔧",color:"#2ec4b6"};
  const avh=`<div class="av" style="width:50px;height:50px;border-radius:50%;overflow:hidden;background:${A.color};display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 3px ${T[Math.min(A.frame||0,T.length-1)][1]}">${A.photo?`<img src="${A.photo}" alt="" style="width:100%;height:100%;object-fit:cover">`:A.emoji}</div>`;
  const nd=k=>{const b=ob(k);return b&&b.classList.contains("nd2")};const sa=!!(window.storyAlert&&storyAlert());
- const prog=p>=19?1:Math.min(1,S.t/goal());
+ const prog=p>=29?1:Math.min(1,S.t/goal());
  NM.innerHTML=`<div class="nb"><button class="ph" data-k="acc">${avh}<span><b>${(A.name||"Joueur").replace(/</g,"")}</b><small>${window.playerTitle?playerTitle()+" · ":""}${T[Math.min(p,T.length-1)][0]} · usine ${p+1}</small></span><span class="x" data-k="x">✕</span></button>
- <button class="ad" data-k="story"><span class="mp">🗺️</span>${sa?'<i class="dt"></i>':""}<small>AVENTURE · CHAPITRE ${i+1}</small><b>${window.storyTitle?storyTitle(i):"Aventure"}</b><span class="l">${sa?"Un chapitre t’attend !":p>=19?"L’histoire est complète. L’Au-delà t’attend.":"Prochaine usine : "+T[p+1][0]}</span><div class="pb"><u style="width:${(prog*100).toFixed(1)}%"></u></div><span class="go">${sa?"📖 Lire":"🗺️ Ouvrir la carte"} ▸</span></button>
- <h5>PROGRESSION</h5><div class="gd">${tile("eg","🌌","Au-delà","Cosmos · expéditions","#6a4dff",p>=19||window.EG_FORCE?0:20,nd("eg")||(window.readyEx&&readyEx()))}${tile("ev",window.evToday?evToday().ic:"📅","Événement",window.evToday?evToday().n:"Du jour","#ff8a3d",p>=1?0:2,0)}${tile("film","🎬","Revoir l’histoire",Math.min((S.p||0)+1,20)+" / 20 chapitres","#e5314f",0,0)}</div>
+ <button class="ad" data-k="story"><span class="mp">🗺️</span>${sa?'<i class="dt"></i>':""}<small>AVENTURE · CHAPITRE ${i+1}</small><b>${window.storyTitle?storyTitle(i):"Aventure"}</b><span class="l">${sa?"Un chapitre t’attend !":p>=29?"L’histoire est complète. L’Au-delà t’attend.":"Prochaine usine : "+T[p+1][0]}</span><div class="pb"><u style="width:${(prog*100).toFixed(1)}%"></u></div><span class="go">${sa?"📖 Lire":"🗺️ Ouvrir la carte"} ▸</span></button>
+ <h5>PROGRESSION</h5><div class="gd">${tile("eg","🌌","Au-delà","Cosmos · expéditions","#6a4dff",p>=29||window.EG_FORCE?0:30,nd("eg")||(window.readyEx&&readyEx()))}${tile("ev",window.evToday?evToday().ic:"📅","Événement",window.evToday?evToday().n:"Du jour","#ff8a3d",p>=2?0:3,0)}${tile("film","🎬","Revoir l’histoire",Math.min((S.p||0)+1,30)+" / 30 chapitres","#e5314f",0,0)}</div>
  <button class="soon" data-k="soon"><span>🚧</span><b>Bientôt</b><small>De nouvelles usines et aventures arrivent…</small></button><h5>JOUEUR</h5><div class="rw">${tile("acc","👤","Profil","","#2ec4b6",0,nd("acc"))}${tile("stats","📊","Stats","","#5a6acf",0,0)}${tile("set","⚙️","Réglages","","#5a6acf",0,0)}</div></div>`;
  try{conv(NM)}catch(_){}NM.hidden=false};
 NM.addEventListener("click",e=>{if(e.target===NM){closeNM();return}const b=e.target.closest("[data-k]");if(!b)return;const k=b.dataset.k;try{window.SFX&&SFX.tap()}catch(_){}if(k=="x"){closeNM();return}
@@ -4360,7 +4431,7 @@ if(S.tl.v===2){const M3=[0,1,2,2,3,15,16,8,12,17,4,9,6,14,13,19,26,29,30,31],o={
 if(!S.tl.o[0])S.tl.o[0]=1;if(S.tl.eq==null)S.tl.eq=0;
 const own=k=>S.tl.o[k]||0;
 window.toolM=()=>TL[Math.min(S.tl.eq||0,TL.length-1)][2];
-const maxR=()=>{const p=S.p||0;return p<2?1:p<5?2:p<9?3:p<14?4:5};
+const maxR=()=>{const p=S.p||0;return p<3?1:p<8?2:p<14?3:p<22?4:5};
 const roll=(bonus=0)=>{const W=(bonus?RWB:RW).map((w,r)=>r<=maxR()?w:0);let x=Math.random()*W.reduce((a,b)=>a+b,0),r=0;for(;r<W.length;r++){x-=W[r];if(x<=0)break}r=Math.min(r,maxR());const pool=TL.map((t,k)=>k).filter(k=>k>0&&TL[k][4]==r);return pool[Math.floor(Math.random()*pool.length)]||1};
 const snd=k=>{try{window.SFX&&SFX[k]&&SFX[k]()}catch(_){}};
 const WOOD="repeating-linear-gradient(90deg,#0000 0 118px,#0005 118px 121px),repeating-linear-gradient(90deg,#0000 0 9px,#ffffff06 9px 10px,#0000 10px 23px,#00000010 23px 24px),linear-gradient(#5a3a1f,#3e2612)";
@@ -4504,7 +4575,7 @@ const render=()=>{if(!tlp)return;const e=S.tl.eq||0,E=TL[e],mr=maxR(),bo=bestOwn
  <div class="act"><button data-a="best" ${bo!=e?"":"disabled"}>⭐ Équiper le meilleur</button><button data-a="fall" ${fu.length?"":"disabled"}>⚒️ Tout fusionner${fu.length?" ("+fu.length+")":""}</button></div>
  <div class="fl"><button data-f="all" class="${flt=="all"?"on":""}">Tous · ${TL.filter((_,k)=>own(k)).length}/${TL.length}</button><button data-f="own" class="${flt=="own"?"on":""}">Possédés</button>${RN.map((n,r)=>`<button data-f="${r}" class="${flt==String(r)?"on":""}" style="--rc:${RC[r]}">${r>mr?"🔒 ":""}${n}</button>`).join("")}</div>
  <div class="peg"><div class="gr">${list.map(k=>{const t=TL[k],n=own(k),r=t[4];return `<button class="tc ${n?"":"no"} ${k==e?"eq":""} ${k===sel?"sel":""}" data-k="${k}" style="--rc:${RC[r]};--rd:${r?"#5a3a1a":"#7a4f25"}"><span class="ic">${t[1]}</span><span class="tg"><b>${n?t[0]:"???"}</b><small>${RN[r]} · ×${t[2]}</small></span>${n?`<span class="n">${n}</span>`:""}${n&&k<TL.length-1?(n>=FU?`<span class="fu">⚒️ Fusion</span>`:`<span class="pg"><u style="width:${Math.min(100,100*n/FU)}%"></u></span>`):""}</button>`}).join("")||'<p style="grid-column:1/-1;text-align:center;color:#3a2109">Aucun outil ici pour l’instant.</p>'}</div></div>
- <div class="note">🧰 <b>Caisses à outils</b> : on les gagne uniquement dans la Tour de Krall (usine 5). Chaque nouvel étage conquis en donne une, encore meilleure tous les 5 étages.<br>⚒️ <b>Fusion</b> : ${FU} outils identiques donnent l’outil suivant.<br>👆 Touche un outil pour voir ses détails et l’équiper.</div>`};
+ <div class="note">🧰 <b>Caisses à outils</b> : on les gagne uniquement dans la Tour de Krall (usine 11). Chaque nouvel étage conquis en donne une, encore meilleure tous les 5 étages.<br>⚒️ <b>Fusion</b> : ${FU} outils identiques donnent l’outil suivant.<br>👆 Touche un outil pour voir ses détails et l’équiper.</div>`};
 window.openTools=()=>{tlp?.remove();tlp=document.createElement("div");tlp.id="tlp";tlp.innerHTML=`<div class="hd"><button class="x">✕</button><div class="sg"><b>L’ÉTABLI</b></div><span style="width:40px"></span></div><div class="wb"></div>`;document.body.append(tlp);render();
  tlp.querySelector(".x").onclick=()=>{document.getElementById("tld")?.remove();tlp.remove();tlp=null};
  tlp.querySelector(".wb").addEventListener("click",ev=>{const a=ev.target.closest("[data-a]");if(a){if(a.dataset.a=="best"){S.tl.eq=bestOwned();snd("tap");try{saveNow()}catch(_){}render()}else{const fu=fusable();if(fu.length)fuse(fu[0])}return}
@@ -4531,7 +4602,7 @@ const main=document.querySelector("main");const dock=document.createElement("div
 dock.innerHTML=`<button data-d="tl"><span class="i">🔨</span>Établi</button><button data-d="rel"><span class="i">🏺</span>Reliques</button><button class="adv" data-d="adv"><span class="i">🗺️</span>Aventure</button><button data-d="up"><span class="i">⚒️</span>Améliorer</button><button data-d="gm"><span class="i">🎮</span>Jeux</button>`;
 main.append(dock);
 const gift=$("gift");if(gift)tank.append(gift);
-const lockOf=d=>d=="tl"?((S.p||0)<6?7:0):d=="rel"?((S.p||0)<4?5:0):d=="gm"?((S.p||0)<2?3:0):d=="up"?0:0;
+const lockOf=d=>d=="tl"?((S.p||0)<10?11:0):d=="rel"?((S.p||0)<7?8:0):d=="gm"?((S.p||0)<3?4:0):d=="up"?0:0;
 dock.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset.d,lk=lockOf(d);try{window.SFX&&SFX.tap()}catch(_){}
  if(lk){try{toast("🔒 Se débloque à l’usine "+lk+" ("+T[lk-1][0]+")")}catch(_){}return}
  if(d=="tl")openTools();else if(d=="rel")$("relBtn")?.click();else if(d=="adv")$("storyBtn")?.click();else if(d=="gm")$("gmb")?.click();else if(d=="up"){const t=document.querySelector("#themes button");t&&t.click()}});
@@ -4575,13 +4646,13 @@ const st=document.createElement("style");st.textContent=`
 #fum::before,#ffo::before{content:"";position:absolute;inset:0;background-image:radial-gradient(#ffffff40 1px,#0000 1.6px);background-size:42px 42px;animation:gmSt 40s linear infinite;pointer-events:none;z-index:0}
 #fgm .frays,#fum .frays,#ffo .frays{opacity:.9}
 `;document.head.append(st);
-const gp=$("gmp");if(gp){new MutationObserver(()=>{const b=gp.querySelector(".gbx");if(!b||b.querySelector(".ggr"))return;const cs=[...b.querySelectorAll(".gcd")];if(!cs.length)return;const g=document.createElement("div");g.className="ggr";cs[0].before(g);cs.forEach(c=>g.append(c));const h=b.querySelector("h2");if(h)h.textContent="SALLE DE JEUX";[2,3,4,6].forEach((u,k)=>{const tc=cs[k];if(tc&&(S.p||0)<u){tc.classList.add("flk");tc.dataset.lk="Usine "+(u+1);tc.dataset.lp=u;tc.dataset.lw="Ce mini-jeu"}});const sb=b.querySelector(".gsb");if(sb)sb.textContent="Un ticket = une partie"}).observe(gp,{childList:true,subtree:true})}
+const gp=$("gmp");if(gp){new MutationObserver(()=>{const b=gp.querySelector(".gbx");if(!b||b.querySelector(".ggr"))return;const cs=[...b.querySelectorAll(".gcd")];if(!cs.length)return;const g=document.createElement("div");g.className="ggr";cs[0].before(g);cs.forEach(c=>g.append(c));const h=b.querySelector("h2");if(h)h.textContent="SALLE DE JEUX";[3,5,7,10].forEach((u,k)=>{const tc=cs[k];if(tc&&(S.p||0)<u){tc.classList.add("flk");tc.dataset.lk="Usine "+(u+1);tc.dataset.lp=u;tc.dataset.lw="Ce mini-jeu"}});const sb=b.querySelector(".gsb");if(sb)sb.textContent="Un ticket = une partie"}).observe(gp,{childList:true,subtree:true})}
 
 // ---------- profil : portraits, couleurs, titres
 const POR=[["nolan","Élias",0],["lina","Lina",2],["emile","Émile",0],["worker","Ouvrier",4],["villager","Villageois",1],["kid","L’enfant",3],["banker","Banquier",5],["krall","Baron",3],["queen","La Reine",11],["monk","Le moine",13],["masque","Le Masque",13],["grand","Grand Krall",3]];
 const EMO=["🧑‍🔧","👷","🧙","🦊","🐉","🤖","👑","🦉","🐺","🦁","🐼","👻"];
 const COL=["#2ec4b6","#3b4aa0","#ff5a6e","#ffb02e","#b06bff","#1fae66","#ff5cc0","#5a6acf","#e5314f","#0b0d24"];
-const TIT=[["Apprenti",()=>true],["Forgeron",()=>S.p>=2],["Maître forgeron",()=>S.p>=5],["Forgeron Royal",()=>S.p>=11],["Pourfendeur de Krall",()=>S.boss&&S.boss[2]>0],["Grimpeur de tour",()=>(S.tw||0)>=10],["Collectionneur",()=>window.RLX&&RLX.own().length>=15],["Maître de l’établi",()=>S.tl&&Object.keys(S.tl.o||{}).length>=6],["Gardien du masque",()=>S.p>=19],["Voyageur cosmique",()=>S.p>=25]];
+const TIT=[["Apprenti",()=>true],["Forgeron",()=>S.p>=3],["Maître forgeron",()=>S.p>=8],["Forgeron Royal",()=>S.p>=18],["Pourfendeur de Krall",()=>S.boss&&S.boss[2]>0],["Grimpeur de tour",()=>(S.tw||0)>=10],["Collectionneur",()=>window.RLX&&RLX.own().length>=15],["Maître de l’établi",()=>S.tl&&Object.keys(S.tl.o||{}).length>=6],["Gardien du masque",()=>S.p>=29],["Voyageur cosmique",()=>S.p>=35]];
 const port=(w,bg)=>{let c="";try{c=window.storyChar({w,x:0,y:0,s:1,f:w=="krall"||w=="grand"?"grin":"happy",p:"idle"})}catch(_){}return "data:image/svg+xml;charset=utf-8,"+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="-46 ${w=="kid"?-150:-186} 92 92"><rect x="-46" y="-200" width="92" height="140" fill="${bg}"/>${c}</svg>`)};
 const cur=()=>ACC.list.find(a=>a.id==ACC.cur);
 window.playerTitle=()=>{const a=cur();return a&&a.title||"Apprenti"};
@@ -4641,7 +4712,7 @@ document.addEventListener("touchend",swEnd,{passive:true});document.addEventList
 // ---------- cercle doré : tout le tour de la pièce
 const gs=document.createElement("style");gs.textContent=`#gring{top:0!important;left:0!important;opacity:1!important;visibility:visible!important;transition:opacity .4s}#gring .bg{stroke:#ffd84a3a!important;stroke-width:1.4!important}#gring .fg{stroke-width:2.2!important}body.nogr #gring{opacity:0!important}`;document.head.append(gs);
 const fit=()=>{const g=$("gring"),c=$("coin"),tk=$("tank");if(!g||!c||!tk)return;const cr=c.getBoundingClientRect(),tr=tk.getBoundingClientRect();if(!cr.width)return;const sz=(c.offsetWidth||cr.width)*1.1;
- g.style.width=g.style.height=sz+"px";g.style.transform=`translate(${(cr.left+cr.width/2-tr.left-sz/2).toFixed(1)}px,${(cr.top+cr.height/2-tr.top-sz/2).toFixed(1)}px) rotate(-90deg)`;document.body.classList.toggle("nogr",(S.p||0)<3)};
+ g.style.width=g.style.height=sz+"px";g.style.transform=`translate(${(cr.left+cr.width/2-tr.left-sz/2).toFixed(1)}px,${(cr.top+cr.height/2-tr.top-sz/2).toFixed(1)}px) rotate(-90deg)`;document.body.classList.toggle("nogr",(S.p||0)<5)};
 addEventListener("resize",fit);setInterval(fit,500);fit();
 }catch(e){console.error(e)}})();
 </script>
@@ -4659,7 +4730,43 @@ const _dw=draw;draw=function(){_dw();try{BOOST.forEach(i=>{const b=cards[i];if(!
 draw();
 }catch(e){console.error(e)}})();
 </script>
-<script>
+<script>(()=>{
+/* Identité visuelle propre à chaque matière : texture posée sur la face de la pièce */
+const R=(seed=>()=>{seed=(seed*16807)%2147483647;return seed/2147483647});
+window.MTX=(i,u,c)=>{const nm=(T[i]||[""])[0],r=R(97+i*31);const C=`clip-path="url(#${u}C)"`;let g="",df="";const P=(n,f)=>{let o="";for(let k=0;k<n;k++)o+=f(k);return o};
+ switch(nm){
+ case "Pierre":g=P(14,k=>`<path d="M${(r()*100).toFixed(0)} ${(r()*100).toFixed(0)} l${(r()*14-7).toFixed(0)} ${(r()*14-7).toFixed(0)} l${(r()*12-6).toFixed(0)} ${(r()*12-6).toFixed(0)}" stroke="#3a3d46" stroke-width="1.1" fill="none" opacity=".55"/>`);break;
+ case "Charbon":g=P(6,k=>`<path d="M${(20+r()*60).toFixed(0)} ${(20+r()*60).toFixed(0)} l${(r()*20-10).toFixed(0)} ${(r()*20-10).toFixed(0)} l${(r()*16-8).toFixed(0)} ${(r()*16-8).toFixed(0)}" stroke="#ff7a1a" stroke-width="1.6" fill="none" opacity=".85" class="cember"/>`);break;
+ case "Cuivre":g=P(9,k=>`<ellipse cx="${(r()*100).toFixed(0)}" cy="${(r()*100).toFixed(0)}" rx="${(3+r()*7).toFixed(1)}" ry="${(2+r()*5).toFixed(1)}" fill="#3fbf9a" opacity=".55"/>`);break;
+ case "Bronze":g=P(26,k=>`<circle cx="${(r()*100).toFixed(0)}" cy="${(r()*100).toFixed(0)}" r="${(2+r()*3.5).toFixed(1)}" fill="#000" opacity=".12"/><circle cx="${(r()*100).toFixed(0)}" cy="${(r()*100).toFixed(0)}" r="1.4" fill="#fff" opacity=".18"/>`);break;
+ case "Fer":g=P(8,k=>{const a=k/8*6.283;return `<circle cx="${(50+Math.cos(a)*36).toFixed(1)}" cy="${(50+Math.sin(a)*36).toFixed(1)}" r="2.6" fill="#5a616b" stroke="#2a2e34" stroke-width=".8"/>`})+P(5,k=>`<ellipse cx="${(r()*100).toFixed(0)}" cy="${(r()*100).toFixed(0)}" rx="${(3+r()*6).toFixed(1)}" ry="${(2+r()*4).toFixed(1)}" fill="#a0522d" opacity=".45"/>`);break;
+ case "Argent":g=P(18,k=>`<line x1="50" y1="50" x2="${(50+Math.cos(k/18*6.283)*48).toFixed(1)}" y2="${(50+Math.sin(k/18*6.283)*48).toFixed(1)}" stroke="#fff" stroke-width="1.2" opacity=".18"/>`);break;
+ case "Or":g=P(4,k=>{const x=(20+r()*60).toFixed(0),y=(20+r()*60).toFixed(0);return `<path d="M${x} ${y-5}L${+x+1.3} ${y-1.3}L${+x+5} ${y}L${+x+1.3} ${+y+1.3}L${x} ${+y+5}L${x-1.3} ${+y+1.3}L${x-5} ${y}L${x-1.3} ${y-1.3}Z" fill="#fff" opacity=".9"><animate attributeName="opacity" values="0;.95;0" dur="${(1.4+r()*1.6).toFixed(1)}s" begin="${(r()*2).toFixed(1)}s" repeatCount="indefinite"/></path>`});break;
+ case "Platine":g=P(40,k=>`<line x1="0" y1="${(k*2.6).toFixed(1)}" x2="100" y2="${(k*2.6+6).toFixed(1)}" stroke="#fff" stroke-width=".5" opacity="${(.06+r()*.12).toFixed(2)}"/>`);break;
+ case "Améthyste":g=P(7,k=>`<polygon points="${(r()*100).toFixed(0)},${(60+r()*40).toFixed(0)} ${(r()*100).toFixed(0)},${(r()*40).toFixed(0)} ${(r()*100).toFixed(0)},${(60+r()*40).toFixed(0)}" fill="#e2c4ff" opacity=".14"/>`);break;
+ case "Opale":df=`<linearGradient id="${u}O" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff9ee0"/><stop offset=".35" stop-color="#7ef0ff"/><stop offset=".65" stop-color="#b8ff9e"/><stop offset="1" stop-color="#ffe39e"/><animateTransform attributeName="gradientTransform" type="rotate" values="0 .5 .5;360 .5 .5" dur="9s" repeatCount="indefinite"/></linearGradient>`;g=`<rect width="100" height="100" fill="url(#${u}O)" opacity=".35" style="mix-blend-mode:screen"/>`;break;
+ case "Émeraude":g=`<rect x="26" y="26" width="48" height="48" fill="none" stroke="#c6ffd9" stroke-width="1.2" opacity=".5"/><rect x="34" y="34" width="32" height="32" fill="none" stroke="#c6ffd9" stroke-width="1" opacity=".4"/><path d="M26 26L34 34M74 26L66 34M26 74L34 66M74 74L66 66" stroke="#c6ffd9" opacity=".5"/>`;break;
+ case "Saphir":g=P(6,k=>`<line x1="50" y1="50" x2="${(50+Math.cos(k/6*3.1416)*46).toFixed(1)}" y2="${(50+Math.sin(k/6*3.1416)*46).toFixed(1)}" stroke="#e6f0ff" stroke-width="1.5" opacity=".45"/><line x1="50" y1="50" x2="${(50-Math.cos(k/6*3.1416)*46).toFixed(1)}" y2="${(50-Math.sin(k/6*3.1416)*46).toFixed(1)}" stroke="#e6f0ff" stroke-width="1.5" opacity=".45"/>`);break;
+ case "Rubis":df=`<radialGradient id="${u}R"><stop offset="0" stop-color="#ff6a8a" stop-opacity=".7"/><stop offset="1" stop-color="#ff6a8a" stop-opacity="0"/><animate attributeName="r" values=".3;.5;.3" dur="2.2s" repeatCount="indefinite"/></radialGradient>`;g=`<circle cx="50" cy="50" r="40" fill="url(#${u}R)"/>`;break;
+ case "Diamant":g=P(12,k=>`<line x1="50" y1="50" x2="${(50+Math.cos(k/12*6.283)*46).toFixed(1)}" y2="${(50+Math.sin(k/12*6.283)*46).toFixed(1)}" stroke="#fff" stroke-width=".8" opacity=".55"/>`)+`<circle cx="36" cy="30" r="3" fill="#fff"><animate attributeName="opacity" values="0;1;0" dur="1.7s" repeatCount="indefinite"/></circle>`;break;
+ case "Obsidienne":g=`<path d="M8 60Q40 30 92 44" stroke="#c49aff" stroke-width="2" fill="none" opacity=".4"/><path d="M10 72Q50 52 90 62" stroke="#fff" stroke-width="1" fill="none" opacity=".25"/>`;break;
+ case "Mithril":g=P(3,k=>`<circle cx="50" cy="50" r="${18+k*9}" fill="none" stroke="#dff8ff" stroke-width=".8" stroke-dasharray="2 4" opacity=".55"><animateTransform attributeName="transform" type="rotate" values="0 50 50;${k%2?-360:360} 50 50" dur="${14+k*4}s" repeatCount="indefinite"/></circle>`);break;
+ case "Orichalque":g=P(16,k=>`<line x1="${(50+Math.cos(k/16*6.283)*14).toFixed(1)}" y1="${(50+Math.sin(k/16*6.283)*14).toFixed(1)}" x2="${(50+Math.cos(k/16*6.283)*30).toFixed(1)}" y2="${(50+Math.sin(k/16*6.283)*30).toFixed(1)}" stroke="#ffe0a0" stroke-width="2" opacity=".35"/>`);break;
+ case "Adamantium":g=P(30,k=>{const x=(k%6)*18+((k/6|0)%2)*9,y=(k/6|0)*18;return `<polygon points="${x+9},${y} ${x+17},${y+5} ${x+17},${y+14} ${x+9},${y+19} ${x+1},${y+14} ${x+1},${y+5}" fill="none" stroke="#ffd6fa" stroke-width=".7" opacity=".35"/>`});break;
+ case "Argile":df=`<radialGradient id="${u}A" cx=".38" cy=".32"><stop offset="0" stop-color="#e8946a"/><stop offset=".7" stop-color="#b8603a"/><stop offset="1" stop-color="#7a3a20"/></radialGradient>`;g=`<circle cx="50" cy="50" r="47" fill="url(#${u}A)"/><circle cx="50" cy="50" r="40" fill="none" stroke="#7a3a20" stroke-width="2" opacity=".55"/><circle cx="50" cy="50" r="37" fill="none" stroke="#f3b088" stroke-width=".8" opacity=".5"/>`+P(12,k=>`<circle cx="${(r()*100).toFixed(0)}" cy="${(r()*100).toFixed(0)}" r="${(.6+r()*1.4).toFixed(1)}" fill="#5a2a14" opacity=".4"/>`)+P(10,k=>`<path d="M${(r()*100).toFixed(0)} ${(r()*100).toFixed(0)} q${(r()*10-5).toFixed(0)} ${(r()*10-5).toFixed(0)} ${(r()*14-7).toFixed(0)} ${(r()*14-7).toFixed(0)}" stroke="#6a3420" stroke-width="1" fill="none" opacity=".45"/>`)+P(4,k=>`<circle cx="50" cy="50" r="${12+k*8}" fill="none" stroke="#f0b48a" stroke-width=".9" opacity=".25"/>`);break;
+ case "Plomb":g=P(7,k=>`<ellipse cx="${(r()*100).toFixed(0)}" cy="${(r()*100).toFixed(0)}" rx="${(4+r()*8).toFixed(1)}" ry="${(3+r()*5).toFixed(1)}" fill="#2a323c" opacity=".35"/>`)+`<path d="M14 40Q30 34 50 42T86 40" stroke="#c8d2de" stroke-width="1.4" fill="none" opacity=".35"/>`;break;
+ case "Étain":g=P(22,k=>`<path d="M${(r()*100).toFixed(0)} ${(r()*100).toFixed(0)} l${(r()*8-4).toFixed(1)} ${(r()*8-4).toFixed(1)}" stroke="#fff" stroke-width=".7" opacity=".4"/>`)+P(6,k=>`<polygon points="${(r()*100).toFixed(0)},${(r()*100).toFixed(0)} ${(r()*100).toFixed(0)},${(r()*100).toFixed(0)} 50,50" fill="#fff" opacity=".05"/>`);break;
+ case "Acier":g=P(28,k=>`<line x1="${(k*3.8).toFixed(1)}" y1="0" x2="${(k*3.8-18).toFixed(1)}" y2="100" stroke="#fff" stroke-width=".55" opacity="${(.08+r()*.14).toFixed(2)}"/>`)+`<path d="M20 30L80 30M20 70L80 70" stroke="#2b3a48" stroke-width="1.2" opacity=".4"/>`;break;
+ case "Marbre":df=`<radialGradient id="${u}M" cx=".35" cy=".3"><stop offset="0" stop-color="#ffffff"/><stop offset=".75" stop-color="#ebe6dc"/><stop offset="1" stop-color="#bdb5a6"/></radialGradient>`;g=`<circle cx="50" cy="50" r="47" fill="url(#${u}M)"/><circle cx="50" cy="50" r="41" fill="none" stroke="#c9b27a" stroke-width="1.6" opacity=".8"/>`+P(5,k=>{let x=r()*30,y=r()*100,d=`M${x.toFixed(0)} ${y.toFixed(0)}`;for(let q=0;q<5;q++){x+=10+r()*14;y+=r()*24-12;d+=` Q${(x-6).toFixed(0)} ${(y+r()*16-8).toFixed(0)} ${x.toFixed(0)} ${y.toFixed(0)}`}return `<path d="${d}" stroke="${k%2?"#7a7466":"#b8b0a0"}" stroke-width="${(.6+r()*1.2).toFixed(1)}" fill="none" opacity=".6"/>`});break;
+ case "Jade":g=P(6,k=>`<ellipse cx="${(r()*100).toFixed(0)}" cy="${(r()*100).toFixed(0)}" rx="${(8+r()*14).toFixed(0)}" ry="${(4+r()*8).toFixed(0)}" fill="${k%2?"#1f6a4a":"#c8f5dc"}" opacity=".22"/>`)+`<path d="M50 22 C62 34 62 66 50 78 C38 66 38 34 50 22Z" fill="none" stroke="#e0ffef" stroke-width="1.2" opacity=".45"/>`;break;
+ case "Perle":df=`<radialGradient id="${u}P" cx=".4" cy=".35"><stop offset="0" stop-color="#fff"/><stop offset=".6" stop-color="#f6e6f2"/><stop offset="1" stop-color="#d8c8b0"/></radialGradient>`;g=`<circle cx="50" cy="50" r="40" fill="url(#${u}P)" opacity=".92"/>`+P(5,k=>`<circle cx="50" cy="50" r="${14+k*6}" fill="none" stroke="#ffd6f0" stroke-width=".8" opacity=".35"/>`);break;
+ case "Topaze":g=P(10,k=>`<line x1="50" y1="50" x2="${(50+Math.cos(k/10*6.283)*46).toFixed(1)}" y2="${(50+Math.sin(k/10*6.283)*46).toFixed(1)}" stroke="#fff3c4" stroke-width="1.1" opacity=".5"/>`)+`<circle cx="50" cy="50" r="22" fill="#fff0a0" opacity=".18"><animate attributeName="r" values="18;26;18" dur="3s" repeatCount="indefinite"/></circle>`;break;
+ case "Tungstène":g=`<path d="M30 58 Q35 38 40 58 Q45 38 50 58 Q55 38 60 58 Q65 38 70 58" stroke="#ffd84a" stroke-width="1.6" fill="none" opacity=".75"><animate attributeName="opacity" values=".4;.95;.4" dur="1.4s" repeatCount="indefinite"/></path>`+P(30,k=>`<rect x="${(k%6)*17}" y="${(k/6|0)*20}" width="15" height="2" fill="#000" opacity=".12"/>`);break;
+ case "Météorite":df=`<radialGradient id="${u}W" cx=".4" cy=".35"><stop offset="0" stop-color="#6a4a3c"/><stop offset=".8" stop-color="#2e1e18"/><stop offset="1" stop-color="#140c0a"/></radialGradient>`;g=`<circle cx="50" cy="50" r="40" fill="url(#${u}W)"/>`+P(9,k=>`<circle cx="${(r()*100).toFixed(0)}" cy="${(r()*100).toFixed(0)}" r="${(2+r()*6).toFixed(1)}" fill="#2a1810" opacity=".45" stroke="#c88a60" stroke-width=".6"/>`)+P(7,k=>`<circle cx="${(r()*100).toFixed(0)}" cy="${(r()*100).toFixed(0)}" r=".9" fill="#ffd6a0"><animate attributeName="opacity" values=".2;1;.2" dur="${(1.5+r()*2).toFixed(1)}s" repeatCount="indefinite"/></circle>`)+`<path d="M18 30Q40 46 60 40T84 58" stroke="#ff8a3d" stroke-width="1.3" fill="none" opacity=".55"/>`;break;
+ case "Éther":g=P(5,k=>`<circle cx="${(25+r()*50).toFixed(0)}" cy="${(25+r()*50).toFixed(0)}" r="${(6+r()*10).toFixed(0)}" fill="#ffffff" opacity=".18"><animate attributeName="opacity" values=".05;.3;.05" dur="${(2+r()*2).toFixed(1)}s" repeatCount="indefinite"/></circle>`);break;
+ }
+ return g?`<defs>${df}</defs><g ${C}>${g}</g>`:""};
+})();</script><script>
 // ================= PIÈCES PAR MATÉRIAU (bois, charbon, métaux, gemmes, mythiques, cosmos) =================
 (function(){try{
 const hx=h=>{h=h.replace("#","");if(h.length==3)h=h.split("").map(c=>c+c).join("");return [0,2,4].map(k=>parseInt(h.substr(k,2),16))};
@@ -4667,7 +4774,7 @@ const toH=a=>"#"+a.map(v=>Math.max(0,Math.min(255,Math.round(v))).toString(16).p
 const mix=(a,b,t)=>{const A=hx(a),B=hx(b);return toH(A.map((v,k)=>v+(B[k]-v)*t))};
 const dk=(c,t)=>mix(c,"#000000",t),lt=(c,t)=>mix(c,"#ffffff",t);
 const rnd=seed=>{let s=seed*9301+49297;return ()=>{s=(s*9301+49297)%233280;return s/233280}};
-const FAM=i=>i==0?"wood":i==1?"stone":i==2?"coal":i<=8?"metal":i<=14?"gem":i==15?"obsid":i<=18?"myth":i==19?"ether":"cosmic";
+const FAM=i=>{const n=(T[i]||[""])[0];return i==0?"wood":({"Argile":"wood","Pierre":"stone","Marbre":"stone","Charbon":"coal","Obsidienne":"obsid","Tungstène":"metal","Météorite":"obsid","Éther":"ether","Mithril":"myth","Orichalque":"myth","Adamantium":"myth","Améthyste":"gem","Jade":"gem","Opale":"gem","Perle":"gem","Émeraude":"gem","Saphir":"gem","Topaze":"gem","Rubis":"gem","Diamant":"gem"})[n]||(i<30?"metal":"cosmic")};
 window.coinFam=FAM;
 const BOLT="M57 13 L29 55 H45.5 L39 88 L73 41 H55.5 Z",BT="translate(7.5 9) scale(.82)";
 const CX=50,CY=50,R=47;
@@ -4718,7 +4825,7 @@ window.coinArt=(i,uid)=>{i=Math.min(i,T.length-1);const c=T[i][1],f=FAM(i),r=rnd
    rim=`<circle cx="${CX}" cy="${CY}" r="${R-2.4}" fill="none" stroke="${dk(c,.55)}" stroke-width="5"/><g filter="url(#${u}G)" class="crune">${rn}</g><circle cx="${CX}" cy="${CY}" r="38.4" fill="none" stroke="${g}" stroke-opacity=".8" stroke-width="1.2" filter="url(#${u}G)"/>`;
    emb+=`<path d="${BOLT}" fill="none" stroke="${lt(c,.5)}" stroke-width="1.4" transform="${BT}" filter="url(#${u}G)" class="crune"/>`}
  }else if(f=="gem"){
-  const isOp=i==10,isDi=i==14;const C1=lt(c,.35),C2=c,C3=dk(c,.35),C4=lt(c,.7);
+  const isOp=T[i][0]=="Opale"||T[i][0]=="Perle",isDi=T[i][0]=="Diamant";const C1=lt(c,.35),C2=c,C3=dk(c,.35),C4=lt(c,.7);
   face+=`<circle cx="${CX}" cy="${CY}" r="${R}" fill="${C3}"/>`;
   const pt=(a,rr)=>[(CX+Math.cos(a)*rr).toFixed(1),(CY+Math.sin(a)*rr).toFixed(1)].join(",");
   let fc="";const N=8,r1=17,r2=30,r3=39;const opc=["#ff9ee0","#7ef0ff","#b8ff9e","#ffe39e","#c9a8ff","#9ec9ff"];
@@ -4755,7 +4862,7 @@ window.coinArt=(i,uid)=>{i=Math.min(i,T.length-1);const c=T[i][1],f=FAM(i),r=rnd
  const lightOv=f=="gem"?"":`<circle cx="${CX}" cy="${CY}" r="${R}" fill="url(#${u}L)" opacity="${f=="coal"?.6:f=="wood"?.7:.85}"/>`;
  const shine=`<g clip-path="url(#${u}C)"><polygon points="0,0 14,0 -8,100 -22,100" fill="#fff" fill-opacity="${f=="coal"?.12:.28}"><animateTransform attributeName="transform" type="translate" values="-30 0;-30 0;160 0" keyTimes="0;.62;1" dur="5s" repeatCount="indefinite"/></polygon></g>`;
  const gl="";
- return `<defs>${defs.join("")}</defs>${d}${face}${lightOv}${rim}${emb}${fx}${gl}${shine}`};
+ return `<defs>${defs.join("")}</defs>${d}${face}${window.MTX?MTX(i,u,c):""}${lightOv}${rim}${emb}${fx}${gl}${shine}`};
 const cs=document.createElement("style");cs.textContent=`
 #coin .cember{animation:cEmb 1.8s ease-in-out infinite}@keyframes cEmb{50%{opacity:.55}}
 #coin .crune{animation:cRun 2.4s ease-in-out infinite}@keyframes cRun{50%{opacity:.6}}
@@ -4916,9 +5023,9 @@ window.epicLv=(p,cb)=>{clr();$("lvx2")?.remove();$("lvx")?.remove();$("lvu")?.re
  let sd="";for(let k=0;k<44;k++){const a=k/44*6.283+Math.random()*.2,d=R*1.4+Math.random()*R*3.2;sd+=`<i class="sd" style="--s:${(8+Math.random()*22).toFixed(0)}px;--x:${(Math.cos(a)*d).toFixed(0)}px;--y:${(Math.sin(a)*d).toFixed(0)}px;--r:${(Math.random()*1000-500).toFixed(0)}deg"></i>`}
  let ob="";for(let k=0;k<40;k++)ob+=`<i class="orb" style="--a:${(Math.random()*360).toFixed(0)}deg;--d:${(R*1.2+Math.random()*R*1.6).toFixed(0)}px;--dl:${(Math.random()*.6).toFixed(2)}s"></i>`;
  const nm=m[0].toUpperCase();let lt="";[...nm].forEach((c,k)=>lt+=`<i style="animation-delay:${(.5+k*.09).toFixed(2)}s">${c==" "?"&nbsp;":c}</i>`);
- const hasCh=i<20&&!first&&window.storyTitle;const ch=hasCh?storyTitle(i):"";
+ const hasCh=i<30&&!first&&window.storyTitle;const ch=hasCh?storyTitle(i):"";
  X.innerHTML=`<div class="vg"></div><div class="bm"></div><div class="pts">${pts}</div><svg class="ck" viewBox="-50 -50 100 100">${ck}</svg><div class="glw"></div><div class="nb"></div><div class="wv"></div>${ob}<div class="fl"></div><div class="rg" style="--dl:0s"></div><div class="rg" style="--dl:.15s"></div><div class="rg" style="--dl:.32s"></div>${sd}
- <div class="ttl"><small>${first?"TA PREMIÈRE USINE":i>=20?"USINE COSMIQUE "+(i-19):"USINE "+(i+1)}</small><b>${lt}</b><span>${first?"La forge est allumée !":"Tous tes gains ×"+f(2**i)}</span>${hasCh?`<em>📖 Chapitre ${i+1} · ${ch}</em>`:""}</div><div class="blk"></div>`;
+ <div class="ttl"><small>${first?"TA PREMIÈRE USINE":i>=30?"USINE COSMIQUE "+(i-29):"USINE "+(i+1)}</small><b>${lt}</b><span>${first?"La forge est allumée !":"Tous tes gains ×"+f(2**i)}</span>${hasCh?`<em>📖 Chapitre ${i+1} · ${ch}</em>`:""}</div><div class="blk"></div>`;
  document.body.append(X);
  // 1. charge
  document.body.classList.add("x2ch");sRumble();vib([30,60,30,60,40,40,60,30,80]);
@@ -5007,9 +5114,9 @@ const SF=k=>{try{window.SFX&&SFX[k]&&SFX[k]()}catch(_){}};
 const HP=k=>{try{window.hap&&hap(k)}catch(_){}};
 const AX=()=>{try{const a=window.__ax&&window.__ax();return a&&a.state=="running"&&S.snd?a:null}catch(e){return null}};
 const ping=(f0,f1,v=.1,ty="triangle",d=.14)=>{const a=AX();if(!a)return;const t=a.currentTime,os=a.createOscillator(),g=a.createGain();os.type=ty;os.frequency.setValueAtTime(f0,t);os.frequency.exponentialRampToValueAtTime(f1,t+d*.8);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);os.connect(g);g.connect(a.destination);os.start(t);os.stop(t+d+.02)};
-const NMAT=()=>Math.min(20,T.length);
+const NMAT=()=>Math.min(30,T.length);
 // image d'une pièce (une seule fois par matériau)
-const IMC={},GLY=["🪵","🪨","⚫","🔶","🛡️","⚙️","🌙","👑","💠","🔮","🌈","🍀","💧","❤️","💎","🌋","⚔️","🌊","⚡","✨"];
+const IMC={},GLY=["🪵","🏺","🪨","⚫","🔩","🔶","🥫","🛡️","⚙️","🗡️","🌙","🏛️","👑","💠","🔮","🐉","🌈","🦪","🍀","💧","🔆","❤️","💎","🌋","💡","⚔️","🌊","⚡","☄️","✨"];
 const coinImg=(k,mode)=>{k=Math.max(0,Math.min(k,T.length-1));const key=k+(mode||"");if(IMC[key])return IMC[key];let svg="";
  const cov=mode?`<circle cx="50" cy="50" r="31" fill="${T[k][1]}"/><circle cx="50" cy="50" r="31" fill="#000" opacity=".18"/>`:"";
  const gl=mode=="g"?`<text x="50" y="52" font-size="38" text-anchor="middle" dominant-baseline="central">${GLY[k%GLY.length]}</text>`:"";
@@ -5124,7 +5231,7 @@ window.startFf=function(){if(document.getElementById("g3ff"))return;
 // ==================================================================================
 // 3. TOUR DE KRALL : une pièce par étage, combat 1v1 dans l’arène
 // ==================================================================================
-const twF=n=>{const g=n%5==0;return {g,hp:Math.round(30*1.11**(n-1)*(g?1.6:1)),t:g?25:20,sh:Math.max(1.8,4.6-.05*n),sd:(S.p||0)>=19?2+Math.floor(n/4)+(g?10:0):0}};
+const twF=n=>{const g=n%5==0;return {g,hp:Math.round(30*1.11**(n-1)*(g?1.6:1)),t:g?25:20,sh:Math.max(1.8,4.6-.05*n),sd:(S.p||0)>=29?2+Math.floor(n/4)+(g?10:0):0}};
 const twForce=()=>(1+.05*(S.p||0))*(1+.08*Object.values(S.rs||{}).reduce((a,b)=>a+b,0))*(1+.1*(S.ng||0));
 const twMat=n=>(n-1)%NMAT();
 const twName=n=>n%10==0?"Le Grand Krall":n%5==0?"Le Baron · enragé":"Le Baron";
@@ -5365,13 +5472,13 @@ const EV=[
 const day=()=>{const d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()};
 const cur=()=>EV[new Date().getDay()];
 window.evToday=cur;
-window.evMul=k=>{if(!S.tut||(S.p||0)<1)return 1;const e=cur();if(e.k!==k)return 1;return {fu:2,tw:2,fe:1.5,ff:1.25}[k]||1};
+window.evMul=k=>{if(!S.tut||(S.p||0)<2)return 1;const e=cur();if(e.k!==k)return 1;return {fu:2,tw:2,fe:1.5,ff:1.25}[k]||1};
 const left=()=>{const n=new Date(),m=new Date(n);m.setHours(24,0,0,0);const s=(m-n)/1000;return Math.floor(s/3600)+" h "+String(Math.floor(s%3600/60)).padStart(2,"0")};
 // Vendredi doré : gains ×2
-const _rb=window.relBonus;if(_rb){window.relBonus=()=>{const b=_rb();if(cur().k=="gold"&&(S.p||0)>=1){b[0]=(1+b[0])*2-1;try{RBv[0]=b[0]}catch(_){}}if(S.ng){b[0]=(1+b[0])*2**S.ng-1;try{RBv[0]=b[0]}catch(_){}}return b};try{relBonus()}catch(_){}}
+const _rb=window.relBonus;if(_rb){window.relBonus=()=>{const b=_rb();if(cur().k=="gold"&&(S.p||0)>=2){b[0]=(1+b[0])*2-1;try{RBv[0]=b[0]}catch(_){}}if(S.ng){b[0]=(1+b[0])*2**S.ng-1;try{RBv[0]=b[0]}catch(_){}}return b};try{relBonus()}catch(_){}}
 let lastDay=day();setInterval(()=>{if(day()!==lastDay){lastDay=day();try{relBonus()}catch(_){}}},30000);
 // Lundi rose : pièces roses en plus
-setInterval(()=>{if(cur().k!="pink"||!S.tut||(S.p||0)<1||document.hidden||document.body.classList.contains("pg"))return;const g=document.getElementById("gold");if(!g||!g.hidden)return;if(Math.random()<.5)return;window.pinkPos&&pinkPos(g);g.hidden=false;try{window.starSnd&&starSnd()}catch(_){}setTimeout(()=>{g.hidden=true},9000)},40000);
+setInterval(()=>{if(cur().k!="pink"||!S.tut||(S.p||0)<2||document.hidden||document.body.classList.contains("pg"))return;const g=document.getElementById("gold");if(!g||!g.hidden)return;if(Math.random()<.5)return;window.pinkPos&&pinkPos(g);g.hidden=false;try{window.starSnd&&starSnd()}catch(_){}setTimeout(()=>{g.hidden=true},9000)},40000);
 // ----- interface
 const st=document.createElement("style");st.textContent=`
 #evp{position:absolute;right:10px;top:6px;z-index:6;display:flex;align-items:center;gap:6px;padding:5px 10px 5px 6px;border-radius:14px;border:0;margin:0;background:linear-gradient(color-mix(in srgb,var(--ec) 45%,#2a2f86),#1a1f60);box-shadow:0 0 0 2px var(--ec),0 4px 10px #0008;color:#fff;font:900 .7rem Nunito,system-ui,sans-serif;text-align:left;line-height:1.1;max-width:46%}
@@ -5394,21 +5501,21 @@ body.pg:not(.up) #evp{display:none}
 `;document.head.append(st);
 const tank=document.getElementById("tank");
 const pill=document.createElement("button");pill.id="evp";tank&&tank.append(pill);
-const upd=()=>{const e=cur(),on=S.tut&&(S.p||0)>=1;pill.hidden=!on;if(!on)return;pill.style.setProperty("--ec",e.c);const h=`<i>${e.ic}</i><span><b>${e.n}</b><small>⏳ ${left()}</small></span>`;if(pill.innerHTML!==h)pill.innerHTML=h};setInterval(upd,20000);upd();setTimeout(upd,3000);
+const upd=()=>{const e=cur(),on=S.tut&&(S.p||0)>=2;pill.hidden=!on;if(!on)return;pill.style.setProperty("--ec",e.c);const h=`<i>${e.ic}</i><span><b>${e.n}</b><small>⏳ ${left()}</small></span>`;if(pill.innerHTML!==h)pill.innerHTML=h};setInterval(upd,20000);upd();setTimeout(upd,3000);
 pill.onclick=e=>{e.stopPropagation();openEvent()};
 window.openEvent=(first)=>{document.getElementById("evt")?.remove();const e=cur(),o=document.createElement("div");o.id="evt";o.style.setProperty("--ec",e.c);
  const DN=["Dim","Lun","Mar","Mer","Jeu","Ven","Sam"];
  o.innerHTML=`<div class="bx"><small>${first?"NOUVEAU JOUR · ":""}ÉVÉNEMENT DU JOUR</small><div class="big">${e.ic}</div><h2>${e.n}</h2><p>${e.t}</p><p style="font-size:.78rem;opacity:.75">Se termine dans ${left()}</p><div class="wk">${[1,2,3,4,5,6,0].map(d=>`<span class="${d==e.d?"on":""}"><i>${EV[d].ic}</i>${DN[d]}</span>`).join("")}</div><button>${first?"C’est parti !":"OK"}</button></div>`;
  document.body.append(o);o.querySelector("button").onclick=()=>o.remove();o.onclick=ev=>{if(ev.target===o)o.remove()};try{window.SFX&&SFX.chime()}catch(_){}};
 // première connexion du jour : annonce (+ tickets le samedi)
-setInterval(()=>{if(!S.tut||(S.p||0)<1)return;if(S.evd===day())return;if(document.body.classList.contains("pg")||(typeof view!="undefined"&&view))return;const B=["intro","tutO","lvx","lvx2","lvu","bdc","story","dly","awy","utip","rpop","g3fu","g3ff","g3tw","fgm","gmp","tlcd","tlrv","rnx"];if(B.some(id=>{const x=document.getElementById(id);return x&&x.isConnected&&!x.hidden&&getComputedStyle(x).display!="none"}))return;
+setInterval(()=>{if(!S.tut||(S.p||0)<2)return;if(S.evd===day())return;if(document.body.classList.contains("pg")||(typeof view!="undefined"&&view))return;const B=["intro","tutO","lvx","lvx2","lvu","bdc","story","dly","awy","utip","rpop","g3fu","g3ff","g3tw","fgm","gmp","tlcd","tlrv","rnx"];if(B.some(id=>{const x=document.getElementById(id);return x&&x.isConnected&&!x.hidden&&getComputedStyle(x).display!="none"}))return;
  S.evd=day();if(cur().k=="tk"){try{["fe","fu","ff","tw"].forEach(k=>{addTickets(k);addTickets(k)})}catch(_){}}try{saveNow()}catch(_){}openEvent(true)},2500);
 
 // ================= RENAISSANCE (nouvelle partie +) =================
 const KEEP="Reliques et leurs étoiles · Outils de l’Établi · Inventions de Lina · Éclairs · Tickets · Étages de la Tour · Histoire et records";
 const RESET="Pièces · Usines (retour au Bois) · Améliorations Forge et Usine · Au-delà";
-window.openRenaissance=()=>{document.getElementById("rnx")?.remove();const ok=(S.p||0)>=19,n=(S.ng||0)+1,o=document.createElement("div");o.id="rnx";
- o.innerHTML=`<div class="bx"><small>NOUVELLE PARTIE +</small><div class="sun">🌅</div><h2>Renaissance${S.ng?" "+n:""}</h2><p>Recommence l’aventure depuis l’usine du Bois, plus fort que jamais. ${ok?"":"<br><b>Atteins l’usine 20 (Éther) pour renaître.</b>"}</p>
+window.openRenaissance=()=>{document.getElementById("rnx")?.remove();const ok=(S.p||0)>=29,n=(S.ng||0)+1,o=document.createElement("div");o.id="rnx";
+ o.innerHTML=`<div class="bx"><small>NOUVELLE PARTIE +</small><div class="sun">🌅</div><h2>Renaissance${S.ng?" "+n:""}</h2><p>Recommence l’aventure depuis l’usine du Bois, plus fort que jamais. ${ok?"":"<br><b>Atteins l’usine 30 (Éther) pour renaître.</b>"}</p>
  <div class="bn">Bonus permanent après cette renaissance :<br><b>Gains ×${2**n}</b> · <b>Force ×${(1+.1*n).toFixed(1)}</b> dans la Tour<br>+3 tickets de chaque mini-jeu</div>
  <div class="ls"><div class="k"><b>✓ TU GARDES</b>${KEEP.split(" · ").join("<br>")}</div><div class="r"><b>↺ RECOMMENCE</b>${RESET.split(" · ").join("<br>")}</div></div>
  <button class="go" ${ok?"":"disabled"}>🌅 Renaître</button><button class="no">Plus tard</button></div>`;
@@ -5567,10 +5674,10 @@ body.pg:not(.up) #pghead{background:linear-gradient(color-mix(in srgb,var(--t3,#
 </style>
 <script>
 // ===== Revoir l’histoire : un film, débloqué au fil des usines =====
-window.storyMovie=()=>{if(!window.bdPlay)return;const last=Math.min(S.p||0,19);let i=0,stop=0;
+window.storyMovie=()=>{if(!window.bdPlay)return;const last=Math.min(S.p||0,29);let i=0,stop=0;
  const q=document.createElement("button");q.id="mvx";q.textContent="✕ Quitter le film";document.body.append(q);
  q.onclick=()=>{stop=1;q.remove();document.getElementById("bdc")?.remove()};
- const play=()=>{if(stop)return;if(i>last){q.remove();try{toast(last>=19?"🎬 Fin de l’histoire.":"🎬 La suite se débloque avec les prochaines usines !")}catch(_){}return}
+ const play=()=>{if(stop)return;if(i>last){q.remove();try{toast(last>=29?"🎬 Fin de l’histoire.":"🎬 La suite se débloque avec les prochaines usines !")}catch(_){}return}
   const k=i++;bdPlay(k,{done:true,onEnd:play,kick:"FILM · CHAPITRE "+(k+1)+" / "+(last+1),title:window.storyTitle?storyTitle(k):"Chapitre "+(k+1)})};
  play()};
 window.openSoon=()=>{document.getElementById("soonp")?.remove();const o=document.createElement("div");o.id="soonp";o.innerHTML=`<div class="bx"><div style="font-size:3rem">🚧</div><h2>Bientôt</h2><p>De nouvelles usines, de nouveaux chapitres et de nouveaux mini-jeux sont en préparation à l’atelier NLK Studio.<br><br>Reviens bientôt !</p><button>OK</button></div>`;document.body.append(o);o.querySelector("button").onclick=()=>o.remove();o.onclick=e=>{if(e.target===o)o.remove()}};
@@ -5791,7 +5898,7 @@ let pg0=false;new MutationObserver(()=>{const p=document.body.classList.contains
 </style>
 <script>
 (function(){try{let last=null;setInterval(()=>{const X=document.getElementById("lvx2");if(!X||!X.classList.contains("title")||last===X)return;last=X;
- const k=Math.min(S.p||0,19);let svg="";try{svg='<svg viewBox="0 0 100 100">'+coinArt(k,"lr"+k)+"</svg>"}catch(_){return}
+ const k=Math.min(S.p||0,29);let svg="";try{svg='<svg viewBox="0 0 100 100">'+coinArt(k,"lr"+k)+"</svg>"}catch(_){return}
  for(let n=0;n<26;n++){const e=document.createElement("i");e.className="lvrain";e.innerHTML=svg;e.style.left=(Math.random()*100)+"%";e.style.animationDuration=(1.6+Math.random()*1.6)+"s";e.style.animationDelay=(Math.random()*1.2)+"s";e.style.scale=(.5+Math.random()*.7).toFixed(2);document.body.append(e);setTimeout(()=>e.remove(),4400)}
 },250)}catch(e){}})();
 </script>
@@ -6032,8 +6139,8 @@ new MutationObserver(put).observe(document.body,{childList:true});
 </style>
 <script>(()=>{try{
 // ----- matériau de la couronne = pièce de l'usine
-const MAT=[["#a06a34","#5a3518"],["#a3a9b2","#5c626b"],["#45454d","#ff7a1a"],["#d9773d","#7a3a14"],["#c09050","#6a4a1a"],["#9aa4ae","#4a525c"],["#e3e8f0","#8a94a4"],["#ffd84a","#b07a10"],["#d8f0ea","#6aa89a"],["#b07aff","#5a2aa8"],["#f4e0ff","#a87ad8"],["#34d27a","#0f6a38"],["#4a8aff","#1a3a9a"],["#ff3d5a","#8a1020"],["#eafcff","#7ad0e8"],["#3a2a52","#a46bff"],["#9aeaff","#2a8ab0"],["#ffa046","#a04a10"],["#ff5ce0","#8a1a7a"],["#fbf6ff","#c0a8ff"]];
-const lvOf=()=>{const v=window.__heroLv;return Math.max(0,Math.min(19,v!=null?v:(S.p||0)))};
+const MAT=[["#a06a34","#5a3518"],["#c87a52","#6a3420"],["#a3a9b2","#5c626b"],["#45454d","#ff7a1a"],["#6e7a88","#2e3640"],["#d9773d","#7a3a14"],["#d4dce2","#6e7a84"],["#c09050","#6a4a1a"],["#9aa4ae","#4a525c"],["#a8bccd","#3e5466"],["#e3e8f0","#8a94a4"],["#f2eee6","#9a9284"],["#ffd84a","#b07a10"],["#d8f0ea","#6aa89a"],["#b07aff","#5a2aa8"],["#6fd6a8","#1f6a4a"],["#f4e0ff","#a87ad8"],["#fbf4e4","#b8a88a"],["#34d27a","#0f6a38"],["#4a8aff","#1a3a9a"],["#ffb94d","#9a5a10"],["#ff3d5a","#8a1020"],["#eafcff","#7ad0e8"],["#3a2a52","#a46bff"],["#5e6a78","#c8d2dc"],["#9aeaff","#2a8ab0"],["#ffa046","#a04a10"],["#ff5ce0","#8a1a7a"],["#8a5a44","#ff8a3d"],["#fbf6ff","#c0a8ff"]];
+const lvOf=()=>{const v=window.__heroLv;return Math.max(0,Math.min(29,v!=null?v:(S.p||0)))};
 window.heroGear=o=>{const lv=lvOf(),s=(o.z?2.3:(o.s||1)),x=o.x||0,g=o.y!=null?o.y:(o.z?505:290),O="#1a1420",[c1,c2]=MAT[lv],fl=o.flip?-s:s;
  let r="";
  // cape (dès l'usine 4)
@@ -6073,7 +6180,7 @@ const rep=t=>{const n=heroName();if(n=="Élias")return t;const v=VOW.test(n);ret
 const fixNode=nd=>{if(nd.nodeType==3){if(nd.nodeValue&&/Élias|ÉLIAS/.test(nd.nodeValue)){const r=rep(nd.nodeValue);if(r!==nd.nodeValue)nd.nodeValue=r}return}if(nd.nodeType!=1||nd.id=="hname")return;const tc=nd.textContent;if(!tc||!/Élias|ÉLIAS/.test(tc))return;const w=document.createTreeWalker(nd,NodeFilter.SHOW_TEXT);let x;while(x=w.nextNode())if(/Élias|ÉLIAS/.test(x.nodeValue)){const r=rep(x.nodeValue);if(r!==x.nodeValue)x.nodeValue=r}};
 new MutationObserver(ms=>{if(heroName()=="Élias")return;for(const m of ms){if(m.type=="characterData")fixNode(m.target);else m.addedNodes.forEach(fixNode)}}).observe(document.body,{childList:true,subtree:true,characterData:true});
 const once=()=>{if(heroName()!="Élias")fixNode(document.body)};setInterval(once,3000);
-}catch(e){console.warn(e)}})();</script><script>(()=>{const UL={fe:2,fu:3,ff:4,tw:6};const san=()=>{try{if(!S.tk||typeof S.tk!="object")return;S.tkS=S.tkS||{};if(!S.tkC){S.tkC=1;for(const k in UL)if((S.tk[k]||0)>12)S.tk[k]=3}for(const k in UL)if((S.tk[k]||0)>5)S.tk[k]=5;for(const k in UL){if((S.p||0)<UL[k]){S.tk[k]=0}else if(!S.tkS[k]){S.tkS[k]=1;S.tk[k]=Math.max(S.tk[k]||0,2)}}}catch(_){}};san();setInterval(san,1000)})();</script><style>
+}catch(e){console.warn(e)}})();</script><script>(()=>{const UL={fe:3,fu:5,ff:7,tw:10};const san=()=>{try{if(!S.tk||typeof S.tk!="object")return;S.tkS=S.tkS||{};if(!S.tkC){S.tkC=1;for(const k in UL)if((S.tk[k]||0)>12)S.tk[k]=3}for(const k in UL)if((S.tk[k]||0)>5)S.tk[k]=5;for(const k in UL){if((S.p||0)<UL[k]){S.tk[k]=0}else if(!S.tkS[k]){S.tkS[k]=1;S.tk[k]=Math.max(S.tk[k]||0,2)}}}catch(_){}};san();setInterval(san,1000)})();</script><style>
 /* écrans de fin des mini-jeux : tout tient à l'écran, bouton toujours visible */
 .g3who svg,#fgm .g3who svg,.g3end .g3who svg{width:min(90px,13vh)!important;height:min(110px,16vh)!important;max-width:none!important}
 .g3who{flex:none!important;max-height:17vh}
@@ -6123,7 +6230,7 @@ window.liveCps=()=>{const n=performance.now();while(Q.length&&n-Q[0][0]>W)Q.shif
 #ph1 .shk{animation:none!important}
 </style><script>(()=>{
 /* Parties 2 et 3 de chaque chapitre : se lancent au tiers et aux deux tiers de la barre de l'usine */
-const BUSY="#intro,#bdc,#hname,#tutO,#awy,#dly,#utip,#rpop,#evt,#lvx,#lvx2,#lvu,#chest:not([hidden]),#rlt:not([hidden]),#gmp:not([hidden]),#fgm,#fum,#ffo,#g3fu,#g3ff,#g3tw,#boss,#nm:not([hidden]),#tlp,#tld,#tlrv,#story,#ent";
+const BUSY="#intro,#bdc,#hname,#tutO,#awy,#dly,#utip,#rpop,#evt,#lvx,#lvx2,#lvu,#chest:not([hidden]),#rlt:not([hidden]),#gmp:not([hidden]),#fgm,#fum,#ffo,#g3fu,#g3ff,#g3tw,#boss,#nm:not([hidden]),#tlp,#tld,#tlrv,#story,#ent:not([hidden])";
 const TH=[.35,.7];
 const chk=()=>{try{if(!S.tut||!S.cin1||document.hidden)return;const P=window.STORY_PARTS;if(!P)return;const i=S.p||0;if(i>=P.length)return;
  if(document.body.classList.contains("pg")||document.body.classList.contains("up"))return;if(document.querySelector(BUSY))return;
@@ -6144,12 +6251,12 @@ window.replayPart=(i,k)=>{const P=window.STORY_PARTS;if(P&&P[i]&&P[i][k])bdPlay(
 #gd .go{background:linear-gradient(#ffe27a,#ffb02e);color:#3a2300;box-shadow:0 4px 0 #7a4a00}#gd .lt{flex:.6;background:#ffffff18;color:#fff}
 </style>
 <script>(()=>{
-const G={"1-2":{w:"worker",t:"Tes employés",p:"Bastien travaille pour toi : l’onglet Usine d’Améliorer produit des pièces chaque seconde, même quand tu ne frappes pas.",go:()=>{document.querySelector("#dock [data-d=up]")?.click();setTimeout(()=>document.querySelectorAll("#themes button")[1]?.click(),500)}},
-"2-2":{w:"lina",t:"Frappe éclair",p:"Mes bocaux d’orage ! Touche les éclairs au moment où ils jaillissent. C’est la seule façon de gagner des éclairs ⚡.",go:()=>document.querySelector("#dock [data-d=gm]")?.click()},
-"2-3":{w:"lina",t:"Mes inventions",p:"Dans Améliorer › Inventions, dépense tes éclairs. Mes inventions restent quand tu changes d’usine !",go:()=>{document.querySelector("#dock [data-d=up]")?.click();setTimeout(()=>document.querySelectorAll("#themes button")[2]?.click(),500)}},
-"3-2":{w:"sacha",t:"La Fusion",p:"Aligne 3 pièces identiques : elles fusionnent en une plus précieuse. Enchaîne les combos pour gagner un max de pièces !",go:()=>document.querySelector("#dock [data-d=gm]")?.click()},
-"4-3":{w:"masque",t:"Les reliques du vieux clan",p:"Retrouve les paires sans te tromper : plus tu es rapide et précis, plus la relique est rare. Équipe-les ensuite dans Reliques.",go:()=>document.querySelector("#dock [data-d=gm]")?.click()},
-"6-3":{w:"krall",t:"La Tour de Krall",p:"Je t’attends dans ma tour ! Chaque étage gagné te donne des outils pour l’Établi. …Mais tu ne gagneras pas. Normalement.",go:()=>document.querySelector("#dock [data-d=gm]")?.click()}};
+const G={"2-2":{w:"worker",t:"Tes employés",p:"Bastien travaille pour toi : l’onglet Usine d’Améliorer produit des pièces chaque seconde, même quand tu ne frappes pas.",go:()=>{document.querySelector("#dock [data-d=up]")?.click();setTimeout(()=>document.querySelectorAll("#themes button")[1]?.click(),500)}},
+"3-2":{w:"lina",t:"Frappe éclair",p:"Mes bocaux d’orage ! Touche les éclairs au moment où ils jaillissent. C’est la seule façon de gagner des éclairs ⚡.",go:()=>document.querySelector("#dock [data-d=gm]")?.click()},
+"3-3":{w:"lina",t:"Mes inventions",p:"Dans Améliorer › Inventions, dépense tes éclairs. Mes inventions restent quand tu changes d’usine !",go:()=>{document.querySelector("#dock [data-d=up]")?.click();setTimeout(()=>document.querySelectorAll("#themes button")[2]?.click(),500)}},
+"5-2":{w:"sacha",t:"La Fusion",p:"Aligne 3 pièces identiques : elles fusionnent en une plus précieuse. Enchaîne les combos pour gagner un max de pièces !",go:()=>document.querySelector("#dock [data-d=gm]")?.click()},
+"7-3":{w:"masque",t:"Les reliques du vieux clan",p:"Retrouve les paires sans te tromper : plus tu es rapide et précis, plus la relique est rare. Équipe-les ensuite dans Reliques.",go:()=>document.querySelector("#dock [data-d=gm]")?.click()},
+"10-3":{w:"krall",t:"La Tour de Krall",p:"Je t’attends dans ma tour ! Chaque étage gagné te donne des outils pour l’Établi. …Mais tu ne gagneras pas. Normalement.",go:()=>document.querySelector("#dock [data-d=gm]")?.click()}};
 window.afterPart=(i,n)=>{const g=G[i+"-"+n];if(!g)return;setTimeout(()=>{document.getElementById("gd")?.remove();const d=document.createElement("div");d.id="gd";let av="";try{av=`<svg viewBox="-40 -176 80 80">${storyChar({w:g.w,x:0,y:0,s:1,f:"happy"})}</svg>`}catch(_){}
  d.innerHTML=`<div class="gc"><div class="ga">${av}</div><small>NOUVEAU</small><h3>${g.t}</h3><p>${g.p}</p><div class="row"><button class="lt">Plus tard</button><button class="go">Montre-moi</button></div></div>`;document.body.append(d);
  d.querySelector(".lt").onclick=()=>d.remove();d.querySelector(".go").onclick=()=>{d.remove();try{g.go()}catch(_){}}},700)};
@@ -6251,7 +6358,7 @@ const BL=[
 const NAMES=["Bastien","Nora","Yanis","Chloé","Malik","Inès","Théo","Lou","Sami","Jade","Hugo","Maya","Rayan","Zoé","Léon","Anaïs","Kenzo","Lila","Nathan","Rose","Oscar","Sofia","Ethan","Mila"];
 const JOBS=[["🔨","Frappeur"],["🔧","Mécano"],["📦","Logisticien"],["🧪","Chimiste"],["📈","Vendeur"],["🧹","Polisseur"]];
 const newStaff=()=>{const e=E();e.staff=e.staff||[];const used=new Set(e.staff.map(x=>x.n));const pool=NAMES.filter(n=>!used.has(n));const n=!e.staff.length?"Bastien":pool.length?pool[Math.floor(Math.random()*pool.length)]:"Recrue "+(e.staff.length+1);const j=Math.floor(Math.random()*JOBS.length);const x={n,j};e.staff.push(x);return x};
-const BAT=[["🪚","Scierie"],["⛏️","Carrière"],["🔥","Puits de charbon"],["🔩","Atelier du cuivre"],["🔔","Fonderie de bronze"],["🏭","Haut-fourneau"],["🥈","Monnaie d’argent"],["🏦","Chambre forte d’or"],["🚂","Gare de platine"],["💜","Mine d’améthyste"],["🌈","Serre d’opale"],["💚","Joaillerie royale"],["⚓","Port de saphir"],["⛩️","Temple de rubis"],["💎","Tour de diamant"],["🌋","Forge d’obsidienne"],["🪨","Galerie de mithril"],["🏛️","Temple d’orichalque"],["🛡️","Citadelle d’adamantium"],["🔭","Observatoire d’éther"]];
+const BAT=[["🪚","Scierie"],["🏺","Poterie d’argile"],["⛏️","Carrière"],["🔥","Puits de charbon"],["🔩","Plomberie"],["🔩","Atelier du cuivre"],["🥫","Étamerie"],["🔔","Fonderie de bronze"],["🏭","Haut-fourneau"],["🗡️","Aciérie"],["🥈","Monnaie d’argent"],["🏛️","Carrière de marbre"],["🏦","Chambre forte d’or"],["🚂","Gare de platine"],["💜","Mine d’améthyste"],["🐉","Atelier de jade"],["🌈","Serre d’opale"],["🦪","Perlerie du lagon"],["💚","Joaillerie royale"],["⚓","Port de saphir"],["🔆","Phare de topaze"],["⛩️","Temple de rubis"],["💎","Tour de diamant"],["🌋","Forge d’obsidienne"],["💡","Tréfilerie de tungstène"],["🪨","Galerie de mithril"],["🏛️","Temple d’orichalque"],["🛡️","Citadelle d’adamantium"],["☄️","Cratère de météorite"],["🔭","Observatoire d’éther"]];
 const batC=i=>Math.round(G[Math.min(i,G.length-1)]*2);
 const siteVal=(i,b)=>Math.max(5,goal()*.006*(1+.12*i)*lvM(b));
 window.entBat=()=>(S.ent&&S.ent.bat||[]).length;
@@ -6295,7 +6402,7 @@ const render=soft=>{const e=E();if(soft){R.querySelectorAll("[data-pg]").forEach
  <h4>LES ATELIERS</h4>${BL.map(x=>{const b=B(x.k),o=open(x.k);if(!o)return `<div class="bd lk"><i>🔒</i><b>${x.n}</b><span class="d">Se débloque à l’usine ${x.p+1} (${T[x.p][0]}).</span></div>`;
   return `<div class="bd"><i>${x.ic}</i><b>${x.n}<small>niv. ${b.lv||1}</small></b><span class="d">${x.d}</span>${x.prod?`<div class="pr" data-pg="${x.k}"><u style="width:${(b.pg||0)/x.prod.cap*100}%"></u><s></s></div>`:""}
   <div class="ct"><div class="em"><button data-m="${x.k}">−</button><span>👷 ${b.e||0}</span><button data-p="${x.k}" ${used()>=e.emp?"disabled":""}>+</button></div>${x.prod?`<button class="bt b2 col" data-col="${x.k}">Récolter</button>`:""}${x.k=="ou"?`<button class="bt b2" data-tools="1">Voir</button>`:""}${x.k=="rl"?`<button class="bt b2" data-rels="1">Voir</button>`:""}<button class="bt up" data-up="${x.k}" data-cost="${upC(b)}">⬆ <em class="mc"></em>${f(upC(b))}</button></div></div>`}).join("")}
- ${(S.p||0)>=5?`<h4>POLITIQUE DE L’ENTREPRISE</h4><div class="pol">${POL.map(p=>`<button data-pol="${p[0]}" class="${e.pol==p[0]?"on":""}">${p[1]}<small>${p[2]}</small></button>`).join("")}</div>`:`<div class="hint">🔒 La politique d’entreprise s’ouvre à l’usine 6.</div>`}`;
+ ${(S.p||0)>=8?`<h4>POLITIQUE DE L’ENTREPRISE</h4><div class="pol">${POL.map(p=>`<button data-pol="${p[0]}" class="${e.pol==p[0]?"on":""}">${p[1]}<small>${p[2]}</small></button>`).join("")}</div>`:`<div class="hint">🔒 La politique d’entreprise s’ouvre à l’usine 8.</div>`}`;
  try{conv(R)}catch(_){}render(1)};
 R.addEventListener("click",ev=>{const t=ev.target.closest("button");if(!t)return;const e=E();try{window.SFX&&SFX.tap()}catch(_){}
  if(t.classList.contains("x")){R.hidden=true;return}
@@ -6309,7 +6416,7 @@ R.addEventListener("click",ev=>{const t=ev.target.closest("button");if(!t)return
  if(t.dataset.cs){const i=+t.dataset.cs,b=B("b"+i),n=Math.floor(b.pg||0);if(n<1)return;b.pg-=n;let v=siteVal(i,b)*n;v=Math.min(v,goal()*.25);gain(v);fx("+"+f(v),t);try{SFX.chime&&SFX.chime()}catch(_){}render();return}
  if(t.dataset.tools){R.hidden=true;setTimeout(()=>window.openTools&&openTools(),50);return}if(t.dataset.rels){R.hidden=true;setTimeout(()=>document.querySelector('#dock [data-d="rel"]')?.click(),50);return}
  if(t.dataset.pol){e.pol=e.pol==t.dataset.pol?"":t.dataset.pol;rb();render();return}});
-window.openEnt=()=>{if((S.p||0)<1){try{toast("🔒 L’entreprise se fonde à l’usine 2")}catch(_){}return}if(!E().name){askCompany(()=>openEnt());return}tick();R.hidden=false;render()};
+window.openEnt=()=>{if((S.p||0)<2){try{toast("🔒 L’entreprise se fonde à l’usine 3")}catch(_){}return}if(!E().name){askCompany(()=>openEnt());return}tick();R.hidden=false;render()};
 /* nom de l'entreprise */
 window.askCompany=cb=>{if(document.getElementById("cname"))return;const d=document.createElement("div");d.id="cname";const hn=window.heroName?heroName():"Élias";
  const SG=["Forges "+hn,hn+" & Cie","La Monnaie d’Émile","Pièces d’Or "+hn,"NLK Frappe"];
@@ -6323,7 +6430,7 @@ const dk=()=>{return;const b=document.querySelector('#dock [data-d="tl"]');if(!b
 
 /* proposition de fonder l'entreprise dès l'usine 2 */
 const BUSY="#intro,#bdc,#hname,#tutO,#awy,#dly,#utip,#rpop,#evt,#lvx,#lvx2,#lvu,#gd,#cname,#fgm,#fum,#g3fu,#g3ff,#g3tw,#boss";
-setInterval(()=>{if((S.p||0)>=1&&S.tut&&!E().name&&!document.querySelector(BUSY)&&!document.body.classList.contains("pg")&&!document.body.classList.contains("up"))askCompany(()=>{try{window.afterPart&&0}catch(_){}})},4000);
+setInterval(()=>{if((S.p||0)>=2&&S.tut&&!E().name&&!document.querySelector(BUSY)&&!document.body.classList.contains("pg")&&!document.body.classList.contains("up"))askCompany(()=>{try{window.afterPart&&0}catch(_){}})},4000);
 }catch(e){console.error("ent",e)}})();</script>
 <style>
 /* Forge des reliques : industriel sombre et mystérieux */
@@ -6443,7 +6550,7 @@ setInterval(()=>{const t=document.querySelector("#tutO .tic");if(t&&t.textConten
 /* cadenas : plaque métal + cadenas doré */
 .flk::after{color:#ffe9a8!important}
 </style><script>(()=>{
-document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest('#nm [data-k="eg"]');if(!b)return;if((S.p||0)>=19)return;e.stopImmediatePropagation();e.preventDefault();
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest('#nm [data-k="eg"]');if(!b)return;if((S.p||0)>=29)return;e.stopImmediatePropagation();e.preventDefault();
  document.getElementById("gd")?.remove();const d=document.createElement("div");d.id="gd";d.innerHTML=`<div class="gc"><small>BIENTÔT</small><h3>🌌 L’Au-delà</h3><p>Quand tes 20 usines seront terminées, la Forge céleste ouvrira l’Au-delà : des usines cosmiques extrêmement dures, des expéditions et des reliques étoilées. C’est la fin du jeu… pour les meilleurs forgerons.</p><div class="row"><button class="go">Compris</button></div></div>`;document.body.append(d);d.querySelector(".go").onclick=()=>d.remove()},true);
 })();</script><style>
 #hubsw{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 8px);translate:-50% 0;z-index:200;display:flex;gap:4px;padding:4px;border-radius:16px;background:color-mix(in srgb,var(--t4,#0b0f26) 92%,#0000);box-shadow:0 0 0 2px color-mix(in srgb,var(--t1,#ffd84a) 45%,#0000),0 6px 16px #0008;font-family:Nunito,system-ui,sans-serif}
@@ -6466,8 +6573,8 @@ const goTl=()=>{if(vis("#relpg")){try{view="";panel();draw()}catch(_){}}setTimeo
 let mode="";
 const upd=()=>{let m="";if(vis("#ent")||vis("#story"))m="A";else if(vis("#tlp")||vis("#relpg"))m="C";document.body.classList.toggle("hubA",m=="A");document.body.classList.toggle("hubC",m=="C");
  if(!m){if(!H.hidden)H.hidden=true;mode="";return}const sub=m=="A"?(vis("#ent")?"e":"s"):(vis("#tlp")?"t":"r");const key=m+sub+(S.p||0);if(key!==mode){mode=key;
- if(m=="A")H.innerHTML=`<button data-h="s" class="${sub=="s"?"on":""}">📖 Histoire</button><button data-h="e" class="${sub=="e"?"on":""}" ${(S.p||0)<1?"disabled":""}>🏢 Entreprise</button>`;
- else H.innerHTML=`<button data-h="r" class="${sub=="r"?"on":""}">🏺 Reliques</button><button data-h="t" class="${sub=="t"?"on":""}" ${(S.p||0)<6?"disabled":""}>🧰 Établi${(S.p||0)<6?" 🔒":""}</button>`}
+ if(m=="A")H.innerHTML=`<button data-h="s" class="${sub=="s"?"on":""}">📖 Histoire</button><button data-h="e" class="${sub=="e"?"on":""}" ${(S.p||0)<2?"disabled":""}>🏢 Entreprise</button>`;
+ else H.innerHTML=`<button data-h="r" class="${sub=="r"?"on":""}">🏺 Reliques</button><button data-h="t" class="${sub=="t"?"on":""}" ${(S.p||0)<10?"disabled":""}>🧰 Établi${(S.p||0)<10?" 🔒":""}</button>`}
  H.hidden=false};
 setInterval(upd,250);
 H.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||b.disabled||b.classList.contains("on"))return;try{window.SFX&&SFX.tap()}catch(_){}const h=b.dataset.h;if(h=="s")goStory();else if(h=="e")goEnt();else if(h=="r")goRel();else if(h=="t")goTl();mode=""});
@@ -6520,7 +6627,7 @@ const ICO='<svg class="di" viewBox="0 0 48 48"><path d="M8 42V18l10-6v8l10-6v8l1
 const setup=()=>{const d=document.getElementById("dock");if(!d||!d.querySelector('[data-d="adv"]'))return setTimeout(setup,500);
  let e=d.querySelector('[data-d="ent"]');if(!e){e=document.createElement("button");e.dataset.d="ent";e.innerHTML=ICO+"Entreprise";d.prepend(e)}
  const ord=["ent","adv","up","rel","tl","gm"];ord.forEach(k=>{const b=d.querySelector(`[data-d="${k}"]`);if(b)d.append(b)})};
-setup();setInterval(()=>{const d=document.getElementById("dock");if(!d)return;const ks=[...d.children].map(b=>b.dataset.d).join();if(ks!=="ent,adv,up,rel,tl,gm")setup();const e=d.querySelector('[data-d="ent"]');if(e){const lk=(S.p||0)<1;e.classList.toggle("flk",lk);if(lk){e.dataset.lk="Usine 2";e.dataset.lp=1;e.dataset.lw="L’entreprise"}}},1000);
+setup();setInterval(()=>{const d=document.getElementById("dock");if(!d)return;const ks=[...d.children].map(b=>b.dataset.d).join();if(ks!=="ent,adv,up,rel,tl,gm")setup();const e=d.querySelector('[data-d="ent"]');if(e){const lk=(S.p||0)<2;e.classList.toggle("flk",lk);if(lk){e.dataset.lk="Usine 3";e.dataset.lp=1;e.dataset.lw="L’entreprise"}}},1000);
 document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.closest('#dock [data-d="ent"]');if(!b||b.classList.contains("flk"))return;ev.stopImmediatePropagation();ev.preventDefault();try{window.SFX&&SFX.tap()}catch(_){}openEnt()},true);
 })();</script><style>
 /* ===== HUD : un seul bloc ===== */
@@ -6550,5 +6657,5 @@ header #bur{position:absolute!important;left:10px!important;top:10px!important;m
 #hset{position:absolute;right:10px;top:10px;width:44px;height:44px;border:0;border-radius:14px;background:linear-gradient(var(--t2),var(--t3));box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--t1) 40%,#0000),0 3px 0 #0008;font-size:1.3rem;display:grid;place-items:center;padding:0}
 #hset img,#hset span{pointer-events:none}
 </style><script>(()=>{const mk=()=>{const h=document.querySelector("header"),b=document.getElementById("bur");if(!h||!b)return setTimeout(mk,500);if(b.parentElement!==h)h.append(b);if(!document.getElementById("hset")){const g=document.createElement("button");g.id="hset";g.setAttribute("aria-label","Profil et réglages");g.innerHTML="<span>👤</span>";h.append(g);
- g.onclick=()=>{try{b.click();setTimeout(()=>{const t=document.querySelector('#nm [data-k="acc"]');t&&t.click()},250)}catch(_){}}}};mk();setInterval(mk,2000)})();</script></body>
+ g.onclick=()=>{try{b.click();setTimeout(()=>{const t=document.querySelector('#nm [data-k="acc"]');t&&t.click()},250)}catch(_){}}}};mk();setInterval(mk,2000)})();</script><style>#hlv{position:relative!important;justify-self:stretch!important;margin:0 52px!important;justify-content:center!important;gap:0!important}#hcoin{position:absolute;left:calc(50% - var(--hnw,60px) - 52px);top:calc(50% - 22px)}#hnm{text-align:center}</style><script>setInterval(()=>{const n=document.getElementById("hnm"),l=document.getElementById("hlv");if(n&&l)l.style.setProperty("--hnw",(n.offsetWidth/2)+"px")},400)</script></body>
 </html>
