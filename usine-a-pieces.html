@@ -3770,7 +3770,12 @@ const _pS=panel;panel=function(){if(view=="p"){view="";_pS.apply(this,arguments)
 let lastP=S.p;setInterval(()=>{if(S.p>lastP&&S.p<NS){const c=STORY[S.p];setTimeout(()=>{try{toast("Nouvelle usine : "+c.t+" ! Un chapitre t’attend dans l’Aventure")}catch(_){}},3200)}lastP=S.p},1000);
 mbt.onclick=e=>{e.stopPropagation();open()};
 const mb=()=>{if(root&&mode=="map"){const tp=root.querySelector(".top"),k=topCard();if(tp.dataset.k!==k){tp.dataset.k=k;tp.innerHTML=k}}const n=alerts();const t=n?n+" chapitre"+(n>1?"s":"")+" à lire ou terminer":T[S.p][0]+" · gains ×"+f(2**S.p)+" · histoire "+nd()+"/"+NS;const sm=mbt.querySelector("small");if(sm.textContent!==t)sm.textContent=t;mbt.classList.toggle("nd2",n>0);if(root&&mode=="map"){hdr();const u=root.querySelector(".nxp u"),x=root.querySelector(".nxt");if(u)u.style.width=Math.min(100,100*S.t/goal()).toFixed(1)+"%";if(x)x.textContent=storyGate()?f(S.t)+" / "+f(goal()):"🔒 Termine le chapitre "+(S.p+1)}};mb();
-window.storyOpen=open;window.storyChar=o=>ch(o);window.storyPanelsSvg=i=>{const c=STORY[i];return [...c.p,c.o].map(P=>bdPanel(P,T[i][1]))};window.storyMarkRead=i=>{const y=st();if(y.dn[i])return;y.dn[i]=1;y.r[i]=1;try{relBonus()}catch(_){}};window.storyTitle=i=>STORY[Math.min(i,NS-1)].t;window.storyOpenCh=i=>{open();setTimeout(()=>{try{openCh(Math.min(i,NS-1))}catch(_){}},80)};
+window.storyOpen=open;ch=(f=>o=>{let r=f(o);if(o.w=="masque")return r;
+ r=r.replace(/<path d="M-20,8 Q-4,24 14,16 Q4,22 -8,20Z"[^>]*\/>/g,"").replace(/<path d="M-1,1 Q2,6 -2,7"[^>]*\/>/g,"");
+ r=r.replace(/<ellipse cx="(-?8)" cy="-2" rx="[\d.]+" ry="[\d.]+" fill="#fff" stroke="[^"]+" stroke-width="1.6"\/><circle cx="[^"]+" cy="([^"]+)" r="[^"]+" fill="[^"]+"\/>/g,(m,x)=>`<ellipse cx="${x}" cy="-1" rx="3.4" ry="4.6" fill="#1a1420"/><circle cx="${+x+1.3}" cy="-2.8" r="1.4" fill="#fff"/>`);
+ r=r.replace(/<g transform="translate\(0,-134\)">/g,'<g transform="translate(0,-138) scale(1.16)">');
+ return r})(ch);
+window.storyChar=o=>ch(o);window.storyPanelsSvg=i=>{const c=STORY[i];return [...c.p,c.o].map(P=>bdPanel(P,T[i][1]))};window.storyMarkRead=i=>{const y=st();if(y.dn[i])return;y.dn[i]=1;y.r[i]=1;try{relBonus()}catch(_){}};window.storyTitle=i=>STORY[Math.min(i,NS-1)].t;window.storyOpenCh=i=>{open();setTimeout(()=>{try{openCh(Math.min(i,NS-1))}catch(_){}},80)};
 }catch(e){console.error(e)}})();
 
 </script>
@@ -6676,5 +6681,21 @@ body.rel #relpg .cardx button:not(.auto):not(.on):not(.sl){background:color-mix(
 body.rel #relpg .cardx button.on{background:var(--t1)!important;color:var(--t4)!important}
 body.rel #relpg .cardx .sh{background:color-mix(in srgb,var(--t4) 70%,#000)!important;color:var(--t1)!important}
 body.rel #relpg .sl{background:color-mix(in srgb,var(--t4) 75%,#000)!important}
+</style><style>
+/* ÉTABLI dans la DA de la pièce en cours */
+body #tlp{background:radial-gradient(ellipse at 50% -10%,color-mix(in srgb,var(--t1) 30%,#0000),#0000 55%),repeating-linear-gradient(90deg,#0000 0 46px,#0002 46px 48px),linear-gradient(180deg,color-mix(in srgb,var(--t2) 55%,#14141c),color-mix(in srgb,var(--t4) 92%,#000))!important}
+body #tlp .wb{background:none!important}
+body #tlp .hd .sg b{background:linear-gradient(var(--t1),color-mix(in srgb,var(--t1) 55%,var(--t2)))!important;color:var(--t4)!important;text-shadow:0 1px 0 #fff6!important;box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--t2) 70%,#000),inset 0 -4px 0 color-mix(in srgb,var(--t2) 60%,#0000),0 4px 10px #0008!important}
+body #tlp .bench{background:radial-gradient(ellipse at 50% 0,color-mix(in srgb,var(--t1) 35%,#0000),#0000 60%),linear-gradient(color-mix(in srgb,var(--t3) 80%,#000),color-mix(in srgb,var(--t4) 95%,#000))!important;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--t1) 35%,#0000),0 6px 14px #0009!important}
+body #tlp .bench::after{background:repeating-linear-gradient(90deg,#0000 0 30px,#0003 30px 31px),linear-gradient(color-mix(in srgb,var(--t1) 70%,var(--t2)),var(--t2) 60%,color-mix(in srgb,var(--t3) 80%,#000))!important}
+body #tlp .bench small,body #tlp h4{color:var(--t1)!important}
+body #tlp .bench p{color:color-mix(in srgb,var(--t1) 60%,#fff)!important}
+body #tlp .peg{background:radial-gradient(circle,color-mix(in srgb,var(--t4) 80%,#000) 0 1.6px,#0000 2.2px) 0 0/16px 16px,linear-gradient(color-mix(in srgb,var(--t1) 55%,var(--t2)),color-mix(in srgb,var(--t2) 85%,#000))!important;box-shadow:inset 0 0 0 3px color-mix(in srgb,var(--t3) 80%,#000),inset 0 0 30px #0004,0 6px 14px #0009!important}
+body #tlp .tc .tg{background:color-mix(in srgb,#fffbea 88%,var(--t1))!important}
+body #tlp .act button{background:linear-gradient(var(--t1),color-mix(in srgb,var(--t1) 60%,var(--t2)))!important;color:var(--t4)!important;box-shadow:0 3px 0 color-mix(in srgb,var(--t3) 80%,#000)!important}
+body #tlp .act button:disabled{background:#0005!important;color:color-mix(in srgb,var(--t1) 55%,#888)!important;box-shadow:none!important}
+body #tlp .fl button{color:color-mix(in srgb,var(--t1) 50%,#fff)!important}
+body #tlp .tc .n,body #tlp .plate{background:linear-gradient(var(--t1),color-mix(in srgb,var(--t1) 60%,var(--t2)))!important;color:var(--t4)!important}
+body #tlp .note{background:color-mix(in srgb,#fff6d8 85%,var(--t1))!important}
 </style></body>
 </html>
