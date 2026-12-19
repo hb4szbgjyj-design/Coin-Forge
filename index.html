@@ -6899,5 +6899,66 @@ const sub=p2.querySelector(".sub");if(sub){let d=p2.querySelector(".ich");if(!d)
 const city=null;if(city&&window.WSC){city.style.setProperty("--wsm",`color-mix(in srgb,${c} 18%,#0b0a24)`);city.style.setProperty("--wsd",`color-mix(in srgb,${c} 10%,#05050f)`);city.style.setProperty("--wsl","#ffd36a");city.innerHTML=WSC(i)}
 };upd();const iv=setInterval(upd,300);
 }catch(e){console.error(e)}})();
-</script><!--/F:intro--><script>document.addEventListener("scroll",()=>{const t=document.querySelector("#ent .etabs");if(t)t.classList.toggle("stk",t.getBoundingClientRect().top<=1)},true)</script><style>#nm .nb{width:100%!important;max-width:none!important;right:0!important}body.pg:not(.up) #pghead>button{position:absolute!important;top:6px!important;right:max(4px,calc(50% - 218px))!important;animation:none!important;transition:none!important}</style></body>
+</script><!--/F:intro--><script>document.addEventListener("scroll",()=>{const t=document.querySelector("#ent .etabs");if(t)t.classList.toggle("stk",t.getBoundingClientRect().top<=1)},true)</script><style>#nm .nb{width:100%!important;max-width:none!important;right:0!important}body.pg:not(.up) #pghead>button{position:absolute!important;top:6px!important;right:max(4px,calc(50% - 218px))!important;animation:none!important;transition:none!important}</style><!--F:egb--><script>(function(){try{
+const ON=()=>(S.p||0)>=29||!!window.EG_FORCE;
+const PL='<svg viewBox="0 0 48 48"><defs><radialGradient id="egpl" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#ffe9ff"/><stop offset=".35" stop-color="#c58bff"/><stop offset="1" stop-color="#3a1590"/></radialGradient><linearGradient id="egrg" x1="0" x2="1"><stop offset="0" stop-color="#7ae7ff"/><stop offset=".5" stop-color="#fff6c8"/><stop offset="1" stop-color="#ffb02e"/></linearGradient></defs><path d="M6 30c-4 5 1 8 12 5" fill="none" stroke="url(#egrg)" stroke-width="3.2" stroke-linecap="round"/><circle cx="24" cy="24" r="12.5" fill="url(#egpl)"/><path d="M14 20c4 1 9 0 14-3M13 26c6 1 12-1 21-6" stroke="#ffffff44" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M18 35c11-3 22-10 24-16 1-4-3-5-9-3" fill="none" stroke="url(#egrg)" stroke-width="3.2" stroke-linecap="round"/><path d="M39 7l1.2 2.8L43 11l-2.8 1.2L39 15l-1.2-2.8L35 11l2.8-1.2z" fill="#fff6c8"/><circle cx="9" cy="12" r="1.3" fill="#fff"/><circle cx="41" cy="38" r="1" fill="#fff"/></svg>';
+const st=document.createElement("style");st.textContent=`
+#tank>#egb{position:absolute;right:6px;top:70px;z-index:4;width:56px;height:56px;margin:0;padding:0;border-radius:18px;border:2px solid #b58cff;background:radial-gradient(circle at 30% 25%,#5a2fc0,#1a0b4a 70%,#0b0526);box-shadow:0 4px 0 #05080f,0 0 18px #9b6bff77;display:grid;place-items:center;overflow:visible;animation:egbG 3.2s ease-in-out infinite}
+#tank>#egb::before{content:"";position:absolute;inset:2px;border-radius:15px;background:radial-gradient(1px 1px at 20% 30%,#fff,#0000),radial-gradient(1px 1px at 75% 70%,#fff,#0000),radial-gradient(1.5px 1.5px at 60% 18%,#fffd,#0000),radial-gradient(1px 1px at 30% 80%,#fffa,#0000);opacity:.9;pointer-events:none}
+#tank>#egb svg{width:40px;height:40px;filter:drop-shadow(0 2px 3px #0009);animation:egbS 6s linear infinite}
+#tank>#egb.lk{filter:saturate(.55) brightness(.8);animation:none;box-shadow:0 4px 0 #05080f,0 0 10px #9b6bff44}
+#tank>#egb.lk svg{animation:none}
+#tank>#egb.lk::after{content:"🔒";position:absolute;right:-6px;bottom:-6px;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:.7rem;background:#14102e;box-shadow:0 0 0 2px #b58cff}
+#tank>#egb .d{position:absolute;top:-4px;right:-4px;width:12px;height:12px;border-radius:50%;background:#ff3b5c;box-shadow:0 0 0 2px #fff}
+#tank>#egb:active{transform:scale(.92)}
+body.pg #tank>#egb{display:none}
+@keyframes egbG{50%{box-shadow:0 4px 0 #05080f,0 0 26px #b58cffbb}}@keyframes egbS{50%{transform:rotate(-6deg) scale(1.04)}}
+#egl{position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:20px;background:#05021acc;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);animation:eglI .35s ease-out;font-family:Nunito,system-ui,sans-serif}
+#egl .bx{position:relative;width:min(100%,360px);border-radius:26px;padding:26px 20px 18px;text-align:center;color:#fff;overflow:hidden;background:radial-gradient(circle at 50% 0%,#6a3ad8 0,#2a0f72 45%,#0c0528 100%);box-shadow:0 0 0 2px #b58cff,0 0 40px #8a5cff88,0 20px 40px #000c;animation:eglB .5s cubic-bezier(.2,1.3,.4,1)}
+#egl .sx{position:absolute;inset:0;pointer-events:none}#egl .sx i{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;animation:eglT var(--d) ease-in-out infinite}
+#egl .pl{position:relative;width:110px;height:110px;margin:0 auto 6px;display:grid;place-items:center}
+#egl .pl svg{width:100%;height:100%;filter:drop-shadow(0 0 18px #b58cffaa);animation:egbS 6s linear infinite}
+#egl .pl b{position:absolute;right:4px;bottom:6px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:1rem;background:#14102e;box-shadow:0 0 0 2.5px #ffd84a,0 0 14px #ffd84a88}
+#egl small.k{display:block;letter-spacing:.24em;font-size:.62rem;font-weight:900;color:#c9b4ff}
+#egl h2{margin:4px 0 10px;font-size:1.9rem;font-weight:900;letter-spacing:.02em;background:linear-gradient(#fff,#ffe27a 60%,#ffb02e);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 0 #0008)}
+#egl p{margin:0 0 12px;font-size:.9rem;line-height:1.4;font-weight:800;color:#e6dcff}
+#egl p i{font-style:normal;color:#ffe27a}
+#egl .ft{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:0 0 14px}
+#egl .ft div{border-radius:14px;padding:8px 2px;background:#ffffff10;box-shadow:inset 0 0 0 1px #ffffff22;font-size:.66rem;font-weight:900;color:#d9ccff}
+#egl .ft div em{display:block;font-style:normal;font-size:1.4rem;margin-bottom:2px}
+#egl .pr{position:relative;height:22px;border-radius:11px;background:#0008;box-shadow:inset 0 0 0 1.5px #b58cff66;overflow:hidden;margin:0 0 6px}
+#egl .pr u{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,#7a4dff,#ff8af0,#ffe27a);border-radius:11px}
+#egl .pr span{text-align:center;position:relative;display:block;line-height:22px;font-size:.72rem;font-weight:900;text-shadow:0 1px 2px #000}
+#egl .hn{font-size:.72rem;color:#b9a8ee;font-weight:800;margin:0 0 14px}
+#egl button{width:100%;min-height:48px;border:0;border-radius:16px;font:900 1rem Nunito,system-ui,sans-serif;color:#1a0b4a;background:linear-gradient(#fff6c8,#ffd84a);box-shadow:0 4px 0 #9a6a00}
+html body #nm .gd>button[data-k="eg"][data-k],html body #nm [data-k="eg"][data-k]{display:none!important}html body #nm .gd{display:flex!important;flex-direction:column!important;gap:8px!important;flex:none!important}
+html body #nm .gd>.tl{display:grid!important;grid-template-columns:48px minmax(0,1fr) 22px!important;grid-template-areas:"i b c" "i s c"!important;align-items:center!important;justify-items:start!important;text-align:left!important;column-gap:12px!important;row-gap:2px!important;min-height:64px!important;height:64px!important;padding:8px 12px 8px 10px!important;border-radius:18px!important}
+html body #nm .gd>.tl>.i{grid-area:i!important;width:48px!important;height:48px!important;font-size:1.5rem!important;margin:0!important}
+html body #nm .gd>.tl>b{grid-area:b!important;justify-self:start!important;text-align:left!important;width:auto!important;align-self:end!important;font-size:1rem!important;line-height:1.1!important;margin:0!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+html body #nm .gd>.tl>small{grid-area:s!important;align-self:start!important;margin:0!important;font-size:.7rem!important;line-height:1.2!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+html body #nm .gd>.tl::before{content:"›"!important;display:block!important;position:static!important;color:#fff;font-weight:900;grid-area:c;justify-self:end;font-size:1.6rem;line-height:1;opacity:.55}
+html body #nm .gd>.tl.lk::before{content:""}
+html body #nm .gd>.tl.lk::after{top:50%!important;right:12px!important;transform:translateY(-50%)}
+html body #nm .gd>.tl .dt{top:6px!important;right:6px!important}
+@keyframes eglI{from{opacity:0}}@keyframes eglB{from{transform:scale(.7) translateY(30px);opacity:0}}@keyframes eglT{50%{opacity:.15}}`;
+document.head.append(st);
+let b=null;
+const mk=()=>{const t=document.getElementById("tank");if(!t)return;if(!b||!b.isConnected){b=document.createElement("button");b.id="egb";b.setAttribute("aria-label","Au-delà");b.innerHTML=PL;b.onclick=e=>{e.stopPropagation();try{SFX&&SFX.tap&&SFX.tap()}catch(_){}if(ON())window.openEG&&openEG();else epic()};t.append(b)}
+const on=ON();b.classList.toggle("lk",!on);const g=document.getElementById("gift");const gv=g&&!g.hidden&&getComputedStyle(g).display!="none";b.style.top=gv?"70px":"4px";
+let d=b.querySelector(".d");const nd=on&&window.readyEx&&readyEx();if(nd&&!d){d=document.createElement("i");d.className="d";b.append(d)}else if(!nd&&d)d.remove()};
+const epic=()=>{document.getElementById("egl")?.remove();const o=document.createElement("div");o.id="egl";let sx="";for(let k=0;k<40;k++)sx+=`<i style="left:${(Math.random()*100).toFixed(1)}%;top:${(Math.random()*100).toFixed(1)}%;--d:${(2+Math.random()*4).toFixed(1)}s;animation-delay:-${(Math.random()*4).toFixed(1)}s"></i>`;
+const p=Math.min(30,(S.p||0)+1),v=Math.min(100,((S.p||0))/29*100);
+o.innerHTML=`<div class="bx"><div class="sx">${sx}</div><div class="pl">${PL}<b>🔒</b></div><small class="k">AU-DELÀ DU CIEL DE FERBOURG</small><h2>L’Au-delà</h2>
+<p>Émile en parlait à voix basse, les soirs de forge : <i>quand la trentième pièce sera frappée, l’Éther ouvrira une brèche dans le ciel.</i><br>Derrière elle, des mondes que personne n’a jamais vus… et une poussière d’étoile plus précieuse que l’or.</p>
+<div class="ft"><div><em>🪐</em>Cosmos</div><div><em>🧭</em>Expéditions</div><div><em>⭐</em>Étoiles</div></div>
+<div class="pr"><u style="width:${v.toFixed(1)}%"></u><span>Usine ${p} / 30</span></div>
+<div class="hn">🔒 Forge la pièce d’Éther (usine 30) pour briser le ciel.</div>
+<button>Je reviendrai plus fort</button></div>`;
+document.body.append(o);o.querySelector("button").onclick=()=>o.remove();o.onclick=e=>{if(e.target===o)o.remove()};try{window.SFX&&SFX.chime&&SFX.chime()}catch(_){}};
+window.egEpic=epic;
+/* retirer la tuile du menu ☰ */
+setInterval(mk,1000);mk();
+}catch(e){console.error("egb",e)}})();
+
+;(()=>{const s=document.createElement("style");s.textContent=`html body #nm .rw>.tl{flex-direction:row!important;gap:8px!important;min-height:64px!important;height:64px!important;padding:8px 6px!important;border-radius:18px!important}html body #nm .rw>.tl>.i{width:38px!important;height:38px!important;font-size:1.1rem!important;flex:none}html body #nm .rw>.tl>b{font-size:.85rem!important;margin:0!important}html body #nm .rw>.tl>small{display:none!important}`;document.head.append(s)})();</script><!--/F:egb--></body>
 </html>
