@@ -3027,7 +3027,7 @@ const FEAT=[
 {k:"mg2",p:5,s:"#dock [data-d=gm]",ic:"🧩",t:"Fusion de Sacha",d:"Sacha t’apprend la fusion : aligne 3 pièces identiques pour en faire une plus précieuse. Rapporte des pièces."},
 {k:"gold",p:5,s:"#coin",ic:"🌟",t:"Frappe d’or et pièces filantes",d:"Toutes les 100 frappes, ta frappe vaut ×10 : le cercle doré autour de la pièce te montre où tu en es."},
 {k:"mg3",p:7,s:"#dock [data-d=gm]",ic:"🏺",t:"Forge des reliques",d:"Retrouve les paires des reliques du vieux clan, sans trop te tromper : c’est la seule source de reliques."},
-{k:"tl",p:10,s:"#dock [data-d=tl]",ic:"🔨",t:"L’Établi",d:"Les outils gagnés dans la Tour de Krall s’exposent ici. Équipe le meilleur : il multiplie la valeur de chaque frappe. 3 outils identiques fusionnent en un meilleur."},{k:"auto",p:7,s:"#smartb",ic:"⚡",t:"Achat malin",d:"Nouveau bouton dans Améliorer : ⚡ Achat malin achète d’un coup la meilleure amélioration pour toi. L’auto-achat 🤖, lui, se débloque à l’usine 30."},{k:"tower",p:10,s:"#dock [data-d=gm]",ic:"🏯",t:"La Tour de Krall",d:"Titouan, le Baron, t’attend dans sa tour : bats-le étage après étage. Chaque nouvel étage donne une caisse à outils pour l’Établi et +1 % de gains pour toujours."},
+{k:"tl",p:10,s:"#dock [data-d=tl]",ic:"🔨",t:"Les Outils",d:"Les outils gagnés dans la Tour de Krall s’exposent ici. Équipe le meilleur : il multiplie la valeur de chaque frappe. 3 outils identiques fusionnent en un meilleur."},{k:"auto",p:7,s:"#smartb",ic:"⚡",t:"Achat malin",d:"Nouveau bouton dans Améliorer : ⚡ Achat malin achète d’un coup la meilleure amélioration pour toi. L’auto-achat 🤖, lui, se débloque à l’usine 30."},{k:"tower",p:10,s:"#dock [data-d=gm]",ic:"🏯",t:"La Tour de Krall",d:"Titouan, le Baron, t’attend dans sa tour : bats-le étage après étage. Chaque nouvel étage donne une caisse à outils et +1 % de gains pour toujours."},
 {k:"ctr",p:7,s:"#tank",ic:"🎯",t:"Contrats express",d:"De petits défis chronométrés apparaissent en haut de l’écran : réussis-les avant la fin du temps pour gagner un bonus."},
 {k:"cos",p:29,s:"#dock [data-d=adv]",ic:"🌌",t:"La brèche est ouverte !",d:"L’Éther a déchiré le ciel. Ouvre Aventure › onglet Au-delà : le Cosmos, les expéditions et les étoiles t’attendent."},
 {k:"qst",p:1,s:"#bur",ic:"📜",t:"Les quêtes",d:"Menu ☰ › Quêtes : 3 quêtes d’usine, 3 quêtes du jour et 3 quêtes de la semaine. Elles rapportent des éclairs, un bond de la barre ou un cadeau de pièces."},
@@ -3072,7 +3072,7 @@ window.unlockPreview=k=>{const f=FEAT.find(x=>x.k==k)||FEAT[0];show(f)};
 </script>
 <script>
 (function(){try{
-const UNL=window.UNLtxt={1:"Onglet Usine · Quêtes",9:"La Trempe de Bastien",2:"Entreprise · Cadeau · Événement du jour",3:"Frappe éclair · Inventions de Lina",5:"Fusion de Sacha · Frappe d’or · Compagnons",7:"Forge des reliques · Reliques · Contrats express · Achat malin",10:"Tour de Krall · Établi",29:"L’Au-delà"};
+const UNL=window.UNLtxt={1:"Onglet Usine · Quêtes",9:"La Trempe de Bastien",2:"Entreprise · Cadeau · Événement du jour",3:"Frappe éclair · Inventions de Lina",5:"Fusion de Sacha · Frappe d’or · Compagnons",7:"Forge des reliques · Reliques · Contrats express · Achat malin",10:"Tour de Krall · Outils",29:"L’Au-delà"};
 const st=document.createElement("style");st.textContent=`#lvu.cin{position:fixed;inset:0;bottom:calc(0px - var(--gap,0px));z-index:9300;overflow:hidden;background:#04040c;font-family:Nunito,system-ui,sans-serif;font-weight:900;color:#fff;text-align:center;animation:cnIn .25s ease-out}
 @keyframes cnIn{from{opacity:0}}
 #lvu.cin .bars::before,#lvu.cin .bars::after{content:"";position:absolute;left:0;right:0;height:11vh;background:#000;z-index:20;animation:barIn .5s cubic-bezier(.2,.8,.2,1) both}
@@ -3719,12 +3719,12 @@ d.querySelector(".eq").onclick=()=>{S.tl.eq=k;snd("tap");try{saveNow()}catch(_){
 const fz=d.querySelector(".fz");if(fz)fz.onclick=()=>{d.remove();sel=null;fuse(k)};render()};
 const render=()=>{if(!tlp)return;const e=S.tl.eq||0,E=TL[e],mr=maxR(),bo=bestOwned(),fu=fusable();
 const list=TL.map((t,k)=>k).filter(k=>flt=="all"||(flt=="own"?own(k):TL[k][4]==+flt));
-tlp.querySelector(".wb").innerHTML=`<div class="bench" style="--rc:${RC[E[4]]}"><div class="row"><span class="tool">${E[1]}</span><div><small>SUR L’ÉTABLI</small><b>${E[0]}</b><span class="rar">${RN[E[4]]}</span><span class="plate">Frappe ×${E[2]}</span><p>« ${E[3]} »</p></div></div></div>
+tlp.querySelector(".wb").innerHTML=`<div class="bench" style="--rc:${RC[E[4]]}"><div class="row"><span class="tool">${E[1]}</span><div><small>OUTIL ÉQUIPÉ</small><b>${E[0]}</b><span class="rar">${RN[E[4]]}</span><span class="plate">Frappe ×${E[2]}</span><p>« ${E[3]} »</p></div></div></div>
 <div class="act"><button data-a="best" ${bo!=e?"":"disabled"}>⭐ Équiper le meilleur</button><button data-a="fall" ${fu.length?"":"disabled"}>⚒️ Tout fusionner${fu.length?" ("+fu.length+")":""}</button></div>
 <div class="fl"><button data-f="all" class="${flt=="all"?"on":""}">Tous · ${TL.filter((_,k)=>own(k)).length}/${TL.length}</button><button data-f="own" class="${flt=="own"?"on":""}">Possédés</button>${RN.map((n,r)=>`<button data-f="${r}" class="${flt==String(r)?"on":""}" style="--rc:${RC[r]}">${r>mr?"🔒 ":""}${n}</button>`).join("")}</div>
 <div class="peg"><div class="gr">${list.map(k=>{const t=TL[k],n=own(k),r=t[4];return `<button class="tc ${n?"":"no"} ${k==e?"eq":""} ${k===sel?"sel":""}" data-k="${k}" style="--rc:${RC[r]};--rd:${r?"#5a3a1a":"#7a4f25"}"><span class="ic">${t[1]}</span><span class="tg"><b>${n?t[0]:"???"}</b><small>${RN[r]} · ×${t[2]}</small></span>${n?`<span class="n">${n}</span>`:""}${n&&k<TL.length-1?(n>=FU?`<span class="fu">⚒️ Fusion</span>`:`<span class="pg"><u style="width:${Math.min(100,100*n/FU)}%"></u></span>`):""}</button>`}).join("")||'<p style="grid-column:1/-1;text-align:center;color:#3a2109">Aucun outil ici pour l’instant.</p>'}</div></div>
 <div class="note">🧰 <b>Caisses à outils</b> : on les gagne uniquement dans la Tour de Krall (usine 11). Chaque nouvel étage conquis en donne une, encore meilleure tous les 5 étages.<br>⚒️ <b>Fusion</b> : ${FU} outils identiques donnent l’outil suivant.<br>👆 Touche un outil pour voir ses détails et l’équiper.</div>`};
-window.openTools=()=>{tlp?.remove();tlp=document.createElement("div");tlp.id="tlp";tlp.innerHTML=`<div class="hd"><button class="x">✕</button><div class="sg"><b>L’ÉTABLI</b></div><span style="width:40px"></span></div><div class="wb"></div>`;document.body.append(tlp);render();
+window.openTools=()=>{tlp?.remove();tlp=document.createElement("div");tlp.id="tlp";tlp.innerHTML=`<div class="hd"><button class="x">✕</button><div class="sg"><b>LES OUTILS</b></div><span style="width:40px"></span></div><div class="wb"></div>`;document.body.append(tlp);render();
 tlp.querySelector(".x").onclick=()=>{document.getElementById("tld")?.remove();tlp.remove();tlp=null};
 tlp.querySelector(".wb").addEventListener("click",ev=>{const a=ev.target.closest("[data-a]");if(a){if(a.dataset.a=="best"){S.tl.eq=bestOwned();snd("tap");try{saveNow()}catch(_){}render()}else{const fu=fusable();if(fu.length)fuse(fu[0])}return}
 const f=ev.target.closest("[data-f]");if(f){flt=f.dataset.f;snd("tap");render();return}
@@ -3754,7 +3754,7 @@ if(lk){try{toast("🔒 Se débloque à l’usine "+lk+" ("+T[lk-1][0]+")")}catch
 if(d=="tl")openTools();else if(d=="rel")$("relBtn")?.click();else if(d=="adv")$("storyBtn")?.click();else if(d=="gm")$("gmb")?.click();else if(d=="up"){const t=document.querySelector("#themes button");t&&t.click()}});
 const bg=(b,t,y)=>{let e=b.querySelector(".bg");if(!t){e&&e.remove();return}if(!e){e=document.createElement("span");e.className="bg";b.append(e)}e.classList.toggle("y",!!y);if(e.textContent!==t)e.textContent=t};
 setInterval(()=>{const B=k=>dock.querySelector(`[data-d="${k}"]`);
-["tl","rel","gm"].forEach(d=>{const lk=lockOf(d),b=B(d);b.classList.toggle("flk",!!lk);if(lk){b.dataset.lk="Usine "+lk;b.dataset.lp=lk-1;b.dataset.lw=d=="tl"?"L’établi":d=="rel"?"Les reliques":"Les mini-jeux"}});
+["tl","rel","gm"].forEach(d=>{const lk=lockOf(d),b=B(d);b.classList.toggle("flk",!!lk);if(lk){b.dataset.lk="Usine "+lk;b.dataset.lp=lk-1;b.dataset.lw=d=="tl"?"Les outils":d=="rel"?"Les reliques":"Les mini-jeux"}});
 const sa=!!(window.storyAlert&&storyAlert());B("adv").classList.toggle("al",sa);bg(B("adv"),sa?"!":"");
 let n=0;try{cards.forEach(c=>{if(!c.disabled)n++})}catch(_){}bg(B("up"),n?String(n):"",1);
 const tk=S.tk?Object.values(S.tk).reduce((a,b)=>a+(+b||0),0):0;bg(B("gm"),lockOf("gm")?"":tk?String(Math.min(99,tk)):"",1);
@@ -4630,7 +4630,7 @@ o.innerHTML=`<div class="bx"><small>${first?"NOUVEAU JOUR · ":""}ÉVÉNEMENT DU
 document.body.append(o);o.querySelector("button").onclick=()=>o.remove();o.onclick=ev=>{if(ev.target===o)o.remove()};try{window.SFX&&SFX.chime()}catch(_){}};
 setInterval(()=>{if(!S.tut||(S.p||0)<2)return;if(S.evd===day())return;if(document.body.classList.contains("pg")||(typeof view!="undefined"&&view))return;const B=["intro","tutO","lvx","lvx2","lvu","bdc","story","dly","awy","utip","rpop","g3fu","g3ff","g3tw","fgm","gmp","tlcd","tlrv","rnx"];if(B.some(id=>{const x=document.getElementById(id);return x&&x.isConnected&&!x.hidden&&getComputedStyle(x).display!="none"}))return;
 S.evd=day();if(cur().k=="tk"){try{["fe","fu","ff","tw"].forEach(k=>{addTickets(k);addTickets(k)})}catch(_){}}try{saveNow()}catch(_){}openEvent(true)},2500);
-const KEEP="Reliques et leurs étoiles · Outils de l’Établi · Inventions de Lina · Éclairs · Tickets · Étages de la Tour · Histoire et records";
+const KEEP="Reliques et leurs étoiles · Outils · Inventions de Lina · Éclairs · Tickets · Étages de la Tour · Histoire et records";
 const RESET="Pièces · Usines (retour au Bois) · Améliorations Forge et Usine · Au-delà";
 window.openRenaissance=()=>{document.getElementById("rnx")?.remove();const ok=(S.p||0)>=29,n=(S.ng||0)+1,o=document.createElement("div");o.id="rnx";
 o.innerHTML=`<div class="bx"><small>NOUVELLE PARTIE +</small><div class="sun">🌅</div><h2>Renaissance${S.ng?" "+n:""}</h2><p>Recommence l’aventure depuis l’usine du Bois, plus fort que jamais. ${ok?"":"<br><b>Atteins l’usine 30 (Éther) pour renaître.</b>"}</p>
@@ -4894,7 +4894,7 @@ const G={"3-2":{w:"lina",t:"Frappe éclair",p:"Mes bocaux d’orage ! Touche les
 "3-3":{w:"lina",t:"Mes inventions",p:"Dans Améliorer › Inventions, dépense tes éclairs. Mes inventions restent quand tu changes d’usine !",go:()=>{document.querySelector("#dock [data-d=up]")?.click();setTimeout(()=>document.querySelectorAll("#themes button")[2]?.click(),500)}},
 "5-2":{w:"sacha",t:"La Fusion",p:"Aligne 3 pièces identiques : elles fusionnent en une plus précieuse. Enchaîne les combos pour gagner un max de pièces !",go:()=>document.querySelector("#dock [data-d=gm]")?.click()},
 "5-3":{w:"mila",t:"Les compagnons",p:"Chaque bête a un pouvoir sur ta pièce. Gagne-les à la Ferme en les ramenant dans leurs enclos, puis emmène ton préféré : il frappe avec toi !",go:()=>window.openCmp&&openCmp()},"7-3":{w:"masque",t:"Les reliques du vieux clan",p:"Retrouve les paires sans te tromper : plus tu es rapide et précis, plus la relique est rare. Équipe-les ensuite dans Reliques.",go:()=>document.querySelector("#dock [data-d=gm]")?.click()},
-"10-3":{w:"krall",t:"La Tour de Krall",p:"Je t’attends dans ma tour ! Chaque étage gagné te donne des outils pour l’Établi. …Mais tu ne gagneras pas. Normalement.",go:()=>document.querySelector("#dock [data-d=gm]")?.click()}};
+"10-3":{w:"krall",t:"La Tour de Krall",p:"Je t’attends dans ma tour ! Chaque étage gagné te donne des outils pour ton arsenal. …Mais tu ne gagneras pas. Normalement.",go:()=>document.querySelector("#dock [data-d=gm]")?.click()}};
 window.afterPart=(i,n)=>{const g=G[i+"-"+n];if(!g)return;setTimeout(()=>{document.getElementById("gd")?.remove();const d=document.createElement("div");d.id="gd";let av="";try{av=`<svg viewBox="-40 -176 80 80">${storyChar({w:g.w,x:0,y:0,s:1,f:"happy"})}</svg>`}catch(_){}
 d.innerHTML=`<div class="gc"><div class="ga">${av}</div><small>NOUVEAU</small><h3>${g.t}</h3><p>${g.p}</p><div class="row"><button class="lt">Plus tard</button><button class="go">Montre-moi</button></div></div>`;document.body.append(d);
 d.querySelector(".lt").onclick=()=>d.remove();d.querySelector(".go").onclick=()=>{d.remove();try{g.go()}catch(_){}}},700)};
@@ -4908,7 +4908,7 @@ const BL=[
 {k:"lb",ic:"⚗️",n:"Labo de Lina",p:3,d:"Des bocaux d’orage en série : produit des éclairs ⚡ avec le temps.",prod:{u:"éclair",h:4,cap:10}},
 {k:"cp",ic:"🏪",n:"Comptoir de Sacha",p:5,d:"Sacha vend tes pièces au port : des pièces s’accumulent, même absent.",prod:{u:"pièces",h:1,cap:8}},
 {k:"rl",ic:"🏺",n:"Atelier des reliques",p:7,d:"Restaure les reliques du vieux clan : une relique de temps en temps.",prod:{u:"relique",h:18,cap:3}},
-{k:"ou",ic:"🧰",n:"Établi des outils",p:10,d:"Fabrique des caisses à outils pour l’Établi.",prod:{u:"caisse",h:12,cap:3}}];
+{k:"ou",ic:"🧰",n:"Établi des outils",p:10,d:"Fabrique des caisses à outils.",prod:{u:"caisse",h:12,cap:3}}];
 const NAMES=["Bastien","Nora","Yanis","Chloé","Malik","Inès","Théo","Lou","Sami","Jade","Hugo","Maya","Rayan","Zoé","Léon","Anaïs","Kenzo","Lila","Nathan","Rose","Oscar","Sofia","Ethan","Mila"];
 const JOBS=[["🔨","Frappeur"],["🔧","Mécano"],["📦","Logisticien"],["🧪","Chimiste"],["📈","Vendeur"],["🧹","Polisseur"]];
 const newStaff=()=>{const e=E();e.staff=e.staff||[];const used=new Set(e.staff.map(x=>x.n));const pool=NAMES.filter(n=>!used.has(n));const n=!e.staff.length?"Bastien":pool.length?pool[Math.floor(Math.random()*pool.length)]:"Recrue "+(e.staff.length+1);const j=Math.floor(Math.random()*JOBS.length);const x={n,j};e.staff.push(x);return x};
@@ -4940,7 +4940,7 @@ const collect=(x,el)=>{const b=B(x.k),n=Math.floor(b.pg||0);if(n<1)return;b.pg-=
 if(x.k=="lb"){S.g=(S.g||0)+n;t="+"+n+" ⚡"}
 else if(x.k=="cp"){let v=0;try{v=autoS()*900*n+clickS()*300*n}catch(_){}v=Math.min(Math.max(10,v),goal()*.03*n);gain(v);t="+"+f(v)}
 else if(x.k=="rl"){window.__rlOK=1;for(let k=0;k<n;k++){try{giveRelic()}catch(_){}}window.__rlOK=0;t="+"+n+" relique"+(n>1?"s":"")}
-else if(x.k=="ou"){for(let k=0;k<n;k++){try{toolBox("Établi de l’entreprise",0)}catch(_){}}t="+"+n+" caisse"+(n>1?"s":"")}
+else if(x.k=="ou"){for(let k=0;k<n;k++){try{toolBox("Forge à outils",0)}catch(_){}}t="+"+n+" caisse"+(n>1?"s":"")}
 fx(t,el);try{window.SFX&&SFX.chime&&SFX.chime()}catch(_){}try{saveNow()}catch(_){}render()};
 /* ===== LE BUILDING DE L'ENTREPRISE : un étage par usine terminée, chacun dans la DA de sa matière ===== */
 const RAR=["Commun","Rare","Épique","Légendaire","Mythique","Divin"],RCOL=["#b8c2d0","#4d8bff","#b05cff","#ffb02e","#ff3d6e","#7ef0ff"],RBON=[.2,.4,.7,1.2,2,3.5],RPR=[3,6,15,40,120,450],RW=[52,27,13,6,1.7,.3];
@@ -5005,7 +5005,7 @@ const PL2=[["fr","Qualité","+15 % de pièces par frappe",'<path d="M14.5 3.5l6 
 ["lb","Labo de Lina","1 éclair toutes les 45 min",'<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3"/><path d="M7.5 15h9"/>',.75],
 ["cp","Comptoir de Sacha","un lot de pièces par heure",'<path d="M3 9l2-5h14l2 5M4 9v11h16V9M3 9h18M9.5 20v-6h5v6"/>',1],
 ["rl","Restauration","une relique toutes les 12 h",'<path d="M9 3h6M10 3c0 3-4 4-4 9s3 8 6 8 6-3 6-8-4-6-4-9M7 11h10"/>',12],
-["ou","Établi","une caisse à outils toutes les 8 h",'<rect x="3" y="8" width="18" height="12" rx="2"/><path d="M9 8V5h6v3M3 13h18M11 12v3h2v-3"/>',8]];
+["ou","Forge à outils","une caisse à outils toutes les 8 h",'<rect x="3" y="8" width="18" height="12" rx="2"/><path d="M9 8V5h6v3M3 13h18M11 12v3h2v-3"/>',8]];
 const polOpen=k=>{const x=BL.find(y=>y.k==k);return !x||(S.p||0)>=x.p};
 const polHTML=()=>{const e=E(),n=Date.now(),cd=e.pol?Math.max(0,POLCD-(n-(e.polT||0))):0;return `<div class="plh"><b>Politique de l’entreprise</b><small>Une seule politique active à la fois.${cd?` Prochain changement dans ${Math.ceil(cd/60000)} min.`:" Tu peux en changer toutes les 30 min."}</small></div><div class="pls">${PL2.map(([k,nm,d,ic,h])=>{const o=polOpen(k),on=e.pol===k,x=BL.find(y=>y.k==k),b=h?B(k):null,cap=x&&x.prod?x.prod.cap:0,pg=b?Math.floor(b.pg||0):0;
 if(!o)return `<div class="plc lk"><i class="plic"><svg viewBox="0 0 24 24">${ic}</svg></i><div class="plt"><b>${nm}</b><small>Débloquée à l’usine ${x.p+1}</small></div></div>`;
@@ -5022,7 +5022,7 @@ let av="";try{av=`<svg viewBox="-40 -176 80 80">${storyChar({w:"worker",x:0,y:0,
 const d=document.createElement("div");d.id="etut";d.innerHTML=`${av}<div><small>BASTIEN · ${st+1}/${L.length}</small><p>${txt}</p><button>${st+1<L.length?"Suivant ›":"Compris !"}</button></div>`;document.body.append(d);
 d.querySelector("button").onclick=()=>{e.tut[tab]=st+1;try{saveNow()}catch(_){}d.remove();if(tg)tg.classList.remove("tuthl");setTimeout(tutRun,250)}}catch(_){}};
 setInterval(()=>{try{if(R.hidden){document.getElementById("etut")?.remove();R.querySelectorAll(".tuthl").forEach(x=>x.classList.remove("tuthl"));return}tutRun()}catch(_){}},900);
-const DKN={gm:"Jeux",cmp:"Compagnons",rel:"Reliques",tl:"Établi",ent:"Entreprise"};
+const DKN={gm:"Jeux",cmp:"Compagnons",rel:"Reliques",tl:"Outils",ent:"Entreprise"};
 setInterval(()=>{try{document.querySelectorAll("#dock>.flk").forEach(b=>{const n=DKN[b.dataset.d];if(!n||!b.dataset.lk)return;const m=b.dataset.lk.match(/\d+/);const t=n+"\nusine "+(m?m[0]:"");if(b.dataset.lk!==t)b.dataset.lk=t})}catch(_){}},700);
 const ordN=()=>3+(rkI()>=1?1:0),ordX=i=>(rkI()>=3?2:1.6)*(1+.2*spN(i,1));
 const rkEmb=(k,c)=>`<svg viewBox="0 0 48 48"><path d="M24 3l17 6v13c0 11-7.5 19-17 23C14.5 41 7 33 7 22V9z" fill="${c}" stroke="#1b1a24" stroke-width="3" stroke-linejoin="round"/><path d="M24 8l12 4.3V22c0 8-5 14-12 17.5C17 36 12 30 12 22v-9.7z" fill="#00000030"/>${Array.from({length:Math.min(k+1,6)},(_,q)=>{const a=(q-(Math.min(k+1,6)-1)/2)*7.5;return `<path transform="translate(${24+a} 23)" d="M0-5l1.5 3.2 3.5.4-2.6 2.4.7 3.5L0 2.8-3.1 4.5l.7-3.5L-5-1.4l3.5-.4z" fill="#fff" stroke="#1b1a24" stroke-width="1.2" stroke-linejoin="round"/>`}).join("")}</svg>`;
@@ -5233,7 +5233,7 @@ let mode="";
 const upd=()=>{let m="";if(vis("#ent")||vis("#story"))m="A";else if(vis("#tlp")||vis("#relpg"))m="C";document.body.classList.toggle("hubA",m=="A");document.body.classList.toggle("hubC",m=="C");
 if(!m){if(!H.hidden)H.hidden=true;mode="";return}const sub=m=="A"?(vis("#ent")?"e":"s"):(vis("#tlp")?"t":"r");const key=m+sub+(S.p||0);if(key!==mode){mode=key;
 if(m=="A")H.innerHTML=`<button data-h="s" class="${sub=="s"?"on":""}">📖 Histoire</button><button data-h="e" class="${sub=="e"?"on":""}" ${(S.p||0)<2?"disabled":""}>🏢 Entreprise</button>`;
-else H.innerHTML=`<button data-h="r" class="${sub=="r"?"on":""}">🏺 Reliques</button><button data-h="t" class="${sub=="t"?"on":""}" ${(S.p||0)<10?"disabled":""}>🧰 Établi${(S.p||0)<10?" 🔒":""}</button>`}
+else H.innerHTML=`<button data-h="r" class="${sub=="r"?"on":""}">🏺 Reliques</button><button data-h="t" class="${sub=="t"?"on":""}" ${(S.p||0)<10?"disabled":""}>🧰 Outils${(S.p||0)<10?" 🔒":""}</button>`}
 H.hidden=false};
 setInterval(upd,250);
 H.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||b.disabled||b.classList.contains("on"))return;try{window.SFX&&SFX.tap()}catch(_){}const h=b.dataset.h;if(h=="s")goStory();else if(h=="e")goEnt();else if(h=="r")goRel();else if(h=="t")goTl();mode=""});
@@ -7507,5 +7507,59 @@ html body #dock .tkmx{height:20px!important;padding:0 8px!important;box-sizing:b
 html body #dock .tkmx{top:-6px!important;right:-4px!important;left:auto!important;transform:none!important}
 html body #dock [data-d=gm].tkfull .bg{display:none!important}
 @keyframes nbP{0%,100%{scale:1}50%{scale:1.12}}
-</style><!--/F:badges--></body>
+</style><!--/F:badges--><!--F:arsenal--><script>
+(function(){try{
+const $=q=>document.querySelector(q),D=k=>$('#dock [data-d="'+k+'"]');
+const ICA='<svg class="di dars" viewBox="0 0 48 48"><path d="M24 4l16 6v12c0 11-7 18-16 22C15 40 8 33 8 22V10z" fill="#5b7bd6" stroke="#1d1a26" stroke-width="3" stroke-linejoin="round"/><path d="M24 9l11 4v9c0 8-5 13-11 16-6-3-11-8-11-16v-9z" fill="#7fa0ff"/><path d="M17 15l14 16M31 15L17 31" stroke="#1d1a26" stroke-width="6" stroke-linecap="round"/><path d="M17 15l14 16M31 15L17 31" stroke="#ffd84a" stroke-width="3" stroke-linecap="round"/></svg>';
+const TABS=[["cmp","Compagnons",'<circle cx="8" cy="9" r="2.2"/><circle cx="16" cy="9" r="2.2"/><circle cx="5" cy="14" r="1.9"/><circle cx="19" cy="14" r="1.9"/><path d="M12 13.5c3 0 5 2.6 5 4.8 0 1.7-1.6 2.2-2.8 2.2-1 0-1.4-.6-2.2-.6s-1.2.6-2.2.6c-1.2 0-2.8-.5-2.8-2.2 0-2.2 2-4.8 5-4.8z"/>'],["rel","Reliques",'<path d="M9 3h6M10 3c0 3-4 4-4 9s3 8 6 8 6-3 6-8-4-6-4-9M7 11h10"/>'],["tl","Outils",'<path d="M14.5 3.5l6 6-3 3-6-6z"/><path d="M11.5 6.5 3.8 14.2a2.1 2.1 0 0 0 3 3l7.7-7.7"/>']];
+let cur=null,bar=null;
+const locked=k=>{const b=D(k);return !b||b.classList.contains("flk")};
+const lkTxt=k=>{const b=D(k);const m=b&&b.dataset.lk&&b.dataset.lk.match(/\d+/);return m?"usine "+m[0]:""};
+const cnt=k=>{const b=D(k);if(!b||b.classList.contains("flk"))return "";const g=b.querySelector(".bg,.tkmx");if(g&&getComputedStyle(g).display!="none"&&g.textContent.trim())return g.textContent.trim();if(b.classList.contains("al"))return "!";return ""};
+const closeCur=()=>{try{if(cur=="cmp")$("#cmpp .x")?.click();else if(cur=="tl")$("#tlp .x")?.click();else if(cur=="rel"&&document.body.classList.contains("rel"))$("#pghead button")?.click()}catch(_){}cur=null};
+const openTab=k=>{if(locked(k)){try{toast("🔒 "+TABS.find(t=>t[0]==k)[1]+" : "+lkTxt(k))}catch(_){}return}if(cur==k)return;closeCur();cur=k;document.body.dataset.ars=k;
+setTimeout(()=>{try{if(k=="cmp")window.openCmp&&openCmp();else if(k=="tl")window.openTools&&openTools();else{const b=D("rel");b&&b.click()}}catch(_){}paint()},60)};
+const paint=()=>{if(!bar)return;bar.querySelectorAll("[data-at]").forEach(b=>{const k=b.dataset.at;b.classList.toggle("on",k==cur);b.classList.toggle("lk",locked(k));let g=b.querySelector(".abg");const n=cnt(k);if(n&&k!=cur){if(!g){g=document.createElement("em");g.className="abg";b.querySelector("i").append(g)}g.textContent=n}else if(g)g.remove();const s=b.querySelector("small");if(s)s.textContent=locked(k)?lkTxt(k):""})};
+const open=k=>{if(!bar){bar=document.createElement("div");bar.id="arsb";bar.innerHTML=`<div class="ah"><i class="aic">${ICA}</i><b>Arsenal</b><button class="ax" aria-label="Fermer">✕</button></div><div class="atabs">${TABS.map(([k,n,ic])=>`<button data-at="${k}"><i><svg viewBox="0 0 24 24">${ic}</svg></i><span>${n}</span><small></small></button>`).join("")}</div>`;document.body.append(bar);
+bar.addEventListener("click",ev=>{const t=ev.target.closest("button");if(!t)return;try{SFX.tap()}catch(_){}if(t.classList.contains("ax")){close();return}if(t.dataset.at)openTab(t.dataset.at)})}
+document.body.classList.add("arsOn");openTab(k||(TABS.map(t=>t[0]).find(x=>!locked(x))))};
+const close=()=>{closeCur();document.body.classList.remove("arsOn");delete document.body.dataset.ars;bar?.remove();bar=null};
+window.openArsenal=open;
+setInterval(()=>{try{paint();if(bar){if(cur=="cmp"&&!$("#cmpp:not([hidden])"))closeIfGone();if(cur=="tl"&&!$("#tlp"))closeIfGone();if(cur=="rel"&&!document.body.classList.contains("rel"))closeIfGone()}}catch(_){}},500);
+let gone=0;const closeIfGone=()=>{if(++gone>2){gone=0;cur=null;close()}};
+const setup=()=>{const d=$("#dock");if(!d||!D("adv"))return setTimeout(setup,500);let a=D("ars");if(!a){a=document.createElement("button");a.dataset.d="ars";a.innerHTML=ICA+"Arsenal";d.append(a);a.addEventListener("click",ev=>{ev.stopImmediatePropagation();if(a.classList.contains("flk")){try{toast("🔒 L’arsenal s’ouvre à l’usine 6")}catch(_){}return}try{SFX.tap()}catch(_){}open()},true)}
+const all=TABS.every(t=>locked(t[0]));a.classList.toggle("flk",all);if(all){a.dataset.lk="Arsenal\nusine 6";a.dataset.lp=5;a.dataset.lw="L’arsenal"}
+let n=0,ex=0;TABS.forEach(t=>{const c=cnt(t[0]);if(c=="!")ex=1;else if(c&&/^\d+$/.test(c))n+=+c;else if(c)ex=1});let g=a.querySelector(".dkb");const v=n?String(n):ex?"!":"";if(v&&!all){if(!g){g=document.createElement("em");g.className="dkb";a.append(g)}g.textContent=v}else if(g)g.remove();setTimeout(setup,1000)};setup();
+const st=document.createElement("style");st.textContent=`
+html body #dock>[data-d=cmp],html body #dock>[data-d=rel],html body #dock>[data-d=tl]{display:none!important}
+html body #dock{grid-template-columns:repeat(4,1fr)!important}
+html body #dock>[data-d=adv]{grid-column:1!important}html body #dock>[data-d=ent]{grid-column:2!important}html body #dock>[data-d=gm]{grid-column:3!important}html body #dock>[data-d=ars]{grid-column:4!important;grid-row:2!important}
+html body #dock>[data-d=up]{grid-column:1/-1!important}
+#dock .dars{width:34px;height:34px;display:block;margin:0 auto 2px}
+#arsb{position:fixed;left:0;right:0;top:0;z-index:9200;padding:calc(env(safe-area-inset-top,0px) + 8px) 12px 10px;background:linear-gradient(#0b0e1f,#0b0e1ff2 80%,#0b0e1f00);font-family:Nunito,system-ui,sans-serif}
+#arsb .ah{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+#arsb .aic svg{width:40px;height:40px;display:block;filter:drop-shadow(0 3px 0 #0009)}
+#arsb .ah b{flex:1;font:900 1.35rem Nunito,system-ui,sans-serif;color:#fff;letter-spacing:.02em}
+#arsb .ax{width:40px;height:40px;border:0;border-radius:50%;background:#ffffff1a;color:#fff;font:900 1rem Nunito,system-ui,sans-serif}
+#arsb .atabs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:5px;border-radius:20px;background:#05070f;box-shadow:inset 0 0 0 1.5px #ffffff18}
+#arsb .atabs button{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 4px 7px;border:0;border-radius:15px;background:none;color:#fff;font:900 .78rem Nunito,system-ui,sans-serif}
+#arsb .atabs i{position:relative;width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:#ffffff10;box-shadow:inset 0 0 0 1.5px #ffd84a55;color:#ffe9a8}
+#arsb .atabs svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#arsb .atabs button.on{background:linear-gradient(#fff3c4,#ffc94a);color:#2a1a00;box-shadow:0 3px 0 #9a5a00}
+#arsb .atabs button.on i{background:#2a1a00;color:#ffd84a}
+#arsb .atabs button.lk{opacity:.45}
+#arsb .atabs small{font:800 .56rem Nunito,system-ui,sans-serif;opacity:.8;min-height:0}
+#arsb .atabs small:empty{display:none}
+#arsb .abg{position:absolute;top:-7px;right:-9px;min-width:20px;height:20px;padding:0 5px;box-sizing:border-box;border-radius:99px;display:grid;place-items:center;background:#ff3b5c;color:#fff;font:900 .68rem/20px Nunito,system-ui,sans-serif;font-style:normal;box-shadow:0 0 0 2.5px #0b0e1f;animation:nbP 1.6s ease-in-out infinite}
+body.arsOn{--arsH:calc(env(safe-area-inset-top,0px) + 136px)}
+body.arsOn #cmpp{top:var(--arsH)!important;height:auto!important;bottom:0!important}
+body.arsOn #cmpp>.ch{display:none!important}
+body.arsOn #tlp{top:var(--arsH)!important;height:auto!important;bottom:0!important}
+body.arsOn #tlp>.hd{display:none!important}
+body.arsOn.rel #pghead{visibility:hidden!important;height:0!important;min-height:0!important;padding:0!important;margin:0!important;overflow:hidden}
+body.arsOn.rel main{padding-top:var(--arsH)!important}
+body.arsOn #dock{display:none!important}
+`;document.head.append(st);
+}catch(e){console.warn("arsenal",e)}})();
+</script><!--/F:arsenal--></body>
 </html>
