@@ -6563,7 +6563,7 @@ document.addEventListener("click",e=>{const n=e.target.closest&&e.target.closest
 const NM=$("nm");
 const patchNM=()=>{if(!NM||NM.hidden)return;const sb=NM.querySelector(".soon");const gd=NM.querySelector(".gd");if(!gd||gd.dataset.cmp==="1"&&!sb)return;
  const lkQ=P()<1,cl=!lkQ&&claimable();const T1=(q,ic,c,t,sm,lk,dt)=>`<button class="tl ${lk?"lk":""}" data-q="${q}" style="--c:${c}"><span class="i">${ic}</span><b>${t}</b><small>${sm}</small>${dt?'<i class="dt"></i>':""}</button>`;
- if(sb){const h=T1("q","📜","#ff9f1c","Quêtes",lkQ?"Usine 2":"Jour · semaine",lkQ,cl)+T1("a","📚","#b06bff","Album",(curI()+1)+" pièce"+(curI()?"s":""),0,0)+T1("c","✉️","#e5314f","Coffret","Lettres");sb.remove();gd.insertAdjacentHTML("beforeend",h)}
+ if(sb){const h=T1("q","📜","#ff9f1c","Quêtes",lkQ?"Usine 2":"Jour · semaine",lkQ,cl)+T1("a","📚","#b06bff","Album des pièces",(curI()+1)+" pièce"+(curI()?"s":""),0,0)+T1("c","✉️","#e5314f","Coffret d’Émile","Lettres");sb.remove();gd.insertAdjacentHTML("beforeend",h)}
  const film=gd.querySelector('[data-k="film"]');if(film){film.classList.remove("wide");const sm=film.querySelector("small");if(sm)sm.textContent=sm.textContent.replace(" chapitres"," chap.");gd.append(film)}
  gd.dataset.cmp="1"};
 const stNM=document.createElement("style");stNM.textContent=`
