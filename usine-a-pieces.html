@@ -5027,7 +5027,27 @@ const part=[{bg:"factory",cap:"Un matin, devant "+nm+".",c:[{w:"worker",x:120,f:
 {bg:"factory",cap:"La nouvelle enseigne arrive.",c:[{w:"nolan",x:200,f:"det",p:"hold"}],say:[[0,nm+"… rang « "+R0[0]+" ». Grand-père serait fier."]],sfx:["TOC !",250,130,"#8a8a8a"]},
 {bg:"factory",fx:"lines",c:[{w:"worker",x:110,f:"grin",p:"cheer"},{w:"nolan",x:290,f:"grin",p:"cheer",flip:1}],say:[[0,"Et ça débloque quoi, ce nouveau rang ?"],[1,R0[3].charAt(0).toUpperCase()+R0[3].slice(1)+" ! On voit grand, Bastien !"]],sfx:["YES!",80,140]}];
 try{window.__bdPlay(i,{part,kick:"NOUVEAU RANG",title:R0[0],sub:nm,done:1})}catch(_){}};
-const rkUp=k=>{const R0=RK[k];const d=document.createElement("div");d.className="rkup";d.innerHTML=`<div class="rkuc" style="--rk:${R0[2]}"><div class="rkur"></div><i class="rke">${rkEmb(k,R0[2])}</i><small>Nouveau rang</small><b>${R0[0]}</b><p>Débloqué : <em>${R0[3]}</em></p><button class="bt rkgo">Voir la scène ▸</button><button class="rklt">Plus tard</button></div>`;document.body.append(d);d.querySelector(".rkgo").onclick=()=>{d.remove();rkScene(k)};d.querySelector(".rklt").onclick=()=>d.remove();try{SFX.fanfare&&SFX.fanfare();tutBoom(innerWidth/2,innerHeight/2,70)}catch(_){}};
+const rkUp=k=>{document.getElementById("rkx")?.remove();const R0=RK[k],P0=RK[Math.max(0,k-1)],c=R0[2],oc=P0[2];const X=document.createElement("div");X.id="rkx";X.style.setProperty("--c",c);X.style.setProperty("--o",oc);
+let pts="";for(let q=0;q<36;q++){const a=Math.random()*6.283,d=140+Math.random()*innerHeight*.45;pts+=`<i class="pt" style="--x:${(Math.cos(a)*d).toFixed(0)}px;--y:${(Math.sin(a)*d).toFixed(0)}px;--t:${(.7+Math.random()*.6).toFixed(2)}s;--dl:${(Math.random()*.7).toFixed(2)}s;--pc:${q%3?c:"#fff"}"></i>`}
+let ck="";for(let q=0;q<7;q++){const a=q/7*6.283+Math.random()*.5;let x=0,y=0,d="M0,0";for(let j=0;j<4;j++){const aa=a+(Math.random()-.5)*.9,st=9+Math.random()*5;x+=Math.cos(aa)*st;y+=Math.sin(aa)*st;d+=` L${x.toFixed(1)},${y.toFixed(1)}`}ck+=`<path d="${d}" style="animation-delay:${(.7+q*.08).toFixed(2)}s"/>`}
+let sd="";for(let q=0;q<28;q++){const a=q/28*6.283+Math.random()*.25,d=110+Math.random()*220;sd+=`<i class="sd" style="--s:${(8+Math.random()*16).toFixed(0)}px;--x:${(Math.cos(a)*d).toFixed(0)}px;--y:${(Math.sin(a)*d).toFixed(0)}px;--r:${(Math.random()*900-450).toFixed(0)}deg;--sc:${q%2?c:oc}"></i>`}
+let lt="";[...R0[0].toUpperCase()].forEach((ch,q)=>lt+=`<i style="animation-delay:${(1.9+q*.05).toFixed(2)}s">${ch==" "?"&nbsp;":ch}</i>`);
+X.innerHTML=`<div class="vg"></div><div class="ry"></div><div class="pts">${pts}</div><div class="em old">${rkEmb(Math.max(0,k-1),oc)}<svg class="ck" viewBox="-50 -50 100 100">${ck}</svg></div><div class="wv"></div><div class="fl"></div><div class="rg" style="--dl:1.5s"></div><div class="rg" style="--dl:1.7s"></div>${sd}<div class="em nw">${rkEmb(k,c)}</div>
+<div class="ttl"><small>Nouveau rang · ${E().name||"Ton entreprise"}</small><b>${lt}</b><span>Débloqué : ${R0[3]}</span></div><div class="bts"><button class="go">Voir la scène ▸</button><button class="ok">Continuer</button></div>`;
+document.body.append(X);
+const AXa=()=>{try{const a=window.__ax&&window.__ax();return a&&a.state=="running"&&S.snd?a:null}catch(_){return null}};
+const snd=(fn)=>{const a=AXa();if(a)try{fn(a,a.currentTime)}catch(_){}};
+const hap=v=>{try{if(S.vib&&navigator.vibrate)navigator.vibrate(v)}catch(_){}};
+snd((a,t)=>{const o=a.createOscillator(),g=a.createGain();o.type="sawtooth";o.frequency.setValueAtTime(45,t);o.frequency.linearRampToValueAtTime(90,t+1.5);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.08,t+.4);g.gain.exponentialRampToValueAtTime(.001,t+1.55);const f=a.createBiquadFilter();f.type="lowpass";f.frequency.value=260;o.connect(f);f.connect(g);g.connect(a.destination);o.start(t);o.stop(t+1.6)});
+hap([20,40,20,40,30,30,40,20,60]);
+let done=0,T1=[];
+const burst=()=>{if(X.classList.contains("bu"))return;X.classList.add("bu");hap([120,40,200]);
+snd((a,t)=>{const o=a.createOscillator(),g=a.createGain();o.type="sine";o.frequency.setValueAtTime(140,t);o.frequency.exponentialRampToValueAtTime(38,t+.6);g.gain.setValueAtTime(.35,t);g.gain.exponentialRampToValueAtTime(.001,t+.7);o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+.75);
+[0,4,7,12,16,19,24].forEach((n,q)=>{const os=a.createOscillator(),gg=a.createGain();os.type="triangle";os.frequency.value=392*2**(n/12);const tt=t+.35+q*.07;gg.gain.setValueAtTime(.0001,tt);gg.gain.exponentialRampToValueAtTime(.11,tt+.02);gg.gain.exponentialRampToValueAtTime(.001,tt+.6);os.connect(gg);gg.connect(a.destination);os.start(tt);os.stop(tt+.65)})});
+T1.push(setTimeout(()=>X.classList.add("ui"),2700))};
+const end=()=>{if(done)return;done=1;T1.forEach(clearTimeout);X.classList.add("end");setTimeout(()=>X.remove(),500)};
+T1.push(setTimeout(burst,1500));
+X.addEventListener("click",ev=>{if(ev.target.closest(".go")){end();setTimeout(()=>rkScene(k),350);return}if(ev.target.closest(".ok")){end();return}if(!X.classList.contains("bu")){T1.forEach(clearTimeout);T1=[];burst()}else X.classList.add("ui")})};
 setInterval(()=>{try{const e=S.ent;if(!e||!e.ln)return;const k=rkI();if(e.rkS==null)e.rkS=k;else if(k>e.rkS){e.rkS=k;rkUp(k);rb();if(!R.hidden)render()}
 const ev=evGet();if(ev&&e.evA!==ev.w){e.evA=ev.w;const nm=T[ev.i][0].toLowerCase();setTimeout(()=>{try{toast(ev.m>1?`Pénurie de ${nm} : cours ×2,5 pendant 1 h. Va récolter à l’Entreprise !`:`Krach de ${nm} : cours ×0,4 pendant 1 h. Garde ta matière.`)}catch(_){}},800)}}catch(_){}},4000);
 const mmss=ms=>{const t=Math.max(0,Math.ceil(ms/1000));return Math.floor(t/60)+":"+String(t%60).padStart(2,"0")};
@@ -7394,5 +7414,58 @@ html body #ent .plbt{display:flex;flex-direction:column;gap:5px}
 html body #ent .plgo,html body #ent .plcol{height:34px!important;min-width:84px;padding:0 12px!important;border-radius:11px!important;margin:0!important;font:900 .76rem Nunito,system-ui,sans-serif!important}
 html body #ent .plgo{background:#ffffff14!important;color:#fff!important;box-shadow:inset 0 0 0 1.5px #ffffff30!important}
 html body #ent .plcol{background:linear-gradient(#7ff5b4,#2fc57a)!important;color:#05301a!important;box-shadow:0 3px 0 #13783f!important}
+</style><style id="rkx-css">
+#rkx{position:fixed;inset:0;z-index:9990;overflow:hidden;font-family:Nunito,system-ui,sans-serif;--E:min(42vw,170px)}
+#rkx .vg{position:absolute;inset:0;background:radial-gradient(circle at 50% 42%,color-mix(in srgb,var(--o) 30%,#05070f) 0,#05070f 70%);animation:rkxF .5s ease-out both}
+#rkx.bu .vg{background:radial-gradient(circle at 50% 42%,color-mix(in srgb,var(--c) 45%,#05070f) 0,#05070f 72%);transition:background .3s}
+#rkx .ry{position:absolute;left:50%;top:42%;width:240vmax;height:240vmax;margin:-120vmax 0 0 -120vmax;background:repeating-conic-gradient(color-mix(in srgb,var(--c) 22%,#0000) 0 8deg,#0000 8deg 18deg);opacity:0;transform:scale(.4)}
+#rkx.bu .ry{animation:rkxR 1s cubic-bezier(.2,1.4,.4,1) forwards,rkxS 18s linear infinite}
+#rkx .em{position:absolute;left:50%;top:42%;width:var(--E);height:var(--E);margin:calc(var(--E)/-2) 0 0 calc(var(--E)/-2)}
+#rkx .em svg{width:100%;height:100%;overflow:visible}
+#rkx .em.old{animation:rkxIn .6s cubic-bezier(.2,1.5,.4,1) both,rkxSh .09s .6s linear infinite;filter:drop-shadow(0 0 20px var(--o))}
+#rkx .em.old .ck{position:absolute;left:10%;top:10%;width:80%;height:80%}
+#rkx .ck path{fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-dasharray:60;stroke-dashoffset:60;filter:drop-shadow(0 0 3px #fff);animation:rkxCk .35s ease-out forwards}
+#rkx.bu .em.old{animation:rkxOut .25s ease-in forwards}
+#rkx .em.nw{opacity:0;transform:scale(0) rotate(-200deg);filter:drop-shadow(0 6px 0 #0009) drop-shadow(0 0 30px var(--c))}
+#rkx.bu .em.nw{animation:rkxNw 1s .1s cubic-bezier(.2,1.6,.4,1) forwards,rkxFl 2.4s 1.2s ease-in-out infinite}
+#rkx .pts i{position:absolute;left:50%;top:42%;width:6px;height:6px;margin:-3px;border-radius:50%;background:var(--pc);box-shadow:0 0 8px var(--pc);opacity:0;animation:rkxPt var(--t) var(--dl) ease-in forwards}
+#rkx .wv{position:absolute;left:50%;top:42%;width:20px;height:20px;margin:-10px;border-radius:50%;opacity:0}
+#rkx.bu .wv{animation:rkxWv .9s ease-out forwards;box-shadow:0 0 0 6px #fff,0 0 40px 12px var(--c)}
+#rkx .fl{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+#rkx.bu .fl{animation:rkxFlash .6s ease-out forwards}
+#rkx .rg{position:absolute;left:50%;top:42%;width:40px;height:40px;margin:-20px;border-radius:50%;border:4px solid var(--c);opacity:0}
+#rkx.bu .rg{animation:rkxRg 1.1s calc(var(--dl) - 1.5s) ease-out forwards}
+#rkx .sd{position:absolute;left:50%;top:42%;width:var(--s);height:calc(var(--s)*.7);margin:calc(var(--s)/-2);background:var(--sc);clip-path:polygon(50% 0,100% 60%,70% 100%,0 80%);opacity:0;filter:brightness(1.2)}
+#rkx.bu .sd{animation:rkxSd 1.1s cubic-bezier(.1,.7,.3,1) forwards}
+#rkx .ttl{position:absolute;left:0;right:0;top:calc(42% + var(--E)/2 + 18px);display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;padding:0 16px}
+#rkx .ttl small{font:900 .72rem Nunito,system-ui,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:var(--c);opacity:0}
+#rkx .ttl b{font:700 clamp(1.7rem,8vw,2.6rem)/1.05 "Cinzel",Georgia,serif;color:#fff;text-shadow:0 4px 0 #05080f,0 0 26px var(--c)}
+#rkx .ttl b i{display:inline-block;font-style:normal;opacity:0;transform:translateY(-40px) scale(1.6)}
+#rkx.bu .ttl b i{animation:rkxL .45s cubic-bezier(.2,1.6,.4,1) forwards}
+#rkx .ttl span{padding:6px 14px;border-radius:14px;background:#080a26cc;box-shadow:inset 0 0 0 2px var(--c);color:#ffd84a;font:900 .9rem/1.3 Nunito,system-ui,sans-serif;opacity:0;max-width:320px}
+#rkx.bu .ttl small{animation:rkxT .5s 1.7s ease-out forwards}
+#rkx.bu .ttl span{animation:rkxT .5s 2.6s ease-out forwards}
+#rkx .bts{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + 40px);display:flex;flex-direction:column;align-items:center;gap:10px;opacity:0;transform:translateY(20px);transition:.4s;pointer-events:none}
+#rkx.ui .bts{opacity:1;transform:none;pointer-events:auto}
+#rkx .bts .go{padding:14px 34px;border:0;border-radius:16px;background:linear-gradient(#ffe57a,#ffb02e);color:#3a2300;font:900 1rem Nunito,system-ui,sans-serif;box-shadow:0 5px 0 #9a5a00,0 0 24px #ffb02e66}
+#rkx .bts .ok{border:0;background:none;color:#ffffffa0;font:800 .85rem Nunito,system-ui,sans-serif;padding:8px 16px}
+#rkx.end{animation:rkxE .45s ease-in forwards}
+@keyframes rkxF{from{opacity:0}}
+@keyframes rkxIn{from{transform:scale(0);opacity:0}}
+@keyframes rkxSh{0%{transform:translate(0,0)}25%{transform:translate(-3px,2px) rotate(-1deg)}50%{transform:translate(3px,-2px)}75%{transform:translate(-2px,-3px) rotate(1deg)}}
+@keyframes rkxCk{to{stroke-dashoffset:0}}
+@keyframes rkxOut{to{transform:scale(1.4);opacity:0;filter:brightness(4)}}
+@keyframes rkxNw{0%{opacity:0;transform:scale(0) rotate(-200deg)}55%{opacity:1;transform:scale(1.25) rotate(8deg)}75%{transform:scale(.95) rotate(-3deg)}100%{opacity:1;transform:scale(1) rotate(0)}}
+@keyframes rkxFl{50%{transform:translateY(-8px) scale(1.03)}}
+@keyframes rkxPt{0%{opacity:0;transform:translate(var(--x),var(--y))}20%{opacity:1}100%{opacity:1;transform:translate(0,0) scale(.3)}}
+@keyframes rkxWv{0%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(40)}}
+@keyframes rkxFlash{0%{opacity:.95}100%{opacity:0}}
+@keyframes rkxRg{0%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(14);border-width:1px}}
+@keyframes rkxSd{0%{opacity:1;transform:translate(0,0) rotate(0)}100%{opacity:0;transform:translate(var(--x),var(--y)) rotate(var(--r))}}
+@keyframes rkxR{to{opacity:1;transform:scale(1)}}
+@keyframes rkxS{to{rotate:360deg}}
+@keyframes rkxL{to{opacity:1;transform:none}}
+@keyframes rkxT{to{opacity:1}}
+@keyframes rkxE{to{opacity:0;transform:scale(1.05)}}
 </style><!--/F:ent2--></body>
 </html>
