@@ -6554,7 +6554,7 @@ document.addEventListener("click",e=>{const n=e.target.closest&&e.target.closest
 const NM=$("nm");
 const patchNM=()=>{if(!NM||NM.hidden)return;const sb=NM.querySelector(".soon");const gd=NM.querySelector(".gd");if(!gd||gd.dataset.cmp==="1"&&!sb)return;
  const lkQ=P()<1,cl=!lkQ&&claimable();const T1=(q,ic,c,t,sm,lk,dt)=>`<button class="tl ${lk?"lk":""}" data-q="${q}" style="--c:${c}"><span class="i">${ic}</span><b>${t}</b><small>${sm}</small>${dt?'<i class="dt"></i>':""}</button>`;
- if(sb){const h=T1("q","📜","#ff9f1c","Quêtes",lkQ?"Usine 2":"Jour · semaine",lkQ,cl)+T1("a","📚","#b06bff","Album",(curI()+1)+" pièce"+(curI()?"s":""),0,0)+T1("d","🎨","#ff6a3d","Décorer",lkQ?"Usine 2":"Ma forge",lkQ,0)+T1("c","✉️","#e5314f","Coffret","Lettres");sb.remove();gd.insertAdjacentHTML("beforeend",h)}
+ if(sb){const h=T1("q","📜","#ff9f1c","Quêtes",lkQ?"Usine 2":"Jour · semaine",lkQ,cl)+T1("a","📚","#b06bff","Album",(curI()+1)+" pièce"+(curI()?"s":""),0,0)+T1("c","✉️","#e5314f","Coffret","Lettres");sb.remove();gd.insertAdjacentHTML("beforeend",h)}
  const film=gd.querySelector('[data-k="film"]');const pl=NM.querySelector(".rw");if(film&&pl){film.classList.add("wide");const h5=pl.previousElementSibling&&pl.previousElementSibling.tagName=="H5"?pl.previousElementSibling:pl;h5.before(film)}
  gd.dataset.cmp="1"};
 const stNM=document.createElement("style");stNM.textContent=`
@@ -6566,12 +6566,12 @@ const stNM=document.createElement("style");stNM.textContent=`
 #nm .gd .tl{min-height:86px!important;padding:8px!important;border-radius:16px!important;gap:1px!important}
 #nm .gd .tl .i{font-size:1.3rem!important}#nm .gd .tl .i .cfi{width:24px!important;height:24px!important}
 #nm .gd .tl b{font-size:.82rem!important;line-height:1.1}#nm .gd .tl small{font-size:.6rem!important;line-height:1.15}
-#nm .gd .tl .dt{top:6px!important;right:6px!important;width:10px!important;height:10px!important}
+#nm .gd>.tl:last-child:nth-child(3n+2){grid-column:span 2}#nm .gd .tl .dt{top:6px!important;right:6px!important;width:10px!important;height:10px!important}
 #nm .tl.wide{display:flex!important;flex-direction:row!important;align-items:center!important;gap:10px!important;width:100%;min-height:52px!important;margin:10px 0 0;padding:8px 12px!important;border-radius:16px!important}
 #nm .tl.wide .i{font-size:1.4rem!important}#nm .tl.wide b{margin:0!important;font-size:.92rem!important}#nm .tl.wide small{margin-left:auto;font-size:.68rem!important}
 #nm .rw{margin-top:8px!important;gap:8px!important}#nm .rw .tl{min-height:56px!important;padding:6px!important}
 `;document.head.append(stNM);
-if(NM){new MutationObserver(patchNM).observe(NM,{childList:true,attributes:true,attributeFilter:["hidden"]});NM.addEventListener("click",e=>{const b=e.target.closest("[data-q]");if(!b)return;e.stopPropagation();if(b.classList.contains("lk")){try{toast("🔒 Se débloque à l’usine 2")}catch(_){}return}NM.hidden=true;const q=b.dataset.q;setTimeout(()=>q=="q"?openQuests():q=="a"?openAlbum():q=="d"?(window.openDeco&&openDeco()):(window.openCoffret&&openCoffret()),30)},true)}
+if(NM){new MutationObserver(patchNM).observe(NM,{childList:true,attributes:true,attributeFilter:["hidden"]});NM.addEventListener("click",e=>{const b=e.target.closest("[data-q]");if(!b)return;e.stopPropagation();if(b.classList.contains("lk")){try{toast("🔒 Se débloque à l’usine 2")}catch(_){}return}NM.hidden=true;const q=b.dataset.q;setTimeout(()=>q=="q"?openQuests():q=="a"?openAlbum():(window.openCoffret&&openCoffret()),30)},true)}
 const dot=()=>{const b=$("bur");if(!b)return;let d=b.querySelector(".qdt");const on=P()>=1&&claimable();if(on&&!d){d=document.createElement("i");d.className="qdt";b.style.position=b.style.position||"";b.append(d)}else if(!on&&d)d.remove()};
 setInterval(()=>{try{track();dot()}catch(_){}},1500);
 /* les deux pièces de l’en-tête tournent exactement ensemble */
@@ -6781,26 +6781,8 @@ const openCoffret=()=>{const m=modal(`<h2>LE COFFRET D’ÉMILE</h2><p class="su
   m.querySelector(".cl").innerHTML=h};
  m.addEventListener("click",e=>{const t=e.target.closest(".tabs button");if(t){ctab=t.dataset.t;draw();try{SFX.tap()}catch(_){}}});draw()};
 window.openCoffret=openCoffret;
-/* =================== DÉCORER SA FORGE =================== */
-const DI=[
-{k:"ban",n:"Bannières de la Guilde",p:1,c:.15,svg:(c)=>`<svg viewBox="0 0 40 70"><path d="M2 2 H38 V58 L20 48 L2 58Z" fill="${c}" stroke="#0b0d24" stroke-width="3"/><path d="M14 20 L18 30 L20 16 L22 30 L26 20 L25 34 H15Z" fill="#ffd84a" stroke="#0b0d24" stroke-width="1.5"/></svg>`},
-{k:"lan",n:"Lanternes",p:2,c:.2,svg:()=>`<svg viewBox="0 0 40 60"><path d="M20 0 V8" stroke="#0b0d24" stroke-width="3"/><rect x="8" y="8" width="24" height="6" rx="2" fill="#3a2a14" stroke="#0b0d24" stroke-width="2"/><rect x="10" y="14" width="20" height="28" rx="4" fill="#ffd36a" class="fl" stroke="#0b0d24" stroke-width="3"/><rect x="8" y="42" width="24" height="6" rx="2" fill="#3a2a14" stroke="#0b0d24" stroke-width="2"/></svg>`},
-{k:"anv",n:"L’enclume d’Émile",p:3,c:.25,svg:()=>`<svg viewBox="0 0 70 50"><path d="M4 6 H54 Q66 6 68 16 Q56 16 50 20 V28 H20 V20 Q10 20 4 12Z" fill="#5a606a" stroke="#0b0d24" stroke-width="3"/><path d="M24 28 H46 L52 44 H18Z" fill="#40454d" stroke="#0b0d24" stroke-width="3"/><path d="M8 8 H50" stroke="#c9ccd4" stroke-width="2" opacity=".6"/></svg>`},
-{k:"gar",n:"Guirlande de pièces",p:5,c:.3,svg:(c)=>`<svg viewBox="0 0 220 40"><path d="M0 4 Q110 44 220 4" stroke="#0b0d24" stroke-width="2.5" fill="none"/>${[20,50,80,110,140,170,200].map((x,k)=>{const y=4+40*(1-Math.pow((x-110)/110,2))*.5;return `<circle cx="${x}" cy="${y+4}" r="7" fill="${c}" stroke="#0b0d24" stroke-width="2" class="tw" style="animation-delay:${k*.3}s"/>`}).join("")}</svg>`},
-{k:"bar",n:"Tonneaux de pièces",p:7,c:.35,svg:(c)=>`<svg viewBox="0 0 70 60"><ellipse cx="22" cy="20" rx="16" ry="6" fill="${c}" stroke="#0b0d24" stroke-width="2.5"/><path d="M6 20 V52 Q22 60 38 52 V20" fill="#8a5a2b" stroke="#0b0d24" stroke-width="3"/><path d="M6 32 Q22 38 38 32 M6 44 Q22 50 38 44" stroke="#3a2008" stroke-width="2" fill="none"/><path d="M40 52 V34 Q52 28 64 34 V52 Q52 58 40 52Z" fill="#8a5a2b" stroke="#0b0d24" stroke-width="3"/><ellipse cx="52" cy="34" rx="12" ry="4" fill="${c}" stroke="#0b0d24" stroke-width="2"/></svg>`},
-{k:"pla",n:"Plante de Mila",p:9,c:.4,svg:()=>`<svg viewBox="0 0 50 70"><path d="M25 44 C20 30 8 26 4 14 C16 16 24 26 25 40 C26 24 34 10 46 8 C42 22 30 30 25 44Z" fill="#3fae6a" stroke="#0b0d24" stroke-width="2.5"/><path d="M12 44 H38 L34 66 H16Z" fill="#c0704a" stroke="#0b0d24" stroke-width="3"/></svg>`},
-{k:"clk",n:"Horloge de la forge",p:12,c:.5,svg:(c)=>`<svg viewBox="0 0 50 50"><circle cx="25" cy="25" r="21" fill="#f6ecd2" stroke="#0b0d24" stroke-width="4"/><circle cx="25" cy="25" r="21" fill="none" stroke="${c}" stroke-width="3"/><path d="M25 25 V12 M25 25 L34 30" stroke="#0b0d24" stroke-width="3" stroke-linecap="round"/></svg>`},
-{k:"rug",n:"Tapis royal",p:18,c:.6,svg:(c)=>`<svg viewBox="0 0 240 40"><ellipse cx="120" cy="20" rx="116" ry="16" fill="#8b1e2f" stroke="#0b0d24" stroke-width="3"/><ellipse cx="120" cy="20" rx="100" ry="11" fill="none" stroke="${c}" stroke-width="3" stroke-dasharray="6 4"/></svg>`},
-{k:"sta",n:"Statue dorée d’Émile",p:22,c:.75,svg:()=>`<svg viewBox="0 0 50 80"><rect x="8" y="64" width="34" height="14" fill="#5a606a" stroke="#0b0d24" stroke-width="3"/><circle cx="25" cy="16" r="10" fill="#ffc71f" stroke="#0b0d24" stroke-width="3"/><path d="M12 64 V36 Q25 24 38 36 V64Z" fill="#ffc71f" stroke="#0b0d24" stroke-width="3"/><path d="M36 40 L46 26" stroke="#0b0d24" stroke-width="5" stroke-linecap="round"/><path d="M36 40 L46 26" stroke="#ffc71f" stroke-width="2.5" stroke-linecap="round"/></svg>`},
-{k:"stz",n:"Ciel étoilé",p:29,c:1,svg:()=>`<svg viewBox="0 0 60 40">${[[10,10],[30,6],[50,14],[20,28],[44,30]].map(([x,y],k)=>`<path d="M${x} ${y-5} L${x+1.5} ${y-1.5} L${x+5} ${y} L${x+1.5} ${y+1.5} L${x} ${y+5} L${x-1.5} ${y+1.5} L${x-5} ${y} L${x-1.5} ${y-1.5}Z" fill="#fff" class="tw" style="animation-delay:${k*.4}s"/>`).join("")}</svg>`}];
-S.deco=S.deco||{own:{},on:{}};
-const POS={ban:[["left:4%;top:13%;width:11%",1],["right:4%;top:13%;width:11%",1]],lan:[["left:2%;top:42%;width:9%"],["right:2%;top:42%;width:9%"]],anv:[["right:4%;bottom:4%;width:17%"]],gar:[["left:20%;top:2%;width:60%"]],bar:[["right:20%;bottom:2%;width:15%"]],pla:[["right:3%;top:58%;width:11%"]],clk:[["right:15%;top:14%;width:9%"]],rug:[["left:15%;bottom:0;width:70%"]],sta:[["left:3%;top:56%;width:11%"]],stz:[["left:8%;top:28%;width:16%"],["right:10%;top:30%;width:14%"]]};
-const renderDeco=()=>{const tank=$("tank");if(!tank)return;let L=$("dcor");if(!L){L=document.createElement("div");L.id="dcor";tank.prepend(L)}const c=T[curI()][1];const k=JSON.stringify(S.deco.on)+c;if(L.dataset.k===k)return;L.dataset.k=k;let h="";DI.forEach(d=>{if(!S.deco.on[d.k])return;(POS[d.k]||[]).forEach(([css,sw])=>{h+=d.svg(c).replace("<svg ",`<svg class="${sw?"sw":""}" style="${css}" `)})});L.innerHTML=h};
-setInterval(renderDeco,1500);setTimeout(renderDeco,300);
-const openDeco=()=>{const m=modal(`<h2>DÉCORER MA FORGE</h2><p class="sub">Achète des décorations avec tes pièces, puis affiche celles que tu veux autour de ta pièce.</p><div class="dg"></div>`);
- const draw=()=>{const c=T[curI()][1],p=P();let h="";DI.forEach(d=>{const own=S.deco.own[d.k],on=S.deco.on[d.k],lk=p<d.p,price=goal()*d.c;h+=`<div class="dc ${on?"on":""} ${lk?"lk":""}">${d.svg(c)}<b>${d.n}</b><small>${lk?"🔒 Usine "+(d.p+1):own?(on?"Affichée":"Rangée"):"🪙 "+fmt(price)}</small>${lk?"":own?`<button class="${on?"of":""}" data-t="${d.k}">${on?"Ranger":"Afficher"}</button>`:`<button data-b="${d.k}" ${S.c>=price?"":"disabled"}>Acheter</button>`}</div>`});m.querySelector(".dg").innerHTML=h};
- m.addEventListener("click",e=>{const b=e.target.closest("button[data-b],button[data-t]");if(!b||b.disabled)return;if(b.dataset.b){const d=DI.find(x=>x.k==b.dataset.b),pr=goal()*d.c;if(S.c<pr)return;S.c-=pr;S.deco.own[d.k]=1;S.deco.on[d.k]=1;try{SFX.buy()}catch(_){}try{toast("🎨 "+d.n+" installée !")}catch(_){}}else{const k=b.dataset.t;S.deco.on[k]=!S.deco.on[k];try{SFX.tap()}catch(_){}}try{saveNow()}catch(_){}renderDeco();draw()});draw()};
-window.openDeco=openDeco;
+/* (décorations retirées) */
+try{document.getElementById("dcor")?.remove()}catch(_){}
 /* =================== LA TREMPE =================== */
 const TU=9;
 const tq=()=>{if(typeof S.tk!="object"||!S.tk)S.tk={};return {get n(){return S.tk.tr||0},set n(v){S.tk.tr=v},get b(){return S.trb||0},set b(v){S.trb=v}}};
