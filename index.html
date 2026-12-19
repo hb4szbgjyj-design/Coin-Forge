@@ -729,7 +729,7 @@ b.innerHTML=`<i class="bi">${ic}</i><div class="bt"><b>${name.replace(/ · \d+ s
 try{fxPink(name,innerWidth/2,innerHeight*.4)}catch(_){}
 b.innerHTML=b.innerHTML.replace(new RegExp("\u{1FA99}","gu"),'<em class="mc"></em>').replace(new RegExp("\u{1F48E}","gu"),'<em class="md"></em>');
 const bpos=()=>{try{const c=document.getElementById("cps")||document.getElementById("top");const y=c?c.getBoundingClientRect().bottom+8:90;b.style.top=Math.max(60,y)+"px"}catch(_){}};bpos();b.hidden=false;void b.offsetWidth;b.classList.add("in");mini=0;
-tm=setTimeout(()=>{if(d&&d[1]()>Date.now()){b.className="mini in";mini=1}else{b.classList.remove("in");setTimeout(()=>{b.hidden=true},400)}},3200);
+tm=setTimeout(()=>{if(0){b.className="mini in";mini=1}else{b.classList.remove("in");setTimeout(()=>{b.hidden=true},400)}},3200);
 if(window.hap)hap(k)};
 setInterval(()=>{const b=bn;if(!b||b.hidden)return;const k=b.dataset.k,d=DUR[k]&&b.dataset.tot?[+b.dataset.tot,DUR[k][1]]:DUR[k];if(!d)return;const left=(d[1]()-Date.now())/1000;
 const u=b.querySelector(".bb u");if(u)u.style.width=Math.max(0,Math.min(100,100*left/d[0]))+"%";
@@ -4943,7 +4943,7 @@ else if(x.k=="rl"){window.__rlOK=1;for(let k=0;k<n;k++){try{giveRelic()}catch(_)
 else if(x.k=="ou"){for(let k=0;k<n;k++){try{toolBox("Établi de l’entreprise",0)}catch(_){}}t="+"+n+" caisse"+(n>1?"s":"")}
 fx(t,el);try{window.SFX&&SFX.chime&&SFX.chime()}catch(_){}try{saveNow()}catch(_){}render()};
 /* ===== LE BUILDING DE L'ENTREPRISE : un étage par usine terminée, chacun dans la DA de sa matière ===== */
-const RAR=["Commun","Rare","Épique","Légendaire","Mythique","Divin"],RCOL=["#b8c2d0","#4d8bff","#b05cff","#ffb02e","#ff3d6e","#7ef0ff"],RBON=[.2,.5,1.2,3,8,20],RPR=[1,3,9,30,100,400],RW=[52,27,13,6,1.7,.3];
+const RAR=["Commun","Rare","Épique","Légendaire","Mythique","Divin"],RCOL=["#b8c2d0","#4d8bff","#b05cff","#ffb02e","#ff3d6e","#7ef0ff"],RBON=[.2,.5,1.2,3,8,20],RPR=[3,6,15,40,120,450],RW=[52,27,13,6,1.7,.3];
 const JOBS2=["Apprenti","Ouvrier qualifié","Contremaître","Ingénieur","Maître artisan","Légende de la Guilde"];
 const FN=["Léa","Hugo","Inès","Tom","Jade","Nathan","Lou","Malo","Rose","Enzo","Zoé","Gabin","Alma","Noé","Lina","Paul","Ambre","Yanis","Mia","Sam","Elsa","Basile","Iris","Oscar","Nour","Victor","Lila","Rayan","Clara","Arthur"];
 const SLOTS=3;
@@ -6978,5 +6978,70 @@ const eb=t.querySelector('[data-v="e"]');eb.classList.toggle("lk",!ON());const n
 setInterval(avt,300);
 }catch(e){console.error("egb",e)}})();
 
-;(()=>{const s=document.createElement("style");s.textContent=`html body #nm .rw>.tl{flex-direction:row!important;gap:8px!important;min-height:64px!important;height:64px!important;padding:8px 6px!important;border-radius:18px!important}html body #nm .rw>.tl>.i{width:38px!important;height:38px!important;font-size:1.1rem!important;flex:none}html body #nm .rw>.tl>b{font-size:.85rem!important;margin:0!important}html body #nm .rw>.tl>small{display:none!important}`;document.head.append(s)})();</script><!--/F:egb--></body>
+;(()=>{const s=document.createElement("style");s.textContent=`html body #nm .rw>.tl{flex-direction:row!important;gap:8px!important;min-height:64px!important;height:64px!important;padding:8px 6px!important;border-radius:18px!important}html body #nm .rw>.tl>.i{width:38px!important;height:38px!important;font-size:1.1rem!important;flex:none}html body #nm .rw>.tl>b{font-size:.85rem!important;margin:0!important}html body #nm .rw>.tl>small{display:none!important}`;document.head.append(s)})();</script><!--/F:egb--><!--F:mapfix--><style id="mapfix">
+/* avatar de la carte : le héros se tient au-dessus de sa pièce, les compagnons sont de petits médaillons côté extérieur */
+#story .hero,#story .hero.hl{width:54px!important;height:54px!important;margin:-80px 0 0 -27px!important;z-index:3}
+#story .nd .cn svg.mch{width:34px!important;height:34px!important;top:-10px!important;bottom:auto!important;left:auto!important;right:auto!important;border-radius:50%;background:radial-gradient(circle at 50% 35%,#ffffff30,#0000 70%),#1a1f3a;box-shadow:0 0 0 2.5px #05080f,0 0 0 4px #ffffff55,0 3px 0 4px #05080f;overflow:hidden;z-index:2}
+#story .nd.lft .cn svg.mch{right:-34px!important}
+#story .nd.rgt .cn svg.mch{left:-34px!important}
+#story .nd .cn svg.mch+svg.mch{top:26px!important}
+/* barre du bas : Aventure, Entreprise, Jeux, puis le reste */
+html body #dock>[data-d=adv]{grid-column:1!important}html body #dock>[data-d=ent]{grid-column:2!important}html body #dock>[data-d=gm]{grid-column:3!important}html body #dock>[data-d=cmp]{grid-column:4!important}html body #dock>[data-d=rel]{grid-column:5!important}html body #dock>[data-d=tl]{grid-column:6!important}
+</style><!--/F:mapfix--><!--F:bdda--><style id="bdda">
+/* ===== Lecteur d'histoire : nouvelle DA ===== */
+#bdc .ui{padding:calc(env(safe-area-inset-top,0px) + 10px) 14px 0!important;background:linear-gradient(#000e,#0000)!important}
+#bdc .seg{gap:3px!important;padding:3px;border-radius:99px;background:#ffffff0d;box-shadow:inset 0 0 0 1px #ffffff14}
+#bdc .seg i{height:5px!important;border-radius:99px!important;background:#ffffff1c!important}
+#bdc .seg u{background:linear-gradient(90deg,#fff4c2,var(--bmc,#ffd84a))!important;border-radius:99px;box-shadow:0 0 8px var(--bmc,#ffd84a)}
+#bdc .ctl{margin-top:10px!important;align-items:center!important}
+#bdc .ctl>small{display:none!important}
+#bdc .bdh{display:flex;align-items:center;gap:10px;min-width:0;flex:1}
+#bdc .bdh .md{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#fff8,#0000 45%),var(--bmc,#ffd84a);box-shadow:0 0 0 2px #0b0e1f,0 0 0 3.5px #ffd84a,0 0 18px color-mix(in srgb,var(--bmc,#ffd84a) 55%,#0000);font:900 1rem/1 "Cinzel",Georgia,serif;color:#1a1420;text-shadow:0 1px 0 #fff6}
+#bdc .bdh .tx{display:flex;flex-direction:column;min-width:0;gap:1px}
+#bdc .bdh .tx small{font:900 .62rem/1.2 Nunito,system-ui,sans-serif;letter-spacing:.24em;color:#ffd84a;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#bdc .bdh .tx b{font:700 1.08rem/1.15 "Cinzel","Didot",Georgia,serif;letter-spacing:.03em;color:#fff;text-shadow:0 2px 6px #000;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#bdc .ctl span{gap:6px!important}
+#bdc .ctl button.sk{height:36px!important;padding:0 14px!important;border-radius:99px!important;background:#0b0e1fcc!important;color:#ffe9a8!important;font:900 .78rem Nunito,system-ui,sans-serif!important;letter-spacing:.06em;box-shadow:inset 0 0 0 1.5px #ffd84a66,0 4px 12px #0008!important}
+#bdc .ctl button.sk.x{width:38px!important;height:38px!important;padding:0!important;display:grid;place-items:center;font-size:0!important}
+#bdc .ctl button.sk.x::before{content:"";width:14px;height:14px;background:linear-gradient(45deg,#0000 44%,#ffe9a8 44% 56%,#0000 56%),linear-gradient(-45deg,#0000 44%,#ffe9a8 44% 56%,#0000 56%)}
+#bdc .ctl button.sk:active{transform:scale(.92)}
+/* légende de lieu */
+#bdc .cap{top:calc(env(safe-area-inset-top,0px) + 92px)!important}
+#bdc .cap div{position:relative;padding:6px 14px 6px 14px!important;border-left:3px solid var(--bmc,#ffd84a)!important;background:linear-gradient(90deg,#000a,#0000)!important;color:#fff3d6!important;font:italic 700 1.05rem/1.4 Georgia,"Times New Roman",serif!important;border-radius:0 8px 8px 0!important}
+/* sous-titres */
+#bdc .bbl .bb{padding-top:10px!important}
+#bdc .bbl .bb .nm{padding:3px 14px!important;border-radius:99px!important;font:900 .68rem/1.5 Nunito,system-ui,sans-serif!important;letter-spacing:.2em!important;box-shadow:0 0 0 2px #0b0e1f,0 0 0 3px #ffffff40,0 4px 10px #0008!important;margin-bottom:10px!important}
+#bdc .bbl .bb p{font:800 1.08rem/1.5 Nunito,system-ui,sans-serif!important;color:#fffaf0!important;text-shadow:0 2px 6px #000!important}
+#bdc .shd{background:linear-gradient(#000 0,#000 calc(env(safe-area-inset-top,0px) + 70px),#0000 calc(env(safe-area-inset-top,0px) + 140px),#0000 calc(100% - 16vh - 50px),#000 calc(100% - 16vh),#000 100%)!important}
+</style><script>
+(function(){try{
+const deco=R=>{if(!R||R.__da)return;const ctl=R.querySelector(".ctl");if(!ctl)return;R.__da=1;
+const i=window.__bdCh||0;let mc="#ffd84a",mat="",tt="";try{mc=T[i][1]||mc;mat=T[i][0]||""}catch(_){}
+try{const L=window.__storyList&&__storyList();tt=L&&L[i]||""}catch(_){}
+if(window.__bdPre&&i>0){try{mc=T[i-1][1]}catch(_){}mat="???"}
+R.style.setProperty("--bmc",mc);
+const sm=ctl.querySelector("small"),raw=sm?sm.textContent:"";const std=/^CH\. \d+/.test(raw);
+const esc=t=>String(t).replace(/[<>&]/g,"");
+const h=document.createElement("div");h.className="bdh";
+h.innerHTML=std?`<span class="md">${i+1}</span><span class="tx"><small>Chapitre ${i+1}${mat?" · "+esc(mat):""}</small><b>${esc(tt||raw.replace(/^CH\. \d+ · /,""))}</b></span>`:`<span class="md">★</span><span class="tx"><small>Histoire</small><b>${esc(raw)}</b></span>`;
+ctl.prepend(h);
+const sk=ctl.querySelector(".sk");const fx=()=>{if(sk)sk.classList.toggle("x",sk.textContent.trim()=="✕")};fx();if(sk)new MutationObserver(fx).observe(sk,{childList:true,characterData:true,subtree:true})};
+new MutationObserver(()=>{const R=document.getElementById("bdc");if(R)deco(R)}).observe(document.body,{childList:true});
+}catch(e){console.warn("bdda",e)}})();
+</script><!--/F:bdda--><!--F:gainpos--><style id="gainpos">
+/* tous les pop-ups de gain : juste sous le cadre du haut, au même endroit que le badge de boost */
+html body #bnr:not(.mini){top:var(--gyB,150px)!important;bottom:auto!important}
+html body #nt{top:var(--gyN,150px)!important;bottom:auto!important;transform:translate(-50%,-8px) scale(.96)!important}
+html body #nt.on{transform:translate(-50%,0) scale(1)!important}
+html body .fxb{position:fixed!important;top:calc(var(--gyN,150px) + 34px)!important;font-size:1.9rem!important;z-index:61}
+</style><script>
+(function(){try{
+const R=document.documentElement;let last="";
+const up=()=>{const h=document.querySelector("main>header");if(!h)return;const hb=h.getBoundingClientRect();if(!hb.height)return;let y=Math.round(hb.bottom+10);
+const bs=document.getElementById("bstl");if(bs&&bs.classList.contains("on")&&bs.offsetParent){const r=bs.getBoundingClientRect();y=Math.max(y,Math.round(r.bottom+8))}
+const yB=y;const b=document.getElementById("bnr");if(b&&!b.hidden&&b.classList.contains("in")&&!b.classList.contains("mini")){y+=Math.round(b.getBoundingClientRect().height)+8}
+const k=yB+"|"+y;if(k!==last){last=k;R.style.setProperty("--gyB",yB+"px");R.style.setProperty("--gyN",y+"px")}};
+setInterval(up,120);up();
+}catch(e){console.warn("gainpos",e)}})();
+</script><!--/F:gainpos--></body>
 </html>
