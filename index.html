@@ -7571,8 +7571,8 @@ html body #tlp .bench .tool{width:86px!important;height:86px!important;border-ra
 html body #tlp .bench small{color:var(--t1)!important;letter-spacing:.14em!important}
 html body #tlp .act{gap:8px!important}
 html body #tlp .act button{border-radius:14px!important;background:#0006!important;color:#fff!important;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--t1) 55%,#0000)!important;font:900 .8rem Nunito,system-ui,sans-serif!important}
-html body #tlp .fl button,html body #relpg .flt button{border-radius:14px!important;background:#0006!important;color:#fff!important;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--rc,var(--t1)) 70%,#0000)!important;font:900 .74rem Nunito,system-ui,sans-serif!important;text-shadow:none!important}
-html body #tlp .fl button.on,html body #relpg .flt button.on{background:var(--rc,var(--t1))!important;color:#14102e!important}
+html body #tlp .fl button,html body.rel #relpg .flt button{border-radius:14px!important;background:#0006!important;color:#fff!important;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--rc,var(--t1)) 70%,#0000)!important;font:900 .74rem Nunito,system-ui,sans-serif!important;text-shadow:none!important}
+html body #tlp .fl button.on,html body.rel #relpg .flt button.on{background:var(--rc,var(--t1))!important;color:#14102e!important}
 html body #tlp .peg{padding:0!important;background:none!important;box-shadow:none!important;border-radius:0!important}
 html body #tlp .gr{grid-template-columns:repeat(4,1fr)!important;gap:8px!important}
 html body #tlp .tc{padding:8px 2px 7px!important;border-radius:16px!important;background:radial-gradient(circle at 50% 30%,color-mix(in srgb,var(--rc) 28%,#0000),#0000 65%),#0007!important;box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--rc) 70%,#0000)!important;color:#fff!important;min-height:92px}
@@ -7591,18 +7591,22 @@ html body #tlp .note{margin-top:12px!important;padding:12px 14px!important;borde
 html body #tlp .note::before{display:none!important}
 html body #tlp .note b{color:var(--t1)!important}
 /* reliques */
-html body #relpg .cardx{background:#0006!important;border-radius:18px!important;box-shadow:inset 0 0 0 1.5px #ffffff14!important}
-html body #relpg .cardx h3{color:var(--t1)!important;font:900 .8rem Nunito,system-ui,sans-serif!important;letter-spacing:.12em!important;text-transform:uppercase}
-html body #relpg .cardx h3 .sh,html body #relpg em.sh{background:#0008!important;color:#fff!important;letter-spacing:.02em;text-transform:none}
-html body #relpg small.fe,html body #relpg .det small,html body #relpg .how small{color:#ffffffb0!important}
-html body #relpg .sl{border:0!important;border-radius:16px!important;background:#0007!important;box-shadow:inset 0 0 0 2px #ffffff26!important;color:#ffffff80!important}
-html body #relpg .sl.on,html body #relpg .sl.f{box-shadow:inset 0 0 0 2px var(--t1)!important;background:radial-gradient(circle at 50% 30%,color-mix(in srgb,var(--t1) 25%,#0000),#0000 65%),#0007!important}
-html body #relpg .sl.lk{opacity:.45}
-html body #relpg .bon>div{background:#0007!important;border-radius:12px!important;box-shadow:inset 0 0 0 1px #ffffff12}
-html body #relpg .auto{border:0!important;border-radius:14px!important;background:linear-gradient(#ffe57a,#ffb02e)!important;color:#3a2300!important;box-shadow:0 3px 0 #9a5a00!important;text-shadow:none!important}
-html body #relpg .rb,html body #relpg .fi,html body #relpg .fc button{border-width:2px!important;border-radius:16px!important;background:#0007!important}
-html body #relpg .rb{border:0!important;background:#0007!important;border-radius:14px!important;box-shadow:inset 0 0 0 2px #ffffff22!important;color:#ffffff90!important}
-html body #relpg .rb.on{background:radial-gradient(circle at 50% 30%,color-mix(in srgb,var(--t1) 25%,#0000),#0000 65%),#0007!important;box-shadow:inset 0 0 0 2px var(--t1)!important}
-html body #relpg .rb.on{box-shadow:0 0 14px color-mix(in srgb,var(--t1) 50%,#0000)!important}
+html body.rel #relpg .cardx{background:#0006!important;border-radius:18px!important;box-shadow:inset 0 0 0 1.5px #ffffff14!important}
+html body.rel #relpg .cardx h3{color:var(--t1)!important;font:900 .8rem Nunito,system-ui,sans-serif!important;letter-spacing:.12em!important;text-transform:uppercase}
+html body.rel #relpg .cardx h3 .sh,html body.rel #relpg em.sh{background:#0008!important;color:#fff!important;letter-spacing:.02em;text-transform:none}
+html body.rel #relpg small.fe,html body.rel #relpg .det small,html body.rel #relpg .how small{color:#ffffffb0!important}
+html body.rel #relpg .sl{border:0!important;border-radius:16px!important;background:#0007!important;box-shadow:inset 0 0 0 2px #ffffff26!important;color:#ffffff80!important}
+html body.rel #relpg .sl.on,html body.rel #relpg .sl.f{box-shadow:inset 0 0 0 2px var(--t1)!important;background:radial-gradient(circle at 50% 30%,color-mix(in srgb,var(--t1) 25%,#0000),#0000 65%),#0007!important}
+html body.rel #relpg .sl.lk{opacity:.45}
+html body.rel #relpg .cardx>div.bon>div:not(.zz){background:#0007!important;border-radius:12px!important;box-shadow:inset 0 0 0 1px #ffffff12}
+html body.rel #relpg .auto{border:0!important;border-radius:14px!important;background:linear-gradient(#ffe57a,#ffb02e)!important;color:#3a2300!important;box-shadow:0 3px 0 #9a5a00!important;text-shadow:none!important}
+html body.rel #relpg .rb,html body.rel #relpg .fi,html body.rel #relpg .fc button{border-width:2px!important;border-radius:16px!important;background:#0007!important}
+html body.rel #relpg .rb{border:0!important;background:#0007!important;border-radius:14px!important;box-shadow:inset 0 0 0 2px #ffffff22!important;color:#ffffff90!important}
+html body.rel #relpg .rb.on{background:radial-gradient(circle at 50% 30%,color-mix(in srgb,var(--t1) 25%,#0000),#0000 65%),#0007!important;box-shadow:inset 0 0 0 2px var(--t1)!important}
+html body.rel #relpg .rb.on{box-shadow:0 0 14px color-mix(in srgb,var(--t1) 50%,#0000)!important}
+html body.rel #relpg .cardx button:not(.auto):not(.on):not(.sl):not(.rb){background:#0006!important;color:#fff!important;border:0!important;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--t1) 55%,#0000)!important}
+html body.rel #relpg .cardx button.on:not(.rb):not(.sl){background:var(--t1)!important;color:#14102e!important;border:0!important}
+html body.rel #relpg .cardx .sh{background:#0008!important;color:#fff!important}
+html body.rel main{background:radial-gradient(ellipse at 50% 0,color-mix(in srgb,var(--t1) 22%,#0000),#0000 55%),linear-gradient(180deg,color-mix(in srgb,var(--t2) 45%,#10140e),color-mix(in srgb,var(--t4) 96%,#000))!important;min-height:100vh}
 </style><!--/F:eqda--></body>
 </html>
