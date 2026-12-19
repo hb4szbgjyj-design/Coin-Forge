@@ -6472,10 +6472,12 @@ const st=document.createElement("style");st.textContent=`
 #nm .qa button.lk{filter:grayscale(.8) brightness(.7)}
 #bur .qdt{position:absolute;right:-2px;top:-2px;width:12px;height:12px;border-radius:50%;background:#ff4d4d;box-shadow:0 0 0 2px #fff;pointer-events:none}
 #dock [data-d=gm].tkfull .bg,#dock [data-d=gm].tkfull b,#dock [data-d=gm].tkfull i{animation:tkF 1s ease-in-out infinite}
-#dock [data-d=gm] .tkmx{position:absolute;right:-4px;top:-11px;font:900 .58rem Nunito,system-ui,sans-serif;padding:2px 6px;border-radius:8px;background:linear-gradient(#ffd84a,#ff9f1c);color:#14205a;box-shadow:0 2px 0 #7a4a00;pointer-events:none;animation:tkF 1s ease-in-out infinite;white-space:nowrap}
+#dock [data-d=gm] .tkmx{position:absolute;left:-4px;top:-11px;font:900 .58rem Nunito,system-ui,sans-serif;padding:2px 6px;border-radius:8px;background:linear-gradient(#ffd84a,#ff9f1c);color:#14205a;box-shadow:0 2px 0 #7a4a00;pointer-events:none;animation:tkF 1s ease-in-out infinite;white-space:nowrap}
 @keyframes tkF{50%{transform:scale(1.12)}}
 #gmp .tkw{margin:6px 14px 0;padding:8px 12px;border-radius:12px;background:linear-gradient(90deg,#ffd84a33,#0000);box-shadow:inset 0 0 0 1.5px #ffd84a88;color:#fff;font:800 .8rem Nunito,system-ui,sans-serif;text-align:center}
 #hnm{cursor:pointer}
+#hcoin2{animation:hcSpinR 6s ease-in-out infinite!important}@keyframes hcSpinR{0%,80%,100%{transform:rotateY(0)}90%{transform:rotateY(-180deg)}}#hcoin{animation:hcSpin 6s ease-in-out infinite!important}
+#dock button.flk{overflow:hidden!important}
 #cbub{position:fixed;left:10px;right:10px;bottom:calc(120px + env(safe-area-inset-bottom,0px));z-index:60;display:flex;align-items:flex-end;gap:8px;pointer-events:auto;animation:cbIn .45s cubic-bezier(.2,1.4,.4,1)}
 @keyframes cbIn{from{transform:translateY(30px);opacity:0}}#cbub.out{transition:all .35s;transform:translateY(20px);opacity:0}
 #cbub svg{width:58px;height:58px;flex:none;filter:drop-shadow(0 3px 0 #0008)}
@@ -6549,12 +6551,30 @@ window.openCoinCard=openCoin;
 document.addEventListener("click",e=>{const n=e.target.closest&&e.target.closest("#hnm");if(!n)return;if(window.hudMyst&&hudMyst()){try{toast("🔒 Patiente : la nouvelle pièce arrive !")}catch(_){}return}e.stopPropagation();openCoin(curI(),"hud")},true);
 /* ---------- menu : remplace « Bientôt » par Quêtes + Album ---------- */
 const NM=$("nm");
-const patchNM=()=>{if(!NM||NM.hidden)return;const sb=NM.querySelector(".soon");if(!sb)return;const d=document.createElement("div");d.className="qa";const lkQ=P()<1;
- d.innerHTML=`<button data-q="q" class="${lkQ?"lk":""}" style="--c:var(--fc,#2ec4b6)"><span class="i">📜</span><b>Quêtes</b><small>${lkQ?"Usine 2":"Du jour et de la semaine"}</small>${!lkQ&&claimable()?'<i class="dt"></i>':""}</button><button data-q="a" style="--c:#b06bff"><span class="i">📚</span><b>Album</b><small>${curI()+1} pièce${curI()?"s":""} découverte${curI()?"s":""}</small></button><button data-q="d" class="${P()<1?"lk":""}" style="--c:#ff8a3d"><span class="i">🎨</span><b>Décorer</b><small>${P()<1?"Usine 2":"Ma forge"}</small></button><button data-q="c" style="--c:#8b1e2f"><span class="i">✉️</span><b>Coffret</b><small>Lettres et carnet</small></button>`;
- sb.replaceWith(d)};
+const patchNM=()=>{if(!NM||NM.hidden)return;const sb=NM.querySelector(".soon");const gd=NM.querySelector(".gd");if(!gd||gd.dataset.cmp==="1"&&!sb)return;
+ const lkQ=P()<1,cl=!lkQ&&claimable();const T1=(q,ic,c,t,sm,lk,dt)=>`<button class="tl ${lk?"lk":""}" data-q="${q}" style="--c:${c}"><span class="i">${ic}</span><b>${t}</b><small>${sm}</small>${dt?'<i class="dt"></i>':""}</button>`;
+ if(sb){const h=T1("q","📜","#ff9f1c","Quêtes",lkQ?"Usine 2":"Jour · semaine",lkQ,cl)+T1("a","📚","#b06bff","Album",(curI()+1)+" pièce"+(curI()?"s":""),0,0)+T1("d","🎨","#ff6a3d","Décorer",lkQ?"Usine 2":"Ma forge",lkQ,0)+T1("c","✉️","#e5314f","Coffret","Lettres");sb.remove();gd.insertAdjacentHTML("beforeend",h)}
+ const film=gd.querySelector('[data-k="film"]');const pl=NM.querySelector(".rw");if(film&&pl){film.classList.add("wide");const h5=pl.previousElementSibling&&pl.previousElementSibling.tagName=="H5"?pl.previousElementSibling:pl;h5.before(film)}
+ gd.dataset.cmp="1"};
+const stNM=document.createElement("style");stNM.textContent=`
+#nm .nb{padding-top:calc(8px + env(safe-area-inset-top,0px))!important;padding-bottom:calc(10px + env(safe-area-inset-bottom,0px))!important;min-height:100vh;min-height:100dvh;box-sizing:border-box}
+#nm .ph{padding:6px!important;padding-right:52px!important}#nm .ph .av{width:44px!important;height:44px!important}
+#nm .ad{margin:8px 0!important;padding:10px 12px!important;border-radius:18px!important}#nm .ad b{font-size:1.25rem!important}#nm .ad small{font-size:.6rem!important}#nm .ad span.l{font-size:.75rem!important;margin-top:2px!important}#nm .ad .pb{margin:6px 0!important;height:7px!important}#nm .ad .go{padding:5px 12px!important;font-size:.78rem!important}#nm .ad .mp{font-size:4.2rem!important}
+#nm h5{margin:10px 4px 6px!important}
+#nm .gd{grid-template-columns:repeat(3,1fr)!important;gap:8px!important}
+#nm .gd .tl{min-height:86px!important;padding:8px!important;border-radius:16px!important;gap:1px!important}
+#nm .gd .tl .i{font-size:1.3rem!important}#nm .gd .tl .i .cfi{width:24px!important;height:24px!important}
+#nm .gd .tl b{font-size:.82rem!important;line-height:1.1}#nm .gd .tl small{font-size:.6rem!important;line-height:1.15}
+#nm .gd .tl .dt{top:6px!important;right:6px!important;width:10px!important;height:10px!important}
+#nm .tl.wide{display:flex!important;flex-direction:row!important;align-items:center!important;gap:10px!important;width:100%;min-height:52px!important;margin:10px 0 0;padding:8px 12px!important;border-radius:16px!important}
+#nm .tl.wide .i{font-size:1.4rem!important}#nm .tl.wide b{margin:0!important;font-size:.92rem!important}#nm .tl.wide small{margin-left:auto;font-size:.68rem!important}
+#nm .rw{margin-top:8px!important;gap:8px!important}#nm .rw .tl{min-height:56px!important;padding:6px!important}
+`;document.head.append(stNM);
 if(NM){new MutationObserver(patchNM).observe(NM,{childList:true,attributes:true,attributeFilter:["hidden"]});NM.addEventListener("click",e=>{const b=e.target.closest("[data-q]");if(!b)return;e.stopPropagation();if(b.classList.contains("lk")){try{toast("🔒 Se débloque à l’usine 2")}catch(_){}return}NM.hidden=true;const q=b.dataset.q;setTimeout(()=>q=="q"?openQuests():q=="a"?openAlbum():q=="d"?(window.openDeco&&openDeco()):(window.openCoffret&&openCoffret()),30)},true)}
 const dot=()=>{const b=$("bur");if(!b)return;let d=b.querySelector(".qdt");const on=P()>=1&&claimable();if(on&&!d){d=document.createElement("i");d.className="qdt";b.style.position=b.style.position||"";b.append(d)}else if(!on&&d)d.remove()};
 setInterval(()=>{try{track();dot()}catch(_){}},1500);
+/* les deux pièces de l’en-tête tournent exactement ensemble */
+setInterval(()=>{try{["hcoin","hcoin2"].forEach(id=>{const e=document.getElementById(id);if(e&&e.getAnimations)e.getAnimations().forEach(a=>{if(/hcSpin/.test(a.animationName||"")&&a.startTime!==0)a.startTime=0})})}catch(_){}},500);
 /* ---------- tickets pleins ---------- */
 const tkFull=()=>{const out=[];try{for(const k in UL)if(P()>=UL[k]&&S.tk&&(S.tk[k]||0)>=5)out.push(TKN[k]);if(window.cmpUnl&&cmpUnl()&&S.cmp&&(S.cmp.tk||0)>=5)out.push("Ferme")}catch(_){}return out};
 setInterval(()=>{const b=document.querySelector("#dock [data-d=gm]");if(!b)return;const fl=tkFull();b.classList.toggle("tkfull",fl.length>0);let x=b.querySelector(".tkmx");if(fl.length&&!x){x=document.createElement("span");x.className="tkmx";x.textContent="PLEIN";b.style.position="relative";b.append(x)}else if(!fl.length&&x)x.remove();
@@ -6574,9 +6594,13 @@ const bubble=()=>{const i=curI(),p=P();const pool=(p>=30?AUX:CH.filter(c=>p>=c.p
 setInterval(()=>{const n=Date.now();if(n-lastB<200000||n-lastTap>30000||busy()||document.hidden||document.body.classList.contains("up")||document.body.classList.contains("pg"))return;if(Math.random()<.5){lastB=n;try{bubble()}catch(_){}}else lastB=n-120000},15000);
 window.charBubble=bubble;
 /* ---------- écran de chargement vivant ---------- */
-const it=$("intro");if(it){const LN=[[0,"Émile","Une pièce à la fois, le monde change."],[0,"Émile","Détends le poignet, petit. Pas si serré."],[2,"Bastien","Le patron offre le café, c’est la règle."],[3,"Lina","Les robinets dangereux sont rouges. Les autres sont bleus."],[3,"Lina","Une bonne invention, ça ne se jette pas."],[5,"Sacha","Dix pour cent. Seulement dix pour cent."],[5,"Mila","Les bêtes sentent le rythme de la forge."],[10,"Titouan","Ce n’était PAS de la poussière dans l’œil."],[21,"Le moine","Celui qui n’a pas le temps de respirer n’a pas le temps de bien faire."]];
+const it=$("intro");if(it){const LN=[[0,"emile","Émile","Une pièce à la fois, le monde change."],[0,"emile","Émile","Détends le poignet, petit. Pas si serré."],[2,"worker","Bastien","Le patron offre le café, c’est la règle."],[3,"lina","Lina","Les robinets dangereux sont rouges. Les autres sont bleus."],[3,"lina","Lina","Une bonne invention, ça ne se jette pas."],[5,"sacha","Sacha","Dix pour cent. Seulement dix pour cent."],[5,"mila","Mila","Les bêtes sentent le rythme de la forge."],[10,"krall","Titouan","Ce n’était PAS de la poussière dans l’œil."],[21,"monk","Le moine","Celui qui n’a pas le temps de respirer n’a pas le temps de bien faire."]];
  const pool=LN.filter(x=>P()>=x[0]);let tg=0;
- const ob=new MutationObserver(()=>{const tip=it.querySelector(".tip");if(!tip||tip.dataset.cl==="1")return;if(++tg%2==0&&pool.length){const x=pool[(Math.random()*pool.length)|0];tip.dataset.cl="1";tip.innerHTML=`🗨️ <b>${x[1]}</b> : « ${x[2]} »`;setTimeout(()=>{tip.dataset.cl=""},100)}});
+ const av=w=>{try{return `<svg class="tav" viewBox="-40 -176 80 80">${storyChar({w,x:0,y:0,s:1,f:"happy"})}</svg>`}catch(_){return '<i class="tic">🗨️</i>'}};
+ const ob=new MutationObserver(()=>{const tip=it.querySelector(".tip");if(!tip||tip.querySelector(".tic,.tav"))return;const raw=tip.textContent||"";if(!raw.trim())return;
+  if(++tg%2==0&&pool.length){const x=pool[(Math.random()*pool.length)|0];tip.innerHTML=`${av(x[1])}<span><b>${x[2]}</b>« ${x[3]} »</span>`}
+  else{const inner=tip.innerHTML.replace(/^\s*💡\s*/,"");tip.innerHTML=`<i class="tic">💡</i><span>${inner}</span>`}
+  });
  ob.observe(it,{childList:true,subtree:true,characterData:true});const iv=setInterval(()=>{if(!it.isConnected){ob.disconnect();clearInterval(iv)}},2000)}
 }catch(e){console.error(e)}})();
 </script><!--/F:hub--><!--F:world--><script>/* ===== Décor qui suit l'histoire + jour/nuit, compagnon qui réagit, répliques de l'Au-delà, bilan de retour, graphique des stats, personnages sur la carte ===== */
@@ -6628,7 +6652,7 @@ night:()=>`<path d="M0 200 V160 Q120 130 220 160 Q320 140 400 155 V200Z" fill="$
 sky:()=>`<g class="cl"><ellipse cx="0" cy="150" rx="60" ry="18" fill="#fff2"/><ellipse cx="30" cy="140" rx="40" ry="16" fill="#fff2"/></g><g class="cl" style="animation-duration:60s;animation-delay:-20s"><ellipse cx="0" cy="120" rx="50" ry="14" fill="#fff1"/></g><path d="M0 200 V180 Q100 165 200 180 Q300 165 400 180 V200Z" fill="#fff1"/>`,
 space:()=>`<circle cx="320" cy="90" r="34" fill="${M}"/><ellipse cx="320" cy="90" rx="58" ry="10" fill="none" stroke="${D}" stroke-width="4"/><circle cx="80" cy="140" r="14" fill="${M}"/><path d="M0 200 V185 Q200 170 400 185 V200Z" fill="${M}"/>`
 };
-const W=document.createElement("div");W.id="wscn";const main=document.querySelector("main");(main||document.body).before(W);
+const W=document.createElement("div");W.id="wscn";/* décor du bas retiré de l’écran principal : fond de base conservé */
 let lastK="";
 const night=()=>{const h=new Date().getHours();return h>=21||h<7?2:h>=18?1:0};
 const paint=()=>{const i=curI(),bg=i>=30?"space":BG[i]||"city",n=night(),k=bg+"|"+n;if(k===lastK)return;lastK=k;
@@ -6637,7 +6661,8 @@ const paint=()=>{const i=curI(),bg=i>=30?"space":BG[i]||"city",n=night(),k=bg+"|
  W.style.setProperty("--wsl",n?"#ffd36a":"color-mix(in srgb,var(--t1,#7ed3ff) 55%,#fff)");
  let stars="";if(n||bg=="space"){for(let k=0;k<(n==2||bg=="space"?40:16);k++)stars+=`<i class="st" style="left:${Math.random()*100}%;top:${Math.random()*55}%;animation-delay:${(Math.random()*3).toFixed(1)}s"></i>`}
  W.innerHTML=`<div class="sk"></div>${stars}<svg viewBox="40 0 320 245" preserveAspectRatio="xMidYMax meet">${(SC[bg]||SC.city)()}<rect x="-50" y="198" width="500" height="60" fill="var(--wsm)"/></svg>`};
-paint();setInterval(paint,2000);
+
+window.WSC=i=>{const bg=i>=30?"space":BG[i]||"city";return `<svg viewBox="40 0 320 245" preserveAspectRatio="xMidYMax meet" style="position:absolute;left:0;bottom:0;width:100%;height:auto">${(SC[bg]||SC.city)()}<rect x="-50" y="198" width="500" height="60" fill="var(--wsm)"/></svg>`};
 /* ---------- compagnon qui réagit ---------- */
 const st2=document.createElement("style");st2.textContent=`
 #cmpb.cjoy{animation:cJoy .7s cubic-bezier(.3,1.6,.5,1)}@keyframes cJoy{30%{transform:translateY(-18px) rotate(-8deg)}60%{transform:translateY(0) rotate(6deg)}}
@@ -6803,5 +6828,47 @@ setInterval(()=>{const g=document.querySelector("#gmp .ggr");if(!g)return;let c=
  c.innerHTML=`<i>${TICO}</i><div><b>La trempe</b><small>💧 Plonge la pièce dans l’eau au bon moment, comme Bastien !</small></div>${lk?`<button class="gpl" disabled>🔒 Usine ${TU+1}</button>`:`<button class="gpl" ${q.n<1?"disabled":""}>Jouer<br><span>${tkIc()} <u>${q.n}</u></span></button>`}`},300);
 document.querySelectorAll("#gmp .trc").forEach(e=>e.remove());
 }catch(e){console.error(e)}})();
-</script><!--/F:extras--></body>
+</script><!--/F:extras--><!--F:intro--><script>/* ===== Écran de chargement retravaillé : stable (rien ne saute) et aux couleurs de la pièce en cours ===== */
+(function(){try{
+const it=document.getElementById("intro");if(!it)return;
+const P=S.p||0,i=Math.min(P,T.length-1),c=T[i][1];
+it.style.setProperty("--ic",c);
+const st=document.createElement("style");st.textContent=`
+#ph2{display:grid!important;grid-template-columns:100%;grid-template-rows:1fr auto auto auto auto auto 6.2em auto 1fr;justify-items:center;align-items:center;row-gap:0;padding:calc(10px + env(safe-area-inset-top,0px)) 18px calc(46px + env(safe-area-inset-bottom,0px));box-sizing:border-box;background:radial-gradient(ellipse at 50% 36%,color-mix(in srgb,var(--ic) 38%,#1a1458) 0%,#120e40 48%,#06071c 100%)!important}
+#ph2 .fl{display:none!important}
+#ph2>*{grid-column:1}
+#ph2 .rays{background:repeating-conic-gradient(from 0deg,color-mix(in srgb,var(--ic) 30%,#0000) 0 6deg,#0000 6deg 18deg)!important;top:34%!important}
+#ph2 .rays.b{background:repeating-conic-gradient(from 9deg,#ffffff14 0 4deg,#0000 4deg 24deg)!important}
+#ph2 .hl{grid-row:2;margin:0 0 6px!important;width:min(58vw,30vh,250px)!important}
+#ph2 .hl::before{background:radial-gradient(circle,color-mix(in srgb,var(--ic) 85%,#fff) 0%,color-mix(in srgb,var(--ic) 40%,#0000) 38%,#0000 68%)!important}
+#ph2 .hl .v4orb i{background:#fff!important;box-shadow:0 0 10px 3px var(--ic),0 0 22px 6px color-mix(in srgb,var(--ic) 50%,#0000)!important}
+#ph2 .cn{filter:drop-shadow(0 14px 22px #000a) drop-shadow(0 0 20px color-mix(in srgb,var(--ic) 70%,#0000))!important;animation:ifl 3s ease-in-out infinite,cnSpin 4s cubic-bezier(.4,0,.2,1) infinite!important}
+#ph2 .hl .v4sh{animation:cnSpin 4s cubic-bezier(.4,0,.2,1) infinite!important}
+#ph2 .tt{grid-row:3;margin:6px 0 0!important;font-size:clamp(2.2rem,min(12vw,6.8vh),3.4rem)!important}
+#ph2 .sub{grid-row:4;margin:6px 0 10px!important}
+#ph2 .ich{grid-row:5;display:inline-flex;align-items:center;gap:8px;margin:0 0 16px;padding:5px 14px 5px 6px;border-radius:20px;background:#0007;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--ic) 70%,#0000),0 0 16px color-mix(in srgb,var(--ic) 35%,#0000);font:900 .78rem Nunito,system-ui,sans-serif;letter-spacing:.12em;color:#fff;z-index:2;animation:iup 1s .7s both}
+#ph2 .ich svg{width:22px;height:22px}
+#ph2 .bar{grid-row:6;border-color:color-mix(in srgb,var(--ic) 70%,#ffd84a)!important;box-shadow:0 0 18px color-mix(in srgb,var(--ic) 55%,#0000),inset 0 3px 6px #000a!important}
+#ph2 .bar i{background:linear-gradient(90deg,color-mix(in srgb,var(--ic) 70%,#ff5a1a),var(--ic) 55%,color-mix(in srgb,var(--ic) 30%,#fff))!important;box-shadow:0 0 16px var(--ic),inset 0 -4px 0 #0003,inset 0 3px 0 #fff6!important}
+#ph2 .bar .v4pc{top:50%!important;transform:translate(-50%,-50%)!important;font:900 .72rem Nunito,system-ui,sans-serif!important;text-shadow:0 1px 2px #000,0 0 4px #000!important}
+#ph2 small{grid-row:7;align-self:start;margin-top:10px!important;height:1.2em;overflow:hidden}
+#ph2 .tip{grid-row:7;align-self:end;display:flex!important;align-items:center;gap:10px;width:min(86vw,350px);height:4.4em!important;min-height:0!important;margin:0!important;padding:8px 12px!important;box-sizing:border-box;text-align:left!important;border-color:color-mix(in srgb,var(--ic) 45%,#0000)!important;overflow:hidden}
+#ph2 .tip>span{flex:1;min-width:0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font-size:.76rem;line-height:1.3}
+#ph2 .tip b{color:color-mix(in srgb,var(--ic) 60%,#ffd84a)!important;display:block;font-size:.7rem;letter-spacing:.08em}
+#ph2 .tip>span>b:first-child:not(:only-child){margin-bottom:1px}
+#ph2 .tip .tic{flex:none;width:34px;height:34px;display:grid;place-items:center;border-radius:10px;background:#0006;font-style:normal;font-size:1.1rem}
+#ph2 .tip .tav{flex:none;width:40px;height:40px;filter:drop-shadow(0 2px 0 #0008)}
+#ph2 .go{grid-row:8;margin-top:14px!important}
+#ph2 .crd{bottom:calc(12px + env(safe-area-inset-bottom,0px))!important}
+#ph2 .v4city{height:34vh!important}
+`;document.head.append(st);
+const p2=document.getElementById("ph2");if(!p2)return;
+/* pièce en cours au centre */
+const cn=p2.querySelector(".cn");if(cn)cn.innerHTML=`<svg viewBox="0 0 100 100" style="width:100%;height:auto;display:block">${coinArt(i,"ic2")}</svg>`;
+/* puce usine */
+const sub=p2.querySelector(".sub");if(sub&&!p2.querySelector(".ich")){const d=document.createElement("div");d.className="ich";d.innerHTML=P>0?`<svg viewBox="0 0 100 100">${coinArt(i,"ic3")}</svg>USINE ${i+1} · ${T[i][0].toUpperCase()}`:`<svg viewBox="0 0 100 100">${coinArt(0,"ic3")}</svg>NOUVELLE PARTIE`;sub.after(d)}
+/* décor de l'usine en cours à la place de la ville générique */
+const city=null;if(city&&window.WSC){city.style.setProperty("--wsm",`color-mix(in srgb,${c} 18%,#0b0a24)`);city.style.setProperty("--wsd",`color-mix(in srgb,${c} 10%,#05050f)`);city.style.setProperty("--wsl","#ffd36a");city.innerHTML=WSC(i)}
+}catch(e){console.error(e)}})();
+</script><!--/F:intro--></body>
 </html>
