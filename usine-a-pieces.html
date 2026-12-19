@@ -3029,7 +3029,11 @@ const FEAT=[
 {k:"mg3",p:7,s:"#dock [data-d=gm]",ic:"🏺",t:"Forge des reliques",d:"Retrouve les paires des reliques du vieux clan, sans trop te tromper : c’est la seule source de reliques."},
 {k:"tl",p:10,s:"#dock [data-d=tl]",ic:"🔨",t:"L’Établi",d:"Les outils gagnés dans la Tour de Krall s’exposent ici. Équipe le meilleur : il multiplie la valeur de chaque frappe. 3 outils identiques fusionnent en un meilleur."},{k:"auto",p:7,s:"#smartb",ic:"⚡",t:"Achat malin",d:"Nouveau bouton dans Améliorer : ⚡ Achat malin achète d’un coup la meilleure amélioration pour toi. L’auto-achat 🤖, lui, se débloque à l’usine 30."},{k:"tower",p:10,s:"#dock [data-d=gm]",ic:"🏯",t:"La Tour de Krall",d:"Titouan, le Baron, t’attend dans sa tour : bats-le étage après étage. Chaque nouvel étage donne une caisse à outils pour l’Établi et +1 % de gains pour toujours."},
 {k:"ctr",p:7,s:"#tank",ic:"🎯",t:"Contrats express",d:"De petits défis chronométrés apparaissent en haut de l’écran : réussis-les avant la fin du temps pour gagner un bonus."},
-{k:"cos",p:29,s:"#bur",ic:"🌌",t:"L’Au-delà",d:"Cosmos, expéditions, reliques étoilées : l’aventure continue dans le menu ☰ › Au-delà."}];
+{k:"cos",p:29,s:"#dock [data-d=adv]",ic:"🌌",t:"La brèche est ouverte !",d:"L’Éther a déchiré le ciel. Ouvre Aventure › onglet Au-delà : le Cosmos, les expéditions et les étoiles t’attendent."},
+{k:"qst",p:1,s:"#bur",ic:"📜",t:"Les quêtes",d:"Menu ☰ › Quêtes : 3 quêtes d’usine, 3 quêtes du jour et 3 quêtes de la semaine. Elles rapportent des éclairs, un bond de la barre ou un cadeau de pièces."},
+{k:"egt",p:1,s:"#dock [data-d=adv]",ic:"🪐",t:"Un mystère dans le ciel…",d:"Dans Aventure, un onglet Au-delà reste fermé par un cadenas. Émile disait qu’il s’ouvrirait à la trentième pièce. Touche-le pour en savoir plus !"},
+{k:"cmp",p:5,s:"#dock [data-d=cmp]",ic:"🐾",t:"Les compagnons",d:"Gagne des compagnons à la Ferme de Mila, puis emmène-en un avec toi : il frappe la pièce à tes côtés. Fais-les monter de niveau pour qu’ils frappent plus fort."},
+{k:"trp",p:9,s:"#dock [data-d=gm]",ic:"💧",t:"La Trempe de Bastien",d:"Nouveau mini-jeu dans Jeux : plonge la pièce dans l’eau froide quand le métal est à la bonne chaleur. Vise le centre de la zone blanche ! Ticket 💧 dédié."}];
 S.unl=S.unl||null;if(!S.unl){S.unl={};if(S.tut)FEAT.forEach(f=>{if(S.p>=f.p)S.unl[f.k]=1})}
 const st=document.createElement("style");st.textContent=`.flk{position:relative;filter:grayscale(.85) brightness(.75)}
 .flk::after{content:"🔒 " attr(data-lk);position:absolute;inset:0;display:flex;align-items:center;justify-content:center;border-radius:inherit;background:#141c55e8;color:#c5d0ff;font:900 .78rem Nunito,system-ui,sans-serif;text-shadow:none;pointer-events:none}
@@ -3068,7 +3072,7 @@ window.unlockPreview=k=>{const f=FEAT.find(x=>x.k==k)||FEAT[0];show(f)};
 </script>
 <script>
 (function(){try{
-const UNL=window.UNLtxt={1:"Onglet Usine",2:"Entreprise · Cadeau · Événement du jour",3:"Frappe éclair · Inventions de Lina",5:"Fusion de Sacha · Frappe d’or · Compagnons",7:"Forge des reliques · Reliques · Contrats express · Achat malin",10:"Tour de Krall · Établi",29:"L’Au-delà"};
+const UNL=window.UNLtxt={1:"Onglet Usine · Quêtes",9:"La Trempe de Bastien",2:"Entreprise · Cadeau · Événement du jour",3:"Frappe éclair · Inventions de Lina",5:"Fusion de Sacha · Frappe d’or · Compagnons",7:"Forge des reliques · Reliques · Contrats express · Achat malin",10:"Tour de Krall · Établi",29:"L’Au-delà"};
 const st=document.createElement("style");st.textContent=`#lvu.cin{position:fixed;inset:0;bottom:calc(0px - var(--gap,0px));z-index:9300;overflow:hidden;background:#04040c;font-family:Nunito,system-ui,sans-serif;font-weight:900;color:#fff;text-align:center;animation:cnIn .25s ease-out}
 @keyframes cnIn{from{opacity:0}}
 #lvu.cin .bars::before,#lvu.cin .bars::after{content:"";position:absolute;left:0;right:0;height:11vh;background:#000;z-index:20;animation:barIn .5s cubic-bezier(.2,.8,.2,1) both}
@@ -6517,34 +6521,35 @@ new MutationObserver(ms=>{for(const m of ms)for(const n of m.addedNodes){if(n.no
 /* ---------- quêtes ---------- */
 const QD=[{k:"tap",ic:"👆",t:n=>`Touche la pièce ${fmt(n)} fois`,n:[300,600,1000]},{k:"pink",ic:"💖",t:n=>`Attrape ${n} pièces roses`,n:[3,5]},{k:"gift",ic:"🎁",t:n=>`Ouvre ${n} cadeau${n>1?"x":""}`,n:[1,2],min:2},{k:"buy",ic:"⬆️",t:n=>`Achète ${n} améliorations`,n:[25,50]},{k:"game",ic:"🎮",t:n=>`Joue ${n} parties de mini-jeux`,n:[2,3],min:3},{k:"gk",ic:"🌟",t:n=>`Réussis ${n} frappes d’or`,n:[3,5],min:5}];
 const QW=[{k:"tap",ic:"👆",t:n=>`Touche la pièce ${fmt(n)} fois`,n:[5000]},{k:"pink",ic:"💖",t:n=>`Attrape ${n} pièces roses`,n:[25]},{k:"game",ic:"🎮",t:n=>`Joue ${n} parties de mini-jeux`,n:[12],min:3},{k:"usine",ic:"🏭",t:n=>`Termine ${n} usine${n>1?"s":""}`,n:[1]},{k:"gk",ic:"🌟",t:n=>`Réussis ${n} frappes d’or`,n:[30],min:5},{k:"gift",ic:"🎁",t:n=>`Ouvre ${n} cadeaux`,n:[8],min:2}];
+const QU=[{k:"bar",ic:"📈",t:n=>`Remplis ${n} % de la barre de cette usine`,n:[25,50,90]},{k:"tap",ic:"👆",t:n=>`Touche la pièce ${fmt(n)} fois`,n:[400,800,1500]},{k:"buy",ic:"⬆️",t:n=>`Achète ${n} améliorations`,n:[15,30,60]},{k:"pink",ic:"💖",t:n=>`Attrape ${n} pièces roses`,n:[2,4,6]},{k:"gk",ic:"🌟",t:n=>`Réussis ${n} frappes d’or`,n:[3,6,10],min:5},{k:"game",ic:"🎮",t:n=>`Joue ${n} parties de mini-jeux`,n:[1,2,4],min:3}];
 const day=()=>{const d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()};
 const week=()=>{const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-((d.getDay()+6)%7));return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()};
 const pick=(pool,n,seed)=>{let x=0;for(const c of seed)x=(x*31+c.charCodeAt(0))%100000;const ok=pool.filter(q=>P()>=(q.min||0)),out=[];const a=ok.slice();while(out.length<n&&a.length){x=(x*9301+49297)%233280;out.push(a.splice(x%a.length,1)[0])}return out};
-const REW_D=[{t:"el",n:8},{t:"co",n:.02},{t:"cs",n:10}],REW_W=[{t:"el",n:30},{t:"co",n:.06},{t:"cs",n:60}];
-const mk=(pool,n,seed,rw)=>pick(pool,n,seed).map((q,j)=>({k:q.k,n:q.n[j%q.n.length],b:S.qc[q.k]||0,r:rw[j%rw.length],c:0}));
-const ensure=()=>{track();const d=day(),w=week();if(!S.qd||S.qd.d!==d){S.qd={d,l:mk(QD,3,"d"+d,REW_D),bon:0}}if(!S.qw||S.qw.d!==w){S.qw={d:w,l:mk(QW,3,"w"+w,REW_W)}}};
-const prog=q=>Math.min(q.n,(S.qc[q.k]||0)-q.b);
-const qtxt=q=>{const d=[...QD,...QW].find(x=>x.k==q.k);return d?d.t(q.n):""};const qic=q=>([...QD,...QW].find(x=>x.k==q.k)||{}).ic||"⭐";
+const REW_U=[{t:"el",n:10},{t:"co",n:.03},{t:"cs",n:20}],REW_D=[{t:"el",n:8},{t:"co",n:.02},{t:"cs",n:10}],REW_W=[{t:"el",n:30},{t:"co",n:.06},{t:"cs",n:60}];
+const mk=(pool,n,seed,rw)=>pick(pool,n,seed).map((q,j)=>({k:q.k,n:q.k=="bar"?q.n[j%q.n.length]:q.n[j%q.n.length],b:S.qc[q.k]||0,r:rw[j%rw.length],c:0}));
+const ensure=()=>{track();const d=day(),w=week();if(!S.qd||S.qd.d!==d){S.qd={d,l:mk(QD,3,"d"+d,REW_D),bon:0}}if(!S.qw||S.qw.d!==w){S.qw={d:w,l:mk(QW,3,"w"+w,REW_W)}}if(!S.qu||S.qu.d!==P()){S.qu={d:P(),l:mk(QU,3,"u"+P()+"-"+(S.ng||0),REW_U)}}};
+const prog=q=>{if(q.k=="bar"){let v=0;try{v=Math.floor(100*S.t/goal())}catch(_){}return Math.max(0,Math.min(q.n,v))}return Math.min(q.n,(S.qc[q.k]||0)-q.b)};
+const qtxt=q=>{const d=[...QU,...QD,...QW].find(x=>x.k==q.k);return d?d.t(q.n):""};const qic=q=>([...QU,...QD,...QW].find(x=>x.k==q.k)||{}).ic||"⭐";
 const UL={fe:3,fu:5,ff:7,tw:10,tr:9},TKN={fe:"Frappe éclair",fu:"Fusion",ff:"Forge des reliques",tw:"Tour",tr:"Trempe"};
 const tkOK=()=>Object.keys(UL).some(k=>P()>=UL[k]);
 const effR=r=>{if(r.t=="tk"&&!tkOK())return {t:"el",n:r.n*5};if(r.t=="co"&&r.n>.06)return {t:"co",n:r.n>.2?.06:.02};if(r.t=="tk")return {t:"cs",n:r.n>1?60:10};return r};
-const csAmt=n=>{let ps=0;try{ps=autoS()}catch(_){}try{if(!ps)ps=auto()}catch(_){}const v=Math.max(ps*60*n,goal()*.004*n);const e=10**Math.max(0,Math.floor(Math.log10(Math.max(1,v)))-1);return Math.round(v/e)*e};
+const csAmt=n=>{let ps=0;try{ps=autoS()}catch(_){}try{if(!ps)ps=auto()}catch(_){}const v=Math.max(ps*60*n,goal()*.002*n);const e=10**Math.max(0,Math.floor(Math.log10(Math.max(1,v)))-1);return Math.round(v/e)*e};
 const rwTxt=r0=>{const r=effR(r0);if(r.t=="cs")return `🎁 ${fmt(csAmt(r.n))}`;return r.t=="tk"?`🎟️ ${r.n} ticket${r.n>1?"s":""}`:r.t=="el"?`⚡ ${r.n}`:`🪙 ${Math.round(r.n*100)} % de la barre`};
 const give=(r0,mult=1)=>{const r=effR(r0);if(r.t=="tk"){const ks=Object.keys(UL).filter(k=>P()>=UL[k]);if(!ks.length){S.g=(S.g||0)+5*r.n;return "⚡ +"+5*r.n+" éclairs"}if(typeof S.tk!="object"||!S.tk)S.tk={};let got=0;for(let i=0;i<r.n*mult;i++){const k=ks[(Math.random()*ks.length)|0];if((S.tk[k]||0)<5){S.tk[k]=(S.tk[k]||0)+1;got++}}if(!got){S.g=(S.g||0)+3*r.n;return "⚡ +"+3*r.n+" éclairs (tickets déjà pleins)"}return `🎟️ +${got} ticket${got>1?"s":""}`}
  if(r.t=="el"){S.g=(S.g||0)+r.n*mult;return `⚡ +${r.n*mult} éclairs`}if(r.t=="cs"){const v=csAmt(r.n)*mult;try{gain(v)}catch(_){S.c+=v}return `🎁 +${fmt(v)} pièces`}
  const v=goal()*r.n*mult;try{gain(v)}catch(_){S.c+=v}return `🪙 +${fmt(v)}`};
-const claimable=()=>{ensure();return [...S.qd.l,...S.qw.l].some(q=>!q.c&&prog(q)>=q.n)||(!S.qd.bon&&S.qd.l.every(q=>q.c))};
-let qtab="d";
+const claimable=()=>{ensure();return [...S.qd.l,...S.qu.l,...S.qw.l].some(q=>!q.c&&prog(q)>=q.n)||(!S.qd.bon&&S.qd.l.every(q=>q.c))};
+let qtab="u";
 const left=t=>{const ms=t-Date.now(),h=Math.floor(ms/36e5),m=Math.floor(ms%36e5/6e4);return h>=24?Math.floor(h/24)+" j "+(h%24)+" h":h+" h "+String(m).padStart(2,"0")};
 const nextDay=()=>{const d=new Date();d.setHours(24,0,0,0);return d.getTime()},nextWeek=()=>{const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()+(8-((d.getDay()+6)%7||7)));return d.getTime()};
-const openQuests=()=>{ensure();const m=modal(`<h2>QUÊTES</h2><p class="sub">Petits objectifs, vraies récompenses.</p><div class="tabs"><button data-t="d">Aujourd’hui</button><button data-t="w">Semaine</button></div><div class="ql"></div>`);
- const draw=()=>{ensure();m.querySelectorAll(".tabs button").forEach(b=>b.classList.toggle("on",b.dataset.t==qtab));const L=qtab=="d"?S.qd.l:S.qw.l;let h="";
+const openQuests=()=>{ensure();const m=modal(`<h2>QUÊTES</h2><p class="sub">Petits objectifs, vraies récompenses.</p><div class="tabs"><button data-t="u">Usine</button><button data-t="d">Jour</button><button data-t="w">Semaine</button></div><div class="ql"></div>`);
+ const draw=()=>{ensure();m.querySelectorAll(".tabs button").forEach(b=>b.classList.toggle("on",b.dataset.t==qtab));const L=qtab=="d"?S.qd.l:qtab=="u"?S.qu.l:S.qw.l;let h="";
   if(qtab=="d"){const all=S.qd.l.every(q=>q.c);h+=`<div class="bon"><span style="font-size:1.6rem">🧰</span><span style="flex:1">Bonus : termine les 3 quêtes du jour<br><small style="opacity:.8">${tkOK()?"+1 ticket pour chaque mini-jeu débloqué":"⚡ +10 éclairs"}</small></span><button class="go" data-b="1" ${all&&!S.qd.bon?"":"disabled"}>${S.qd.bon?"✓":"Récupérer"}</button></div>`}
   L.forEach((q,j)=>{const p=prog(q),ok=p>=q.n;h+=`<div class="qc ${q.c?"cl":ok?"done":""}"><span class="ic">${qic(q)}</span><div class="m"><b>${qtxt(q)}</b><div class="pb"><u style="width:${(100*p/q.n).toFixed(0)}%"></u></div><small>${fmt(p)} / ${fmt(q.n)}</small></div><div class="rw"><span>${rwTxt(q.r)}</span><button class="go" data-j="${j}" ${ok&&!q.c?"":"disabled"}>${q.c?"✓":"Récupérer"}</button></div></div>`});
-  h+=`<p class="tm">Nouvelles quêtes dans ${left(qtab=="d"?nextDay():nextWeek())}</p>`;m.querySelector(".ql").innerHTML=h};
+  h+=qtab=="u"?`<p class="tm">Nouvelles quêtes à la prochaine usine</p>`:`<p class="tm">Nouvelles quêtes dans ${left(qtab=="d"?nextDay():nextWeek())}</p>`;m.querySelector(".ql").innerHTML=h};
  m.addEventListener("click",e=>{const t=e.target.closest(".tabs button");if(t){qtab=t.dataset.t;draw();return}const b=e.target.closest(".go");if(!b||b.disabled)return;
   if(b.dataset.b){S.qd.bon=1;const ks=Object.keys(UL).filter(k=>P()>=UL[k]);let msg;if(ks.length){ks.forEach(k=>{S.tk[k]=Math.min(5,(S.tk[k]||0)+1)});msg="🧰 +1 ticket pour chaque mini-jeu"}else{S.g=(S.g||0)+10;msg="🧰 Bonus : ⚡ +10 éclairs"}try{toast(msg)}catch(_){}}
-  else{const L=qtab=="d"?S.qd.l:S.qw.l,q=L[+b.dataset.j];if(!q||q.c||prog(q)<q.n)return;q.c=1;const msg=give(q.r);try{toast("Quête réussie ! "+msg)}catch(_){}}
+  else{const L=qtab=="d"?S.qd.l:qtab=="u"?S.qu.l:S.qw.l,q=L[+b.dataset.j];if(!q||q.c||prog(q)<q.n)return;q.c=1;const msg=give(q.r);try{toast("Quête réussie ! "+msg)}catch(_){}}
   try{SFX.chime([72,76,79,84],.08,.07)}catch(_){}try{saveNow()}catch(_){}draw();dot()});
  draw()};
 window.openQuests=openQuests;
@@ -6576,7 +6581,7 @@ document.addEventListener("click",e=>{const n=e.target.closest&&e.target.closest
 const NM=$("nm");
 const patchNM=()=>{if(!NM||NM.hidden)return;const sb=NM.querySelector(".soon");const gd=NM.querySelector(".gd");if(!gd||gd.dataset.cmp==="1"&&!sb)return;
  const lkQ=P()<1,cl=!lkQ&&claimable();const T1=(q,ic,c,t,sm,lk,dt)=>`<button class="tl ${lk?"lk":""}" data-q="${q}" style="--c:${c}"><span class="i">${ic}</span><b>${t}</b><small>${sm}</small>${dt?'<i class="dt"></i>':""}</button>`;
- if(sb){const h=T1("q","📜","#ff9f1c","Quêtes",lkQ?"Usine 2":"Jour · semaine",lkQ,cl)+T1("a","📚","#b06bff","Album des pièces",(curI()+1)+" pièce"+(curI()?"s":""),0,0)+T1("c","✉️","#e5314f","Coffret d’Émile","Lettres");sb.remove();gd.insertAdjacentHTML("beforeend",h)}
+ if(sb){const h=T1("q","📜","#ff9f1c","Quêtes",lkQ?"Usine 2":"Usine · jour · semaine",lkQ,cl)+T1("a","📚","#b06bff","Album des pièces",(curI()+1)+" pièce"+(curI()?"s":""),0,0)+T1("c","✉️","#e5314f","Coffret d’Émile","Lettres");sb.remove();gd.insertAdjacentHTML("beforeend",h)}
  const eg=gd.querySelector('[data-k="eg"]');if(eg)gd.append(eg);const film=gd.querySelector('[data-k="film"]');if(film){film.classList.remove("wide");const sm=film.querySelector("small");if(sm)sm.textContent=sm.textContent.replace(" chapitres"," chap.");if(eg)eg.before(film);else gd.append(film)}
  gd.dataset.cmp="1"};
 const stNM=document.createElement("style");stNM.textContent=`
