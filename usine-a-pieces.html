@@ -4943,7 +4943,7 @@ else if(x.k=="rl"){window.__rlOK=1;for(let k=0;k<n;k++){try{giveRelic()}catch(_)
 else if(x.k=="ou"){for(let k=0;k<n;k++){try{toolBox("Établi de l’entreprise",0)}catch(_){}}t="+"+n+" caisse"+(n>1?"s":"")}
 fx(t,el);try{window.SFX&&SFX.chime&&SFX.chime()}catch(_){}try{saveNow()}catch(_){}render()};
 /* ===== LE BUILDING DE L'ENTREPRISE : un étage par usine terminée, chacun dans la DA de sa matière ===== */
-const RAR=["Commun","Rare","Épique","Légendaire","Mythique","Divin"],RCOL=["#b8c2d0","#4d8bff","#b05cff","#ffb02e","#ff3d6e","#7ef0ff"],RBON=[.2,.5,1.2,3,8,20],RPR=[3,6,15,40,120,450],RW=[52,27,13,6,1.7,.3];
+const RAR=["Commun","Rare","Épique","Légendaire","Mythique","Divin"],RCOL=["#b8c2d0","#4d8bff","#b05cff","#ffb02e","#ff3d6e","#7ef0ff"],RBON=[.2,.4,.7,1.2,2,3.5],RPR=[3,6,15,40,120,450],RW=[52,27,13,6,1.7,.3];
 const JOBS2=["Apprenti","Ouvrier qualifié","Contremaître","Ingénieur","Maître artisan","Légende de la Guilde"];
 const FN=["Léa","Hugo","Inès","Tom","Jade","Nathan","Lou","Malo","Rose","Enzo","Zoé","Gabin","Alma","Noé","Lina","Paul","Ambre","Yanis","Mia","Sam","Elsa","Basile","Iris","Oscar","Nour","Victor","Lila","Rayan","Clara","Arthur"];
 const SLOTN=()=>{try{return 3+(rkI()>=2?1:0)}catch(_){return 3}};
@@ -4952,10 +4952,10 @@ const onFl=i=>SF().filter(x=>x.f===i);
 const flBon=i=>onFl(i).reduce((a,x)=>a+RBON[x.r]+(spOf(x)==0?.1:0),0);
 const LN=i=>{const e=E();e.ln=e.ln||{};return e.ln[i]};
 const staffed=i=>onFl(i).length>0;
-const lnBase=(i,l)=>goal()*.000004*(1+.15*i)*1.3**((l.lv||1)-1)*palM(l);
+const lnBase=(i,l)=>goal()*.0000015*(1+.15*i)*(1+.15*((l.lv||1)-1))*palM(l);
 const lnRate=(i,l)=>lnBase(i,l)*(1+flBon(i))*(l.tb&&Date.now()<l.tb?3:1);
 const lnCap=(i,l)=>lnBase(i,l)*(1+flBon(i))*900;
-const lnBuild=i=>{const v=goal()*.012/2**Math.max(0,(S.p||1)-1-i);const e=10**Math.max(0,Math.floor(Math.log10(Math.max(1,v)))-1);return Math.max(100,Math.round(v/e)*e)},lnUp=(i,l)=>Math.max(10,Math.ceil(lnBase(i,l)/palM(l)*(1+flBon(i))*480*1.1**((l.lv||1)-1)*(1-.1*spN(i,3)))),lnEx=i=>Math.pow(.7,Math.max(0,(S.p||0)-i))*mkM(i)*(1+.15*spN(i,2)),lnEx0=i=>Math.pow(.7,Math.max(0,(S.p||0)-i)),lnCur=i=>{const n=T[i][0].toLowerCase();return "pièces "+(/^[aeiouyhéèêâîôûœ]/.test(n)?"d’":"de ")+n},lnIc=i=>`<em class="mc" style="background:${window.coinUrl?coinUrl(i).replace(/"/g,"'"):""} center/contain no-repeat!important"></em>`;
+const lnBuild=i=>{const v=goal()*.012/2**Math.max(0,(S.p||1)-1-i);const e=10**Math.max(0,Math.floor(Math.log10(Math.max(1,v)))-1);return Math.max(100,Math.round(v/e)*e)},lnUp=(i,l)=>Math.max(10,Math.ceil(lnBase(i,l)/palM(l)*(1+flBon(i))*480*1.15**((l.lv||1)-1)*(1-.1*spN(i,3)))),lnEx=i=>Math.pow(.6,Math.max(0,(S.p||0)-i))*mkM(i)*(1+.15*spN(i,2)),lnEx0=i=>Math.pow(.6,Math.max(0,(S.p||0)-i)),lnCur=i=>{const n=T[i][0].toLowerCase();return "pièces "+(/^[aeiouyhéèêâîôûœ]/.test(n)?"d’":"de ")+n},lnIc=i=>`<em class="mc" style="background:${window.coinUrl?coinUrl(i).replace(/"/g,"'"):""} center/contain no-repeat!important"></em>`;
 const stPrice=r=>Math.round(goal()*.012*RPR[r]);
 const rid=()=>Math.random().toString(36).slice(2,8);
 const mkCand=()=>{let x=Math.random()*100,r=0;for(;r<5;r++){if(x<RW[r])break;x-=RW[r]}r=Math.min(r,5);return {id:rid(),n:FN[Math.floor(Math.random()*FN.length)],r,sk:Math.floor(Math.random()*6),hc:Math.floor(Math.random()*6)}};
@@ -4991,11 +4991,11 @@ const bltL=()=>Object.keys(E().ln||{}).map(Number).sort((a,b)=>a-b);
 const mkHot=()=>{const b=bltL();return b.length>1?b[Math.floor(hsh(mkWin()*7919+13)*b.length)]:-1};
 const mkM=i=>{const ev=evGet();if(ev&&ev.i===i)return ev.m;if(i===mkHot())return 2;return Math.max(rkI()>=4?.9:0,Math.round((.7+hsh(mkWin()*131+i*977+5)*.9)*10)/10)};
 const repPts=()=>{const e=E();let st=0;for(const k in (e.ln||{}))st+=palN(e.ln[k]);return (e.rep||0)+3*st};
-const repB=()=>.3*Math.log(1+repPts()/15);window.__repB=()=>{try{return repB()}catch(_){return 0}};
+const repB=()=>.2*Math.log(1+repPts()/20);window.__repB=()=>{try{return repB()}catch(_){return 0}};
 const SPN=["Producteur","Négociateur","Courtier","Économe"],SPD=["+10 % de production","commandes +20 %","récolte +15 %","améliorations −10 %"];
 const spOf=x=>{if(x.sp!=null)return x.sp;let h=0;const n=String(x.n||"");for(let q=0;q<n.length;q++)h+=n.charCodeAt(q)*(q+1);return (h+(x.hc||0)*3+(x.sk||0)*7+(x.r||0)*11)%4};
 const spN=(i,k)=>onFl(i).filter(x=>spOf(x)==k).length;
-const RK=[["Atelier",0,"#b8c2d0",""],["Manufacture",10,"#7ed3ff","4e commande client"],["Fabrique",30,"#5ef0a0","4e place d’employé par étage"],["Groupe",75,"#ffb02e","commandes payées ×4"],["Empire",150,"#c07aff","le cours ne descend plus sous ×0,9"],["Légende de la Guilde",300,"#ffd84a","+25 % de production à tous les étages"]];
+const RK=[["Atelier",0,"#b8c2d0",""],["Manufacture",10,"#7ed3ff","4e commande client"],["Fabrique",30,"#5ef0a0","4e place d’employé par étage"],["Groupe",75,"#ffb02e","commandes payées ×2"],["Empire",150,"#c07aff","le cours ne descend plus sous ×0,9"],["Légende de la Guilde",300,"#ffd84a","+25 % de production à tous les étages"]];
 const rkI=()=>{const p=repPts();let k=0;for(let q=0;q<RK.length;q++)if(p>=RK[q][1])k=q;return k};
 const cmdReady=()=>{let n=0;try{const O=ordGet();O.l.forEach(o=>{const L=LN(o.i);if(!o.d&&L&&(L.w||0)>=o.a)n++});const C=ctrGet();if(!C.done)C.it.forEach(x=>{const L=LN(x.i);if(!x.d&&L&&(L.w||0)>=x.a)n++})}catch(_){}return n};
 window.__entRank=()=>{try{if(!S.ent||!S.ent.ln||!Object.keys(S.ent.ln).length)return null;const k=rkI();return {n:RK[k][0],c:RK[k][2],e:rkEmb(k,RK[k][2])}}catch(_){return null}};
@@ -5014,7 +5014,7 @@ setInterval(()=>{try{const e=S.ent;if(!e)return;const n=Date.now(),P=PL2.find(x=
 const entAlert=()=>{try{if(!S.ent||!S.ent.ln)return 0;let n=cmdReady();const e=S.ent;const P=PL2.find(x=>x[0]===e.pol&&x[4]);if(P&&(B(P[0]).pg||0)>=1)n++;if(evGet()&&evGet().m>1)n++;return n}catch(_){return 0}};
 setInterval(()=>{try{const b=document.querySelector('#dock [data-d="ent"]');if(!b)return;const n=entAlert();let g=b.querySelector(".dkb");if(n&&!b.classList.contains("flk")){if(!g){g=document.createElement("em");g.className="dkb";b.append(g)}if(g.textContent!=String(n))g.textContent=n}else if(g)g.remove()}catch(_){}},1500);
 const TUT={mine:[["Patron, du nouveau ! L’écusson en haut, c’est ton rang. Livre des commandes et gagne des étoiles pour monter : chaque rang débloque un avantage.","rkh"],["Le cours du marché change toutes les 15 min. Récolte quand ta matière est à ×2, ou pendant une pénurie !","mkb"],["Touche les avatars d’un étage pour y placer tes employés. Chacun a une spécialité : place-les là où ils comptent.","fsls"]],
-cmd:[["Les clients paient ×3 et te rapportent de la renommée. Le contrat du jour, lui, donne une relique ou un employé rare !","ebox"]],
+cmd:[["Les clients paient ×1,6 et te rapportent de la renommée. Le contrat du jour, lui, donne une relique ou un employé rare !","ebox"]],
 pol:[["Une seule politique active à la fois. Certaines produisent des éclairs, des pièces ou des reliques même quand tu es absent.","plc"]]};
 const tutRun=()=>{try{if(R.hidden||document.getElementById("etut"))return;const e=E();if(!e.ln||!Object.keys(e.ln).length)return;e.tut=e.tut||{};const tab=R.dataset.tab||"mine",L=TUT[tab=="at"?"cmd":tab];if(!L)return;const st=e.tut[tab]||0;if(st>=L.length)return;
 const [txt,sel]=L[st];const tg=R.querySelector("."+sel);R.querySelectorAll(".tuthl").forEach(x=>x.classList.remove("tuthl"));if(tg){tg.classList.add("tuthl");tg.scrollIntoView({block:"center",behavior:"smooth"})}
@@ -5024,7 +5024,7 @@ d.querySelector("button").onclick=()=>{e.tut[tab]=st+1;try{saveNow()}catch(_){}d
 setInterval(()=>{try{if(R.hidden){document.getElementById("etut")?.remove();R.querySelectorAll(".tuthl").forEach(x=>x.classList.remove("tuthl"));return}tutRun()}catch(_){}},900);
 const DKN={gm:"Jeux",cmp:"Compagnons",rel:"Reliques",tl:"Établi",ent:"Entreprise"};
 setInterval(()=>{try{document.querySelectorAll("#dock>.flk").forEach(b=>{const n=DKN[b.dataset.d];if(!n||!b.dataset.lk)return;const m=b.dataset.lk.match(/\d+/);const t=n+"\nusine "+(m?m[0]:"");if(b.dataset.lk!==t)b.dataset.lk=t})}catch(_){}},700);
-const ordN=()=>3+(rkI()>=1?1:0),ordX=i=>(rkI()>=3?4:3)*(1+.2*spN(i,1));
+const ordN=()=>3+(rkI()>=1?1:0),ordX=i=>(rkI()>=3?2:1.6)*(1+.2*spN(i,1));
 const rkEmb=(k,c)=>`<svg viewBox="0 0 48 48"><path d="M24 3l17 6v13c0 11-7.5 19-17 23C14.5 41 7 33 7 22V9z" fill="${c}" stroke="#1b1a24" stroke-width="3" stroke-linejoin="round"/><path d="M24 8l12 4.3V22c0 8-5 14-12 17.5C17 36 12 30 12 22v-9.7z" fill="#00000030"/>${Array.from({length:Math.min(k+1,6)},(_,q)=>{const a=(q-(Math.min(k+1,6)-1)/2)*7.5;return `<path transform="translate(${24+a} 23)" d="M0-5l1.5 3.2 3.5.4-2.6 2.4.7 3.5L0 2.8-3.1 4.5l.7-3.5L-5-1.4l3.5-.4z" fill="#fff" stroke="#1b1a24" stroke-width="1.2" stroke-linejoin="round"/>`}).join("")}</svg>`;
 const EVW=3600e3;
 const evGet=()=>{const b=bltL();if(!b.length)return null;const w=Math.floor(Date.now()/EVW),r=hsh(w*997+11);if(r<.5)return null;const i=b[Math.floor(hsh(w*613+29)*b.length)];return {w,i,m:r<.82?2.5:.4}};
@@ -7503,6 +7503,9 @@ html body #dock .bg,html body #dock .dkb{top:-6px!important;right:-4px!important
 html body #ent .tbg{top:-8px!important;right:-10px!important}
 html body #themes button .ub:not(.on){transform:scale(0)!important;animation:none!important}
 html body #avtop.nd::after,html body #menu button.nd2::after,html body .rb .nw,html body #ptabs button.dt::after,html body #advb .dt,html body #nm .dt,html body #nm .qa .dt,html body #bur .qdt,html body #tank>#egb .d,html body #story .avtb button.nd::after,html body .bur .dot,html body span.dot,html body #storyBtn::after{width:12px!important;height:12px!important;min-width:0!important;padding:0!important;outline:0!important;margin:0!important;border:0!important;border-radius:50%!important;background:#ff3b5c!important;box-shadow:0 0 0 2.5px #0b0e1f,0 0 8px #ff3b5c99!important;animation:nbP 1.6s ease-in-out infinite!important}
+html body #dock .tkmx{height:20px!important;padding:0 8px!important;box-sizing:border-box!important;border:0!important;border-radius:99px!important;background:#ff3b5c!important;color:#fff!important;font:900 .6rem/20px Nunito,system-ui,sans-serif!important;letter-spacing:.06em!important;text-shadow:none!important;box-shadow:0 0 0 2.5px #0b0e1f,0 2px 6px #0008!important;animation:nbP 1.6s ease-in-out infinite!important}
+html body #dock .tkmx{top:-6px!important;right:-4px!important;left:auto!important;transform:none!important}
+html body #dock [data-d=gm].tkfull .bg{display:none!important}
 @keyframes nbP{0%,100%{scale:1}50%{scale:1.12}}
 </style><!--/F:badges--></body>
 </html>
